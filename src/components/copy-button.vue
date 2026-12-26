@@ -29,9 +29,9 @@ const state = ref<'idle' | 'copied' | 'manual'>('idle')
 let timer: ReturnType<typeof setTimeout> | undefined
 let request = 0
 const field = useTemplateRef('field')
-const button = useTemplateRef('button')
+const root = useTemplateRef('root')
 function dismiss() {
-  button.value?.focus()
+  root.value?.querySelector('button')?.focus()
   reset()
 }
 function reset() {
@@ -61,20 +61,26 @@ watch(() => p.value, reset)
 onBeforeUnmount(reset)
 </script>
 <template>
-  <span class="cu-copy" :data-layout="layout">
-    <button
-      ref="button"
-      type="button"
-      :title="state === 'copied' ? 'Copied' : tooltip"
-      :aria-label="state === 'copied' ? 'Copied' : tooltip"
-      class="cu-icon-btn"
-      :data-variant="variant"
-      @click="copy"
+  <span ref="root" class="cu-copy" :data-layout="layout">
+    <slot
+      name="trigger"
+      :copy="copy"
+      :copied="state === 'copied'"
+      :label="state === 'copied' ? 'Copied' : tooltip"
     >
-      <slot :copied="state === 'copied'"
-        ><Check v-if="state === 'copied'" class="cu-check" :size="16" /><Copy v-else :size="16"
-      /></slot>
-    </button>
+      <button
+        type="button"
+        :title="state === 'copied' ? 'Copied' : tooltip"
+        :aria-label="state === 'copied' ? 'Copied' : tooltip"
+        class="cu-icon-btn"
+        :data-variant="variant"
+        @click="copy"
+      >
+        <slot :copied="state === 'copied'"
+          ><Check v-if="state === 'copied'" class="cu-check" :size="16" /><Copy v-else :size="16"
+        /></slot>
+      </button>
+    </slot>
     <span class="cu-sr-only" role="status">{{
       state === 'copied' ? 'Copied' : state === 'manual' ? 'Select and copy manually' : ''
     }}</span>

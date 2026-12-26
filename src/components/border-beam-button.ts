@@ -21,9 +21,14 @@ function createButton(icon: boolean) {
                   as: 'button',
                   asChild: p.asChild,
                   type: p.asChild ? undefined : 'button',
-                  class: 'cu-press cu-chrome-button',
-                  'data-variant': p.variant,
-                  'data-size': p.size ?? (icon ? 'icon-sm' : 'default'),
+                  // A slotted control can own its full appearance and data attributes.
+                  ...(p.asChild && p.variant === 'unstyled'
+                    ? {}
+                    : {
+                        class: 'cu-press cu-chrome-button',
+                        'data-variant': p.variant,
+                        'data-size': p.size ?? (icon ? 'icon-sm' : 'default'),
+                      }),
                 },
                 attrs,
               ),

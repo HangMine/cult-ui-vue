@@ -4958,9 +4958,14 @@
         ]
       ],
       "slots": [
+        "trigger",
         "default"
       ],
       "slotProps": {
+        "trigger": [
+          "color",
+          "hex"
+        ],
         "default": [
           "color",
           "hex"
@@ -9604,9 +9609,15 @@
         ]
       ],
       "slots": [
+        "trigger",
         "default"
       ],
       "slotProps": {
+        "trigger": [
+          "copy",
+          "copied",
+          "label"
+        ],
         "default": [
           "copied"
         ]
@@ -19641,12 +19652,12 @@
           "(degrees: number) => any"
         ],
         [
-          "complication",
-          "(name: string) => any"
-        ],
-        [
           "action",
           "() => any"
+        ],
+        [
+          "complication",
+          "(name: string) => any"
         ]
       ],
       "slots": [

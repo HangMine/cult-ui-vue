@@ -11,11 +11,17 @@
   --cu-on-accent: var(--primary-foreground, #fff);
   --cu-focus: var(--ring, #007c72);
   --cu-danger: var(--destructive, #c72c45);
+  --cu-surface-ink: var(--card-foreground, var(--cu-ink));
+  --cu-popover: var(--popover, var(--cu-surface));
+  --cu-popover-ink: var(--popover-foreground, var(--cu-ink));
+  --cu-input: var(--input, var(--cu-line));
+  --cu-highlight: var(--accent, var(--cu-muted));
+  --cu-highlight-ink: var(--accent-foreground, var(--cu-ink));
+  --cu-secondary: var(--secondary, var(--cu-muted));
+  --cu-secondary-ink: var(--secondary-foreground, var(--cu-ink));
   --cu-ease: cubic-bezier(0.2, 0.78, 0.23, 1);
   --cu-shadow: 0 1px 2px #0000000b, 0 3px 10px #15152b0a, 0 12px 32px #15152b07;
   --cu-mono: var(--font-mono, ui-monospace, 'Cascadia Code', monospace);
-  box-sizing: border-box;
-  font-family: inherit;
 }
 :where(.dark, [data-theme='dark'], [data-cu-theme='dark']) :where([class^='cu-'], [class*=' cu-']) {
   color-scheme: dark;
@@ -31,35 +37,40 @@
   --cu-danger: var(--destructive, #ff7283);
   --cu-shadow: 0 1px 3px #0003, 0 5px 20px #0002;
 }
-:where([class^='cu-'], [class*=' cu-']) :where(*, ::before, ::after) {
-  box-sizing: border-box;
-}
-:where(button[class^='cu-'], button[class*=' cu-'], [class^='cu-'] button) {
-  font: inherit;
-  color: inherit;
-  background: none;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-:where([class^='cu-'], [class*=' cu-']) :where(input, textarea, select) {
-  color: inherit;
-  font: inherit;
-  min-width: 0;
-}
-:where([class^='cu-'], [class*=' cu-']) :where(a) {
-  color: inherit;
-}
-:where([class^='cu-'], [class*=' cu-']):focus-visible,
-:where([class^='cu-'], [class*=' cu-']) :focus-visible {
-  outline: 2px solid var(--cu-focus);
-  outline-offset: 3px;
-}
-:where([class^='cu-'], [class*=' cu-']):is(:disabled, [data-disabled]:not([data-disabled='false'])),
-:where([class^='cu-'], [class*=' cu-']) button:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
+/* Keep resets below Tailwind v4 utilities on slotted controls. Never reset a
+   component library's own button colors or typography outside this layer. */
+@layer base {
+  :where([class^='cu-'], [class*=' cu-']),
+  :where([class^='cu-'], [class*=' cu-']) :where(*, ::before, ::after) {
+    box-sizing: border-box;
+  }
+  :where(button[class^='cu-'], button[class*=' cu-'], [class^='cu-'] button) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :where([class^='cu-'], [class*=' cu-']) :where(input, textarea, select) {
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+  }
+  :where([class^='cu-'], [class*=' cu-']) :where(a) {
+    color: inherit;
+  }
+  :where([class^='cu-'], [class*=' cu-']):focus-visible,
+  :where([class^='cu-'], [class*=' cu-']) :focus-visible {
+    outline: 2px solid var(--cu-focus);
+    outline-offset: 3px;
+  }
+  :where([class^='cu-'], [class*=' cu-']):is(:disabled, [data-disabled]:not([data-disabled='false'])),
+  :where([class^='cu-'], [class*=' cu-']) button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
 }
 .cu-sr-only {
   position: absolute;
@@ -71,11 +82,11 @@
   white-space: nowrap;
 }
 .cu-surface {
-  color: var(--cu-ink);
+  color: var(--cu-surface-ink);
   background: var(--cu-surface);
   box-shadow: var(--cu-shadow);
   border: 1px solid var(--cu-line);
-  border-radius: 18px;
+  border-radius: var(--radius, 18px);
 }
 .cu-action {
   display: inline-flex;
@@ -84,7 +95,7 @@
   gap: 7px;
   min-height: 36px;
   padding: 0 15px;
-  border-radius: 10px;
+  border-radius: var(--radius, 10px);
   color: var(--cu-on-accent);
   background: var(--cu-accent);
   font-size: 14px;
@@ -99,8 +110,8 @@
   transform: scale(0.96);
 }
 .cu-subtle {
-  background: var(--cu-muted);
-  color: var(--cu-ink);
+  background: var(--cu-secondary);
+  color: var(--cu-secondary-ink);
 }
 .cu-inline {
   display: inline-flex;
@@ -117,8 +128,8 @@
   color: var(--cu-dim);
 }
 .cu-icon-btn:hover {
-  background: var(--cu-muted);
-  color: var(--cu-ink);
+  background: var(--cu-highlight);
+  color: var(--cu-highlight-ink);
 }
 .cu-spinner {
   display: inline-block;

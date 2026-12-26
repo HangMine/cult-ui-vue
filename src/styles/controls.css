@@ -24,7 +24,7 @@
 }
 .cu-halo.cu-input-wrap {
   display: flex;
-  border-radius: 14px;
+  border-radius: var(--radius, 14px);
   min-width: 0;
   width: 100%;
 }
@@ -71,12 +71,12 @@
   min-width: 170px;
   min-height: 40px;
   padding: 9px 14px;
-  border: 1px solid var(--cu-line);
-  border-radius: 12px;
+  border: 1px solid var(--cu-input);
+  border-radius: var(--radius, 12px);
   font-size: 14px;
   line-height: 1.4;
   background: var(--cu-surface);
-  color: var(--cu-ink);
+  color: var(--cu-surface-ink);
   box-shadow: var(--cu-shadow);
 }
 .cu-select-trigger.cu-halo {
@@ -103,10 +103,10 @@
   max-height: min(340px, var(--reka-select-content-available-height, 60vh));
   min-width: var(--reka-select-trigger-width, 155px);
   overflow: hidden;
-  background: var(--cu-surface);
-  color: var(--cu-ink);
+  background: var(--cu-popover);
+  color: var(--cu-popover-ink);
   border: 1px solid var(--cu-line);
-  border-radius: 14px;
+  border-radius: var(--radius, 14px);
   box-shadow:
     var(--cu-shadow),
     0 16px 48px #13162414;
@@ -125,13 +125,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border-radius: 9px;
+  border-radius: var(--radius, 9px);
   padding: 8px 10px;
   cursor: pointer;
   outline: none;
 }
 .cu-select-item[data-highlighted] {
-  background: var(--cu-muted);
+  background: var(--cu-highlight);
+  color: var(--cu-highlight-ink);
   outline: none;
 }
 .cu-select-item[data-state='checked'] {

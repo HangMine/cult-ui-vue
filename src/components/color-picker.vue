@@ -109,6 +109,15 @@ function drag(e: PointerEvent) {
 <template>
   <PopoverRoot>
     <PopoverTrigger
+      v-if="$slots.trigger"
+      as-child
+      :disabled="disabled"
+      :aria-label="label + ' ' + color"
+    >
+      <slot name="trigger" :color="color" :hex="hex" />
+    </PopoverTrigger>
+    <PopoverTrigger
+      v-else
       :disabled="disabled"
       class="cu-action cu-subtle cu-pick-trigger"
       :aria-label="label + ' ' + color"

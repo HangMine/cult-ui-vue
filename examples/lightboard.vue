@@ -205,9 +205,9 @@ function selectPreset(message: string) {
 .cu-board-presets button {
   position: relative;
   border-radius: 99px;
-  border: 1px solid var(--line-dark, #d4dbd8);
-  background: var(--surface, white);
-  color: var(--lab-muted, #46544f);
+  border: 1px solid var(--line-dark, var(--border, #d4dbd8));
+  background: var(--surface, var(--card, white));
+  color: var(--lab-muted, var(--card-foreground, #46544f));
   min-height: 36px;
   font-size: 13px;
   padding: 0 clamp(12px, 4.6vw, 20px);
@@ -219,8 +219,8 @@ function selectPreset(message: string) {
   inset: -5px -2px;
 }
 .cu-board-presets button[aria-pressed='true'] {
-  color: var(--accent, #06644a);
-  background: var(--active, #ddf8ea);
+  color: var(--lab-accent, var(--accent-foreground, #06644a));
+  background: var(--active, var(--accent, #ddf8ea));
   border-color: color-mix(in srgb, var(--mint, #12bc83) 45%, transparent);
 }
 @media (max-width: 670px) {

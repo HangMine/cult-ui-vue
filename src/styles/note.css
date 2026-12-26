@@ -3,16 +3,16 @@
   position: relative;
 }
 .cu-note-panel {
-  color: var(--cu-ink);
+  color: var(--cu-popover-ink);
   font: inherit;
   font-size: 14px;
   outline: none;
-  background: var(--cu-surface);
+  background: var(--cu-popover);
   border: 1px solid var(--cu-line);
   box-shadow:
     var(--cu-shadow),
     0 10px 36px #0002;
-  border-radius: 18px;
+  border-radius: var(--radius, 18px);
   padding: 14px;
   isolation: isolate;
   z-index: 100;

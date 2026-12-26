@@ -89,8 +89,8 @@
   color: var(--cu-ink);
 }
 .cu-chrome-button[data-variant='secondary'] {
-  color: var(--cu-ink);
-  background: var(--cu-muted);
+  color: var(--cu-secondary-ink);
+  background: var(--cu-secondary);
 }
 .cu-chrome-button[data-variant='destructive'] {
   color: white;
