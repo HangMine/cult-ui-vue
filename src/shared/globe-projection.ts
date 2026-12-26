@@ -1,6 +1,7 @@
 import { landMask } from './land'
 
 type Vector = [number, number, number]
+export type Arc = [Vector, Vector, Vector]
 export type Location = [number, number]
 export function vector([lat, lon]: Location): Vector {
   const y = (lat * Math.PI) / 180,
@@ -10,7 +11,7 @@ export function vector([lat, lon]: Location): Vector {
 export function arcMidpoint(from: Location, to: Location, radius: number, altitude: number): Vector {
   const start = vector(from),
     end = vector(to)
-  const sum = start.map((n, i) => n + end[i])
+  const sum: Vector = [start[0] + end[0], start[1] + end[1], start[2] + end[2]]
   const length = Math.hypot(...sum)
   if (length < 1e-5) return start
   const factor = radius * 0.25 + (0.5 * (radius + altitude)) / length
@@ -55,7 +56,7 @@ function landPoints() {
         const lon = ((i * 137.50776) % 360) - 180
         const u = Math.floor(((lon + 180) / 360) * map.width)
         const v = Math.floor(((90 - lat) / 180) * map.height)
-        if (pixels[(v * map.width + u) * 4] > 125) points.push(vector([lat, lon]))
+        if ((pixels[(v * map.width + u) * 4] ?? 0) > 125) points.push(vector([lat, lon]))
       }
       resolve(points)
     }
@@ -67,12 +68,7 @@ export async function createFlatRenderer(canvas: HTMLCanvasElement) {
   const points = await landPoints()
   const ctx = canvas.getContext('2d')
   if (!ctx) return
-  return (
-    project: ReturnType<typeof projection>,
-    dark: boolean,
-    markers: Vector[],
-    arcs: Vector[][],
-  ) => {
+  return (project: ReturnType<typeof projection>, dark: boolean, markers: Vector[], arcs: Arc[]) => {
     const w = canvas.width
     ctx.clearRect(0, 0, w, w)
     const gradient = ctx.createRadialGradient(0.38 * w, 0.29 * w, 0.08 * w, w * 0.5, w * 0.5, w * 0.4)

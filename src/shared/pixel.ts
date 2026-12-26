@@ -12,7 +12,7 @@ function plain(nodes: unknown): string {
   if (nodes && typeof nodes === 'object' && 'children' in nodes) return plain(nodes.children)
   return typeof nodes === 'number' || typeof nodes === 'string' ? String(nodes) : ''
 }
-function fontClass(token: string) {
+function fontClass(token: string = PIXEL_FONTS[0]) {
   return [...PIXEL_FONTS, 'mono', 'sans'].includes(token) ? 'cu-pixel-' + token : token
 }
 export function makeHeading(character: boolean) {

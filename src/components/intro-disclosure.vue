@@ -117,12 +117,16 @@ watch(
 let sx = 0,
   sy = 0
 function start(e: TouchEvent) {
-  sx = e.touches[0].clientX
-  sy = e.touches[0].clientY
+  const touch = e.touches[0]
+  if (!touch) return
+  sx = touch.clientX
+  sy = touch.clientY
 }
 function end(e: TouchEvent) {
-  const dx = e.changedTouches[0].clientX - sx,
-    dy = e.changedTouches[0].clientY - sy
+  const touch = e.changedTouches[0]
+  if (!touch) return
+  const dx = touch.clientX - sx,
+    dy = touch.clientY - sy
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) go(index.value + (dx > 0 ? -1 : 1))
 }
 defineExpose({ hideFeature, showFeature, go, next })

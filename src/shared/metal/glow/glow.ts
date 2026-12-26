@@ -183,15 +183,15 @@ export function updateGlow(
   theme: 'dark' | 'light' = 'dark',
 ): void {
   const { width: W, height: H, cornerRadius: R, perim } = h
-  if (perim.length === 0) return
+  const first = perim[0]
+  if (!first) return
 
   const halfWin = 2
 
   let maxLum = -1,
     maxIdx = h.currentIdx,
     curLum = 0
-  for (let i = 0; i < perim.length; i++) {
-    const pt = perim[i]
+  for (const [i, pt] of perim.entries()) {
     const lum = sampleShaderLumAt(inst, pt.x, pt.y, halfWin)
     if (lum > maxLum) {
       maxLum = lum
@@ -219,7 +219,7 @@ export function updateGlow(
       h.wanderS = 0
       h.wanderTargetS = 0
       h.wanderFrames = 0
-      const np = perim[h.currentIdx]
+      const np = perim[h.currentIdx] ?? first
       const nl = sampleShaderLumAt(inst, np.x, np.y, halfWin)
       const fadeInTarget = BASE_OP + (PEAK_OP - BASE_OP) * smoothstep(LO, HI, nl)
       h.relocTween = tween(0, fadeInTarget, RELOC_FADE_MS, ease.smoothstep)
@@ -246,7 +246,7 @@ export function updateGlow(
   }
   h.wanderS += (h.wanderTargetS - h.wanderS) * WANDER_LERP
 
-  const blobArc = perim[h.currentIdx].arc + h.wanderS
+  const blobArc = (perim[h.currentIdx] ?? first).arc + h.wanderS
 
   // INSET / EXTRA_OUTWARD are absolute SVG-unit offsets; multiply by the
   // master scale so the catch-light sits at the right perpendicular distance

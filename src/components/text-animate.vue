@@ -23,7 +23,7 @@ const timings = {
   whipIn: [0.45, 0.025],
   whipInUp: [0.75, 0.01],
   calmInUp: [0.75, 0.01],
-}
+} as const
 const tokens = computed(() => {
   const [time, stagger] = timings[p.type]
   let offset = 0,

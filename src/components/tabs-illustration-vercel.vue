@@ -37,10 +37,11 @@ const cycle = computed(() => props.autoPlay && !focusWithin.value && props.featu
 function select(i: number) {
   if (!props.features.length) return
   const next = (i + props.features.length) % props.features.length
-  if (index.value === next) return
+  const feature = props.features[next]
+  if (!feature || index.value === next) return
   index.value = next
   elapsed.value = 0
-  emit('change', props.features[next].id)
+  emit('change', feature.id)
 }
 function move(e: KeyboardEvent) {
   const i = {

@@ -43,7 +43,7 @@ export const makeCursors = () => {
   const colorPool = [...colors]
   for (let i = colorPool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1))
-    ;[colorPool[i], colorPool[j]] = [colorPool[j], colorPool[i]]
+    ;[colorPool[i], colorPool[j]] = [colorPool[j]!, colorPool[i]!]
   }
   const placed: Array<{ x: number; y: number }> = []
   return names.map((name, index) => {
@@ -70,7 +70,7 @@ export const makeCursors = () => {
 
     placed.push({ x, y })
     const side: CursorSide = random() > 0.5 ? 'left' : 'right'
-    const color = colorPool.pop() ?? colors[Math.floor(random() * colors.length)]
+    const color = colorPool.pop() ?? colors[0]
     return {
       name,
       color,

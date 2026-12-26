@@ -73,10 +73,14 @@ const rows = computed(() => {
 const led = computed(() => clamp(props.lightSize, 1, 80))
 const step = computed(() => led.value + clamp(props.gap, 0, 80))
 const height = computed(() => rows.value * step.value - (step.value - led.value))
-const colors = computed(() =>
-  ['rgba(30,30,40,.3)', 'rgba(100,100,140,.5)', 'rgba(160,160,200,.7)', 'rgba(220,220,255,.9)'].map(
-    (c, i) => props.colors?.[(['background', 'textDim', 'drawLine', 'textBright'] as const)[i]] ?? c,
-  ),
+const colors = computed(
+  () =>
+    [
+      props.colors?.background ?? 'rgba(30,30,40,.3)',
+      props.colors?.textDim ?? 'rgba(100,100,140,.5)',
+      props.colors?.drawLine ?? 'rgba(160,160,200,.7)',
+      props.colors?.textBright ?? 'rgba(220,220,255,.9)',
+    ] as const,
 )
 const cells = shallowRef<Uint8Array[]>([])
 let offset = 0,
@@ -98,7 +102,7 @@ function reset() {
     canvas.value?.ownerDocument,
   )
   cells.value = data
-  period = data[0].length
+  period = data[0]?.length ?? 1
   offset = start
   cursor.value = undefined
   rest = 0
@@ -113,9 +117,9 @@ function paint() {
     s = step.value,
     palette = colors.value
   ctx.clearRect(0, 0, el.width, el.height)
-  for (let r = 0; r < cells.value.length; r++)
+  for (const [r, row] of cells.value.entries())
     for (let c = 0; c < columns; c++) {
-      ctx.fillStyle = palette[cells.value[r][(c + offset) % period]]
+      ctx.fillStyle = palette[row[(c + offset) % period] ?? 0] ?? palette[0]
       ctx.fillRect(c * s, r * s, size, size)
     }
   if (cursor.value) {

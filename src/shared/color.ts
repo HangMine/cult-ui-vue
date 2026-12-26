@@ -13,12 +13,12 @@ export const hslToHex = (h: number, s: number, l: number) => {
 }
 
 export const hexToHsl = (hex: string): [number, number, number] => {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
-  if (!result) return [0, 0, 0]
-
-  let r = parseInt(result[1], 16) / 255
-  let g = parseInt(result[2], 16) / 255
-  let b = parseInt(result[3], 16) / 255
+  const digits = hex.replace(/^#/, '')
+  if (!/^[a-f\d]{6}$/i.test(digits)) return [0, 0, 0]
+  const rgb = parseInt(digits, 16)
+  const r = (rgb >> 16) / 255
+  const g = ((rgb >> 8) & 255) / 255
+  const b = (rgb & 255) / 255
 
   const max = Math.max(r, g, b)
   const min = Math.min(r, g, b)

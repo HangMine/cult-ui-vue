@@ -68,7 +68,7 @@ function choose() {
   const all = Array.from({ length: count.value }, (_, i) => i + 1)
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[all[i], all[j]] = [all[j], all[i]]
+    ;[all[i], all[j]] = [all[j]!, all[i]!]
   }
   active.value = all.slice(0, Math.max(0, p.maxActiveColumns))
   reversed.value = all.filter(() => Math.random() < 0.5)

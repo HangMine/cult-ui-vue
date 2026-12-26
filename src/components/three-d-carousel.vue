@@ -123,9 +123,11 @@ function select(e: MouseEvent, i: number) {
     blockClick = false
     return
   }
+  const item = items.value[i]
+  if (item === undefined) return
   chosen.value = i
   open.value = true
-  emit('select', items.value[i], i)
+  emit('select', item, i)
 }
 function label(i: number) {
   return p.labels?.[i] ?? 'Landscape ' + (i + 1)

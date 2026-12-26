@@ -127,45 +127,26 @@ function horizontalSpan(row: number, cx: number, cy: number, radius: number) {
 
 function buildPathData(trajectory: TrajectoryStep[], cx: number, cy: number, radius: number) {
   const northPole = { x: cx, y: cy - radius }
-  const points = trajectory.map(([m, row]) => pointOnMeridian(m, row, cx, cy, radius))
-  const allPoints = [northPole, ...points]
+  const waypoints = [northPole]
   const parts = [`M ${northPole.x.toFixed(2)} ${northPole.y.toFixed(2)}`]
-
-  for (let index = 1; index < allPoints.length; index++) {
-    const point = allPoints[index]
-
-    if (index === 1) {
-      const m = trajectory[0][0]
-      const a = Math.abs(meridianA(m, radius))
-      const sweep = m >= 0 ? 1 : 0
-      if (a < 0.5) {
-        parts.push(`L ${point.x.toFixed(2)} ${point.y.toFixed(2)}`)
-      } else {
-        parts.push(
-          `A ${a.toFixed(2)} ${radius} 0 0 ${sweep} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`,
-        )
-      }
+  let previous: TrajectoryStep | undefined
+  let endPt = northPole
+  for (const step of trajectory) {
+    const [m, row] = step
+    endPt = pointOnMeridian(m, row, cx, cy, radius)
+    waypoints.push(endPt)
+    const xy = `${endPt.x.toFixed(2)} ${endPt.y.toFixed(2)}`
+    const a = Math.abs(meridianA(m, radius))
+    if ((previous && m !== previous[0]) || a < 0.5) {
+      parts.push('L ' + xy)
     } else {
-      const [prevM, prevRow] = trajectory[index - 2]
-      const [currentM, currentRow] = trajectory[index - 1]
-
-      if (currentM === prevM) {
-        const a = Math.abs(meridianA(currentM, radius))
-        const sweep = currentM >= 0 ? (currentRow > prevRow ? 1 : 0) : currentRow > prevRow ? 0 : 1
-        if (a < 0.5) {
-          parts.push(`L ${point.x.toFixed(2)} ${point.y.toFixed(2)}`)
-        } else {
-          parts.push(
-            `A ${a.toFixed(2)} ${radius} 0 0 ${sweep} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`,
-          )
-        }
-      } else {
-        parts.push(`L ${point.x.toFixed(2)} ${point.y.toFixed(2)}`)
-      }
+      const southbound = !previous || row > previous[1]
+      const sweep = m >= 0 === southbound ? 1 : 0
+      parts.push(`A ${a.toFixed(2)} ${radius} 0 0 ${sweep} ${xy}`)
     }
+    previous = step
   }
-
-  return { d: parts.join(' '), waypoints: allPoints }
+  return { d: parts.join(' '), waypoints, endPt }
 }
 
 export function GlobeWireframe({
@@ -236,7 +217,9 @@ export function DeployPath({
   duration: number
   id: string
 }) {
-  if (!waypoints.length) return null
+  const first = waypoints[0]
+  const last = waypoints.at(-1)
+  if (!first || !last) return null
   const waypointCount = waypoints.length
   const totalPhases = waypointCount + 3
   const keyTimes = Array.from({ length: totalPhases + 1 }, (_, index) =>
@@ -249,9 +232,6 @@ export function DeployPath({
   const radiusValues: string[] = []
   const opacityValues: string[] = []
 
-  const first = waypoints[0]
-  const last = waypoints[waypointCount - 1]
-
   for (let index = 0; index <= totalPhases; index++) {
     if (index === 0) {
       cxValues.push(first.x.toFixed(1))
@@ -259,7 +239,7 @@ export function DeployPath({
       radiusValues.push('0')
       opacityValues.push('0')
     } else if (index <= waypointCount) {
-      const point = waypoints[index - 1]
+      const point = waypoints[index - 1] ?? last
       cxValues.push(point.x.toFixed(1))
       cyValues.push(point.y.toFixed(1))
       radiusValues.push('140')
@@ -372,7 +352,10 @@ export function NodeMarker({
     }
   }
 
-  const [vbX, vbY, vbW, vbH] = iconViewBox.split(' ').map(Number)
+  const [vbX = 0, vbY = 0, vbW, vbH] = iconViewBox
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number)
   const targetSize = 16
   const scale = targetSize / Math.max(vbW || 16, vbH || 16)
   const offsetX = x - ((vbW || 16) * scale) / 2 - vbX * scale
@@ -478,8 +461,8 @@ export const DeployGlobe = defineComponent(
     expose({ replay })
     const nodeData = computed<DeployNodeData[]>(() =>
       (props.nodes ?? DEFAULT_NODES).map((node) => {
-        const { d, waypoints } = buildPathData(node.trajectory, 400, 400, 400)
-        return { ...node, pathD: d, waypoints, endPt: waypoints[waypoints.length - 1] }
+        const { d, waypoints, endPt } = buildPathData(node.trajectory, 400, 400, 400)
+        return { ...node, pathD: d, waypoints, endPt }
       }),
     )
     return () => {

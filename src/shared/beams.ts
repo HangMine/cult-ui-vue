@@ -246,6 +246,7 @@ export function drawBeams(
   for (let r = 1; r < rows; r++) {
     const y = r * cellH
     const pal = palette.h[r % palette.h.length]
+    if (!pal) continue
     const [cr, cg, cb] = pal.color
     const op = pal.op
     const speed = 1 + (r % 3) * 0.12
@@ -296,6 +297,7 @@ export function drawBeams(
   for (let c = 1; c < cols; c++) {
     const x = c * cellW
     const pal = palette.v[c % palette.v.length]
+    if (!pal) continue
     const [cr, cg, cb] = pal.color
     const op = pal.op
     const speed = 1 + (c % 3) * 0.1
@@ -363,6 +365,7 @@ export function drawBeams(
       if (prox > 0.05) {
         const pH = palette.h[r % palette.h.length]
         const pV = palette.v[c % palette.v.length]
+        if (!pH || !pV) continue
         const mr = Math.floor((pH.color[0] + pV.color[0]) / 2)
         const mg = Math.floor((pH.color[1] + pV.color[1]) / 2)
         const mb = Math.floor((pH.color[2] + pV.color[2]) / 2)

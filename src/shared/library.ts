@@ -252,7 +252,7 @@ export function createLibrary(prefix: 'PromptLibrary' | 'Instructions') {
     if (e.key === 'Enter') {
       if ((e.target as HTMLElement).tagName === 'INPUT') {
         e.preventDefault()
-        buttons[0].click()
+        buttons[0]?.click()
       }
       return
     }

@@ -59,7 +59,7 @@ function draw(_t: number, delta: number) {
     emit('change', next)
   }
   const done = !p.loop && round >= phrases.value.length - 1 && time >= duration
-  const chars = phrases.value[next]
+  const chars = phrases.value[next] ?? []
   const ratio = done ? 1 : Math.min(1, time / duration, (span - time) / duration)
   content.value = p.baseText + chars.slice(0, Math.round(chars.length * ratio)).join('')
   if (done) complete()

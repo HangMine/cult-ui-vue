@@ -23,7 +23,9 @@ const done = ref(false),
 const value = ref<string | string[]>('')
 function submit(ids: string[]) {
   if (done.value) return
-  ids.forEach((id) => votes.value[id]++)
+  for (const id of ids) {
+    if (Object.hasOwn(votes.value, id)) votes.value[id] = (votes.value[id] ?? 0) + 1
+  }
   done.value = true
 }
 </script>

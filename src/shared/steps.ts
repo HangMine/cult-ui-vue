@@ -107,10 +107,10 @@ export function createSteps(wizard: boolean) {
       const direction = ref(1),
         id = useId()
       const buttons: HTMLButtonElement[] = []
-      function context(i: number): WizardNavigateContext {
+      function context(i: number, toStepId: string): WizardNavigateContext {
         return {
           fromStepId: current.value?.id ?? null,
-          toStepId: p.steps[i]?.id,
+          toStepId,
           fromIndex: index.value,
           toIndex: i,
         }
@@ -120,12 +120,12 @@ export function createSteps(wizard: boolean) {
         if (index.value < 0 || index.value === i) return true
         if (i < index.value && p.skipValidationForBackward) return true
         if (i > index.value && !p.canGoNext) return false
-        return p.canNavigateToStep?.(context(i)) ?? true
+        return p.canNavigateToStep?.(context(i, p.steps[i].id)) ?? true
       }
       function go(i: number, allowToggle = false) {
         if (!p.steps[i]) return
         if (!allowed(i)) {
-          emit('navigateBlocked', context(i))
+          emit('navigateBlocked', context(i, p.steps[i].id))
           return
         }
         if (allowToggle && open.value && i === index.value && !wizard) {

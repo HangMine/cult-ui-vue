@@ -2,7 +2,7 @@
 /** Converts `#rrggbb` (or `#rgb`) to a normalized `[r, g, b]` triple (0–1). */
 export function hexToRgb(hex: string): [number, number, number] {
   let h = hex.replace('#', '')
-  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]
+  if (h.length === 3) h = h.replace(/./g, (digit) => digit + digit)
   return [
     parseInt(h.slice(0, 2), 16) / 255,
     parseInt(h.slice(2, 4), 16) / 255,

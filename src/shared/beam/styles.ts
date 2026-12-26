@@ -546,7 +546,7 @@ const lineBloomColors = {
       ],
     },
   },
-}
+} as const
 
 function withAlpha(color: string, alpha: number): string {
   const rgbaMatch = color.match(/^rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*[\d.]+\s*\)$/)

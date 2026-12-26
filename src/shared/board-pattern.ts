@@ -42,7 +42,7 @@ function sampler(rows: number, source?: Document): Sampler {
       let alpha = 0
       for (let j = 0; j < scale; j++) {
         let at = ((y + j) * width * scale + x) * 4 + 3
-        for (let k = 0; k < scale; k++, at += 4) alpha += rgba[at]
+        for (let k = 0; k < scale; k++, at += 4) alpha += rgba[at] ?? 0
       }
       if (alpha >= scale * scale * 70) {
         pixels[i] = 3
@@ -54,7 +54,7 @@ function sampler(rows: number, source?: Document): Sampler {
 }
 
 function bitmap(lines: string[][], rows: number, zoom: number) {
-  const width = lines[0].length * zoom
+  const width = (lines[0]?.length ?? 0) * zoom
   const pixels = new Uint8Array(rows * width)
   const top = Math.floor((rows - lines.length * zoom) / 2)
   for (let y = 0; y < rows; y++) {
@@ -117,7 +117,7 @@ export function buildBoardPattern(
   const data = Array.from({ length: rows }, () => new Uint8Array(width))
   let offset = start
   for (const { width: w, pixels } of run) {
-    for (let y = 0; y < rows; y++) data[y].set(pixels.subarray(y * w, (y + 1) * w), offset)
+    for (const [y, row] of data.entries()) row.set(pixels.subarray(y * w, (y + 1) * w), offset)
     offset += w + zoom
   }
   return { start, data }

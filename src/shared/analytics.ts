@@ -33,7 +33,8 @@ export function dotColor(i: number, n: number, overrides?: string[]) {
     return overrides[i]
   }
   const t = n <= 1 ? 1 : i / (n - 1)
-  return PALETTE[Math.min(Math.round(t * (PALETTE.length - 1)), PALETTE.length - 1)]
+  const index = Math.round(Math.max(0, Math.min(1, t)) * (PALETTE.length - 1))
+  return PALETTE[index] ?? '#35C442'
 }
 
 export function fmtDate(s: string) {

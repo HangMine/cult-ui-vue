@@ -36,9 +36,11 @@ function action() {
   reset = setTimeout(() => (flash.value = false), 200)
 }
 function select(index: number) {
+  const topic = topics[index]
+  if (!topic) return
   clearTimeout(clear)
   active.value = index
-  emit('complication', topics[index].label)
+  emit('complication', topic.label)
   clear = setTimeout(() => (active.value = -1), 2000)
 }
 onBeforeUnmount(() => {

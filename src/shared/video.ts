@@ -50,7 +50,7 @@ export function youtubeId(value: string) {
     return valid(
       parts[0] === 'watch'
         ? url.searchParams.get('v')
-        : ['embed', 'shorts', 'live', 'v'].includes(parts[0])
+        : ['embed', 'shorts', 'live', 'v'].includes(parts[0] ?? '')
           ? parts[1]
           : '',
     )

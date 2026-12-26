@@ -18,7 +18,8 @@ export const sevenSegmentFont: { [key: string]: Pattern } = {
   ],
 }
 
-export const defaultFont: { [key: string]: Pattern } = {
+export const defaultFont: Record<string, Pattern> & { A: Pattern; '?': Pattern } = {
+  '?': threeWide(7, 1, 2, 0, 2),
   ' ': [
     ['0', '0', '0', '0'],
     ['0', '0', '0', '0'],
@@ -238,7 +239,6 @@ Object.assign(defaultFont, sevenSegmentFont, {
   _: threeWide(0, 0, 0, 0, 7),
   '=': threeWide(0, 7, 0, 7, 0),
   '+': threeWide(0, 2, 7, 2, 0),
-  '?': threeWide(7, 1, 2, 0, 2),
   '!': threeWide(2, 2, 2, 0, 2),
   '/': threeWide(1, 1, 2, 4, 4),
   '%': threeWide(5, 1, 2, 4, 5),

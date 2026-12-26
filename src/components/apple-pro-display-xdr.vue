@@ -32,7 +32,7 @@ watch(
 )
 function cycle() {
   if (slots.default || slots.screenContent || p.screenContent) return
-  mode.value = modes[(modes.indexOf(mode.value) + 1) % modes.length]
+  mode.value = modes[modes.indexOf(mode.value) + 1] ?? modes[0]
   emit('modeChange', mode.value)
 }
 function magnify(i: number) {

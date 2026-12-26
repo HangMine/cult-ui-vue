@@ -4,7 +4,7 @@ import { Pause, Play } from '@lucide/vue'
 import { useElementSize } from '@vueuse/core'
 import type { Globe, COBEOptions } from 'cobe'
 import { useReducedMotion, useVisible } from './motion'
-import { projection, arcMidpoint, createFlatRenderer, vector } from './globe-projection'
+import { projection, arcMidpoint, createFlatRenderer, vector, type Arc } from './globe-projection'
 import { showcaseConfigs, showcaseDefaultArcs, showcaseDefaultMarkers } from './globe-presets'
 
 export interface DefaultShowcaseGlobeProps {
@@ -29,21 +29,23 @@ const renderer = ref<'idle' | 'webgl' | '2d'>('idle')
 const orbitId = useId()
 const orbitText = computed(() => props.orbitPhrase.repeat(12))
 const config = showcaseConfigs.default
-const markers = showcaseDefaultMarkers.map((m) => vector(m.location))
-const arcs = showcaseDefaultArcs.map(({ from, to }) => [
-  vector(from),
-  arcMidpoint(from, to, 0.8 + config.markerElevation, 0.25),
-  vector(to),
-])
-const labels = [
-  ...showcaseDefaultMarkers.map((m, i) => ({
-    id: m.id,
-    label: m.label,
-    arc: false,
-    position: markers[i],
-  })),
-  ...showcaseDefaultArcs.map((a, i) => ({ id: a.id, label: a.label, arc: true, position: arcs[i][1] })),
-]
+const locations = showcaseDefaultMarkers.map(({ id, label, location }) => ({
+  id,
+  label,
+  arc: false,
+  position: vector(location),
+}))
+const routes = showcaseDefaultArcs.map(({ id, label, from, to }) => ({
+  id,
+  label,
+  arc: true,
+  from,
+  to,
+  position: arcMidpoint(from, to, 0.8 + config.markerElevation, 0.25),
+}))
+const markers = locations.map((m) => m.position)
+const arcs = routes.map<Arc>(({ from, position, to }) => [vector(from), position, vector(to)])
+const labels = [...locations, ...routes]
 const running = computed(() => visible.value && !paused.value && !reduce.value)
 let gl: Globe | undefined
 let draw2D: Awaited<ReturnType<typeof createFlatRenderer>>
@@ -96,8 +98,9 @@ function paint() {
   const occupied: { x: number; y: number; w: number; h: number }[] = []
   const size = width.value
   labelElements.forEach((el, i) => {
-    const label = labels[i],
-      p = project(label.position, label.arc ? 1 : 0.8 + config.markerElevation)
+    const label = labels[i]
+    if (!label) return
+    const p = project(label.position, label.arc ? 1 : 0.8 + config.markerElevation)
     const { width: w, height: h } = labelBoxes[i] ?? { width: 0, height: 0 }
     const x = Math.max(0, Math.min(size - w, p.x * size - w / 2)),
       y = Math.max(0, p.y * size - h * 1.15)

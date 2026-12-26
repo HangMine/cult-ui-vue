@@ -62,7 +62,8 @@ function show(i: number) {
   if (w.value < 400 && active.value !== null) return false
   const point = points.value[i],
     other = points.value[active.value ?? -1]
-  if (other && Math.abs(other.x - point.x) < 165 && Math.abs(other.y - point.y) < 150) return false
+  if (point && other && Math.abs(other.x - point.x) < 165 && Math.abs(other.y - point.y) < 150)
+    return false
   return pinned.value.includes(i)
 }
 function tooltipStyle(i: number) {

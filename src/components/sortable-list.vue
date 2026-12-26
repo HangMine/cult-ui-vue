@@ -52,6 +52,7 @@ function move(id: number, to: number) {
   const index = rows.findIndex((v) => v.id === id)
   if (index < 0 || to < 0 || to >= rows.length || index === to) return
   const [item] = rows.splice(index, 1)
+  if (!item) return
   rows.splice(to, 0, item)
   list.value = rows
   emit('reorder', rows)

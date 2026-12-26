@@ -209,6 +209,7 @@ export function AnalyticsHeroTooltip({
 }: AnalyticsHeroTooltipProps) {
   if (index === null || !data[index]) return null
   const pos = series(data)[index]
+  if (!pos) return null
   const chart = containerRef?.getBoundingClientRect(),
     section = sectionRef?.getBoundingClientRect()
   const left =

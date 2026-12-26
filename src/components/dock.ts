@@ -78,7 +78,9 @@ export const Dock = defineComponent({
     provide(key, state)
     onMounted(() => {
       if (!el.value || typeof ResizeObserver === 'undefined') return
-      observer = new ResizeObserver(([entry]) => (state.width = entry.contentRect.width))
+      observer = new ResizeObserver(([entry]) => {
+        if (entry) state.width = entry.contentRect.width
+      })
       observer.observe(el.value)
     })
     onBeforeUnmount(() => observer?.disconnect())
@@ -92,10 +94,10 @@ export const Dock = defineComponent({
           x === undefined
             ? 1
             : Math.min(1, Math.abs(x - rect.left - rect.width / 2) / Math.max(1, p.distance))
-        return 0.5 * (1 + Math.cos(Math.PI * distance))
+        return { btn, ratio: 0.5 * (1 + Math.cos(Math.PI * distance)) }
       })
-      items.forEach((btn, i) =>
-        btn.style.setProperty('--dock-ratio', String(1 + ratios[i] * (p.magnification - 1))),
+      ratios.forEach(({ btn, ratio }) =>
+        btn.style.setProperty('--dock-ratio', String(1 + ratio * (p.magnification - 1))),
       )
     }
     return () =>

@@ -175,6 +175,7 @@ export const FamilyDrawerAnimatedWrapper = defineComponent({
     onMounted(() => {
       if (!body.value || typeof ResizeObserver === 'undefined') return
       observer = new ResizeObserver(([entry]) => {
+        if (!entry) return
         const h = Math.ceil(entry.contentRect.height)
         ctx.opacityDuration = Math.min(0.27, 0.15 + Math.abs(ctx.bounds.height - h) / 1000)
         ctx.bounds = { height: h, width: entry.contentRect.width }

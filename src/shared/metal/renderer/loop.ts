@@ -251,11 +251,11 @@ function uploadPresetUniforms(): void {
   for (let i = 0; i < 7; i++) {
     const cLoc = uniforms[`u_color${i + 1}`]
     if (cLoc) {
-      const [r, g, b] = hexToRgb(preset.colors[i])
+      const [r, g, b] = hexToRgb(preset.colors[i] ?? '#000000')
       gl.uniform3f(cLoc, r, g, b)
     }
     const aLoc = uniforms[`u_alpha${i + 1}`]
-    if (aLoc) gl.uniform1f(aLoc, preset.alphas[i])
+    if (aLoc) gl.uniform1f(aLoc, preset.alphas[i] ?? 0)
   }
   if (uniforms.u_intensity) gl.uniform1f(uniforms.u_intensity, preset.intensity)
   if (uniforms.u_scale) gl.uniform1f(uniforms.u_scale, preset.scale)

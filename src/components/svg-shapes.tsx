@@ -469,13 +469,13 @@ export function MetatronsCubeSvg({ className, flip = 'none' }: ShapeSvgProps) {
 
   // Connect every node to every other node
   const lines: { x1: number; y1: number; x2: number; y2: number }[] = []
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
+  for (const [i, from] of nodes.entries()) {
+    for (const to of nodes.slice(i + 1)) {
       lines.push({
-        x1: nodes[i].x,
-        y1: nodes[i].y,
-        x2: nodes[j].x,
-        y2: nodes[j].y,
+        x1: from.x,
+        y1: from.y,
+        x2: to.x,
+        y2: to.y,
       })
     }
   }
@@ -651,16 +651,20 @@ export function CubeWireshapeSvg({ className, flip = 'none' }: ShapeSvgProps) {
         points={innerVerts.map((v) => `${v.x},${v.y}`).join(' ')}
         stroke="currentColor"
       />
-      {outerVerts.map((v, i) => (
-        <line
-          key={`cube-${v.x}-${v.y}-${innerVerts[i].x}-${innerVerts[i].y}`}
-          stroke="currentColor"
-          x1={v.x}
-          x2={innerVerts[i].x}
-          y1={v.y}
-          y2={innerVerts[i].y}
-        />
-      ))}
+      {outerVerts.map((v, i) => {
+        const pair = innerVerts[i]
+        if (!pair) return null
+        return (
+          <line
+            key={`cube-${v.x}-${v.y}-${pair.x}-${pair.y}`}
+            stroke="currentColor"
+            x1={v.x}
+            x2={pair.x}
+            y1={v.y}
+            y2={pair.y}
+          />
+        )
+      })}
     </svg>
   )
 }
@@ -738,18 +742,17 @@ export function IcosahedronWireshapeSvg({ className, flip = 'none' }: ShapeSvgPr
       {/* Inner pentagon */}
       <polygon fill="none" points={inner.map((v) => `${v.x},${v.y}`).join(' ')} stroke="currentColor" />
       {/* Connections outer ↔ inner */}
-      {outer.map((v, i) => (
-        <g key={`ico-pair-${v.x}-${v.y}-${inner[i].x}-${inner[i].y}`}>
-          <line stroke="currentColor" x1={v.x} x2={inner[i].x} y1={v.y} y2={inner[i].y} />
-          <line
-            stroke="currentColor"
-            x1={v.x}
-            x2={inner[(i + 4) % 5].x}
-            y1={v.y}
-            y2={inner[(i + 4) % 5].y}
-          />
-        </g>
-      ))}
+      {outer.map((v, i) => {
+        const pair = inner[i],
+          previous = inner[(i + 4) % 5]
+        if (!pair || !previous) return null
+        return (
+          <g key={`ico-pair-${v.x}-${v.y}-${pair.x}-${pair.y}`}>
+            <line stroke="currentColor" x1={v.x} x2={pair.x} y1={v.y} y2={pair.y} />
+            <line stroke="currentColor" x1={v.x} x2={previous.x} y1={v.y} y2={previous.y} />
+          </g>
+        )
+      })}
       {/* Top/bottom poles to outer ring */}
       {outer.map((v, i) =>
         i < 3 ? (
@@ -819,25 +822,19 @@ export function DodecahedronWireshapeSvg({ className, flip = 'none' }: ShapeSvgP
         stroke="currentColor"
       />
       {/* Connections between rings */}
-      {outerRing.map((v, i) => (
-        <g key={`dode-${v.x}-${v.y}-${midRing[i].x}-${innerRing[i].x}`}>
-          <line stroke="currentColor" x1={v.x} x2={midRing[i].x} y1={v.y} y2={midRing[i].y} />
-          <line
-            stroke="currentColor"
-            x1={v.x}
-            x2={midRing[(i + 4) % 5].x}
-            y1={v.y}
-            y2={midRing[(i + 4) % 5].y}
-          />
-          <line
-            stroke="currentColor"
-            x1={midRing[i].x}
-            x2={innerRing[i].x}
-            y1={midRing[i].y}
-            y2={innerRing[i].y}
-          />
-        </g>
-      ))}
+      {outerRing.map((v, i) => {
+        const mid = midRing[i],
+          previous = midRing[(i + 4) % 5],
+          pair = innerRing[i]
+        if (!mid || !previous || !pair) return null
+        return (
+          <g key={`dode-${v.x}-${v.y}-${mid.x}-${pair.x}`}>
+            <line stroke="currentColor" x1={v.x} x2={mid.x} y1={v.y} y2={mid.y} />
+            <line stroke="currentColor" x1={v.x} x2={previous.x} y1={v.y} y2={previous.y} />
+            <line stroke="currentColor" x1={mid.x} x2={pair.x} y1={mid.y} y2={pair.y} />
+          </g>
+        )
+      })}
     </svg>
   )
 }

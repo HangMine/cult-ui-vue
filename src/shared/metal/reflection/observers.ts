@@ -51,7 +51,7 @@ export function readHairlineSpec(el: HTMLElement): { width: number; outerCssPx: 
     let outset = Infinity
     for (const part of parts) {
       const nums = part.match(/-?\d+(?:\.\d+)?px/g)
-      if (!nums || nums.length < 4) continue
+      if (!nums?.[3]) continue
       const spread = parseFloat(nums[3])
       if (!(spread > 0)) continue
       if (/\binset\b/.test(part)) {

@@ -366,7 +366,7 @@ export function createPoll(prefix: 'ChoicePoll' | 'FeaturePoll' | 'PollWidget') 
               )[e.key]
               if (next !== undefined) {
                 e.preventDefault()
-                buttons[next].focus()
+                buttons[next]?.focus()
               }
             },
           },

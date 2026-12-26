@@ -7,7 +7,7 @@ const finishes = ['chromatic', 'silver', 'gold'] as const
 const preset = ref<(typeof finishes)[number]>('chromatic'),
   paused = ref(false)
 const cycle = () => {
-  preset.value = finishes[(finishes.indexOf(preset.value) + 1) % finishes.length]
+  preset.value = finishes[finishes.indexOf(preset.value) + 1] ?? finishes[0]
 }
 </script>
 <template>

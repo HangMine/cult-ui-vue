@@ -37,7 +37,7 @@ const emit = defineEmits<{
 }>()
 const active = useControllable(
   () => p.modelValue,
-  p.defaultValue ?? p.items[0]?.id,
+  p.defaultValue ?? p.items[0]?.id ?? '',
   (v) => {
     emit('update:modelValue', v)
     emit('change', v)
@@ -67,9 +67,10 @@ function key(e: KeyboardEvent, i: number) {
       End: len - 1,
     } as Record<string, number>
   )[e.key]
-  if (next === undefined) return
+  const item = next === undefined ? undefined : p.items[next]
+  if (next === undefined || !item) return
   e.preventDefault()
-  active.value = p.items[next].id
+  active.value = item.id
   root.value?.querySelectorAll<HTMLButtonElement>('.cu-gradient-key')[next]?.focus()
 }
 </script>

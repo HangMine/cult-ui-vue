@@ -92,7 +92,11 @@ export const PolishedToaster = defineComponent({
         const { id } = data
         clearTimeout(timers.get(id)?.timer)
         items.value = [...items.value.filter((t) => t.id !== id), data]
-        while (items.value.length > Math.max(1, p.visibleToasts)) remove(items.value[0].id)
+        while (items.value.length > Math.max(1, p.visibleToasts)) {
+          const oldest = items.value[0]
+          if (!oldest) break
+          remove(oldest.id)
+        }
         timers.set(id, { start: Date.now(), remaining: data.duration ?? p.duration })
         resume(id)
       },

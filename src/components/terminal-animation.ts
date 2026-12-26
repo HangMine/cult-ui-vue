@@ -108,7 +108,7 @@ export const TerminalAnimationRoot = defineComponent({
       } else if (ctx.visibleLines < data.lines.length) {
         ctx.isTypingCommand = false
         const line = data.lines[ctx.visibleLines++]
-        timer = setTimeout(tick, line.delay ?? 180)
+        timer = setTimeout(tick, line?.delay ?? 180)
       } else {
         ctx.complete = true
         ctx.isTypingCommand = false

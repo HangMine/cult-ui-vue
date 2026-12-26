@@ -24,7 +24,9 @@ const count = computed(() =>
 const columns = computed(() =>
   Array.from({ length: count.value }, (_, i) => props.logos.filter((_, j) => j % count.value === i)),
 )
-const current = computed(() => columns.value.map((column) => column[tick.value % column.length]))
+const current = computed(() =>
+  columns.value.flatMap((column) => column[tick.value % column.length] ?? []),
+)
 const canPlay = computed(() => props.logos.length > count.value && props.autoPlay && !reduced.value)
 watch([visible, paused, canPlay, () => props.interval], ([show, stop, play, interval], _, cleanup) => {
   if (!show || !play || stop) return

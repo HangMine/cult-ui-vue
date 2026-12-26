@@ -625,7 +625,7 @@ export const weatherMarkers = [
 ]
 
 // Showcase configs
-export const showcaseConfigs: Record<string, ShowcaseConfig> = {
+export const showcaseConfigs: Record<string, ShowcaseConfig> & { default: ShowcaseConfig } = {
   default: {
     theta: 0.2,
     dark: 0,

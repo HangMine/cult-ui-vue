@@ -12,7 +12,9 @@ const initials = computed(() => {
           .slice(0, 2)
           .map((w) => [...w][0])
           .join('')
-      : [...words[0]].slice(0, 2).join('')
+      : Array.from(words[0] ?? '')
+          .slice(0, 2)
+          .join('')
   ).toUpperCase()
 })
 </script>

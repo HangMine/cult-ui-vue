@@ -31,7 +31,7 @@ let transition: Animation | undefined
 function numberShape() {
   if (!props.tabularNums || props.live) return
   const nodes = slots.default?.()
-  if (nodes?.length !== 1 || nodes[0].type !== Text) return
+  if (nodes?.length !== 1 || nodes[0]?.type !== Text) return
   const text = String(nodes[0].children ?? '').trim()
   if (!text) return
   return Array.from(text).length === 1 ? 'single' : 'multi'

@@ -53,16 +53,8 @@ const color = useControllable(
 )
 type Triplet = [number, number, number]
 function parse(input: string): Triplet | undefined {
-  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim())
-  if (hex)
-    return hexToHsl(
-      hex[1].length === 3
-        ? hex[1]
-            .split('')
-            .map((v) => v + v)
-            .join('')
-        : hex[1],
-    )
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim())?.[1]
+  if (hex) return hexToHsl(hex.length === 3 ? hex.replace(/./g, (digit) => digit + digit) : hex)
   const m =
     /^hsl\(\s*(-?\d+(?:\.\d+)?)(?:deg)?[\s,]+(\d+(?:\.\d+)?)%[\s,]+(\d+(?:\.\d+)?)%\s*\)$/i.exec(
       input.trim(),

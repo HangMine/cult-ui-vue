@@ -17,7 +17,9 @@ const active = ref('0')
 const tabs = computed(() =>
   p.tabs?.length ? p.tabs : [{ label: p.language, code: p.code, language: p.language }],
 )
-const current = computed(() => tabs.value[Number(active.value)] ?? tabs.value[0])
+const currentCode = computed(
+  () => tabs.value[Number(active.value)]?.code ?? tabs.value[0]?.code ?? p.code,
+)
 const pre = useTemplateRef<HTMLElement[]>('pre')
 watch(tabs, (list) => {
   if (!list[Number(active.value)]) active.value = '0'
@@ -37,7 +39,7 @@ watch(active, async () => {
           }}</TabsTrigger
         >
         <TabsIndicator class="cu-code-line" /> </TabsList
-      ><CopyButton :value="current.code" tooltip="Copy code" />
+      ><CopyButton :value="currentCode" tooltip="Copy code" />
     </header>
     <TabsContent v-for="(file, i) of tabs" :key="i" :value="String(i)" class="cu-code-pane">
       <pre ref="pre"><code v-html="highlightCode(file.code,file.language??language)"/></pre>

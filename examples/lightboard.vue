@@ -11,11 +11,14 @@ const width = ref(0)
 const mobile = computed(() => narrow.value && width.value > 0)
 const cover = computed(() => mobile.value && props.compact)
 const chinese = computed(() => props.language === 'zh')
-const presets = computed(() => [
-  { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
-  { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-  { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
-])
+const presets = computed(
+  () =>
+    [
+      { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
+      { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
+      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+    ] as const,
+)
 const text = ref('CULT UI   VUE 3')
 const paused = ref(false)
 const drawing = ref(false)
@@ -28,6 +31,7 @@ onMounted(() => {
 let frame = 0
 // The pitch also changes the canvas height. Resize it outside the observer callback.
 useResizeObserver(display, ([entry]) => {
+  if (!entry) return
   const nextWidth = entry.contentRect.width
   cancelAnimationFrame(frame)
   if (nextWidth !== width.value) frame = requestAnimationFrame(() => (width.value = nextWidth))

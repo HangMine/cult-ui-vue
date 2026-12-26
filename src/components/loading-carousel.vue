@@ -36,7 +36,7 @@ const p = withDefaults(
         'Pause the carousel to read a tip.',
         'Make a copy before experimenting.',
         'Add your own photos and links.',
-      ].map((text, i) => ({ text, image: landscapes[i] })),
+      ].map((text, i) => ({ text, image: landscapes[i]! })),
   },
 )
 const emit = defineEmits<{ tipChange: [index: number] }>()
@@ -50,7 +50,7 @@ function shuffle() {
   const copy = [...p.tips]
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
   }
   shuffled.value = copy
 }

@@ -114,7 +114,10 @@ export function createTally(prefix: string) {
         vote: (id) => change(id, true),
         unvote: (id) => change(id, false),
         hasVoted: (id) => voted.value.has(id),
-        getVoteCount: (id) => (Number.isFinite(votes.value[id]) ? votes.value[id] : 0),
+        getVoteCount(id) {
+          const count = votes.value[id] ?? 0
+          return Number.isFinite(count) ? count : 0
+        },
         toggleVote: (id) => change(id, !voted.value.has(id)),
       })
       provide(key, api)

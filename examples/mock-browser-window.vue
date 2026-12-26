@@ -2,7 +2,7 @@
 import { BrowserWindow } from 'cult-ui-vue'
 import { ref } from 'vue'
 const pages = ['Explore', 'Journal', 'Studio'],
-  active = ref(pages[0])
+  active = ref(pages[0] ?? '')
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

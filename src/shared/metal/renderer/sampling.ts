@@ -111,10 +111,13 @@ function sampleRegion(
     const row = py * W
     for (let px = x0; px < x1; px++) {
       const i = (row + px) * 4
-      _sr.r += buf[i]
-      _sr.g += buf[i + 1]
-      _sr.b += buf[i + 2]
-      _sr.lum += (0.2126 * buf[i] + 0.7152 * buf[i + 1] + 0.0722 * buf[i + 2]) / 255
+      const red = buf[i] ?? 0,
+        green = buf[i + 1] ?? 0,
+        blue = buf[i + 2] ?? 0
+      _sr.r += red
+      _sr.g += green
+      _sr.b += blue
+      _sr.lum += (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
       _sr.count++
     }
   }
@@ -191,9 +194,9 @@ export function sampleShaderRGBChromatic(
     const row = py * W
     for (let px = x0; px < x1; px++) {
       const i = (row + px) * 4
-      const rr = buf[i],
-        gg = buf[i + 1],
-        bb = buf[i + 2]
+      const rr = buf[i] ?? 0,
+        gg = buf[i + 1] ?? 0,
+        bb = buf[i + 2] ?? 0
       const maxC = Math.max(rr, gg, bb),
         minC = Math.min(rr, gg, bb)
       const sat = maxC > 0 ? (maxC - minC) / maxC : 0
