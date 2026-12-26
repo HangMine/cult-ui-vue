@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { publicRoot } from '../docs/seo.ts'
+import { registryConfig, remoteCommand, sourceImport } from '../docs/usage.ts'
+import { integrations } from '../registry/integrations.ts'
+import { clients, mcpConfig } from '../docs/mcp.ts'
 
 export function checkPages(homepage) {
   const root = publicRoot(homepage)
@@ -19,6 +22,23 @@ export function checkPages(homepage) {
   for (const lang of ['en', 'zh-CN']) {
     const prefix = lang === 'en' ? '' : 'zh/'
     const home = read('site/' + prefix + 'index.html')
+    const index = read('site/' + prefix + 'llms.txt')
+    if (root) {
+      assert(index.includes(root + prefix + 'mcp.md'))
+      const guide = read('site/' + prefix + 'mcp.md')
+      assert(guide.includes(registryConfig(root)))
+      for (const { name, file } of clients)
+        assert(guide.includes(file) && guide.includes(mcpConfig(name)))
+    }
+    const sections = index.match(/^## .+$/gm) ?? []
+    assert.equal(sections.length, new Set(entries.map((entry) => entry.group)).size + 1)
+    assert.equal(new Set(sections).size, sections.length)
+    const links = [...index.matchAll(/^- \[.+?\]\(([^)]+\.md)\): /gm)].map((m) => m[1])
+    assert.deepEqual(
+      links.sort(),
+      entries.map(({ id }) => (root ? root + prefix : '') + 'components/' + id + '.md').sort(),
+      'Check the component list in ' + prefix + 'llms.txt',
+    )
     for (const item of [undefined, ...entries]) {
       const detail = item ? 'components/' + item.id + '/' : ''
       const path = prefix + detail
@@ -42,6 +62,15 @@ export function checkPages(homepage) {
       paths.add(path)
 
       const local = (link) => resolve('site', path, link)
+      const indexLink = head.match(/rel="describedby" type="text\/plain" href="([^"]+)"/)?.[1]
+      const mdLink = head.match(/rel="alternate" type="text\/markdown" href="([^"]+)"/)?.[1]
+      assert(indexLink && mdLink, 'Missing document links in ' + file)
+      assert.equal(local(indexLink), resolve('site', prefix, 'llms.txt'), file)
+      assert.equal(
+        local(mdLink),
+        resolve('site', prefix, item ? 'components/' + item.id + '.md' : 'llms.txt'),
+        file,
+      )
       const sources = [...head.matchAll(/(?:href|src)="([^"]*assets\/[^"]+)"/g)]
       assert(sources.length >= 2 && sources.every(([, url]) => existsSync(local(url))), file)
       assert.equal(head.includes('rel="canonical"'), Boolean(root), file)
@@ -65,7 +94,31 @@ export function checkPages(homepage) {
         .replaceAll('&gt;', '>')
         .replaceAll('&quot;', '"')
         .replaceAll('&amp;', '&')
-      assert.equal(decoded, read('examples/' + item.id + '.vue').trimEnd(), file)
+      const example = read('examples/' + item.id + '.vue').trimEnd()
+      assert.equal(decoded, example, file)
+      const markdown = read(local(mdLink))
+      assert(markdown.startsWith('# ' + item.title + ' · Cult UI Vue\n'), file)
+      assert(markdown.includes(prefix ? item.descriptionZh : item.description), file)
+      assert(markdown.includes(example.replaceAll('\r', '')), 'Missing example for ' + file)
+      const implementation = read('src/components/' + item.source)
+        .replaceAll('\r', '')
+        .trimEnd()
+      assert(markdown.includes(implementation), 'Missing source for ' + file)
+      const demo = JSON.parse(read('site/r/' + item.id + '-demo.json'))
+      for (const dependency of demo.dependencies)
+        assert(markdown.includes('`' + dependency + '`'), 'Missing ' + dependency + ' for ' + file)
+      assert(markdown.includes(' add ./' + item.id + '-demo.json'), file)
+      if (root) {
+        for (const suffix of ['', '-demo'])
+          assert(markdown.includes(remoteCommand(item.id + suffix, root)), file)
+        assert(markdown.includes(remoteCommand(item.id)), file)
+        for (const nuxt of [true, false])
+          assert(markdown.includes(sourceImport(item, 'component', nuxt)), file)
+        assert.equal(
+          markdown.includes(remoteCommand(item.id + '-shadcn', root)),
+          Object.hasOwn(integrations, item.id),
+        )
+      }
       const downloads = [...html.matchAll(/<a href="([^"]+)" download>/g)].map(([, url]) => local(url))
       assert.deepEqual(
         downloads,
@@ -91,6 +144,6 @@ export function checkPages(homepage) {
     if (existsSync('site/robots.txt'))
       assert(read('site/robots.txt').includes('Sitemap: ' + root + 'sitemap.xml'))
   }
-  console.log('Validated', paths.size, 'static gallery pages and their local files')
+  console.log('Validated', paths.size, 'gallery pages, Markdown documents and local files')
   return paths.size
 }

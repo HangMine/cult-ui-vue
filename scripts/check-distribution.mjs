@@ -3,11 +3,13 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { checkPages } from './check-pages.mjs'
+import { integrations } from '../registry/integrations.ts'
 
 const text = (path) => readFileSync(path, 'utf8')
 const json = (path) => JSON.parse(text(path))
 const pkg = json('package.json')
 const manifest = json('site/r/registry.json')
+const library = json('catalog/library.json')
 const pack = json('artifacts/pack-report.json')
 const peer = pkg.peerDependencies.vue
 const homepage = pkg.homepage || 'http://localhost:4173/'
@@ -16,6 +18,7 @@ const report = {
   homepage,
   peer,
   components: 0,
+  blocks: 0,
   examples: 0,
   mediaExamples: [],
   pages: checkPages(pkg.homepage),
@@ -43,7 +46,18 @@ for (const item of manifest.items) {
   assert.equal(entry.name, name)
   assert(entry.docs.startsWith('Vue ' + peer + '.'), 'Incorrect Vue range for ' + name)
   const demo = name.endsWith('-demo')
-  if (demo) report.examples++
+  const itemInfo = library.find((row) => row.id === name.replace(/-demo$/, ''))
+  if (itemInfo)
+    assert.equal(
+      entry.files.some((f) => f.target.endsWith('.tsx')),
+      !!itemInfo.jsx,
+      name,
+    )
+  if (name.endsWith('-shadcn')) {
+    assert.equal(entry.type, 'registry:block')
+    assert(entry.registryDependencies.includes('button'))
+    report.blocks++
+  } else if (demo) report.examples++
   else report.components++
   const hasMedia = entry.files.some((f) => /\/demo\//.test(f.target))
   if (hasMedia) {
@@ -63,6 +77,8 @@ for (const item of [...upstream.ui, ...upstream.extras]) {
   expected.add(item.name)
   if (!item.alias) expected.add(item.name + '-demo')
 }
+for (const id of Object.keys(integrations)) expected.add(id + '-shadcn')
+assert.equal(report.blocks, Object.keys(integrations).length)
 assert.deepEqual(seen, expected)
 assert.equal(readdirSync('site/r').filter((n) => n.endsWith('.json')).length, seen.size + 1)
 assert(report.mediaExamples.includes('feature-carousel-demo'))

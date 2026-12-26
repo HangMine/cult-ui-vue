@@ -277,7 +277,8 @@
       "VercelLogo",
       "EyeIcon"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "speech-bubble",
@@ -327,7 +328,8 @@
     "description": "Switch between Vue and TypeScript file tabs with syntax highlighting and a copy control.",
     "descriptionZh": "切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。",
     "parts": [],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "terminal-animation",
@@ -373,7 +375,8 @@
       "Icons",
       "getIconForLanguageExtension"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "analytics-chart",
@@ -459,7 +462,8 @@
       "CollabToolbarDivider",
       "icons"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "color-picker",
@@ -1345,7 +1349,8 @@
       "AISDKIcon",
       "NextjsIcon"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "hero-color-panel",
@@ -1370,7 +1375,8 @@
       "HeroColorPanelsVisual",
       "HeroColorPanelsMobileVisual"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "hero-heatmap",
@@ -1395,7 +1401,8 @@
       "HeroHeatmapVisual",
       "HeroHeatmapMobileVisual"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "hero-liquid-metal",
@@ -1420,7 +1427,8 @@
       "HeroLiquidMetalVisual",
       "HeroLiquidMetalMobileVisual"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "hero-static-radial-gradient",
@@ -1445,7 +1453,8 @@
       "HeroStaticRadialGradientVisual",
       "HeroStaticRadialGradientMobileVisual"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "bg-media",
@@ -1493,7 +1502,8 @@
       "AnalyticsHeroCopy",
       "AnalyticsHeroVisual"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "marketing-feature-code",
@@ -1527,7 +1537,8 @@
       "NetworkPolicyComment",
       "NetworkPolicyCodeBlock"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "feature-sticky-section",
@@ -1544,7 +1555,8 @@
       "defaultOSSSectionProjects",
       "OSSSectionComponents"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "feature-carousel",
@@ -1570,7 +1582,8 @@
     "description": "Rotate logos independently in four columns while keeping the grid in place.",
     "descriptionZh": "查看四列标志各自轮换时的过渡，整个网格布局保持稳定。",
     "parts": [],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "tweet-grid",
@@ -1611,7 +1624,8 @@
       "MoreIcon",
       "EndpointVercelLogo"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "gateway-route-illustration",
@@ -1636,7 +1650,8 @@
       "RoutingAnthropicIcon",
       "CohereIcon"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "gateway-svg-illustration",
@@ -1662,7 +1677,8 @@
       "GatewayOverheadLeftLine",
       "GatewayOverheadHub"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-card-grid",
@@ -1677,7 +1693,8 @@
     "parts": [
       "DEFAULT_ILLUSTRATION_CARD_GRID_ITEMS"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-cursor",
@@ -1693,7 +1710,8 @@
       "CursorSvg",
       "CursorDemo"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-comment-bubble",
@@ -1709,7 +1727,8 @@
       "Code",
       "CommentBubbleDemo"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-fluid-rendering",
@@ -1727,7 +1746,8 @@
       "FluidRenderingContentfulIcon",
       "FluidRenderingStoreIcon"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-globe-vercel",
@@ -1751,7 +1771,8 @@
       "DemoGlobeVercelControls",
       "DemoGlobeVercel"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "illustration-graph",
@@ -1770,7 +1791,8 @@
       "IllustrationGraphLines",
       "defaultDataPoints"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "tabs-illustration-vercel",
@@ -1783,7 +1805,8 @@
     "description": "Switch between generation demos and pause the illustration to inspect each stage.",
     "descriptionZh": "按生成能力切换演示，暂停动画查看不同阶段的画面。",
     "parts": [],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "circuit-board",
@@ -1796,7 +1819,8 @@
     "description": "Follow pulses along circuit traces into a central chip framed by technology cards.",
     "descriptionZh": "跟随电路上的脉冲观察连线如何汇入中央芯片，查看周围的技术卡片。",
     "parts": [],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "fluid-ai-workloads",
@@ -1816,7 +1840,8 @@
       "FluidAIWorkloadsBranchLines",
       "FluidAIWorkloadsRightCards"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "security-checkpoint",
@@ -1835,7 +1860,8 @@
       "CHECKPOINT_LINES",
       "SecurityCheckpointDemo"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "merging-bubbles",
@@ -1851,7 +1877,8 @@
       "NextLogo",
       "BubbleVercelLogo"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "globe",
@@ -1968,7 +1995,8 @@
     "description": "Switch display content and select apps in the dock of a desktop monitor mockup.",
     "descriptionZh": "切换显示器模型的画面内容，在桌面程序坞中选择应用。",
     "parts": [],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "three-d-carousel",
@@ -2150,7 +2178,8 @@
       "GoldenSpiralSvg",
       "TorusTubeSvg"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "svg-shapes-animated",
@@ -2202,7 +2231,8 @@
       "AnimatedGoldenSpiralSvg",
       "AnimatedTorusTubeSvg"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "svg-bands",
@@ -2240,7 +2270,8 @@
       "PyramidStepBandSvg",
       "PyramidStepBandLotsOfStepsSvg"
     ],
-    "extra": false
+    "extra": false,
+    "jsx": true
   },
   {
     "id": "texture-overlay",

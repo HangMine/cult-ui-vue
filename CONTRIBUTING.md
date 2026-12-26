@@ -22,6 +22,7 @@ Use `pnpm check` for a full local build. Use `pnpm verify` for the full set of l
 | `catalog/descriptions.json`        | English and Chinese descriptions of the Vue examples               |
 | `catalog/type-sources.json`        | Explicit mappings for public types                                 |
 | `docs/`                            | Bilingual gallery, search, previews, references and downloads      |
+| `registry/`                        | Optional shadcn-vue integrations and their component map           |
 | `tests/e2e/` and `tests/consumer/` | Interactive and isolated installation tests                        |
 
 Entry points under `src/items/`, `src/index.ts`, `src/style.css`, `catalog/library.json`, `catalog/PORTS.md` and `catalog/reference.json` are generated. Edit their inputs and run `pnpm index` or `pnpm build`. A subpath must keep its local named exports even if another entry uses the same name.
@@ -41,11 +42,21 @@ Keep example-only imports in `src/demo/`. An example uses a relative import like
 
 The project reads `peerDependencies.vue` from `package.json` for the gallery installer, registry and consumer tests. The support floor is tested with both the installed tarball and selected CLI items. Keep the range in both READMEs current. Run `pnpm test:distribution` after the offline build to compare the package, documentation and registry.
 
+### Test the shadcn-vue registry
+
+After `pnpm build`, run `pnpm test:shadcn` for Vite and `pnpm test:shadcn:nuxt` for Nuxt 4. Both tests use new projects in `artifacts/`, a local HTTP registry, the published shadcn-vue CLI and its stdio MCP server. They fetch npm packages and upstream UI controls. They do not edit your editor settings.
+
+Keep standalone items free of shadcn-vue and Tailwind requirements. Add optional blocks in `registry/shadcn/` and register them in `registry/integrations.ts`. Import host UI from `@/registry/default/ui/<name>` so the CLI can rewrite paths using `aliases.ui`. The registry builder infers the required controls from these imports. Add a usage example to `tests/consumer/shadcn/App.vue` and exercise it in `tests/consumer/shadcn/browser.mjs`. The tests must preserve an existing customized Button and use a non-default UI alias.
+
+Keep `docs/usage.ts` in sync with the CLI version tested by the source registry. The MCP checks inspect the returned item names and run the pinned CLI with known arguments. Never execute a tool's suggested shell command verbatim.
+
 ### Gallery pages and sharing
 
 The built site serves English at the gallery root and Chinese at `zh/`. Serve directory indexes so `components/lightboard/` and `zh/components/lightboard/` open their own HTML files on a fresh request. Keep the generated subdirectories intact. The development server and portable HTML use hash navigation.
 
 Edit shared page titles and the home page summary in `docs/seo.ts`. Update both languages in `catalog/descriptions.json` to describe what a visitor can try, then run `pnpm index`. Keep the upstream snapshot unchanged. The static pages include the Vue example and registry downloads even when scripts are disabled. Run `pnpm screenshots` against the built gallery to refresh the README images and the 1280 × 640 social preview in `docs/images/social.png`. Rebuild afterwards to copy it into `site/`.
+
+`pnpm build:registry` generates `llms.txt`, `mcp.md` (with a public homepage) and `components/<id>.md` under both `site/` and `site/zh/` from the catalog, API reference, registry dependencies and Vue sources. Keep the registry step after `pnpm build:docs`, which clears the site directory. Use `pnpm build` after changing a component or example. Verify the document links with `pnpm test:distribution` and the embedded downloads with `pnpm test:offline` after `pnpm build:offline`.
 
 ### Public metadata
 
@@ -53,7 +64,7 @@ The [public gallery](https://hangmine.github.io/cult-ui-vue/) is served from the
 
 Include any project subdirectory in `homepage`. A build with this URL emits canonical links, language alternates, absolute share URLs and `sitemap.xml`. It emits `robots.txt` only at the host root. Builds without a homepage omit URL-dependent entries.
 
-Run `pnpm verify` and `pnpm release:check` before deploying. Both commands leave publication to the maintainer. To update Pages, publish the verified contents of `site/`, including `.nojekyll`, at the root of `gh-pages`. Keep `artifacts/` out of both branches. Test both language indexes, a direct component link and a download on the deployed site.
+Run `pnpm verify` and `pnpm release:check` before deploying. Both commands leave publication to the maintainer. To update Pages, publish the verified contents of `site/`, including `.nojekyll`, at the root of `gh-pages`. Keep `artifacts/` out of both branches. Test both language indexes, a direct component link and a download on the deployed site. Run `pnpm test:shadcn --public` and `pnpm test:shadcn:nuxt --public` to repeat the integration checks against the public URL.
 
 ## Updating the upstream baseline
 

@@ -1,6 +1,6 @@
 import metadata from '../package.json'
 import { aliases, english, items, type Entry } from './catalog'
-import { pageCopy, pagePath, publicRoot } from './seo'
+import { documentPath, pageCopy, pagePath, publicRoot } from './seo'
 
 // Resolve once, before the first history change. Project sites can be mounted
 // under a subdirectory. Dev and the portable HTML have only one physical page.
@@ -84,6 +84,14 @@ export function updateHead(item?: Entry, section?: string) {
   set('meta[property="og:title"]', document.title)
   set('meta[property="og:description"]', description)
   set('meta[property="og:locale"]', en ? 'en_US' : 'zh_CN')
+  const markdown = document.querySelector<HTMLLinkElement>(
+    'link[rel="alternate"][type="text/markdown"]',
+  )
+  const index = document.querySelector<HTMLLinkElement>('link[rel="describedby"]')
+  if (siteRoot) {
+    if (markdown) markdown.href = siteRoot + documentPath(item?.id, en)
+    if (index) index.href = siteRoot + documentPath(undefined, en)
+  }
   if (!homepage) return
   const url = (english: boolean) => homepage + pagePath(item?.id ?? '', english)
   set('meta[property="og:url"]', url(en))

@@ -36,7 +36,7 @@ test('mobile header keeps installation, search and repository within reach on sh
     await expect(dialog).toHaveCount(0)
   }
   await top.getByRole('button', { name: '安装', exact: true }).click()
-  await expect(page.getByRole('dialog', { name: '本地安装' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: '安装 Cult UI Vue' })).toBeVisible()
 })
 
 test('mobile categories, saved cards and drawer preferences stay in sync', async ({ page }) => {

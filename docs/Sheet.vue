@@ -20,7 +20,13 @@ onBeforeUnmount(() => el.value?.close())
   >
     <div class="lab-sheet-body">
       <header>
-        <h2 :id="id">{{ title }}</h2>
+        <div class="lab-sheet-heading">
+          <slot name="icon" />
+          <div>
+            <h2 :id="id">{{ title }}</h2>
+            <slot name="subtitle" />
+          </div>
+        </div>
         <button type="button" class="lab-icon" :aria-label="t('关闭', 'Close')" @click="el?.close()">
           <X />
         </button>

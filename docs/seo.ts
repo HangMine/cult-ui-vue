@@ -5,6 +5,10 @@ export function pagePath(id: string, en: boolean) {
   return (en ? '' : 'zh/') + (id ? 'components/' + id + '/' : '')
 }
 
+export function documentPath(id: string | undefined, en: boolean) {
+  return (en ? '' : 'zh/') + (id ? 'components/' + id + '.md' : 'llms.txt')
+}
+
 export function publicRoot(homepage?: string): string | undefined {
   if (!homepage) return
   const url = new URL(homepage)
@@ -24,14 +28,14 @@ export function pageCopy(item: Entry | undefined, en: boolean, count: number) {
   if (!item)
     return en
       ? {
-          title: `Cult UI Vue — ${count} interactive examples for Vue 3 and Nuxt`,
+          title: `Cult UI Vue — ${count} components for Vue 3, Nuxt and shadcn-vue`,
           description:
-            'An independent Vue 3 port of Cult UI. Try LightBoard, Dynamic Island and Halo Select, then copy the TypeScript source or install individual components.',
+            'An independent Vue 3 port of Cult UI. Try LightBoard, Dynamic Island and Halo Select, install source with shadcn-vue or explore the MCP guide.',
         }
       : {
-          title: `Cult UI Vue · ${count} 个 Vue 3 交互示例，支持 Nuxt`,
+          title: `Cult UI Vue · ${count} 个 Vue 3 组件，支持 Nuxt 和 shadcn-vue`,
           description:
-            'Cult UI 的独立 Vue 3 移植。在线体验 LED 点阵灯牌、灵动岛和光晕选择器，查看 API、复制 TypeScript 源码，或按需安装组件。',
+            'Cult UI 的独立 Vue 3 移植。在线体验 LED 点阵灯牌、灵动岛和光晕选择器，用 shadcn-vue 按需安装，查看源码和 MCP 指南。',
         }
 
   const name = item.title

@@ -1,10 +1,12 @@
 import metadata from '../package.json'
 import { shallowRef } from 'vue'
 import { siteRoot } from './navigation'
+import { publicRoot } from './seo'
 
 export const version = metadata.version
 export const vueRange = metadata.peerDependencies.vue
-const project = metadata as typeof metadata & { repository?: string | { url: string } }
+const project = metadata as { homepage?: string; repository?: string | { url: string } }
+export const publicSite = publicRoot(project.homepage)
 const repo = project.repository
 const repoUrl = (typeof repo === 'string' ? repo : (repo?.url ?? ''))
   .replace(/^git\+/, '')
@@ -43,6 +45,7 @@ interface EmbeddedRegistry {
   contents: Record<string, string>
 }
 let source: EmbeddedRegistry | undefined
+let documents: Record<string, string> | undefined
 
 function bytes(id: string) {
   const text = document.getElementById('cult-' + id)?.textContent
@@ -59,6 +62,26 @@ function deliver(blob: Blob, filename: string) {
   anchor.click()
   anchor.remove()
   setTimeout(() => URL.revokeObjectURL(url), 30000)
+}
+
+export async function readDocument(path: string, signal: AbortSignal) {
+  if (offline) {
+    if (!documents) {
+      const { unzlibSync, strFromU8 } = await import('fflate')
+      documents = JSON.parse(strFromU8(unzlibSync(bytes('documents')))) as Record<string, string>
+    }
+    if (!documents[path]) throw new Error('Missing embedded document')
+    return documents[path]
+  }
+  const response = await fetch(distributionUrl(path), { signal })
+  const text = await response.text()
+  if (!response.ok || !text.startsWith('# ')) throw new Error('Cannot read ' + path)
+  return text
+}
+
+export function downloadDocument(text: string, path: string) {
+  const mime = path.endsWith('.md') ? 'text/markdown' : 'text/plain'
+  deliver(new Blob([text], { type: mime + ';charset=utf-8' }), path.split('/').at(-1)!)
 }
 
 /** For a single-file gallery the archive is embedded and registry files share

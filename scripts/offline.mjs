@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { build } from 'vite'
 import assert from 'node:assert/strict'
+import { documentPath } from '../docs/seo.ts'
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const registry = read('site/r/registry.json')
@@ -20,6 +21,18 @@ for (const summary of registry.items) {
   items[summary.name] = summary
 }
 const sources = deflateSync(Buffer.from(JSON.stringify({ items, contents })), { level: 9 })
+// Include the exact same Markdown as the HTTP build. file:// cannot fetch siblings.
+const docs = {}
+for (const entry of [null, ...read('catalog/library.json')]) {
+  for (const en of [true, false]) {
+    const path = documentPath(entry?.id, en)
+    docs[path] = readFileSync('site/' + path, 'utf8')
+  }
+}
+if (read('package.json').homepage) {
+  for (const path of ['mcp.md', 'zh/mcp.md']) docs[path] = readFileSync('site/' + path, 'utf8')
+}
+const documents = deflateSync(Buffer.from(JSON.stringify(docs)), { level: 9 })
 
 const buildResult = await build({
   mode: 'offline',
@@ -64,6 +77,7 @@ html =
   html.slice(0, end) +
   embedded('archive', archive) +
   embedded('registry', sources) +
+  embedded('documents', documents) +
   embedded('credits', readFileSync('site/credits.txt')) +
   html.slice(end)
 assert(html.includes('<style>') && html.includes('<script type="module">'))

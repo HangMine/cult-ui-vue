@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { cliVersion, namespace } from '../docs/usage.ts'
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const json = (p) => read('artifacts/' + p + '.json')
 const library = read('catalog/library.json')
@@ -70,12 +71,23 @@ const registry = json('registry-consumer')
 assert.equal(registry.modules, read('site/r/registry.json').items.length)
 const cli = json('cli-report')
 assert.deepEqual(cli.errors, [])
+const shadcn = json('shadcn-report')
+const nuxtHost = json('shadcn-nuxt')
+assert(shadcn.vite && nuxtHost.nuxt)
+for (const host of [shadcn, nuxtHost]) {
+  assert.equal(host.cli, cliVersion)
+  assert.match(host.tailwind, /^4\./)
+  assert.equal(host.schema, registry.modules)
+  assert.equal(host.blocks.length, distribution.blocks)
+  assert.equal(host.mcp.example, namespace + '/lightboard')
+  assert.equal(host.mcp.tools.length, 6)
+}
 const offline = json('offline-report')
 assert.equal(offline.integrity, pack.integrity)
 assert.deepEqual(offline.reports.map((report) => report.name).sort(), ['chromium', 'firefox', 'webkit'])
 for (const report of offline.reports) {
   assert.deepEqual(report.errors, [])
-  assert.equal(report.downloads.length, 4)
+  assert.equal(report.downloads.length, read('package.json').homepage ? 7 : 6)
   assert.equal(report.pages, count)
 }
 const phone = json('phone-report')
@@ -178,6 +190,20 @@ const md = [
     ' 分两批安装 ' +
     cli.names.length +
     ' 个示例，通过类型检查、打包和浏览器交互 |',
+  '| shadcn-vue | Vite ' +
+    shadcn.vite +
+    '、Nuxt ' +
+    nuxtHost.nuxt +
+    ' 源码安装、主题与交互通过。Tailwind CSS ' +
+    shadcn.tailwind +
+    '，' +
+    distribution.blocks +
+    ' 个可选组合组件 |',
+  '| MCP | 在两个独立项目中验证 shadcn-vue ' +
+    shadcn.cli +
+    ' 的 ' +
+    shadcn.mcp.tools.length +
+    ' 个工具，核对命名空间、示例、文件和安装条目 |',
   '| 最低版本 | Vue ' +
     minimum.vue +
     ' 和 Reka UI ' +
@@ -197,7 +223,9 @@ const md = [
   ),
   '| 离线 | ' +
     offline.reports.map((r) => r.name + ' ' + r.pages + ' 次示例访问').join('，') +
-    '。每个浏览器核对 4 个下载文件，无 HTTP 请求 |',
+    '。每个浏览器核对 ' +
+    offline.reports[0].downloads.length +
+    ' 个下载文件，包含 llms.txt 和组件 Markdown，无 HTTP 请求 |',
   '| 发布内容 | ' +
     distribution.components +
     ' 个组件入口和 ' +

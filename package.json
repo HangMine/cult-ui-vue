@@ -1,6 +1,6 @@
 {
   "name": "cult-ui-vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "homepage": "https://hangmine.github.io/cult-ui-vue/",
   "repository": {
     "type": "git",
@@ -9,7 +9,7 @@
   "bugs": {
     "url": "https://github.com/HangMine/cult-ui-vue/issues"
   },
-  "description": "An independent Vue 3 port of Cult UI. Interactive examples, TypeScript source and individually importable components tested with Nuxt SSR.",
+  "description": "141 animated components for Vue 3, Nuxt and shadcn-vue. An independent port of Cult UI with installable TypeScript source.",
   "keywords": [
     "vue",
     "vue3",
@@ -69,6 +69,8 @@
     "pack:local": "node scripts/pack.mjs",
     "test:registry": "node tests/consumer/registry.mjs && node tests/consumer/registry-browser.mjs",
     "test:cli": "node tests/consumer/cli.mjs",
+    "test:shadcn": "node tests/consumer/shadcn.mjs",
+    "test:shadcn:nuxt": "node tests/consumer/shadcn.mjs --nuxt",
     "test:consumer": "node tests/consumer/pack.mjs",
     "test:minimum": "node tests/consumer/minimum.mjs",
     "test:size": "node tests/consumer/size.mjs",
@@ -87,7 +89,7 @@
     "test:offline": "node tests/consumer/offline.mjs",
     "delivery": "node scripts/delivery.mjs",
     "report": "node scripts/report.mjs",
-    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:cli && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
+    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:cli && pnpm test:shadcn && pnpm test:shadcn:nuxt && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
     "build:masks": "node scripts/hero-masks.mjs",
     "test:distribution": "node scripts/check-distribution.mjs",
     "release:check": "node scripts/check-distribution.mjs --public"

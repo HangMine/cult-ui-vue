@@ -4,13 +4,13 @@ The baseline is the public [Cult UI registry](https://github.com/nolly-studio/cu
 
 ## Counting components
 
-| Scope | Count | What is included |
-| --- | ---: | --- |
-| Public registry | 137 | 134 menu entries and three additional registry items |
-| Other upstream files | 4 | `glow-button`, `type-animate`, `shader-shape-lens-blur` and the `authentication-01` block |
-| Gallery | 141 | One working Vue example for each of the above |
-| Compatibility paths | 18 | 17 legacy `animated-*` names and `expandable-card` redirecting to `expandable` |
-| Source registry | 300 | 159 entry JSON files and 141 example JSON files, plus a separate index |
+| Scope                | Count | What is included                                                                           |
+| -------------------- | ----: | ------------------------------------------------------------------------------------------ |
+| Public registry      |   137 | 134 menu entries and three additional registry items                                       |
+| Other upstream files |     4 | `glow-button`, `type-animate`, `shader-shape-lens-blur` and the `authentication-01` block  |
+| Gallery              |   141 | One working Vue example for each of the above                                              |
+| Compatibility paths  |    18 | 17 legacy `animated-*` names and `expandable-card` redirecting to `expandable`             |
+| Source registry      |   305 | 159 entry JSON files, 141 examples and 5 optional shadcn-vue blocks, plus a separate index |
 
 The three items off the main menu are `bg-animated-gradient`, `base-select` and `base-tooltip`. The supplemental shape lens editor comes from `shader-shape-lens-blur copy.tsx`. Demo files are Vue examples built for this gallery. They demonstrate the component API without reproducing every original demo variation.
 
@@ -18,15 +18,15 @@ The three items off the main menu are `bg-animated-gradient`, `base-select` and 
 
 ## React to Vue
 
-| In the upstream source | In Vue |
-| --- | --- |
-| `children` and React nodes | Default or named slots, or a Vue component prop |
-| Controlled `value` and change handler | `v-model` or a documented named model such as `v-model:checked` |
-| Render props | Scoped slots, for example the sortable row and terminal output |
-| `className`, DOM events and forwarded refs | `class`, Vue listeners and template refs. A few documented wrapper class props remain |
-| Compound components | Import the named parts from the same component path |
-| Next.js image, link, portal and theme features | Native elements, Vue Teleport, Reka UI, CSS variables and reactive theme detection |
-| Motion or framework-specific wrappers | CSS, Web Animations, Vue transitions and canvas or shader adapters |
+| In the upstream source                         | In Vue                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `children` and React nodes                     | Default or named slots, or a Vue component prop                                       |
+| Controlled `value` and change handler          | `v-model` or a documented named model such as `v-model:checked`                       |
+| Render props                                   | Scoped slots, for example the sortable row and terminal output                        |
+| `className`, DOM events and forwarded refs     | `class`, Vue listeners and template refs. A few documented wrapper class props remain |
+| Compound components                            | Import the named parts from the same component path                                   |
+| Next.js image, link, portal and theme features | Native elements, Vue Teleport, Reka UI, CSS variables and reactive theme detection    |
+| Motion or framework-specific wrappers          | CSS, Web Animations, Vue transitions and canvas or shader adapters                    |
 
 Use the API section on the component page for the concrete props, events and typed slots. The slot list includes scoped fields. For example, `TerminalAnimationOutput` passes `line`, `index` and `visible` to `#renderLine`. A slot marked `#[step.id]` or `#[view]` takes the matching step ID or drawer view name. The component picker also lists grouped parts such as `StickySection.Root`. Use the subpath for names that appear in multiple upstream files. For example, `FeatureCarousel` is the landing-page carousel at the root and the onboarding variant is also exported as `OnboardingFeatureCarousel`.
 
@@ -57,17 +57,18 @@ Vue 版采用插槽、组合式函数、双向绑定和原生事件。动画时�
 
 Run `pnpm check` first. This refreshes the entry points and component map, checks the pinned exports, runs strict Vue type checking and unit tests, and builds the package, documentation, JSON items and tarball.
 
-| Command | Evidence |
-| --- | --- |
-| `pnpm test:e2e` | Interaction tests in Chromium, Firefox and emulated mobile WebKit |
-| `pnpm test:a11y` | Automated axe checks across the gallery and examples in light desktop and dark mobile viewports |
-| `pnpm test:hydrate` | Server rendering and Chromium hydration for the compiled entries and the source implementation |
-| `pnpm test:registry` | Dependency closure, conflict detection, strict type contracts, standalone build and computed-style comparisons |
-| `pnpm test:cli` | Real shadcn-vue installation into a new Vue project, followed by type checking, build and interaction |
-| `pnpm test:consumer` | Local tarball installed into plain Vue and Nuxt applications. The Nuxt check includes SSR and hydration |
-| `pnpm test:minimum` | Install the packaged ESM with the minimum supported Vue release and check SSR, hydration and Reka UI selection |
-| `pnpm test:size` | Compare single-component and full CSS builds for Halo Button with Vue externalized |
-| `pnpm build:offline` then `pnpm test:offline` | File-only gallery navigation, no HTTP requests and byte-for-byte download checks |
+| Command                                        | Evidence                                                                                                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test:e2e`                                | Interaction tests in Chromium, Firefox and emulated mobile WebKit                                                                                  |
+| `pnpm test:a11y`                               | Automated axe checks across the gallery and examples in light desktop and dark mobile viewports                                                    |
+| `pnpm test:hydrate`                            | Server rendering and Chromium hydration for the compiled entries and the source implementation                                                     |
+| `pnpm test:registry`                           | Dependency closure, conflict detection, strict type contracts, standalone build and computed-style comparisons                                     |
+| `pnpm test:cli`                                | Real shadcn-vue installation into a new Vue project, followed by type checking, build and interaction                                              |
+| `pnpm test:shadcn` and `pnpm test:shadcn:nuxt` | URL and namespace installs, MCP discovery, local UI reuse, Tailwind CSS v4 tokens, strict types, Vite production build and Nuxt SSR with hydration |
+| `pnpm test:consumer`                           | Local tarball installed into plain Vue and Nuxt applications. The Nuxt check includes SSR and hydration                                            |
+| `pnpm test:minimum`                            | Install the packaged ESM with the minimum supported Vue release and check SSR, hydration and Reka UI selection                                     |
+| `pnpm test:size`                               | Compare single-component and full CSS builds for Halo Button with Vue externalized                                                                 |
+| `pnpm build:offline` then `pnpm test:offline`  | File-only gallery navigation, no HTTP requests and byte-for-byte download checks                                                                   |
 
 The optional phone launcher is separate from the library. Its ZIP includes the local [uqr](https://github.com/unjs/uqr) renderer and MIT license. `pnpm test:phone` decodes the terminal QR with jsQR, checks the exact served bytes and exercises search, taps, canvas drawing, rotation, selection and back navigation in a simulated mobile WebKit viewport exclusively on loopback.
 

@@ -4,7 +4,7 @@ import { parse, compileTemplate } from '@vue/compiler-sfc'
 
 let count = 0
 const errors = []
-for (const dir of ['src', 'examples', 'docs', 'tests']) {
+for (const dir of ['src', 'registry', 'examples', 'docs', 'tests']) {
   const files = readdirSync(dir, { recursive: true }).filter((name) => name.endsWith('.vue'))
   for (const name of files) {
     const filename = dir + '/' + name.replaceAll('\\', '/')

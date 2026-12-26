@@ -14,9 +14,8 @@ import {
   Eye,
   Download,
 } from '@lucide/vue'
-import hljs from 'highlight.js/lib/core'
-import xml from 'highlight.js/lib/languages/xml'
-import ts from 'highlight.js/lib/languages/typescript'
+import { highlightCode } from './highlight'
+import { importSnippet } from './usage'
 import { CopyButton } from 'cult-ui-vue'
 import {
   items,
@@ -29,6 +28,7 @@ import {
   type Entry,
 } from './catalog'
 import Preview from './Preview.vue'
+import AgentDocument from './AgentDocument.vue'
 import { pageLink } from './navigation'
 
 const Reference = defineAsyncComponent(() => import('./Reference.vue'))
@@ -49,31 +49,17 @@ const index = items.findIndex((e) => e.id === props.item.id)
 const prev = items[(index + items.length - 1) % items.length]!
 const next = items[(index + 1) % items.length]!
 const oldNames = Object.keys(aliases).filter((k) => aliases[k] === props.item.id)
-hljs.registerLanguage('xml', xml)
-hljs.registerLanguage('typescript', ts)
 const raw = computed(() => (panel.value === 'source' ? source.value : samples.value))
-const highlighted = computed(
-  () =>
-    hljs.highlight(raw.value, {
-      language: panel.value === 'source' && !props.item.source.endsWith('.vue') ? 'typescript' : 'xml',
-    }).value,
+const highlighted = computed(() =>
+  highlightCode(raw.value, panel.value === 'source' ? props.item.source : 'example.vue'),
 )
 const panes = computed(() => [
   { key: 'preview' as const, label: t('预览', 'Preview'), icon: Eye },
   { key: 'example' as const, label: t('示例代码', 'Example'), icon: CodeXml },
   { key: 'source' as const, label: t('组件源码', 'Source'), icon: FileCode },
 ])
-const usage = computed(
-  () =>
-    'import { ' +
-    props.item.component +
-    " } from 'cult-ui-vue/" +
-    props.item.id +
-    "'\nimport 'cult-ui-vue/styles/" +
-    props.item.id +
-    ".css'",
-)
-const highlightedUsage = computed(() => hljs.highlight(usage.value, { language: 'typescript' }).value)
+const usage = computed(() => importSnippet(props.item))
+const highlightedUsage = computed(() => highlightCode(usage.value, 'import.ts'))
 exampleFiles['../examples/' + props.item.id + '.vue']?.().then((s) => (samples.value = s))
 watch(panel, (v) => {
   if (v === 'source' && !source.value)
@@ -93,6 +79,7 @@ watch(panel, (v) => {
         <p>{{ t(item.zh, item.description) }}</p>
       </div>
       <div class="lab-actions">
+        <AgentDocument :id="item.id" compact />
         <button
           class="lab-icon"
           :aria-label="t('收藏', 'Bookmark')"
@@ -148,14 +135,14 @@ watch(panel, (v) => {
       <p v-if="panel === 'example' && raw.includes('../src/demo/')" class="lab-callout">
         {{
           t(
-            '此示例引用本地媒体。选择「安装说明 → 单个组件源码」并勾选「包含可运行示例」即可同时下载素材。',
+            '此示例引用本地媒体。在「安装说明」中选择「包含可运行示例」可一并下载素材。',
             'This example uses local media. In Install → Source files, include the working demo to download its assets.',
           )
         }}
       </p>
     </section>
     <div class="lab-detail-row">
-      <h2>{{ t('按需导入', 'Import this component') }}</h2>
+      <h2>{{ t('从组件包导入', 'Import from the package') }}</h2>
       <button @click="$emit('install')"><Download :size="15" />{{ t('安装说明', 'Install') }}</button>
     </div>
     <div class="lab-command lab-import">

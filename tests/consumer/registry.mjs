@@ -9,6 +9,7 @@ import { build } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import jsx from '@vitejs/plugin-vue-jsx'
 import { contracts } from './type-contracts.mjs'
+import { blockFiles } from '../../registry/integrations.ts'
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const registry = read('site/r/registry.json')
@@ -41,9 +42,16 @@ function deps(name, source) {
 for (const entry of registry.items) {
   const item = read('site/r/' + entry.name + '.json')
   assert.equal(item.name, entry.name)
-  assert.equal(item.type, 'registry:item')
+  const block = item.name.endsWith('-shadcn')
+  assert.equal(item.type, block ? 'registry:block' : 'registry:item')
+  const ui = new Set()
+  const blockPaths = block ? blockFiles(item.name.slice(0, -7)).map((f) => prefix + 'shadcn/' + f) : []
   assert.equal(item.files.length, entry.files.length)
   const paths = new Set(item.files.map((f) => f.target))
+  assert.deepEqual(
+    [...paths].filter((f) => f.startsWith(prefix + 'shadcn/')),
+    blockPaths,
+  )
   const external = new Set()
   for (const file of item.files) {
     const { target, content } = file
@@ -56,11 +64,14 @@ for (const entry of registry.items) {
     if (gathered.has(target)) assert.equal(content, gathered.get(target), 'File conflict at ' + target)
     else {
       gathered.set(target, content)
-      save(target.slice(2), content)
+      // The shadcn-vue consumer compiles these after real alias transformation.
+      if (!blockPaths.includes(target)) save(target.slice(2), content)
     }
     for (const ref of deps(target, content)) {
       if (ref === 'vue') continue
-      if (ref.startsWith('.')) {
+      if (blockPaths.includes(target) && ref.startsWith('@/registry/default/ui/')) {
+        ui.add(ref.split('/').at(-1))
+      } else if (ref.startsWith('.')) {
         const name = posix.join(posix.dirname(target), ref)
         assert(
           ['', '.ts', '.tsx', '.vue', '/index.ts'].some((s) => paths.has(name + s)),
@@ -72,11 +83,13 @@ for (const entry of registry.items) {
           .slice(0, ref.startsWith('@') ? 2 : 1)
           .join('/')
         assert(pkg.dependencies[dep], entry.name + ': unexpected import of ' + ref + ' in ' + target)
-        external.add(dep + '@' + pkg.dependencies[dep])
+        const range = ['reka-ui', '@vueuse/core', '@lucide/vue'].includes(dep) ? '^' : ''
+        external.add(dep + '@' + range + pkg.dependencies[dep])
       }
     }
   }
   assert.deepEqual([...external].sort(), [...item.dependencies].sort(), entry.name + ' dependencies')
+  assert.deepEqual([...ui].sort(), item.registryDependencies ?? [], item.name + ' UI dependencies')
 }
 const demos = registry.items.filter((i) => i.name.endsWith('-demo'))
 assert.equal(demos.length, library.length)
@@ -93,6 +106,7 @@ save(
         jsx: 'preserve',
         jsxImportSource: 'vue',
         strict: true,
+        noUncheckedIndexedAccess: true,
         noEmit: true,
         skipLibCheck: true,
         verbatimModuleSyntax: true,
@@ -112,7 +126,9 @@ save(
   `import {createApp} from 'vue'
 const demos=import.meta.glob<{default:import('vue').Component}>('./cult-ui/examples/*.vue')
 const key=location.hash.slice(1)||'halo-button'
-demos['./cult-ui/examples/'+key+'.vue']().then(m=>createApp(m.default).mount('#app'))`,
+const load=demos['./cult-ui/examples/'+key+'.vue']
+if (!load) throw new Error('Unknown demo '+key)
+load().then(m=>createApp(m.default).mount('#app'))`,
 )
 save(
   'index.html',

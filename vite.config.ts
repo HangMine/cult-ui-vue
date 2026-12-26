@@ -33,7 +33,9 @@ export default defineConfig({
                   .map((f) => f.name)
               : []
           const files = [
-            ...list('site').filter((name) => name === 'credits.txt' || name.endsWith('.tgz')),
+            ...list('site').filter(
+              (name) => ['credits.txt', 'llms.txt'].includes(name) || name.endsWith('.tgz'),
+            ),
             ...list('site/r')
               .filter((name) => name.endsWith('.json'))
               .map((name) => 'r/' + name),

@@ -3,7 +3,8 @@
 import { execFileSync } from 'node:child_process'
 import { install } from './install.mjs'
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
-import { resolve, delimiter, dirname } from 'node:path'
+import { resolve } from 'node:path'
+import { consumerOptions } from './registry-server.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
@@ -24,26 +25,7 @@ const save = (f, content) =>
     resolve(cwd, f),
     typeof content === 'string' ? content : JSON.stringify(content, null, 2),
   )
-const opts = {
-  cwd,
-  windowsHide: true,
-  stdio: 'inherit',
-  env: {
-    ...Object.fromEntries(
-      Object.entries(process.env).filter(([key]) => !/^(npm_|node_auth_token|path$)/i.test(key)),
-    ),
-    PATH: dirname(process.execPath) + delimiter + process.env.PATH,
-    CI: '1',
-    NO_COLOR: '1',
-    npm_config_audit: 'false',
-    npm_config_fund: 'false',
-    npm_config_ignore_scripts: 'true',
-    npm_config_registry: 'https://registry.npmjs.org/',
-    npm_config_fetch_retries: '2',
-    npm_config_userconfig: resolve(cwd, 'user.npmrc'),
-    npm_config_globalconfig: resolve(cwd, 'global.npmrc'),
-  },
-}
+const opts = consumerOptions(cwd)
 const run = (...args) => execFileSync(process.execPath, args, opts)
 save('package.json', {
   name: 'cult-ui-cli-check',

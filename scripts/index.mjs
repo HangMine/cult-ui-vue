@@ -1,4 +1,5 @@
 import { publicTypes } from './public-types.mjs'
+import { closure } from './source-files.mjs'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
@@ -122,6 +123,10 @@ for (const [id, canonical] of Object.entries({
   if (!already) root.push(line.replace("from './", "from './items/"))
 }
 output('src/index.ts', root.join('\n') + '\n')
+// A TypeScript entry can pull in JSX indirectly through shared code.
+for (const item of items) {
+  if (closure(['items/' + item.id + '.ts']).files.some((name) => name.endsWith('.tsx'))) item.jsx = true
+}
 output('catalog/library.json', JSON.stringify(items, null, 2) + '\n')
 output(
   'src/style.css',

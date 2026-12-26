@@ -1,6 +1,7 @@
 import all from '../catalog/library.json'
 import inventory from '../catalog/upstream.json'
 import { ref, computed, watch } from 'vue'
+import { groups } from './groups'
 
 export interface Entry {
   id: string
@@ -15,6 +16,7 @@ export interface Entry {
   descriptionZh: string
   parts: string[]
   extra: boolean
+  jsx?: boolean
 }
 export const items = all as Entry[]
 export const aliases: Record<string, string> = { ...inventory.aliases, 'expandable-card': 'expandable' }
@@ -28,21 +30,6 @@ export function original(item: Entry) {
         '/apps/www/' +
         encodeURI(source)
     : 'https://github.com/' + inventory.repository
-}
-export const groups: Record<string, string> = {
-  AI: 'AI 交互',
-  'App & Workspace': '应用与工作区',
-  'Form Controls': '表单控件',
-  'Feedback & Status': '反馈与状态',
-  'Navigation & Overlays': '导航与浮层',
-  'Onboarding & Flows': '引导与流程',
-  Buttons: '按钮',
-  Cards: '卡片',
-  'Landing Pages': '营销页面',
-  Illustrations: '动态图解',
-  'Media & Mockups': '媒体与设备',
-  'Backgrounds & Effects': '背景与特效',
-  Typography: '文字与排版',
 }
 export const featured = [
   'lightboard',
@@ -73,9 +60,6 @@ export const featured = [
 ]
 export const sorted = computed(() => [...items].sort((a, b) => rank(a.id) - rank(b.id)))
 const rank = (slug: string) => (featured.includes(slug) ? featured.indexOf(slug) : 1000)
-export const groupList = Object.keys(groups).filter((group) =>
-  items.some((item) => item.group === group),
-)
 
 function preference<T>(key: string, initial: T) {
   const name = 'cult-ui-vue:' + key

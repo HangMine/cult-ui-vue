@@ -18,6 +18,8 @@ function head(copy, root, id, en) {
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${summary}">`,
+    `<link rel="alternate" type="text/markdown" href="${id ? '../' + id + '.md' : 'llms.txt'}">`,
+    `<link rel="describedby" type="text/plain" href="${id ? '../../' : ''}llms.txt">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Cult UI Vue">',
     `<meta property="og:locale" content="${en ? 'en_US' : 'zh_CN'}">`,
@@ -46,7 +48,7 @@ function head(copy, root, id, en) {
 function content(entries, item, en, base, copy) {
   const link = (id = '', english = en) => base + pagePath(id, english)
   const other = `<a href="${link(item?.id, !en)}" lang="${en ? 'zh-CN' : 'en'}">${en ? '简体中文' : 'English'}</a>`
-  const nav = `<nav><a href="${link()}">Cult UI Vue</a> · ${other}</nav>`
+  const nav = `<nav><a href="${link()}">Cult UI Vue</a> · ${other} · <a href="${link()}llms.txt">llms.txt</a>${item ? ' · <a href="../' + item.id + '.md">Markdown</a>' : ''}</nav>`
   const title = item ? item.title + (en ? ' for Vue 3' : ' · ' + item.zh) : 'Cult UI Vue'
   let body = `${nav}<h1>${escape(title)}</h1><p>${escape(copy.description)}</p>`
   if (item) {

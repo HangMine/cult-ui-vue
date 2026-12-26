@@ -116,7 +116,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--lab-accent);
   outline-offset: -3px;
   border-radius: 13px;
 }
@@ -157,7 +157,7 @@ summary small {
   font-size: 14px;
 }
 .lab-ref-id {
-  color: var(--accent);
+  color: var(--lab-accent);
   font-size: 14px;
 }
 h3 {
@@ -183,7 +183,7 @@ dt {
   flex-wrap: wrap;
 }
 dt small {
-  color: var(--accent);
+  color: var(--lab-accent);
   font-size: 11px;
 }
 dd {

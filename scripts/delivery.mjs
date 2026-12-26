@@ -62,7 +62,7 @@ for (const f of [
   '.prettierignore',
 ])
   include(f)
-for (const dir of ['src', 'examples', 'scripts', 'tests', 'catalog', 'docs', 'licenses']) {
+for (const dir of ['src', 'registry', 'examples', 'scripts', 'tests', 'catalog', 'docs', 'licenses']) {
   for (const child of readdirSync(dir, { recursive: true }).sort()) {
     const path = dir + '/' + child.replaceAll('\\', '/')
     if (statSync(path).isFile()) include(path)

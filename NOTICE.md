@@ -8,6 +8,7 @@ The component designs, original examples and registry originate from [Cult UI by
 
 ## Artwork for the Vue port
 
+- The gallery's GitHub links use [mark-github-16](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg) from Primer Octicons. Copyright (c) 2026 GitHub Inc., MIT. See [licenses/octicons.txt](licenses/octicons.txt).
 - The Mint Fold vector, procedural CSS textures, pixel sunrise and geometric illustrations were created for this port. The heatmap and liquid metal masks are built from the vector with Paper Shaders. The default heatmap uses a custom fragment shader. Other supplied images use the library shader.
 - The desktop wallpaper and isolated retro display frame were generated with OpenAI ImageGen for the Vue examples and encoded locally as WebP. The screen contents and dock controls are separate Vue elements.
 - The five carousel images are local captures of the Vue examples. The five-second silent twilight video and poster are generated locally. The demo files travel with their examples, separately from the compiled library.

@@ -152,7 +152,7 @@ test('installer serves the exact tarball and both forms of the source registry',
 }) => {
   await demo('halo-button')
   await page.locator('.lab-detail-row button').click()
-  const dialog = page.getByRole('dialog', { name: 'Local installation' })
+  const dialog = page.getByRole('dialog', { name: 'Install Halo Button' })
   await expect(dialog).toBeVisible()
   expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
   const file = 'cult-ui-vue-' + version + '.tgz'
@@ -163,6 +163,7 @@ test('installer serves the exact tarball and both forms of the source registry',
     expect(res.status()).toBe(200)
     expect((await res.body()).equals(readFileSync('site/' + path))).toBe(true)
   }
+  await dialog.getByRole('button', { name: 'Package', exact: true }).click()
   await data('Download package', file)
   await expect(dialog).toContainText('Vue ' + metadata.peerDependencies.vue)
   await dialog.getByRole('button', { name: 'Source files' }).click()

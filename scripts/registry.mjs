@@ -7,6 +7,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
+import { writeAgentDocs } from './agent-docs.mjs'
+import { blockFiles, integrations } from '../registry/integrations.ts'
+import { entryFile, itemName } from '../docs/usage.ts'
 const read = (p) => readFileSync(p, 'utf8').replaceAll('\r', '')
 const json = (p) => JSON.parse(read(p))
 const pkg = json('package.json')
@@ -34,7 +37,8 @@ const homepage = pkg.homepage || 'http://localhost:4173/'
 // Comments preserve attribution verbatim and keep that parser from treating it as code.
 const license = (name, source) => asFile(name, '/*\n' + read(source).trimEnd() + '\n*/\n')
 const manifest = [],
-  examples = []
+  examples = [],
+  blocks = []
 const baseLicenses = [license('LICENSE.txt', 'LICENSE')]
 // Split imports from the full library into the subpaths actually used by a demo.
 // Parse only JavaScript declarations. Displayed code samples must remain unchanged.
@@ -115,6 +119,51 @@ function rewriteExample(entry, imports, dependencies) {
     result = result.slice(0, start) + text + result.slice(end)
   return result
 }
+function register(item, list) {
+  assert.equal(new Set(item.files.map((f) => f.target)).size, item.files.length)
+  save(item.name, item)
+  list.push({ ...item, files: item.files.map(({ content, ...file }) => file) })
+}
+
+// Keep blocks self-contained so both absolute URLs and namespaced installs work.
+// The CLI maps registry/default/ui imports to the consumer's aliases.ui path.
+function withShadcn(base) {
+  const id = base.name
+  const requires = new Set()
+  const files = blockFiles(id).map((file) => {
+    const content = read('registry/shadcn/' + file)
+    const { descriptor, errors } = parse(content, { filename: file })
+    assert.deepEqual(errors, [])
+    const imports = ts.preProcessFile(descriptor.scriptSetup.content, true, true).importedFiles
+    for (const { fileName } of imports) {
+      const ui = fileName.match(/^@\/registry\/default\/ui\/([a-z-]+)$/)
+      if (ui) requires.add(ui[1])
+    }
+    return asFile('shadcn/' + file, content)
+  })
+  assert(requires.size > 0, 'Block needs host controls: ' + id)
+  register(
+    {
+      ...base,
+      name: itemName(id, 'shadcn'),
+      title: base.title + ' · shadcn-vue',
+      type: 'registry:block',
+      description: 'Use ' + base.title + ' with your shadcn-vue controls and Tailwind CSS v4 theme.',
+      registryDependencies: [...requires].sort(),
+      files: [...files, ...base.files],
+      docs:
+        'Vue ' +
+        pkg.peerDependencies.vue +
+        '. Import ' +
+        integrations[id] +
+        ' from ' +
+        entryFile(id, 'shadcn') +
+        '. Keep existing UI files when prompted.',
+    },
+    blocks,
+  )
+}
+
 function declaration(name, entry, demo = false) {
   const main = 'items/' + name + '.ts'
   const imports = [main]
@@ -169,14 +218,19 @@ function declaration(name, entry, demo = false) {
   }
   licenses.push(license('NOTICE.txt', 'NOTICE.md'))
   const tsx = files.some((f) => f.endsWith('.tsx'))
-  const slug = demo ? name + '-demo' : name
+  const slug = itemName(name, demo ? 'demo' : 'component')
   const result = {
     $schema: 'https://shadcn-vue.com/schema/registry-item.json',
     name: slug,
     title: entry.title + (demo ? ' example' : ''),
     type: 'registry:item',
     description: entry.description || entry.zh,
-    dependencies: deps.map((d) => d + '@' + pkg.dependencies[d]),
+    // Pin special effects and media libraries. A host may already use a newer
+    // compatible Reka, VueUse or Lucide release in its own shadcn-vue controls.
+    dependencies: deps.map((d) => {
+      const shared = ['reka-ui', '@vueuse/core', '@lucide/vue'].includes(d)
+      return d + '@' + (shared ? '^' : '') + pkg.dependencies[d]
+    }),
     files: [
       ...modules,
       ...styles,
@@ -193,10 +247,8 @@ function declaration(name, entry, demo = false) {
       "'. Styles are included." +
       (tsx ? ' Source includes Vue JSX. Use @vitejs/plugin-vue-jsx or Nuxt JSX support.' : ''),
   }
-  assert.equal(new Set(result.files.map((f) => f.target)).size, result.files.length)
-  save(slug, result)
-  const descriptor = { ...result, files: result.files.map(({ content, ...file }) => file) }
-  ;(demo ? examples : manifest).push(descriptor)
+  register(result, demo ? examples : manifest)
+  if (!demo && Object.hasOwn(integrations, name)) withShadcn(result)
   return { id: name, files: files.length, styles: styleList, tsx, dependencies: deps }
 }
 const report = {}
@@ -213,13 +265,17 @@ save('registry', {
   $schema: 'https://shadcn-vue.com/schema/registry.json',
   name: pkg.name,
   homepage,
-  items: [...manifest, ...examples],
+  items: [...manifest, ...blocks, ...examples],
 })
+assert.equal(blocks.length, Object.keys(integrations).length)
+writeAgentDocs({ entries, examples, blocks, pkg })
 mkdirSync('artifacts', { recursive: true })
 writeFileSync('artifacts/registry-report.json', JSON.stringify(report, null, 2) + '\n')
 console.log(
   manifest.length,
-  'registry entries and',
+  'registry entries,',
+  blocks.length,
+  'shadcn-vue blocks and',
   examples.length,
   'examples ·',
   filesByTarget.size,

@@ -30,7 +30,6 @@ import {
   Bookmark,
   Download,
   SlidersHorizontal,
-  Star,
   PanelLeft,
   Command,
   ArrowRight,
@@ -39,9 +38,11 @@ import {
   CornerDownLeft,
   CodeXml,
   GitBranch,
+  Terminal,
 } from '@lucide/vue'
 import Preview from './Preview.vue'
 import GalleryNav from './GalleryNav.vue'
+import GitHubMark from './GitHubMark.vue'
 import SiteLogo from './SiteLogo.vue'
 import Detail from './Detail.vue'
 import Sheet from './Sheet.vue'
@@ -57,6 +58,7 @@ import {
   matches,
 } from './catalog'
 import Install from './Install.vue'
+import AgentDocs from './AgentDocs.vue'
 import {
   version,
   canDownload,
@@ -67,7 +69,7 @@ import {
 } from './distribution'
 
 void refreshDownloads()
-const panel = ref<'menu' | 'search' | 'install' | 'repository' | null>(null)
+const panel = ref<'menu' | 'search' | 'install' | 'repository' | 'docs' | null>(null)
 const github = !repository || repository.startsWith('https://github.com/')
 const query = ref('')
 const cursor = ref(0)
@@ -233,7 +235,7 @@ watchEffect(() => {
           class="lab-icon lab-desktop"
           :aria-label="t('Vue 项目仓库', 'Vue project repository')"
         >
-          <GitBranch />
+          <GitHubMark v-if="github" /><GitBranch v-else />
         </a>
         <a
           v-else
@@ -256,7 +258,7 @@ watchEffect(() => {
           rel="noreferrer"
           :title="t('Vue 项目仓库', 'Vue project repository')"
         >
-          <Star v-if="github" :size="16" /><GitBranch v-else :size="16" />
+          <GitHubMark v-if="github" /><GitBranch v-else :size="16" />
           {{ github ? 'GitHub' : t('仓库', 'Repo') }}
         </a>
         <button
@@ -265,7 +267,7 @@ watchEffect(() => {
           aria-haspopup="dialog"
           @click="panel = 'repository'"
         >
-          <Star :size="16" />GitHub
+          <GitHubMark />GitHub
         </button>
       </div>
     </header>
@@ -280,7 +282,12 @@ watchEffect(() => {
             <PanelLeft />
           </button>
         </div>
-        <GalleryNav :selected-group="selectedGroup" :saved="saved" />
+        <GalleryNav
+          :selected-group="selectedGroup"
+          :selected-id="selection?.id"
+          :saved="saved"
+          @docs="panel = 'docs'"
+        />
         <a class="lab-credit" href="https://www.cult-ui.com/docs" target="_blank" rel="noreferrer"
           ><Shapes />{{ t('原版 Cult UI', 'Original Cult UI') }}<ArrowUpRight
         /></a>
@@ -310,14 +317,14 @@ watchEffect(() => {
               <p v-else>
                 <span class="lab-desktop">{{
                   t(
-                    '试用组件，复制 Vue 示例，或下载完整的 TypeScript 源码。',
-                    'Try a component, copy its Vue example or download the TypeScript source.',
+                    '在线试用组件，通过 shadcn-vue 安装，或直接下载 TypeScript 源码。',
+                    'Try a Vue demo, install with shadcn-vue or download the TypeScript source.',
                   )
                 }}</span>
                 <span class="lab-mobile">{{
                   t(
-                    '在线试用，复制示例或下载 Vue 源码。',
-                    'Try a demo, copy an example or download the Vue source.',
+                    '在线试用，用 shadcn-vue 安装或下载源码。',
+                    'Try a demo, install with shadcn-vue or get the source.',
                   )
                 }}</span>
               </p>
@@ -409,7 +416,16 @@ watchEffect(() => {
           {{ dark ? t('浅色模式', 'Light mode') : t('深色模式', 'Dark mode') }}
         </button>
       </div>
-      <GalleryNav :selected-group="selectedGroup" :saved="saved" @select="panel = null" />
+      <GalleryNav
+        :selected-group="selectedGroup"
+        :selected-id="selection?.id"
+        :saved="saved"
+        @docs="panel = 'docs'"
+        @select="panel = null"
+      />
+    </Sheet>
+    <Sheet v-if="panel === 'docs'" :title="t('AI 文档', 'AI docs')" @close="panel = null">
+      <AgentDocs :item="selection" />
     </Sheet>
     <Sheet v-if="panel === 'search'" :title="t('搜索组件', 'Search components')" @close="panel = null">
       <div class="lab-find">
@@ -445,9 +461,19 @@ watchEffect(() => {
     </Sheet>
     <Sheet
       v-if="panel === 'install' || panel === 'repository'"
-      :title="panel === 'repository' ? 'Cult UI Vue · GitHub' : t('本地安装', 'Local installation')"
+      :title="
+        panel === 'repository'
+          ? 'Cult UI Vue · GitHub'
+          : t('安装 ', 'Install ') + (selection?.title ?? 'Cult UI Vue')
+      "
       @close="panel = null"
     >
+      <template v-if="panel === 'install'" #icon>
+        <span class="lab-terminal-mark"><Terminal aria-hidden="true" :size="21" /></span>
+      </template>
+      <template v-if="panel === 'install'" #subtitle>
+        <small>Vue 3.5 · TypeScript</small>
+      </template>
       <p v-if="panel === 'repository'" class="lab-callout">
         {{ t('本地预览，尚未配置公开仓库。', 'Local preview. No public repository is configured.') }}
       </p>

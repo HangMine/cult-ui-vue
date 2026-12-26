@@ -52,14 +52,27 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
         .waitFor({ state: 'attached' })
       assert.equal(await box.locator('.lab-error').count(), 0, id)
       await page.locator('.lab-reference').waitFor()
-      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
-        report.errors.push([id, 'page overflow'])
+      const issues = await page.evaluate(() => {
+        const errors = []
+        if (document.documentElement.scrollWidth > innerWidth) errors.push('page overflow')
+        const targets = new Set(
+          Array.from(document.querySelectorAll('.lab-group button[aria-controls]'), (button) =>
+            button.getAttribute('aria-controls'),
+          ),
+        )
+        for (const node of document.querySelectorAll('[id]')) {
+          if (targets.has(node.id) && !node.classList.contains('lab-subnav'))
+            errors.push('Duplicate menu target ' + node.id)
+        }
+        return errors
+      })
+      for (const issue of issues) report.errors.push([id, issue])
       report.pages++
     }
-    async function get(label, path) {
+    async function get(label, path, role = 'link') {
       const [download] = await Promise.all([
         page.waitForEvent('download'),
-        page.getByRole('link', { name: label }).click(),
+        page.getByRole(role, { name: label }).click(),
       ])
       const local = await download.path()
       assert.equal(download.suggestedFilename(), path.split('/').at(-1))
@@ -74,6 +87,13 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       if (item.id !== 'hero-heatmap') await open(item.id)
     }
     await open('hero-heatmap')
+    if (mobile) await page.locator('.lab-header .lab-mobile.lab-icon').click()
+    await page.getByRole('button', { name: 'AI docs' }).click()
+    await get('Download llms.txt', 'llms.txt', 'button')
+    if (JSON.parse(readFileSync('package.json', 'utf8')).homepage)
+      await get('Download mcp.md', 'mcp.md', 'button')
+    await get('Download hero-heatmap.md', 'components/hero-heatmap.md', 'button')
+    await page.getByRole('button', { name: 'Close', exact: true }).click()
     await page.locator('.lab-detail-row button').click()
     await get(/Download package/, filename)
     await page.getByRole('button', { name: 'Source files' }).click()
