@@ -1,0 +1,1 @@
+var e=typeof Intl<`u`&&Intl.Segmenter?new Intl.Segmenter(`en`,{granularity:`grapheme`}):null;function t(t){return e?Array.from(e.segment(t),e=>e.segment):Array.from(t)}export{t};

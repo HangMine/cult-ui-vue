@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>File Icons · 文件与工具图标 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 文件与工具图标示例。浏览文件与工具图标网格，查看图标在 Vue 中的导入和排列方式。查看 File Icons 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="File Icons · 文件与工具图标 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 文件与工具图标示例。浏览文件与工具图标网格，查看图标在 Vue 中的导入和排列方式。查看 File Icons 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/file-icons/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/file-icons/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/file-icons/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/file-icons/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/file-icons/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/file-icons/" lang="en">English</a></nav><h1>File Icons · 文件与工具图标</h1><p>Vue 3 文件与工具图标示例。浏览文件与工具图标网格，查看图标在 Vue 中的导入和排列方式。查看 File Icons 的 API 和 TypeScript 源码。</p><p><a href="../../../r/file-icons.json" download>组件源码</a>
+      · <a href="../../../r/file-icons-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { FileIcons, Icons } from 'cult-ui-vue'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; width: min(100%, 280px)&quot;&gt;
+    &lt;span
+      v-for=&quot;(_, name) in Icons&quot;
+      :key=&quot;name&quot;
+      :title=&quot;name&quot;
+      style=&quot;display: grid; place-items: center; font-size: 25px&quot;
+    &gt;
+      &lt;FileIcons :language=&quot;name&quot; role=&quot;img&quot; :aria-label=&quot;name&quot; /&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

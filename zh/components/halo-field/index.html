@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Field · 表单字段 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 表单字段示例。把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。查看 Halo Field 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Field · 表单字段 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 表单字段示例。把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。查看 Halo Field 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-field/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-field/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-field/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-field/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-field/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-field/" lang="en">English</a></nav><h1>Halo Field · 表单字段</h1><p>Vue 3 表单字段示例。把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。查看 Halo Field 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-field.json" download>组件源码</a>
+      · <a href="../../../r/halo-field-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HaloField, HaloFieldLabel, HaloFieldDescription, HaloFieldError, HaloInput } from 'cult-ui-vue'
+import { ref, useId, computed } from 'vue'
+const id = useId(),
+  name = ref('')
+const invalid = computed(() =&gt; name.value.length &gt; 0 &amp;&amp; name.value.trim().length &lt; 3)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HaloField style=&quot;max-width: 280px&quot;&gt;
+    &lt;HaloFieldLabel :for=&quot;id&quot;&gt;Workspace&lt;/HaloFieldLabel&gt;
+    &lt;HaloInput
+      :id=&quot;id&quot;
+      v-model=&quot;name&quot;
+      placeholder=&quot;Studio name&quot;
+      :aria-describedby=&quot;id + '-help'&quot;
+      :invalid=&quot;invalid&quot;
+    /&gt;
+    &lt;HaloFieldError v-if=&quot;invalid&quot; :id=&quot;id + '-help'&quot;&gt;Use at least three characters.&lt;/HaloFieldError&gt;
+    &lt;HaloFieldDescription v-else :id=&quot;id + '-help'&quot;
+      &gt;Visible to everyone on your team.&lt;/HaloFieldDescription
+    &gt;
+  &lt;/HaloField&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

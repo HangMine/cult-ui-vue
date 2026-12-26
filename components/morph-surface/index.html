@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Morph Surface for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Morph Surface for Vue 3. Turn a feedback button into a form and preview the submission state with local data. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Morph Surface for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Morph Surface for Vue 3. Turn a feedback button into a form and preview the submission state with local data. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/morph-surface/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/morph-surface/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/morph-surface/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/morph-surface/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/morph-surface/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/morph-surface/" lang="zh-CN">简体中文</a></nav><h1>Morph Surface for Vue 3</h1><p>Morph Surface for Vue 3. Turn a feedback button into a form and preview the submission state with local data. View the API and source.</p><p><a href="../../r/morph-surface.json" download>Component source</a>
+      · <a href="../../r/morph-surface-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { MorphSurface } from 'cult-ui-vue'
+const notes: string[] = []
+async function save(data: FormData) {
+  notes.push(String(data.get('message')))
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;MorphSurface collapsed-width=&quot;auto&quot; trigger-label=&quot;Send feedback&quot; :on-submit=&quot;save&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

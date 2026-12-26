@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Input · 输入框与多行文本 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 输入框与多行文本示例。对比单行邮箱输入框和多行文本框，通过插槽添加前置图标。查看 Halo Input 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Input · 输入框与多行文本 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 输入框与多行文本示例。对比单行邮箱输入框和多行文本框，通过插槽添加前置图标。查看 Halo Input 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-input/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-input/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-input/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-input/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-input/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-input/" lang="en">English</a></nav><h1>Halo Input · 输入框与多行文本</h1><p>Vue 3 输入框与多行文本示例。对比单行邮箱输入框和多行文本框，通过插槽添加前置图标。查看 Halo Input 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-input.json" download>组件源码</a>
+      · <a href="../../../r/halo-input-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HaloInput, HaloTextarea } from 'cult-ui-vue'
+import { Mail } from '@lucide/vue'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 12px; width: min(280px, 100%)&quot;&gt;
+    &lt;HaloInput aria-label=&quot;Email&quot; placeholder=&quot;Your email&quot;
+      &gt;&lt;template #leading&gt;&lt;Mail :size=&quot;16&quot; /&gt;&lt;/template
+    &gt;&lt;/HaloInput&gt;
+    &lt;HaloTextarea aria-label=&quot;Notes&quot; placeholder=&quot;Leave a note…&quot; :rows=&quot;3&quot; /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

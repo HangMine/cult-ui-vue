@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Metal Button for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Metal Button for Vue 3. Switch metal finishes and inspect the animated reflections around the button rim. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Metal Button for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Metal Button for Vue 3. Switch metal finishes and inspect the animated reflections around the button rim. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/metal-button/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/metal-button/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/metal-button/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/metal-button/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/metal-button/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/metal-button/" lang="zh-CN">简体中文</a></nav><h1>Metal Button for Vue 3</h1><p>Metal Button for Vue 3. Switch metal finishes and inspect the animated reflections around the button rim. View the API and source.</p><p><a href="../../r/metal-button.json" download>Component source</a>
+      · <a href="../../r/metal-button-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { MetalButton, MetalIconButton } from 'cult-ui-vue'
+import { ref, useTemplateRef } from 'vue'
+import { WandSparkles, Pause, Play } from '@lucide/vue'
+const controls = useTemplateRef&lt;HTMLDivElement&gt;('controls')
+const finishes = ['chromatic', 'silver', 'gold'] as const
+const preset = ref&lt;(typeof finishes)[number]&gt;('chromatic'),
+  paused = ref(false)
+const cycle = () =&gt; {
+  preset.value = finishes[(finishes.indexOf(preset.value) + 1) % finishes.length]
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; justify-items: center; gap: 17px&quot;&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;MetalButton
+        :ring-css-px=&quot;2&quot;
+        :reflection-targets=&quot;[controls]&quot;
+        :preset=&quot;preset&quot;
+        :paused=&quot;paused&quot;
+        @click=&quot;cycle&quot;
+        &gt;&lt;WandSparkles :size=&quot;16&quot; /&gt;Change finish&lt;/MetalButton
+      &gt;
+      &lt;MetalIconButton
+        preset=&quot;silver&quot;
+        :paused=&quot;paused&quot;
+        :aria-label=&quot;paused ? 'Play' : 'Pause'&quot;
+        @click=&quot;paused = !paused&quot;
+        &gt;&lt;Play v-if=&quot;paused&quot; :size=&quot;14&quot; /&gt;&lt;Pause v-else :size=&quot;14&quot;
+      /&gt;&lt;/MetalIconButton&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cu-inline&quot; ref=&quot;controls&quot; style=&quot;border-radius: 12px&quot;&gt;
+      &lt;button
+        class=&quot;cu-action cu-subtle&quot;
+        v-for=&quot;p in finishes&quot;
+        :key=&quot;p&quot;
+        @click=&quot;preset = p&quot;
+        :aria-pressed=&quot;preset === p&quot;
+        :style=&quot;{ fontSize: '12px', opacity: p === preset ? 1 : 0.65 }&quot;
+      &gt;
+        {{ p }}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Sortable List · 可拖动任务列表 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 可拖动任务列表示例。拖动任务调整顺序，勾选完成状态，或一键恢复初始列表。查看 Sortable List 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Sortable List · 可拖动任务列表 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 可拖动任务列表示例。拖动任务调整顺序，勾选完成状态，或一键恢复初始列表。查看 Sortable List 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/sortable-list/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/sortable-list/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/sortable-list/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/sortable-list/" lang="en">English</a></nav><h1>Sortable List · 可拖动任务列表</h1><p>Vue 3 可拖动任务列表示例。拖动任务调整顺序，勾选完成状态，或一键恢复初始列表。查看 Sortable List 的 API 和 TypeScript 源码。</p><p><a href="../../../r/sortable-list.json" download>组件源码</a>
+      · <a href="../../../r/sortable-list-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { SortableList } from 'cult-ui-vue'
+import { ref } from 'vue'
+const seed = () =&gt; [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;width: min(100%, 420px); display: grid; gap: 12px&quot;&gt;
+    &lt;SortableList v-model=&quot;items&quot; /&gt;
+    &lt;div class=&quot;cu-inline&quot; style=&quot;justify-content: space-between&quot;&gt;
+      &lt;small style=&quot;opacity: 0.8&quot;
+        &gt;{{ items.filter((i) =&gt; i.checked).length }} of {{ items.length }} complete&lt;/small
+      &gt;
+      &lt;button class=&quot;cu-action cu-subtle&quot; @click=&quot;items = seed()&quot;&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Background Texture for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Background Texture for Vue 3. Switch between image textures under a paper sample to compare the surface grain. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Background Texture for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Background Texture for Vue 3. Switch between image textures under a paper sample to compare the surface grain. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/bg-image-texture/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/bg-image-texture/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/bg-image-texture/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/bg-image-texture/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/bg-image-texture/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/bg-image-texture/" lang="zh-CN">简体中文</a></nav><h1>Background Texture for Vue 3</h1><p>Background Texture for Vue 3. Switch between image textures under a paper sample to compare the surface grain. View the API and source.</p><p><a href="../../r/bg-image-texture.json" download>Component source</a>
+      · <a href="../../r/bg-image-texture-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { BackgroundImageTexture } from 'cult-ui-vue'
+import { ref } from 'vue'
+const variants = [
+  'fabric-of-squares',
+  'grid-noise',
+  'inflicted',
+  'debut-light',
+  'groovepaper',
+  'none',
+] as const
+const value = ref&lt;(typeof variants)[number]&gt;('fabric-of-squares')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; justify-items: center; gap: 14px; width: min(100%, 480px)&quot;&gt;
+    &lt;BackgroundImageTexture
+      :variant=&quot;value&quot;
+      :opacity=&quot;1&quot;
+      style=&quot;overflow: hidden; width: 100%; background: var(--cu-bg); border-radius: 12px&quot;
+    &gt;
+      &lt;div
+        style=&quot;min-height: 205px; display: grid; place-items: center; font: italic 40px Georgia&quot;
+        :style=&quot;{
+          color: value === 'inflicted' ? 'white' : value === 'none' ? 'var(--cu-ink)' : '#243933',
+        }&quot;
+      &gt;
+        Paper study
+      &lt;/div&gt;
+    &lt;/BackgroundImageTexture&gt;
+    &lt;div class=&quot;cu-inline&quot; role=&quot;group&quot; aria-label=&quot;Texture samples&quot;&gt;
+      &lt;button
+        v-for=&quot;texture in variants.slice(0, 5)&quot;
+        :key=&quot;texture&quot;
+        type=&quot;button&quot;
+        :aria-label=&quot;texture&quot;
+        :aria-pressed=&quot;texture === value&quot;
+        @click=&quot;value = texture&quot;
+        style=&quot;
+          cursor: pointer;
+          width: 42px;
+          height: 42px;
+          border: 1px solid var(--cu-line);
+          border-radius: 12px;
+          padding: 0;
+          background: transparent;
+          outline-offset: 2px;
+        &quot;
+        :style=&quot;{ outline: texture === value ? '2px solid var(--cu-ink)' : undefined }&quot;
+      &gt;
+        &lt;BackgroundImageTexture
+          :variant=&quot;texture&quot;
+          :opacity=&quot;1&quot;
+          style=&quot;height: 100%; border-radius: inherit; overflow: hidden&quot;
+        /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;select class=&quot;cu-action cu-subtle&quot; v-model=&quot;value&quot; aria-label=&quot;Paper texture&quot;&gt;
+      &lt;option v-for=&quot;name in variants&quot; :key=&quot;name&quot;&gt;{{ name }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Cutout Card for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Cutout Card for Vue 3. Reveal the action on a photo with cutout corners and toggle its saved state. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Cutout Card for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Cutout Card for Vue 3. Reveal the action on a photo with cutout corners and toggle its saved state. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/cutout-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/cutout-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/cutout-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/cutout-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/cutout-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/cutout-card/" lang="zh-CN">简体中文</a></nav><h1>Cutout Card for Vue 3</h1><p>Cutout Card for Vue 3. Reveal the action on a photo with cutout corners and toggle its saved state. View the API and source.</p><p><a href="../../r/cutout-card.json" download>Component source</a>
+      · <a href="../../r/cutout-card-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  CutoutCard,
+  CutoutCardMedia,
+  CutoutCardImage,
+  CutoutCardOverlay,
+  CutoutCardContent,
+  CutoutCardInsetLabel,
+  CutoutCardPin,
+  CutoutCardFooter,
+  CutoutCardAction,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { MapPin } from '@lucide/vue'
+const saved = ref(false)
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 358&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;s&quot; x2=&quot;.2&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#ffd785&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#fadcb8&quot;/&gt;&lt;/linearGradient&gt;&lt;filter id=&quot;n&quot;&gt;&lt;feTurbulence type=&quot;fractalNoise&quot; baseFrequency=&quot;.74&quot; numOctaves=&quot;3&quot; stitchTiles=&quot;stitch&quot;/&gt;&lt;/filter&gt;&lt;/defs&gt;&lt;path fill=&quot;url(#s)&quot; d=&quot;M0 0h640v358H0z&quot;/&gt;&lt;circle cx=&quot;432&quot; cy=&quot;130&quot; r=&quot;80&quot; fill=&quot;#fffece&quot;/&gt;&lt;path fill=&quot;#d6944e&quot; d=&quot;M0 232Q79 134 144 172T280 186T425 156T640 142V360H0Z&quot;/&gt;&lt;path fill=&quot;#b05232&quot; d=&quot;M0 170C144 161 256 293 421 209S568 125 640 154V360H0Z&quot;/&gt;&lt;path fill=&quot;#633343&quot; d=&quot;M0 279C180 148 366 396 640 187V360H0Z&quot;/&gt;&lt;path filter=&quot;url(#n)&quot; d=&quot;M0 0H640V358H0Z&quot; opacity=&quot;.16&quot; style=&quot;mix-blend-mode:multiply&quot;/&gt;&lt;/svg&gt;',
+  )
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;CutoutCard style=&quot;width: min(335px, 100%)&quot;&gt;
+    &lt;CutoutCardMedia
+      &gt;&lt;CutoutCardImage :src=&quot;art&quot; alt=&quot;Dunes in amber light&quot; /&gt;&lt;CutoutCardOverlay
+    /&gt;&lt;/CutoutCardMedia&gt;
+    &lt;CutoutCardInsetLabel&gt;Landscapes&lt;/CutoutCardInsetLabel
+    &gt;&lt;CutoutCardPin&gt;&lt;MapPin :size=&quot;16&quot; /&gt;&lt;/CutoutCardPin&gt;
+    &lt;CutoutCardContent
+      &gt;&lt;strong style=&quot;font-size: 26px; letter-spacing: -0.03em&quot;&gt;Copper valley&lt;/strong&gt;
+      &lt;CutoutCardFooter
+        &gt;&lt;span&gt;Print 04 / 12&lt;/span
+        &gt;&lt;CutoutCardAction
+          &gt;&lt;button class=&quot;cu-action&quot; @click=&quot;saved = !saved&quot;&gt;
+            {{ saved ? 'Saved' : 'Save print' }}
+          &lt;/button&gt;&lt;/CutoutCardAction
+        &gt;&lt;/CutoutCardFooter
+      &gt;
+    &lt;/CutoutCardContent&gt;
+  &lt;/CutoutCard&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

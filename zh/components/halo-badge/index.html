@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Badge · 光晕徽标 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 光晕徽标示例。对比在线状态和普通徽标，递增计数，查看数字变长时徽标怎样调整宽度。查看 Halo Badge 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Badge · 光晕徽标 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 光晕徽标示例。对比在线状态和普通徽标，递增计数，查看数字变长时徽标怎样调整宽度。查看 Halo Badge 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-badge/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-badge/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-badge/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-badge/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-badge/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-badge/" lang="en">English</a></nav><h1>Halo Badge · 光晕徽标</h1><p>Vue 3 光晕徽标示例。对比在线状态和普通徽标，递增计数，查看数字变长时徽标怎样调整宽度。查看 Halo Badge 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-badge.json" download>组件源码</a>
+      · <a href="../../../r/halo-badge-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HaloBadge } from 'cult-ui-vue'
+import { ref } from 'vue'
+import { Minus, Plus } from '@lucide/vue'
+const count = ref(9)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 18px; justify-items: center&quot;&gt;
+    &lt;div style=&quot;display: flex; flex-wrap: wrap; gap: 12px; justify-content: center&quot;&gt;
+      &lt;HaloBadge live variant=&quot;success&quot;&gt;Live&lt;/HaloBadge&gt;
+      &lt;HaloBadge&gt;Preview&lt;/HaloBadge&gt;
+      &lt;HaloBadge variant=&quot;destructive&quot; tabular-nums role=&quot;status&quot;&gt;{{ count }}&lt;/HaloBadge&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;button
+        class=&quot;cu-icon-btn&quot;
+        type=&quot;button&quot;
+        aria-label=&quot;Decrease count&quot;
+        :disabled=&quot;count === 0&quot;
+        @click=&quot;count--&quot;
+      &gt;
+        &lt;Minus :size=&quot;15&quot; /&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;cu-action cu-subtle&quot; type=&quot;button&quot; @click=&quot;count = 9&quot;&gt;Reset&lt;/button&gt;
+      &lt;button class=&quot;cu-icon-btn&quot; type=&quot;button&quot; aria-label=&quot;Increase count&quot; @click=&quot;count++&quot;&gt;
+        &lt;Plus :size=&quot;15&quot; /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

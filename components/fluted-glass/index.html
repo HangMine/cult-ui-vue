@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Fluted Glass for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Fluted Glass for Vue 3. Change the glass shape and distortion strength to see how a photo refracts behind the ribs. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Fluted Glass for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Fluted Glass for Vue 3. Change the glass shape and distortion strength to see how a photo refracts behind the ribs. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/fluted-glass/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/fluted-glass/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/fluted-glass/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/fluted-glass/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/fluted-glass/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/fluted-glass/" lang="zh-CN">简体中文</a></nav><h1>Fluted Glass for Vue 3</h1><p>Fluted Glass for Vue 3. Change the glass shape and distortion strength to see how a photo refracts behind the ribs. View the API and source.</p><p><a href="../../r/fluted-glass.json" download>Component source</a>
+      · <a href="../../r/fluted-glass-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { FlutedGlass } from 'cult-ui-vue'
+import { ref } from 'vue'
+import { twilightPoster } from '../src/demo/demo-media'
+const choices = ['lines', 'linesIrregular', 'wave', 'zigzag', 'pattern'] as const
+const shape = ref&lt;(typeof choices)[number]&gt;('lines'),
+  amount = ref(0.62)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;width: min(100%, 530px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px&quot;&gt;
+    &lt;FlutedGlass
+      :image=&quot;twilightPoster&quot;
+      :shape=&quot;shape&quot;
+      :distortion=&quot;amount&quot;
+      :size=&quot;0.35&quot;
+      :highlights=&quot;0.33&quot;
+      style=&quot;border-radius: 16px&quot;
+    /&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;select class=&quot;cu-action cu-subtle&quot; v-model=&quot;shape&quot; aria-label=&quot;Glass shape&quot;&gt;
+        &lt;option v-for=&quot;choice in choices&quot; :key=&quot;choice&quot;&gt;{{ choice }}&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;input
+        aria-label=&quot;Distortion&quot;
+        type=&quot;range&quot;
+        v-model.number=&quot;amount&quot;
+        min=&quot;0&quot;
+        max=&quot;1&quot;
+        step=&quot;.01&quot;
+        style=&quot;accent-color: currentColor; min-width: 0; flex: 1&quot;
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

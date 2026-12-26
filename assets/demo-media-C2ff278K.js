@@ -1,0 +1,1 @@
+var e=new URL(`twilight-DX2Mz-2P.mp4`,import.meta.url).href,t=new URL(`twilight-bVGqAGxU.jpg`,import.meta.url).href,n=e,r=t;export{r as n,n as t};

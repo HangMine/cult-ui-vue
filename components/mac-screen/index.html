@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Mac Screen for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Mac Screen for Vue 3. Place pixel art inside a classic CRT monitor frame and see how the image fits the screen. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Mac Screen for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Mac Screen for Vue 3. Place pixel art inside a classic CRT monitor frame and see how the image fits the screen. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/mac-screen/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/mac-screen/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/mac-screen/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/mac-screen/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/mac-screen/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/mac-screen/" lang="zh-CN">简体中文</a></nav><h1>Mac Screen for Vue 3</h1><p>Mac Screen for Vue 3. Place pixel art inside a classic CRT monitor frame and see how the image fits the screen. View the API and source.</p><p><a href="../../r/mac-screen.json" download>Component source</a>
+      · <a href="../../r/mac-screen-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { MacScreen } from 'cult-ui-vue'
+
+// Draw one column per pixel so the illustration scales with the curved glass.
+function ridge(color: string, heights: number[]) {
+  const points = heights.flatMap((h, i) =&gt;
+    i === 0
+      ? []
+      : Array.from({ length: 8 }, (_, n) =&gt;
+          Math.round(heights[i - 1]! + ((h - heights[i - 1]!) * n) / 8),
+        ),
+  )
+  return `&lt;path fill=&quot;${color}&quot; d=&quot;M0 64${points.map((h) =&gt; 'V' + h + 'h1').join('')}V64Z&quot;/&gt;`
+}
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(`
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 96 64&quot; shape-rendering=&quot;crispEdges&quot;&gt;
+  &lt;defs&gt;
+    &lt;linearGradient id=&quot;sky&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+      &lt;stop stop-color=&quot;#ef967c&quot;/&gt;&lt;stop offset=&quot;.58&quot; stop-color=&quot;#ffd39d&quot;/&gt;
+    &lt;/linearGradient&gt;
+  &lt;/defs&gt;
+  &lt;rect width=&quot;96&quot; height=&quot;64&quot; fill=&quot;url(#sky)&quot;/&gt;
+  &lt;circle cx=&quot;49&quot; cy=&quot;33&quot; r=&quot;20&quot; fill=&quot;#fff3ba&quot;/&gt;
+  ${ridge('#91d4a1', [43, 41, 39, 38, 40, 38, 35, 32, 28, 32, 38, 36, 39])}
+  ${ridge('#47b596', [39, 36, 32, 34, 38, 41, 44, 43, 40, 36, 32, 36, 38])}
+  ${ridge('#1d8e79', [45, 42, 44, 46, 49, 47, 44, 42, 37, 34, 38, 41, 43])}
+  ${ridge('#09665c', [50, 48, 46, 47, 51, 53, 55, 54, 52, 50, 48, 51, 52])}
+  ${ridge('#03413e', [47, 43, 46, 49, 51, 55, 57, 60, 58, 56, 54, 52, 49])}
+&lt;/svg&gt;`)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;MacScreen :gif-url=&quot;art&quot; alt=&quot;Pixel mountains&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

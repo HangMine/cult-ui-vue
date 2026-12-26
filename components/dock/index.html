@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>MacOS Dock for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="MacOS Dock for Vue 3. Move across app icons to magnify the nearest items, then select an app from the dock. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="MacOS Dock for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="MacOS Dock for Vue 3. Move across app icons to magnify the nearest items, then select an app from the dock. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/dock/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/dock/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/dock/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/dock/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/dock/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/dock/" lang="zh-CN">简体中文</a></nav><h1>MacOS Dock for Vue 3</h1><p>MacOS Dock for Vue 3. Move across app icons to magnify the nearest items, then select an app from the dock. View the API and source.</p><p><a href="../../r/dock.json" download>Component source</a>
+      · <a href="../../r/dock-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { Dock, DockCard, DockCardInner, DockDivider } from 'cult-ui-vue'
+import { ref } from 'vue'
+import { Mail, Compass, Layers, CalendarDays, Folder } from '@lucide/vue'
+const selected = ref('')
+const apps = [
+  { name: 'Mail', color: '#248afb', icon: Mail, mark: 'M' },
+  { name: 'Compass', color: '#05ae93', icon: Compass, mark: 'C' },
+  { name: 'Layers', color: '#985aff', icon: Layers, mark: 'L' },
+  { name: 'Events', color: '#ff545c', icon: CalendarDays, mark: '24' },
+  { name: 'Files', color: '#efa235', icon: Folder, mark: 'F' },
+]
+function image(color: string, mark: string) {
+  return (
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      `&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 60 60&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;b&quot; x2=&quot;.24&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;white&quot; stop-opacity=&quot;.38&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;white&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;60&quot; height=&quot;60&quot; rx=&quot;15&quot; fill=&quot;${color}&quot;/&gt;&lt;rect width=&quot;60&quot; height=&quot;60&quot; rx=&quot;15&quot; fill=&quot;url(#b)&quot;/&gt;&lt;text x=&quot;30&quot; y=&quot;41&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;32&quot; font-weight=&quot;bold&quot; fill=&quot;white&quot;&gt;${mark}&lt;/text&gt;&lt;/svg&gt;`,
+    )
+  )
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;Dock @change=&quot;selected = $event&quot;&gt;
+    &lt;template v-for=&quot;(app, i) in apps&quot; :key=&quot;app.name&quot;&gt;
+      &lt;DockDivider v-if=&quot;i === 4&quot; /&gt;
+      &lt;DockCard :id=&quot;String(i)&quot; :aria-label=&quot;app.name&quot; :title=&quot;app.name&quot;&gt;
+        &lt;DockCardInner :id=&quot;String(i)&quot; :src=&quot;image(app.color, app.mark)&quot;
+          &gt;&lt;component :is=&quot;app.icon&quot; style=&quot;color: #292939&quot; :size=&quot;22&quot;
+        /&gt;&lt;/DockCardInner&gt;
+      &lt;/DockCard&gt;
+    &lt;/template&gt;
+  &lt;/Dock&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

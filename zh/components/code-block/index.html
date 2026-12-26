@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Code Block · 代码标签页 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 代码标签页示例。切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。查看 Code Block 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Code Block · 代码标签页 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 代码标签页示例。切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。查看 Code Block 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/code-block/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/code-block/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/code-block/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/code-block/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/code-block/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/code-block/" lang="en">English</a></nav><h1>Code Block · 代码标签页</h1><p>Vue 3 代码标签页示例。切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。查看 Code Block 的 API 和 TypeScript 源码。</p><p><a href="../../../r/code-block.json" download>组件源码</a>
+      · <a href="../../../r/code-block-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { CodeBlock } from 'cult-ui-vue'
+const tabs = [
+  {
+    label: 'App.vue',
+    language: 'vue',
+    code: '&lt;template&gt;\n  &lt;HaloButton&gt;Save&lt;/HaloButton&gt;\n&lt;/template&gt;',
+  },
+  {
+    label: 'main.ts',
+    language: 'typescript',
+    code: &quot;import { createApp } from 'vue'\nimport App from './App.vue'\nimport 'cult-ui-vue/style.css'\n\ncreateApp(App).mount('#app')&quot;,
+  },
+  { label: 'styles.css', language: 'css', code: '.studio {\n  color: #16b981;\n  display: grid;\n}' },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;CodeBlock :tabs=&quot;tabs&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

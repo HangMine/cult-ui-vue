@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Dither Image · 矩阵抖动图像 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 矩阵抖动图像示例。选择一张本地照片，调整 Bayer 矩阵大小，对比不同密度的抖动图案。查看 Dither Image 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Dither Image · 矩阵抖动图像 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 矩阵抖动图像示例。选择一张本地照片，调整 Bayer 矩阵大小，对比不同密度的抖动图案。查看 Dither Image 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/dither-image/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/dither-image/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/dither-image/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/dither-image/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/dither-image/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/dither-image/" lang="en">English</a></nav><h1>Dither Image · 矩阵抖动图像</h1><p>Vue 3 矩阵抖动图像示例。选择一张本地照片，调整 Bayer 矩阵大小，对比不同密度的抖动图案。查看 Dither Image 的 API 和 TypeScript 源码。</p><p><a href="../../../r/dither-image.json" download>组件源码</a>
+      · <a href="../../../r/dither-image-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  DitherImage,
+  DitherImageFrame,
+  DitherImageReveal,
+  DitherImageContent,
+  DitherImageOverlay,
+  DitherImageCaption,
+} from 'cult-ui-vue'
+import { ref, useTemplateRef, onBeforeUnmount } from 'vue'
+import { twilightPoster } from '../src/demo/demo-media'
+const image = ref(twilightPoster),
+  cut = ref(43),
+  input = useTemplateRef('input')
+const options = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
+const size = ref&lt;(typeof options)[number]&gt;('xl')
+let local = ''
+function release() {
+  if (local) URL.revokeObjectURL(local)
+}
+function upload(e: Event) {
+  const el = e.target as HTMLInputElement,
+    file = el.files?.[0]
+  if (!file || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) return
+  release()
+  local = URL.createObjectURL(file)
+  image.value = local
+  el.value = ''
+}
+onBeforeUnmount(release)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;width: min(100%, 460px); display: grid; gap: 14px&quot;&gt;
+    &lt;DitherImage&gt;
+      &lt;DitherImageReveal style=&quot;border-radius: 14px&quot;&gt;
+        &lt;DitherImageFrame :size=&quot;size&quot; aspect-ratio=&quot;video&quot; :brightness=&quot;0.75&quot;&gt;
+          &lt;DitherImageContent fill :src=&quot;image&quot; alt=&quot;Dithered preview&quot; /&gt;
+        &lt;/DitherImageFrame&gt;
+        &lt;DitherImageOverlay
+          fill
+          :src=&quot;image&quot;
+          :to=&quot;Math.min(100, cut + 8)&quot;
+          :from=&quot;Math.max(0, cut - 8)&quot;
+          alt=&quot;&quot;
+        /&gt;
+      &lt;/DitherImageReveal&gt;
+      &lt;DitherImageCaption&gt;Original and dithered · {{ size }}&lt;/DitherImageCaption&gt;
+    &lt;/DitherImage&gt;
+    &lt;input
+      type=&quot;range&quot;
+      min=&quot;0&quot;
+      max=&quot;100&quot;
+      v-model.number=&quot;cut&quot;
+      aria-label=&quot;Reveal original&quot;
+      style=&quot;width: 100%; accent-color: currentColor&quot;
+    /&gt;
+    &lt;div class=&quot;cu-inline&quot; style=&quot;justify-content: space-between&quot;&gt;
+      &lt;select v-model=&quot;size&quot; class=&quot;cu-action cu-subtle&quot; aria-label=&quot;Dither size&quot;&gt;
+        &lt;option v-for=&quot;n in options&quot; :key=&quot;n&quot;&gt;{{ n }}&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cu-action&quot; @click=&quot;input?.click()&quot;&gt;Choose local image&lt;/button&gt;
+      &lt;input ref=&quot;input&quot; type=&quot;file&quot; accept=&quot;image/png,image/jpeg,image/webp&quot; hidden @change=&quot;upload&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

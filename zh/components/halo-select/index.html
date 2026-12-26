@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Select · 光晕选择器 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 光晕选择器示例。用键盘或鼠标选择城市，体验菜单动画和焦点光环。查看 Halo Select 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Select · 光晕选择器 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 光晕选择器示例。用键盘或鼠标选择城市，体验菜单动画和焦点光环。查看 Halo Select 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-select/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-select/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-select/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-select/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-select/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-select/" lang="en">English</a></nav><h1>Halo Select · 光晕选择器</h1><p>Vue 3 光晕选择器示例。用键盘或鼠标选择城市，体验菜单动画和焦点光环。查看 Halo Select 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-select.json" download>组件源码</a>
+      · <a href="../../../r/halo-select-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HaloSelect } from 'cult-ui-vue'
+import { ref } from 'vue'
+const region = ref('fra')
+const regions = [
+  { value: 'sfo', label: 'San Francisco' },
+  { value: 'fra', label: 'Frankfurt' },
+  { value: 'hkg', label: 'Hong Kong' },
+  { value: 'syd', label: 'Sydney', disabled: true },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HaloSelect v-model=&quot;region&quot; :items=&quot;regions&quot; label=&quot;Region&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

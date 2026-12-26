@@ -1,0 +1,1 @@
+import{K as e,Kt as a,Y as n,Z as r,ht as i}from"./index-D0LXMhJn.js";import{t}from"./gateway-endpoint-illustration-qvL628B9.js";var o={class:`cu-gateway-stage`},s=r({__name:`gateway-endpoint-illustration`,setup(r){return(r,s)=>(i(),e(`div`,o,[n(a(t))]))}});export{s as default};

@@ -1,0 +1,1 @@
+import{K as e,Kt as o,U as n,Y as r,Z as i,ht as a}from"./index-D0LXMhJn.js";import{t}from"./bg-animated-gradient-WEYmDxkk.js";var s={class:`cu-fx-scene`,style:{background:`#fff5da`}},c=i({__name:`bg-animated-gradient`,setup(i){return(i,c)=>(a(),e(`div`,s,[r(o(t),{"animation-duration":5}),c[0]||=n(`strong`,{style:{color:`#453254`}},`Aurora`,-1)]))}});export{c as default};

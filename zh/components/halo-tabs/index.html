@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Tabs · 光晕标签页 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 光晕标签页示例。切换不同设置面板，观察圆角标签下的选中指示器如何移动。查看 Halo Tabs 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Tabs · 光晕标签页 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 光晕标签页示例。切换不同设置面板，观察圆角标签下的选中指示器如何移动。查看 Halo Tabs 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-tabs/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-tabs/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-tabs/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-tabs/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-tabs/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-tabs/" lang="en">English</a></nav><h1>Halo Tabs · 光晕标签页</h1><p>Vue 3 光晕标签页示例。切换不同设置面板，观察圆角标签下的选中指示器如何移动。查看 Halo Tabs 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-tabs.json" download>组件源码</a>
+      · <a href="../../../r/halo-tabs-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  HaloTabs,
+  HaloTabsContent,
+  HaloTabsIndicator,
+  HaloTabsList,
+  HaloTabsTrigger,
+} from 'cult-ui-vue'
+const tabs = [
+  { id: 'profile', label: 'Profile', text: 'Manage your public information.' },
+  { id: 'security', label: 'Security', text: 'Control access to your account.' },
+  { id: 'billing', label: 'Billing', text: 'Review invoices and payments.' },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HaloTabs default-value=&quot;profile&quot; style=&quot;min-width: 220px&quot;&gt;
+    &lt;HaloTabsList aria-label=&quot;Settings&quot; variant=&quot;pill&quot;&gt;
+      &lt;HaloTabsIndicator variant=&quot;pill&quot; /&gt;
+      &lt;HaloTabsTrigger v-for=&quot;t in tabs&quot; :key=&quot;t.id&quot; :value=&quot;t.id&quot;&gt;{{ t.label }}&lt;/HaloTabsTrigger&gt;
+    &lt;/HaloTabsList&gt;
+    &lt;HaloTabsContent v-for=&quot;t in tabs&quot; :key=&quot;t.id&quot; :value=&quot;t.id&quot;&gt;{{ t.text }}&lt;/HaloTabsContent&gt;
+  &lt;/HaloTabs&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

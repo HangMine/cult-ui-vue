@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Side Panel for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Side Panel for Vue 3. Slide open a side panel and switch between project collections with a checkmark. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Side Panel for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Side Panel for Vue 3. Slide open a side panel and switch between project collections with a checkmark. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/side-panel/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/side-panel/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/side-panel/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/side-panel/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/side-panel/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/side-panel/" lang="zh-CN">简体中文</a></nav><h1>Side Panel for Vue 3</h1><p>Side Panel for Vue 3. Slide open a side panel and switch between project collections with a checkmark. View the API and source.</p><p><a href="../../r/side-panel.json" download>Component source</a>
+      · <a href="../../r/side-panel-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { SidePanel } from 'cult-ui-vue'
+import { ref } from 'vue'
+import { ChevronRight, PanelsTopLeft, Check } from '@lucide/vue'
+const open = ref(false),
+  active = ref('App icons')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;SidePanel v-model:panel-open=&quot;open&quot;&gt;
+    &lt;template #renderButton=&quot;{ toggle, panelId }&quot;
+      &gt;&lt;button
+        type=&quot;button&quot;
+        class=&quot;cu-side-toggle&quot;
+        :aria-expanded=&quot;open&quot;
+        :aria-controls=&quot;panelId&quot;
+        @click=&quot;toggle&quot;
+      &gt;
+        &lt;PanelsTopLeft :size=&quot;17&quot; /&gt;Workspace &lt;ChevronRight :size=&quot;15&quot; /&gt;&lt;/button
+    &gt;&lt;/template&gt;
+    &lt;div style=&quot;display: grid; gap: 10px; padding-block: 10px&quot;&gt;
+      &lt;b&gt;Recently opened&lt;/b&gt;
+      &lt;button
+        class=&quot;cu-action cu-subtle&quot;
+        v-for=&quot;name in ['App icons', 'Mobile flows', 'Research notes']&quot;
+        :key=&quot;name&quot;
+        :aria-pressed=&quot;active === name&quot;
+        @click=&quot;active = name&quot;
+      &gt;
+        &lt;Check v-if=&quot;active === name&quot; :size=&quot;15&quot; /&gt;{{ name }}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/SidePanel&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

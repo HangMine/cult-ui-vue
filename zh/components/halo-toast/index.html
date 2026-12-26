@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Toast · 光晕消息队列 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 光晕消息队列示例。连续触发成功与错误消息，查看右下角的提示如何排队和自动消失。查看 Halo Toast 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Toast · 光晕消息队列 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 光晕消息队列示例。连续触发成功与错误消息，查看右下角的提示如何排队和自动消失。查看 Halo Toast 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-toast/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-toast/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-toast/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-toast/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-toast/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-toast/" lang="en">English</a></nav><h1>Halo Toast · 光晕消息队列</h1><p>Vue 3 光晕消息队列示例。连续触发成功与错误消息，查看右下角的提示如何排队和自动消失。查看 Halo Toast 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-toast.json" download>组件源码</a>
+      · <a href="../../../r/halo-toast-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { PolishedToaster, showPolishedToast } from 'cult-ui-vue'
+function ready() {
+  showPolishedToast({
+    title: 'Report exported',
+    description: 'Your copy is ready.',
+    rimVariant: 'success',
+  })
+}
+function failed() {
+  showPolishedToast({
+    title: 'Upload interrupted',
+    description: 'Try again in a moment.',
+    rimVariant: 'destructive',
+    politeness: 'alert',
+  })
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class=&quot;cu-inline&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cu-action&quot; @click=&quot;ready&quot;&gt;Show toast&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cu-action cu-subtle&quot; @click=&quot;failed&quot;&gt;Error&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;PolishedToaster position=&quot;bottom-right&quot; :duration=&quot;3500&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

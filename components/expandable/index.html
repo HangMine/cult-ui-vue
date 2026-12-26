@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Expandable Card for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Expandable Card for Vue 3. Expand a compact order card to inspect shipment details, then collapse it in place. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Expandable Card for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Expandable Card for Vue 3. Expand a compact order card to inspect shipment details, then collapse it in place. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/expandable/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/expandable/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/expandable/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/expandable/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/expandable/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/expandable/" lang="zh-CN">简体中文</a></nav><h1>Expandable Card for Vue 3</h1><p>Expandable Card for Vue 3. Expand a compact order card to inspect shipment details, then collapse it in place. View the API and source.</p><p><a href="../../r/expandable.json" download>Component source</a>
+      · <a href="../../r/expandable-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  Expandable,
+  ExpandableCard,
+  ExpandableCardHeader,
+  ExpandableContent,
+  ExpandableCardFooter,
+  ExpandableTrigger,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { ChevronDown, Box } from '@lucide/vue'
+const expanded = ref(false)
+const info = { Carrier: 'Express', Arrival: 'Friday, 12:00', Packages: '2 of 2' }
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;Expandable v-model:expanded=&quot;expanded&quot; expand-direction=&quot;both&quot;&gt;
+    &lt;ExpandableCard :collapsed-size=&quot;{ width: 306 }&quot; :expanded-size=&quot;{ width: 410 }&quot;&gt;
+      &lt;ExpandableCardHeader
+        &gt;&lt;div style=&quot;display: flex; align-items: center; gap: 11px&quot;&gt;
+          &lt;div class=&quot;stamp&quot;&gt;&lt;Box :size=&quot;20&quot; /&gt;&lt;/div&gt;
+          &lt;div&gt;
+            &lt;b&gt;Order #4821&lt;/b&gt;
+            &lt;div style=&quot;color: var(--cu-dim); margin-top: 3px; font-size: 13px&quot;&gt;In transit&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;&lt;/ExpandableCardHeader
+      &gt;
+      &lt;ExpandableContent preset=&quot;slide-up&quot; stagger&gt;
+        &lt;div v-for=&quot;(value, key) in info&quot; :key=&quot;key&quot; class=&quot;receipt&quot;&gt;
+          &lt;span&gt;{{ key }}&lt;/span&gt;&lt;b&gt;{{ value }}&lt;/b&gt;
+        &lt;/div&gt;
+      &lt;/ExpandableContent&gt;
+      &lt;ExpandableCardFooter
+        &gt;&lt;ExpandableTrigger class=&quot;cu-action cu-subtle&quot; style=&quot;width: 100%&quot;
+          &gt;{{ expanded ? 'Hide details' : 'Track shipment'
+          }}&lt;ChevronDown
+            :size=&quot;15&quot;
+            :style=&quot;{ transform: expanded ? 'rotate(180deg)' : 'none' }&quot; /&gt;&lt;/ExpandableTrigger
+      &gt;&lt;/ExpandableCardFooter&gt;
+    &lt;/ExpandableCard&gt;
+  &lt;/Expandable&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.stamp {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #e1f7ec;
+  color: #14634e;
+  border-radius: 13px;
+}
+.receipt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 10px 0;
+  gap: 12px;
+  border-top: 1px solid var(--cu-line);
+}
+.receipt span {
+  color: var(--cu-dim);
+}
+&lt;/style&gt;</code></pre></main></div>
+  </body>
+</html>

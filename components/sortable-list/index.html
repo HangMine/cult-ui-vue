@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Sortable List for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Sortable List for Vue 3. Drag tasks into a new order, mark them complete and reset the list to its starting state. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Sortable List for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Sortable List for Vue 3. Drag tasks into a new order, mark them complete and reset the list to its starting state. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/sortable-list/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/sortable-list/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/sortable-list/" lang="zh-CN">简体中文</a></nav><h1>Sortable List for Vue 3</h1><p>Sortable List for Vue 3. Drag tasks into a new order, mark them complete and reset the list to its starting state. View the API and source.</p><p><a href="../../r/sortable-list.json" download>Component source</a>
+      · <a href="../../r/sortable-list-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { SortableList } from 'cult-ui-vue'
+import { ref } from 'vue'
+const seed = () =&gt; [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;width: min(100%, 420px); display: grid; gap: 12px&quot;&gt;
+    &lt;SortableList v-model=&quot;items&quot; /&gt;
+    &lt;div class=&quot;cu-inline&quot; style=&quot;justify-content: space-between&quot;&gt;
+      &lt;small style=&quot;opacity: 0.8&quot;
+        &gt;{{ items.filter((i) =&gt; i.checked).length }} of {{ items.length }} complete&lt;/small
+      &gt;
+      &lt;button class=&quot;cu-action cu-subtle&quot; @click=&quot;items = seed()&quot;&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

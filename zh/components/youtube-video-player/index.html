@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>YouTube Video Player · 可展开视频播放器 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 可展开视频播放器示例。展开本地视频预览，也可以输入 YouTube 链接或视频 ID 按需播放。查看 YouTube Video Player 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="YouTube Video Player · 可展开视频播放器 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 可展开视频播放器示例。展开本地视频预览，也可以输入 YouTube 链接或视频 ID 按需播放。查看 YouTube Video Player 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/youtube-video-player/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/youtube-video-player/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/youtube-video-player/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/youtube-video-player/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/youtube-video-player/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/youtube-video-player/" lang="en">English</a></nav><h1>YouTube Video Player · 可展开视频播放器</h1><p>Vue 3 可展开视频播放器示例。展开本地视频预览，也可以输入 YouTube 链接或视频 ID 按需播放。查看 YouTube Video Player 的 API 和 TypeScript 源码。</p><p><a href="../../../r/youtube-video-player.json" download>组件源码</a>
+      · <a href="../../../r/youtube-video-player-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { YouTubePlayer } from 'cult-ui-vue'
+import { ref } from 'vue'
+import { twilight, twilightPoster } from '../src/demo/demo-media'
+const id = ref(''),
+  input = ref(''),
+  invalid = ref(false)
+function setVideo() {
+  invalid.value = false
+  id.value = input.value.trim()
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;width: min(100%, 530px); display: grid; gap: 14px&quot;&gt;
+    &lt;YouTubePlayer
+      :video-id=&quot;id&quot;
+      :title=&quot;id ? 'YouTube' : 'Twilight · Local preview'&quot;
+      :custom-thumbnail=&quot;twilightPoster&quot;
+      @invalid-id=&quot;invalid = true&quot;
+    &gt;
+      &lt;template v-if=&quot;!id&quot; #player
+        &gt;&lt;video :src=&quot;twilight&quot; autoplay muted playsinline loop controls
+      /&gt;&lt;/template&gt;
+    &lt;/YouTubePlayer&gt;
+    &lt;form class=&quot;cu-inline&quot; @submit.prevent=&quot;setVideo&quot;&gt;
+      &lt;input
+        class=&quot;cu-flow-input&quot;
+        v-model=&quot;input&quot;
+        placeholder=&quot;YouTube URL or ID&quot;
+        aria-label=&quot;YouTube URL or ID&quot;
+        style=&quot;flex: 1; min-width: 0&quot;
+      /&gt;
+      &lt;button class=&quot;cu-action&quot;&gt;Apply&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;small v-if=&quot;invalid&quot; role=&quot;alert&quot;&gt;Check the video URL or ID.&lt;/small&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

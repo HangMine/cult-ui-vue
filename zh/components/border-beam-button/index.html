@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Border Beam Button · 流光边框按钮 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 流光边框按钮示例。点击生成按钮，切换沿边框移动的光束配色。查看 Border Beam Button 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Border Beam Button · 流光边框按钮 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 流光边框按钮示例。点击生成按钮，切换沿边框移动的光束配色。查看 Border Beam Button 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-button/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/border-beam-button/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-button/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/border-beam-button/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-button/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/border-beam-button/" lang="en">English</a></nav><h1>Border Beam Button · 流光边框按钮</h1><p>Vue 3 流光边框按钮示例。点击生成按钮，切换沿边框移动的光束配色。查看 Border Beam Button 的 API 和 TypeScript 源码。</p><p><a href="../../../r/border-beam-button.json" download>组件源码</a>
+      · <a href="../../../r/border-beam-button-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { BorderBeamButton, BorderBeamIconButton } from 'cult-ui-vue'
+import { ArrowRight, Sparkles } from '@lucide/vue'
+import { ref } from 'vue'
+const n = ref(0),
+  colors = ['colorful', 'ocean', 'sunset', 'mono'] as const
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class=&quot;cu-inline&quot;&gt;
+    &lt;BorderBeamButton :color-variant=&quot;colors[n]&quot; @click=&quot;n = (n + 1) % colors.length&quot;
+      &gt;&lt;Sparkles :size=&quot;16&quot; /&gt;Generate&lt;/BorderBeamButton
+    &gt;&lt;BorderBeamIconButton
+      :color-variant=&quot;colors[n]&quot;
+      variant=&quot;outline&quot;
+      aria-label=&quot;Next color&quot;
+      @click=&quot;n = (n + 1) % colors.length&quot;
+      &gt;&lt;ArrowRight :size=&quot;16&quot;
+    /&gt;&lt;/BorderBeamIconButton&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

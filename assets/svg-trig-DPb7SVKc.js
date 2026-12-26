@@ -1,0 +1,1 @@
+var e=e=>Number(Math.cos(e).toFixed(12)),t=e=>Number(Math.sin(e).toFixed(12));export{t as n,e as t};

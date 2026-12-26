@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Expandable Screen for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Expandable Screen for Vue 3. Open a full-screen canvas from a compact trigger and close it to return to the page. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Expandable Screen for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Expandable Screen for Vue 3. Open a full-screen canvas from a compact trigger and close it to return to the page. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/expandable-screen/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/expandable-screen/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/expandable-screen/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/expandable-screen/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/expandable-screen/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/expandable-screen/" lang="zh-CN">简体中文</a></nav><h1>Expandable Screen for Vue 3</h1><p>Expandable Screen for Vue 3. Open a full-screen canvas from a compact trigger and close it to return to the page. View the API and source.</p><p><a href="../../r/expandable-screen.json" download>Component source</a>
+      · <a href="../../r/expandable-screen-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { ExpandableScreen, ExpandableScreenTrigger, ExpandableScreenContent } from 'cult-ui-vue'
+import { Maximize2 } from '@lucide/vue'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;ExpandableScreen&gt;
+    &lt;ExpandableScreenTrigger&gt;&lt;Maximize2 :size=&quot;16&quot; /&gt;Open canvas&lt;/ExpandableScreenTrigger&gt;
+    &lt;ExpandableScreenContent aria-label=&quot;Canvas preview&quot;&gt;
+      &lt;div
+        style=&quot;
+          height: 100%;
+          display: grid;
+          place-items: center;
+          text-align: center;
+          padding: 24px;
+          background:
+            radial-gradient(ellipse farthest-corner at 20% 100%, #96ffd6, transparent 66%),
+            linear-gradient(148deg, #f4d0b8, #ccbae9, #a6ccd6);
+          color: #173636;
+        &quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p style=&quot;font-size: 13px; letter-spacing: 0.18em&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
+          &lt;h2 style=&quot;font-size: clamp(42px, 9vw, 130px); letter-spacing: -0.065em; margin: 0&quot;&gt;
+            Soft focus.
+          &lt;/h2&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/ExpandableScreenContent&gt;
+  &lt;/ExpandableScreen&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

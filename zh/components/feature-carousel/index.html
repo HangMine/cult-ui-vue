@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Feature Carousel · 四步功能轮播与双图转场 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 四步功能轮播与双图转场示例。浏览四步产品导览，暂停自动轮播，查看两张截图间的切换效果。查看 Feature Carousel 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Feature Carousel · 四步功能轮播与双图转场 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 四步功能轮播与双图转场示例。浏览四步产品导览，暂停自动轮播，查看两张截图间的切换效果。查看 Feature Carousel 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/feature-carousel/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/feature-carousel/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/feature-carousel/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/feature-carousel/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/feature-carousel/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/feature-carousel/" lang="en">English</a></nav><h1>Feature Carousel · 四步功能轮播与双图转场</h1><p>Vue 3 四步功能轮播与双图转场示例。浏览四步产品导览，暂停自动轮播，查看两张截图间的切换效果。查看 Feature Carousel 的 API 和 TypeScript 源码。</p><p><a href="../../../r/feature-carousel.json" download>组件源码</a>
+      · <a href="../../../r/feature-carousel-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { FeatureCarousel } from 'cult-ui-vue'
+import { featureImages } from '../src/demo/feature-images'
+const steps = [
+  {
+    name: 'Capture',
+    title: 'Signal &amp; motion.',
+    description: 'Explore the collection in Vue 3.',
+  },
+  {
+    name: 'Compose',
+    title: 'Make it your own',
+    description: 'Pick a region and place it on a globe.',
+  },
+  {
+    name: 'Connect',
+    title: 'Around the world.',
+    description: 'Drag the planet to follow connections across six cities.',
+  },
+  {
+    name: 'Polish',
+    title: 'Light &amp; form.',
+    description: 'Set the glow, then try the loading and success states.',
+  },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;FeatureCarousel
+    title=&quot;From prototype to product&quot;
+    description=&quot;A tour of the component collection&quot;
+    :interval=&quot;6000&quot;
+    :steps=&quot;steps&quot;
+    :image=&quot;featureImages&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>AI Instructions for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="AI Instructions for Vue 3. Create and search reusable instructions, then toggle the rules shown under the menu. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="AI Instructions for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="AI Instructions for Vue 3. Create and search reusable instructions, then toggle the rules shown under the menu. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/ai-instructions/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/ai-instructions/" lang="zh-CN">简体中文</a></nav><h1>AI Instructions for Vue 3</h1><p>AI Instructions for Vue 3. Create and search reusable instructions, then toggle the rules shown under the menu. View the API and source.</p><p><a href="../../r/ai-instructions.json" download>Component source</a>
+      · <a href="../../r/ai-instructions-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  Instructions,
+  InstructionsTrigger,
+  InstructionsContent,
+  InstructionsSearch,
+  InstructionsList,
+  InstructionsFooter,
+  InstructionsCreateTrigger,
+  InstructionsCreateDialog,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+const selected = ref(['tone'])
+const rules = ref([
+  {
+    id: 'tone',
+    title: 'Keep it short',
+    description: 'Use a concise writing style',
+    content: 'Lead with the answer and give a concrete example.',
+  },
+  {
+    id: 'language',
+    title: 'Use TypeScript',
+    description: 'Strict Vue examples',
+    content: 'Use native Vue 3 with TypeScript and script setup.',
+  },
+  {
+    id: 'examples',
+    title: 'Add tests',
+    description: 'Include executable tests',
+    content: 'Supply a small test for edge cases.',
+  },
+])
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 14px; width: min(100%, 340px); justify-items: center&quot;&gt;
+    &lt;Instructions v-model:instructions=&quot;rules&quot; v-model=&quot;selected&quot;&gt;
+      &lt;InstructionsTrigger /&gt;
+      &lt;InstructionsContent&gt;
+        &lt;InstructionsSearch /&gt;&lt;InstructionsList /&gt;&lt;InstructionsFooter
+          &gt;&lt;InstructionsCreateTrigger
+        /&gt;&lt;/InstructionsFooter&gt;
+      &lt;/InstructionsContent&gt;
+      &lt;InstructionsCreateDialog /&gt;
+    &lt;/Instructions&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;small
+        v-for=&quot;item in rules.filter((i) =&gt; selected.includes(i.id))&quot;
+        :key=&quot;item.id&quot;
+        class=&quot;cu-subtle cu-action&quot;
+        &gt;{{ item.title }}&lt;/small
+      &gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

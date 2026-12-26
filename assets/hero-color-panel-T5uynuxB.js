@@ -1,0 +1,88 @@
+var e=`import { colorPanelsFragmentShader, colorPanelsMeta } from '@paper-design/shaders'
+import { sizing, shaderColor, colorList } from '../shared/shader'
+import { createShaderHero } from '../shared/create-shader-hero'
+
+export { AISDKIcon, NextjsIcon } from '../shared/hero-icons'
+export type {
+  HeroTechItem as HeroColorPanelsTechItem,
+  HeroCTAProps as HeroColorPanelsCTAProps,
+  HeroRootProps as HeroColorPanelsRootProps,
+  HeroHeadingProps as HeroColorPanelsHeadingProps,
+  HeroDescriptionProps as HeroColorPanelsDescriptionProps,
+  HeroActionsProps as HeroColorPanelsActionsProps,
+  HeroBadgesProps as HeroColorPanelsBadgesProps,
+  HeroVisualProps as HeroColorPanelsVisualProps,
+  HeroMobileVisualProps as HeroColorPanelsMobileVisualProps,
+  ShaderHeroProps as HeroColorPanelsProps,
+} from '../shared/create-shader-hero'
+
+export const {
+  Hero: HeroColorPanels,
+  useHero: useHeroColorPanels,
+  Root: HeroColorPanelsRoot,
+  Container: HeroColorPanelsContainer,
+  Content: HeroColorPanelsContent,
+  Heading: HeroColorPanelsHeading,
+  Description: HeroColorPanelsDescription,
+  Actions: HeroColorPanelsActions,
+  CTA: HeroColorPanelsCTA,
+  Badges: HeroColorPanelsBadges,
+  Visual: HeroColorPanelsVisual,
+  MobileVisual: HeroColorPanelsMobileVisual,
+} = /* @__PURE__ */ createShaderHero({
+  name: 'HeroColorPanels',
+  slug: 'hero-color-panel',
+  desktop: {
+    width: 1280,
+    height: 720,
+    colors: ['#ed40b3', '#6ef7cc', '#adfa1e', '#b054de'],
+    colorBack: '#ffffff00',
+    density: 5.03,
+    angle1: 0.68,
+    angle2: 0.28,
+    length: 1.13,
+    edges: true,
+    blur: 0.25,
+    fadeIn: 0.85,
+    fadeOut: 0.3,
+    gradient: 0.56,
+    speed: 4,
+    scale: 0.96,
+    rotation: 180,
+  },
+  mobile: {
+    colors: ['#ed40b3', '#6ef7cc', '#adfa1e', '#b054de'],
+    colorBack: '#ffffff00',
+    density: 5.03,
+    angle1: 0.68,
+    angle2: 0.28,
+    length: 1.13,
+    edges: true,
+    blur: 0.25,
+    fadeIn: 0.85,
+    fadeOut: 0.3,
+    gradient: 0.56,
+    speed: 4,
+    scale: 0.96,
+    rotation: 180,
+    style: { height: '100%', width: '100%' },
+  },
+  fragment: colorPanelsFragmentShader,
+  fallback: 'conic-gradient(#ed40b3,#6ef7cc,#adfa1e,#b054de,#ed40b3)',
+
+  uniforms: (p) => ({
+    ...sizing(p),
+    u_colorBack: shaderColor(p.colorBack ?? '#ffffff00'),
+    ...colorList(p.colors ?? [], colorPanelsMeta.maxColorCount),
+    u_angle1: p.angle1 ?? 0.68,
+    u_angle2: p.angle2 ?? 0.28,
+    u_length: p.length ?? 1.13,
+    u_edges: p.edges ?? true,
+    u_blur: p.blur ?? 0.25,
+    u_fadeIn: p.fadeIn ?? 0.85,
+    u_fadeOut: p.fadeOut ?? 0.3,
+    u_density: p.density ?? 5.03,
+    u_gradient: p.gradient ?? 0.56,
+  }),
+})
+`;export{e as default};

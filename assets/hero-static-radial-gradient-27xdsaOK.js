@@ -1,0 +1,85 @@
+var e=`import { staticRadialGradientFragmentShader, staticRadialGradientMeta } from '@paper-design/shaders'
+import { sizing, shaderColor, colorList } from '../shared/shader'
+import { createShaderHero } from '../shared/create-shader-hero'
+
+export { AISDKIcon, NextjsIcon } from '../shared/hero-icons'
+export type {
+  HeroTechItem as HeroStaticRadialGradientTechItem,
+  HeroCTAProps as HeroStaticRadialGradientCTAProps,
+  HeroRootProps as HeroStaticRadialGradientRootProps,
+  HeroHeadingProps as HeroStaticRadialGradientHeadingProps,
+  HeroDescriptionProps as HeroStaticRadialGradientDescriptionProps,
+  HeroActionsProps as HeroStaticRadialGradientActionsProps,
+  HeroBadgesProps as HeroStaticRadialGradientBadgesProps,
+  HeroVisualProps as HeroStaticRadialGradientVisualProps,
+  HeroMobileVisualProps as HeroStaticRadialGradientMobileVisualProps,
+  ShaderHeroProps as HeroStaticRadialGradientProps,
+} from '../shared/create-shader-hero'
+
+export const {
+  Hero: HeroStaticRadialGradient,
+  useHero: useHeroStaticRadialGradient,
+  Root: HeroStaticRadialGradientRoot,
+  Container: HeroStaticRadialGradientContainer,
+  Content: HeroStaticRadialGradientContent,
+  Heading: HeroStaticRadialGradientHeading,
+  Description: HeroStaticRadialGradientDescription,
+  Actions: HeroStaticRadialGradientActions,
+  CTA: HeroStaticRadialGradientCTA,
+  Badges: HeroStaticRadialGradientBadges,
+  Visual: HeroStaticRadialGradientVisual,
+  MobileVisual: HeroStaticRadialGradientMobileVisual,
+} = /* @__PURE__ */ createShaderHero({
+  name: 'HeroStaticRadialGradient',
+  slug: 'hero-static-radial-gradient',
+  desktop: {
+    width: 1280,
+    height: 720,
+    colors: ['#ed40b3', '#adfa1e', '#6ef7cc'],
+    colorBack: '#ffffff00',
+    radius: 0.98,
+    focalDistance: 0,
+    focalAngle: 0,
+    falloff: 0.9,
+    mixing: 0.7,
+    distortion: 0,
+    distortionShift: 0,
+    distortionFreq: 12,
+    grainMixer: 1,
+    grainOverlay: 0.5,
+  },
+  mobile: {
+    colors: ['#ed40b3', '#adfa1e', '#6ef7cc'],
+    colorBack: '#ffffff00',
+    radius: 0.98,
+    focalDistance: 0,
+    focalAngle: 0,
+    falloff: 0.9,
+    mixing: 0.7,
+    distortion: 0,
+    distortionShift: 0,
+    distortionFreq: 12,
+    grainMixer: 1,
+    grainOverlay: 0.5,
+    style: { height: '100%', width: '100%' },
+  },
+  fragment: staticRadialGradientFragmentShader,
+  fallback: 'radial-gradient(#ed40b3,#adfa1e,#6ef7cc)',
+
+  uniforms: (p) => ({
+    ...sizing(p),
+    u_colorBack: shaderColor(p.colorBack ?? '#ffffff00'),
+    ...colorList(p.colors ?? [], staticRadialGradientMeta.maxColorCount),
+    u_radius: p.radius ?? 0.98,
+    u_focalDistance: p.focalDistance ?? 0,
+    u_focalAngle: p.focalAngle ?? 0,
+    u_falloff: p.falloff ?? 0.9,
+    u_mixing: p.mixing ?? 0.7,
+    u_distortion: p.distortion ?? 0,
+    u_distortionShift: p.distortionShift ?? 0,
+    u_distortionFreq: p.distortionFreq ?? 12,
+    u_grainMixer: p.grainMixer ?? 1,
+    u_grainOverlay: p.grainOverlay ?? 0.5,
+  }),
+})
+`;export{e as default};

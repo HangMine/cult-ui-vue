@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Hover Video Player for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Hover Video Player for Vue 3. Hover over a thumbnail to play a muted local video excerpt with a short start delay. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Hover Video Player for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Hover Video Player for Vue 3. Hover over a thumbnail to play a muted local video excerpt with a short start delay. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/hover-video-player/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/hover-video-player/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/hover-video-player/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/hover-video-player/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/hover-video-player/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/hover-video-player/" lang="zh-CN">简体中文</a></nav><h1>Hover Video Player for Vue 3</h1><p>Hover Video Player for Vue 3. Hover over a thumbnail to play a muted local video excerpt with a short start delay. View the API and source.</p><p><a href="../../r/hover-video-player.json" download>Component source</a>
+      · <a href="../../r/hover-video-player-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HoverVideoPlayer, HoverVideoPaddingWrapper } from 'cult-ui-vue'
+import { twilight, twilightPoster } from '../src/demo/demo-media'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HoverVideoPaddingWrapper :width=&quot;16&quot; :height=&quot;9&quot; style=&quot;width: min(100%, 520px)&quot;&gt;
+    &lt;HoverVideoPlayer
+      :video-src=&quot;twilight&quot;
+      :thumbnail-src=&quot;twilightPoster&quot;
+      muted
+      :playback-start-delay=&quot;250&quot;
+      enable-controls
+      :playback-range-start=&quot;0.3&quot;
+      :playback-range-end=&quot;4.7&quot;
+    /&gt;
+  &lt;/HoverVideoPaddingWrapper&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

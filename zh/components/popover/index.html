@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Popover · 气泡便签 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 气泡便签示例。打开反馈气泡，保存便签后再次展开并修改文字。查看 Popover 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Popover · 气泡便签 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 气泡便签示例。打开反馈气泡，保存便签后再次展开并修改文字。查看 Popover 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/popover/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/popover/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/popover/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/popover/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/popover/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/popover/" lang="en">English</a></nav><h1>Popover · 气泡便签</h1><p>Vue 3 气泡便签示例。打开反馈气泡，保存便签后再次展开并修改文字。查看 Popover 的 API 和 TypeScript 源码。</p><p><a href="../../../r/popover.json" download>组件源码</a>
+      · <a href="../../../r/popover-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverNoteForm,
+  PopoverTextarea,
+  PopoverHeader,
+  PopoverBody,
+  PopoverFooter,
+  PopoverCloseButton,
+  PopoverSubmitButton,
+} from 'cult-ui-vue'
+import { MessageSquare } from '@lucide/vue'
+import { ref } from 'vue'
+const note = ref('')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;PopoverRoot&gt;
+    &lt;PopoverTrigger title=&quot;Feedback&quot;
+      &gt;&lt;MessageSquare :size=&quot;16&quot; /&gt; {{ note ? 'Edit note' : 'Feedback' }}&lt;/PopoverTrigger
+    &gt;
+    &lt;PopoverContent&gt;
+      &lt;PopoverNoteForm @submit=&quot;note = $event&quot;&gt;
+        &lt;PopoverHeader&gt;&lt;strong&gt;Feedback&lt;/strong&gt;&lt;PopoverCloseButton /&gt;&lt;/PopoverHeader&gt;
+        &lt;PopoverBody
+          &gt;&lt;PopoverTextarea placeholder=&quot;What can we improve?&quot; aria-label=&quot;Note&quot; required
+        /&gt;&lt;/PopoverBody&gt;
+        &lt;PopoverFooter
+          &gt;&lt;small&gt;Ctrl + Enter&lt;/small&gt;&lt;PopoverSubmitButton&gt;Save&lt;/PopoverSubmitButton&gt;&lt;/PopoverFooter
+        &gt;
+      &lt;/PopoverNoteForm&gt;
+    &lt;/PopoverContent&gt;
+  &lt;/PopoverRoot&gt;
+  &lt;small v-if=&quot;note&quot; role=&quot;status&quot; style=&quot;margin-left: 10px&quot;&gt;Saved locally&lt;/small&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

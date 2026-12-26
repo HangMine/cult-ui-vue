@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Edge Blur · 上下边缘模糊 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 上下边缘模糊示例。通过多层模糊和渐变蒙版柔化山景图的上下边缘，保留中间的清晰细节。查看 Edge Blur 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Edge Blur · 上下边缘模糊 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 上下边缘模糊示例。通过多层模糊和渐变蒙版柔化山景图的上下边缘，保留中间的清晰细节。查看 Edge Blur 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/edge-blur/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/edge-blur/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/edge-blur/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/edge-blur/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/edge-blur/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/edge-blur/" lang="en">English</a></nav><h1>Edge Blur · 上下边缘模糊</h1><p>Vue 3 上下边缘模糊示例。通过多层模糊和渐变蒙版柔化山景图的上下边缘，保留中间的清晰细节。查看 Edge Blur 的 API 和 TypeScript 源码。</p><p><a href="../../../r/edge-blur.json" download>组件源码</a>
+      · <a href="../../../r/edge-blur-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { TopBlur, BottomBlur } from 'cult-ui-vue'
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 358&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;s&quot; x2=&quot;.2&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#cbe0d4&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#a6d5d7&quot;/&gt;&lt;/linearGradient&gt;&lt;filter id=&quot;n&quot;&gt;&lt;feTurbulence type=&quot;fractalNoise&quot; baseFrequency=&quot;.74&quot; numOctaves=&quot;3&quot; stitchTiles=&quot;stitch&quot;/&gt;&lt;/filter&gt;&lt;/defs&gt;&lt;path fill=&quot;url(#s)&quot; d=&quot;M0 0h640v358H0z&quot;/&gt;&lt;circle cx=&quot;432&quot; cy=&quot;130&quot; r=&quot;80&quot; fill=&quot;#fff2d8&quot;/&gt;&lt;path fill=&quot;#83aeac&quot; d=&quot;M0 232Q79 134 144 172T280 186T425 156T640 142V360H0Z&quot;/&gt;&lt;path fill=&quot;#408b7e&quot; d=&quot;M0 170C144 161 256 293 421 209S568 125 640 154V360H0Z&quot;/&gt;&lt;path fill=&quot;#184c53&quot; d=&quot;M0 279C180 148 366 396 640 187V360H0Z&quot;/&gt;&lt;path filter=&quot;url(#n)&quot; d=&quot;M0 0H640V358H0Z&quot; opacity=&quot;.16&quot; style=&quot;mix-blend-mode:multiply&quot;/&gt;&lt;/svg&gt;',
+  )
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div
+    style=&quot;
+      width: min(100%, 420px);
+      display: grid;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+    &quot;
+  &gt;
+    &lt;img :src=&quot;art&quot; alt=&quot;Mountain range&quot; style=&quot;width: 100%&quot; /&gt;
+    &lt;TopBlur contained :height=&quot;90&quot; /&gt;&lt;BottomBlur contained :height=&quot;92&quot; /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

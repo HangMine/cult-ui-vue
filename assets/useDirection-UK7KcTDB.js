@@ -1,0 +1,1 @@
+import{n}from"./useId-DM8-7sGs.js";import{H as t,Rt as e}from"./index-D0LXMhJn.js";function r(r){let i=n({dir:e(`ltr`)});return t(()=>r?.value||i.dir?.value||`ltr`)}export{r as t};

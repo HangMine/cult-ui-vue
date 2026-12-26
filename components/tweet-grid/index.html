@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Tweet Grid for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Tweet Grid for Vue 3. Render local posts as a three-column masonry grid without an embedded social media script. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tweet Grid for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Tweet Grid for Vue 3. Render local posts as a three-column masonry grid without an embedded social media script. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/tweet-grid/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/tweet-grid/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/tweet-grid/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/tweet-grid/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/tweet-grid/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/tweet-grid/" lang="zh-CN">简体中文</a></nav><h1>Tweet Grid for Vue 3</h1><p>Tweet Grid for Vue 3. Render local posts as a three-column masonry grid without an embedded social media script. View the API and source.</p><p><a href="../../r/tweet-grid.json" download>Component source</a>
+      · <a href="../../r/tweet-grid-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { TweetGrid } from 'cult-ui-vue'
+const posts = [
+  ['Ada', 'A tiny detail I love in a carousel? When it stops moving as soon as I start reading.'],
+  ['Lin', 'Show the example. Let people try it. Then show the source.'],
+  [
+    'Jun',
+    'Keyboard support is a feature. So are thoughtfully chosen defaults and a clear path to customizing them.',
+  ],
+  ['Noa', 'Today’s note — test your UI without a network connection.'],
+  ['Kai', 'A little contrast goes a long way, especially on a small screen.'],
+  ['Eli', 'What does your design look like with motion turned off?'],
+].map(([name, text], i) =&gt; ({
+  id: String(i),
+  name,
+  handle: name.toLowerCase() + '_demo',
+  text,
+  replies: i + 1,
+  reposts: 3,
+  likes: 14 + i * 3,
+}))
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;TweetGrid :tweets=&quot;posts&quot; :columns=&quot;3&quot; spacing=&quot;md&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

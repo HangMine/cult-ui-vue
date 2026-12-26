@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Family Drawer for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Family Drawer for Vue 3. Navigate between wallet views inside a bottom drawer and return without closing it. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Family Drawer for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Family Drawer for Vue 3. Navigate between wallet views inside a bottom drawer and return without closing it. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/family-drawer/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/family-drawer/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/family-drawer/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/family-drawer/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/family-drawer/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/family-drawer/" lang="zh-CN">简体中文</a></nav><h1>Family Drawer for Vue 3</h1><p>Family Drawer for Vue 3. Navigate between wallet views inside a bottom drawer and return without closing it. View the API and source.</p><p><a href="../../r/family-drawer.json" download>Component source</a>
+      · <a href="../../r/family-drawer-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  FamilyDrawerRoot,
+  FamilyDrawerTrigger,
+  FamilyDrawerPortal,
+  FamilyDrawerContent,
+  FamilyDrawerOverlay,
+  FamilyDrawerAnimatedWrapper,
+  FamilyDrawerAnimatedContent,
+  FamilyDrawerClose,
+  FamilyDrawerHeader,
+  FamilyDrawerButton,
+  FamilyDrawerSecondaryButton,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { Wallet, History, Check } from '@lucide/vue'
+const open = ref(false),
+  view = ref('default')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;FamilyDrawerRoot v-model:open=&quot;open&quot; v-model:view=&quot;view&quot; @open-change=&quot;view = 'default'&quot;&gt;
+    &lt;FamilyDrawerTrigger&gt;&lt;Wallet :size=&quot;16&quot; /&gt;Manage wallet&lt;/FamilyDrawerTrigger&gt;
+    &lt;FamilyDrawerPortal&gt;
+      &lt;FamilyDrawerOverlay /&gt;
+      &lt;FamilyDrawerContent&gt;
+        &lt;FamilyDrawerClose /&gt;
+        &lt;FamilyDrawerAnimatedWrapper&gt;
+          &lt;FamilyDrawerAnimatedContent&gt;
+            &lt;template v-if=&quot;view === 'default'&quot;&gt;
+              &lt;FamilyDrawerHeader
+                :icon=&quot;Wallet&quot;
+                title=&quot;Studio wallet&quot;
+                description=&quot;Choose what you want to see.&quot;
+              /&gt;
+              &lt;FamilyDrawerButton @click=&quot;view = 'activity'&quot;&gt;View activity&lt;/FamilyDrawerButton&gt;
+              &lt;FamilyDrawerSecondaryButton @click=&quot;open = false&quot;&gt;Done&lt;/FamilyDrawerSecondaryButton&gt;
+            &lt;/template&gt;
+            &lt;template v-else&gt;
+              &lt;FamilyDrawerHeader
+                :icon=&quot;History&quot;
+                title=&quot;Activity&quot;
+                description=&quot;Recent activity in your demo wallet.&quot;
+              /&gt;
+              &lt;div style=&quot;display: grid; gap: 14px; padding: 6px 0 18px&quot;&gt;
+                &lt;div
+                  v-for=&quot;label in ['Workspace setup', 'Invite accepted', 'Report saved']&quot;
+                  :key=&quot;label&quot;
+                  class=&quot;cu-inline&quot;
+                &gt;
+                  &lt;Check :size=&quot;16&quot; /&gt;{{ label }}
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;FamilyDrawerSecondaryButton @click=&quot;view = 'default'&quot;
+                &gt;Back to wallet&lt;/FamilyDrawerSecondaryButton
+              &gt;
+            &lt;/template&gt;
+          &lt;/FamilyDrawerAnimatedContent&gt;
+        &lt;/FamilyDrawerAnimatedWrapper&gt;
+      &lt;/FamilyDrawerContent&gt;
+    &lt;/FamilyDrawerPortal&gt;
+  &lt;/FamilyDrawerRoot&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

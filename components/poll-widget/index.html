@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Poll Widget for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Poll Widget for Vue 3. Open a compact poll and try voting for the next demo with local sample data. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Poll Widget for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Poll Widget for Vue 3. Open a compact poll and try voting for the next demo with local sample data. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/poll-widget/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/poll-widget/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/poll-widget/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/poll-widget/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/poll-widget/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/poll-widget/" lang="zh-CN">简体中文</a></nav><h1>Poll Widget for Vue 3</h1><p>Poll Widget for Vue 3. Open a compact poll and try voting for the next demo with local sample data. View the API and source.</p><p><a href="../../r/poll-widget.json" download>Component source</a>
+      · <a href="../../r/poll-widget-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  PollWidget,
+  PollWidgetTrigger,
+  PollWidgetContent,
+  PollWidgetQuestion,
+  PollWidgetOptions,
+  PollWidgetOption,
+  PollWidgetResults,
+  PollWidgetSubmit,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+const options = [
+  { id: '0', label: 'Dynamic island' },
+  { id: '1', label: 'Animated dock' },
+  { id: '2', label: 'Lightboard' },
+]
+const done = ref(false),
+  votes = ref&lt;Record&lt;string, number&gt;&gt;({ '0': 41, '1': 28, '2': 9 })
+function submit(ids: string[]) {
+  if (done.value) return
+  ids.forEach((id) =&gt; votes.value[id]++)
+  done.value = true
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;PollWidget
+    question=&quot;Which demo should we publish?&quot;
+    description=&quot;Select one to vote.&quot;
+    :options=&quot;options&quot;
+    :votes=&quot;votes&quot;
+    :has-voted=&quot;done&quot;
+    mode=&quot;popover&quot;
+    @vote=&quot;submit&quot;
+  &gt;
+    &lt;PollWidgetTrigger&gt;Take a quick poll&lt;/PollWidgetTrigger&gt;
+    &lt;PollWidgetContent
+      &gt;&lt;PollWidgetQuestion /&gt;&lt;PollWidgetOptions /&gt;&lt;PollWidgetResults /&gt;&lt;PollWidgetSubmit
+    /&gt;&lt;/PollWidgetContent&gt;
+  &lt;/PollWidget&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

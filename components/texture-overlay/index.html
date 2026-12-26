@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Texture Overlay for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Texture Overlay for Vue 3. Compare CSS patterns on the same background by selecting a texture from the menu. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Texture Overlay for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Texture Overlay for Vue 3. Compare CSS patterns on the same background by selecting a texture from the menu. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/texture-overlay/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/texture-overlay/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/texture-overlay/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/texture-overlay/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/texture-overlay/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/texture-overlay/" lang="zh-CN">简体中文</a></nav><h1>Texture Overlay for Vue 3</h1><p>Texture Overlay for Vue 3. Compare CSS patterns on the same background by selecting a texture from the menu. View the API and source.</p><p><a href="../../r/texture-overlay.json" download>Component source</a>
+      · <a href="../../r/texture-overlay-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { TextureOverlay } from 'cult-ui-vue'
+import { ref } from 'vue'
+const names = [
+  'dots',
+  'grid',
+  'noise',
+  'crosshatch',
+  'diagonal',
+  'scatteredDots',
+  'halftone',
+  'triangular',
+  'chevron',
+  'paperGrain',
+  'horizontalLines',
+  'verticalLines',
+  'none',
+] as const
+const type = ref&lt;(typeof names)[number]&gt;('dots')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;div class=&quot;sample&quot;&gt;&lt;TextureOverlay :texture=&quot;type&quot; /&gt;&lt;span&gt;Patterns&lt;/span&gt;&lt;/div&gt;
+    &lt;select v-model=&quot;type&quot; class=&quot;cu-action cu-subtle&quot; aria-label=&quot;Texture&quot;&gt;
+      &lt;option v-for=&quot;name in names&quot; :key=&quot;name&quot;&gt;{{ name }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.wrap {
+  width: min(100%, 420px);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.sample {
+  width: 100%;
+  min-height: 210px;
+  position: relative;
+  background: linear-gradient(125deg, #8df2ca, #74bcdb);
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sample span {
+  font-size: 42px;
+  letter-spacing: -0.055em;
+  font-weight: 720;
+  color: #0c3340;
+  position: relative;
+}
+&lt;/style&gt;</code></pre></main></div>
+  </body>
+</html>

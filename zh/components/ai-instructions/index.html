@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>AI Instructions · AI 指令管理 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 AI 指令管理示例。在弹窗中创建、搜索和启用指令，已选规则会显示在菜单下方。查看 AI Instructions 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI Instructions · AI 指令管理 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 AI 指令管理示例。在弹窗中创建、搜索和启用指令，已选规则会显示在菜单下方。查看 AI Instructions 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/ai-instructions/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/ai-instructions/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/ai-instructions/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/ai-instructions/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/ai-instructions/" lang="en">English</a></nav><h1>AI Instructions · AI 指令管理</h1><p>Vue 3 AI 指令管理示例。在弹窗中创建、搜索和启用指令，已选规则会显示在菜单下方。查看 AI Instructions 的 API 和 TypeScript 源码。</p><p><a href="../../../r/ai-instructions.json" download>组件源码</a>
+      · <a href="../../../r/ai-instructions-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  Instructions,
+  InstructionsTrigger,
+  InstructionsContent,
+  InstructionsSearch,
+  InstructionsList,
+  InstructionsFooter,
+  InstructionsCreateTrigger,
+  InstructionsCreateDialog,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+const selected = ref(['tone'])
+const rules = ref([
+  {
+    id: 'tone',
+    title: 'Keep it short',
+    description: 'Use a concise writing style',
+    content: 'Lead with the answer and give a concrete example.',
+  },
+  {
+    id: 'language',
+    title: 'Use TypeScript',
+    description: 'Strict Vue examples',
+    content: 'Use native Vue 3 with TypeScript and script setup.',
+  },
+  {
+    id: 'examples',
+    title: 'Add tests',
+    description: 'Include executable tests',
+    content: 'Supply a small test for edge cases.',
+  },
+])
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 14px; width: min(100%, 340px); justify-items: center&quot;&gt;
+    &lt;Instructions v-model:instructions=&quot;rules&quot; v-model=&quot;selected&quot;&gt;
+      &lt;InstructionsTrigger /&gt;
+      &lt;InstructionsContent&gt;
+        &lt;InstructionsSearch /&gt;&lt;InstructionsList /&gt;&lt;InstructionsFooter
+          &gt;&lt;InstructionsCreateTrigger
+        /&gt;&lt;/InstructionsFooter&gt;
+      &lt;/InstructionsContent&gt;
+      &lt;InstructionsCreateDialog /&gt;
+    &lt;/Instructions&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;small
+        v-for=&quot;item in rules.filter((i) =&gt; selected.includes(i.id))&quot;
+        :key=&quot;item.id&quot;
+        class=&quot;cu-subtle cu-action&quot;
+        &gt;{{ item.title }}&lt;/small
+      &gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

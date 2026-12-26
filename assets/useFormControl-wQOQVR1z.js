@@ -1,0 +1,1 @@
+import{H as e,Wt as t}from"./index-D0LXMhJn.js";import{c as n}from"./useAgentRegistration-Dl7dQFFg.js";function r(r){return e(()=>!t(r)||!!n(r)?.closest(`form`))}export{r as t};

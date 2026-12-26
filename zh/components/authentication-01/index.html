@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Authentication · 纹理登录卡片与本地表单校验 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 纹理登录卡片与本地表单校验示例。使用虚构信息试用登录表单校验，示例只在本地运行，输入内容不会发送或保存。查看 Authentication 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Authentication · 纹理登录卡片与本地表单校验 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 纹理登录卡片与本地表单校验示例。使用虚构信息试用登录表单校验，示例只在本地运行，输入内容不会发送或保存。查看 Authentication 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/authentication-01/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/authentication-01/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/authentication-01/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/authentication-01/" lang="en">English</a></nav><h1>Authentication · 纹理登录卡片与本地表单校验</h1><p>Vue 3 纹理登录卡片与本地表单校验示例。使用虚构信息试用登录表单校验，示例只在本地运行，输入内容不会发送或保存。查看 Authentication 的 API 和 TypeScript 源码。</p><p><a href="../../../r/authentication-01.json" download>组件源码</a>
+      · <a href="../../../r/authentication-01-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { LoginForm } from 'cult-ui-vue'
+import { ref } from 'vue'
+const checked = ref(false)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;LoginForm
+    title=&quot;Sign in&quot;
+    description=&quot;Local demo. Use fictional details only. Nothing is sent or stored.&quot;
+    @submit=&quot;checked = true&quot;
+  &gt;
+    &lt;span v-if=&quot;checked&quot; role=&quot;status&quot; style=&quot;font-size: 13px&quot;
+      &gt;Form validated locally. Password cleared.&lt;/span
+    &gt;
+  &lt;/LoginForm&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

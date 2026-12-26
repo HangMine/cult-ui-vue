@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Direction Aware Tabs for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Direction Aware Tabs for Vue 3. Move between tabs and see the content slide in from the direction of travel. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Direction Aware Tabs for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Direction Aware Tabs for Vue 3. Move between tabs and see the content slide in from the direction of travel. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/direction-aware-tabs/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/direction-aware-tabs/" lang="zh-CN">简体中文</a></nav><h1>Direction Aware Tabs for Vue 3</h1><p>Direction Aware Tabs for Vue 3. Move between tabs and see the content slide in from the direction of travel. View the API and source.</p><p><a href="../../r/direction-aware-tabs.json" download>Component source</a>
+      · <a href="../../r/direction-aware-tabs-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { DirectionAwareTabs } from 'cult-ui-vue'
+const tabs = [
+  { id: 1, label: 'Today', content: '1,248 visits' },
+  { id: 2, label: 'Week', content: '8,302 visits' },
+  { id: 3, label: 'Month', content: '31,568 visits' },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;DirectionAwareTabs :tabs=&quot;tabs&quot;&gt;
+    &lt;template #default=&quot;{ tab }&quot;
+      &gt;&lt;strong&gt;{{ tab.content }}&lt;/strong&gt;&lt;/template
+    &gt;
+  &lt;/DirectionAwareTabs&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

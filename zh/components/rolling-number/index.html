@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Rolling Number · 弹簧滚动数字 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 弹簧滚动数字示例。每次加上或减去 257，观察各数位怎样滚动并回弹到目标值。查看 Rolling Number 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Rolling Number · 弹簧滚动数字 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 弹簧滚动数字示例。每次加上或减去 257，观察各数位怎样滚动并回弹到目标值。查看 Rolling Number 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/rolling-number/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/rolling-number/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/rolling-number/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/rolling-number/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/rolling-number/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/rolling-number/" lang="en">English</a></nav><h1>Rolling Number · 弹簧滚动数字</h1><p>Vue 3 弹簧滚动数字示例。每次加上或减去 257，观察各数位怎样滚动并回弹到目标值。查看 Rolling Number 的 API 和 TypeScript 源码。</p><p><a href="../../../r/rolling-number.json" download>组件源码</a>
+      · <a href="../../../r/rolling-number-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { RollingNumber } from 'cult-ui-vue'
+import { Plus, Minus } from '@lucide/vue'
+import { ref } from 'vue'
+const amount = ref(12480)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div class=&quot;cu-inline&quot;&gt;
+    &lt;button class=&quot;cu-icon-btn&quot; aria-label=&quot;Subtract&quot; @click=&quot;amount -= 257&quot;&gt;
+      &lt;Minus :size=&quot;17&quot; /&gt;&lt;/button
+    &gt;&lt;strong style=&quot;min-width: 7ch; text-align: center; font-size: 32px; letter-spacing: -0.04em&quot;
+      &gt;&lt;RollingNumber :value=&quot;amount&quot; /&gt;&lt;/strong
+    &gt;&lt;button class=&quot;cu-icon-btn&quot; aria-label=&quot;Add&quot; @click=&quot;amount += 257&quot;&gt;&lt;Plus :size=&quot;17&quot; /&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

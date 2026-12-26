@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Text Gif · 动态图文字蒙版 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 动态图文字蒙版示例。把动态 SVG 渐变裁切进大号文字，让颜色在字形内部流动。查看 Text Gif 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Text Gif · 动态图文字蒙版 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 动态图文字蒙版示例。把动态 SVG 渐变裁切进大号文字，让颜色在字形内部流动。查看 Text Gif 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/text-gif/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/text-gif/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/text-gif/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/text-gif/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/text-gif/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/text-gif/" lang="en">English</a></nav><h1>Text Gif · 动态图文字蒙版</h1><p>Vue 3 动态图文字蒙版示例。把动态 SVG 渐变裁切进大号文字，让颜色在字形内部流动。查看 Text Gif 的 API 和 TypeScript 源码。</p><p><a href="../../../r/text-gif.json" download>组件源码</a>
+      · <a href="../../../r/text-gif-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { TextGif } from 'cult-ui-vue'
+import { computed, ref, onMounted } from 'vue'
+import { usePreferredReducedMotion } from '@vueuse/core'
+const motion = usePreferredReducedMotion()
+const mounted = ref(false)
+onMounted(() =&gt; {
+  mounted.value = true
+})
+const texture = computed(() =&gt; {
+  const shift =
+    !mounted.value || motion.value === 'reduce'
+      ? ''
+      : '&lt;animateTransform attributeName=&quot;gradientTransform&quot; type=&quot;translate&quot; values=&quot;-1 0;0 0;1 0&quot; dur=&quot;4s&quot; repeatCount=&quot;indefinite&quot;/&gt;'
+  return (
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      `&lt;svg viewBox=&quot;0 0 300 110&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;defs&gt;&lt;linearGradient spreadMethod=&quot;repeat&quot; x2=&quot;.55&quot; y2=&quot;.25&quot; id=&quot;g&quot;&gt;&lt;stop stop-color=&quot;#1b47d9&quot;/&gt;&lt;stop offset=&quot;.23&quot; stop-color=&quot;#38d6bf&quot;/&gt;&lt;stop offset=&quot;.48&quot; stop-color=&quot;#a941cc&quot;/&gt;&lt;stop offset=&quot;.69&quot; stop-color=&quot;#fd5f66&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#1b47d9&quot;/&gt;${shift}&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;300&quot; height=&quot;110&quot; fill=&quot;url(#g)&quot;/&gt;&lt;/svg&gt;`,
+    )
+  )
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;TextGif :gif-url=&quot;texture&quot; text=&quot;WAVE&quot; size=&quot;xxl&quot; weight=&quot;black&quot; /&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

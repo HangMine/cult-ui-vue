@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Shift Card · 悬停滑移卡片 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 悬停滑移卡片示例。展开滑移卡片查看订阅方案和功能清单，再选择该方案。查看 Shift Card 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Shift Card · 悬停滑移卡片 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 悬停滑移卡片示例。展开滑移卡片查看订阅方案和功能清单，再选择该方案。查看 Shift Card 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/shift-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/shift-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/shift-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/shift-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/shift-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/shift-card/" lang="en">English</a></nav><h1>Shift Card · 悬停滑移卡片</h1><p>Vue 3 悬停滑移卡片示例。展开滑移卡片查看订阅方案和功能清单，再选择该方案。查看 Shift Card 的 API 和 TypeScript 源码。</p><p><a href="../../../r/shift-card.json" download>组件源码</a>
+      · <a href="../../../r/shift-card-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { ShiftCard } from 'cult-ui-vue'
+import { Layers, Check } from '@lucide/vue'
+import { ref } from 'vue'
+const selected = ref(false)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;ShiftCard&gt;
+    &lt;template #topContent
+      &gt;&lt;span style=&quot;font-size: 14px; font-weight: 600&quot;&gt;Your subscription&lt;/span&gt;&lt;/template
+    &gt;
+    &lt;template #middleContent
+      &gt;&lt;div style=&quot;display: grid; place-items: center; gap: 12px&quot;&gt;
+        &lt;Layers :size=&quot;56&quot; color=&quot;#6b68e5&quot; /&gt;&lt;strong style=&quot;font-size: 26px&quot;&gt;Studio&lt;/strong&gt;
+      &lt;/div&gt;&lt;/template
+    &gt;
+    &lt;template #topAnimateContent
+      &gt;&lt;div style=&quot;display: grid; gap: 12px; font-size: 14px&quot;&gt;
+        &lt;b&gt;Studio includes&lt;/b
+        &gt;&lt;span
+          v-for=&quot;x in ['Unlimited projects', 'More storage', 'Shared team library']&quot;
+          :key=&quot;x&quot;
+          class=&quot;cu-inline&quot;
+          &gt;&lt;Check :size=&quot;16&quot; color=&quot;#0f9f73&quot; /&gt;{{ x }}&lt;/span
+        &gt;
+      &lt;/div&gt;&lt;/template
+    &gt;
+    &lt;template #bottomContent
+      &gt;&lt;button class=&quot;cu-action&quot; style=&quot;width: 100%&quot; @click=&quot;selected = !selected&quot;&gt;
+        {{ selected ? 'Selected' : 'Choose Studio' }}
+      &lt;/button&gt;&lt;/template
+    &gt;
+  &lt;/ShiftCard&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

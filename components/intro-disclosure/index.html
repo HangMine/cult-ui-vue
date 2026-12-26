@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Intro Disclosure for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Intro Disclosure for Vue 3. Open a guided tour of new features and move through its steps in a dialog. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Intro Disclosure for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Intro Disclosure for Vue 3. Open a guided tour of new features and move through its steps in a dialog. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/intro-disclosure/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/intro-disclosure/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/intro-disclosure/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/intro-disclosure/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/intro-disclosure/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/intro-disclosure/" lang="zh-CN">简体中文</a></nav><h1>Intro Disclosure for Vue 3</h1><p>Intro Disclosure for Vue 3. Open a guided tour of new features and move through its steps in a dialog. View the API and source.</p><p><a href="../../r/intro-disclosure.json" download>Component source</a>
+      · <a href="../../r/intro-disclosure-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { IntroDisclosure } from 'cult-ui-vue'
+import { ref, useTemplateRef } from 'vue'
+import { Sparkles, Search, Bookmark, FileCode } from '@lucide/vue'
+const intro = useTemplateRef('intro'),
+  open = ref(false)
+const icons = [Search, Bookmark, FileCode],
+  colors = ['#c3cdf9', '#ffc39e', '#b1f4d5']
+const steps = [
+  {
+    title: 'Find a component',
+    short_description: 'Discover',
+    full_description: 'Search by name, category, or exported component.',
+  },
+  {
+    title: 'Make a shortlist',
+    short_description: 'Save',
+    full_description: 'Bookmark components to keep them in your local collection.',
+  },
+  {
+    title: 'Open the code',
+    short_description: 'Build',
+    full_description: 'Copy a Vue example or inspect its source.',
+  },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;button class=&quot;cu-action&quot; @click=&quot;intro?.showFeature()&quot;&gt;&lt;Sparkles :size=&quot;16&quot; /&gt;What's new?&lt;/button&gt;
+  &lt;IntroDisclosure ref=&quot;intro&quot; v-model:open=&quot;open&quot; :steps=&quot;steps&quot; feature-id=&quot;studio-intro&quot;&gt;
+    &lt;template #preview=&quot;{ index }&quot;
+      &gt;&lt;div
+        :style=&quot;{
+          display: 'grid',
+          placeItems: 'center',
+          height: '155px',
+          borderRadius: '15px',
+          background: colors[index],
+          color: '#262432',
+        }&quot;
+      &gt;
+        &lt;component :is=&quot;icons[index]&quot; :size=&quot;62&quot; :stroke-width=&quot;1.4&quot; /&gt;&lt;/div
+    &gt;&lt;/template&gt;
+  &lt;/IntroDisclosure&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

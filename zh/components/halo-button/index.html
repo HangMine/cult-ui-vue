@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Button · 光晕按钮 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 光晕按钮示例。在本地模拟一次部署，查看前置图标、加载文字动画和完成状态。查看 Halo Button 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Halo Button · 光晕按钮 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 光晕按钮示例。在本地模拟一次部署，查看前置图标、加载文字动画和完成状态。查看 Halo Button 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-button/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-button/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-button/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-button/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/halo-button/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-button/" lang="en">English</a></nav><h1>Halo Button · 光晕按钮</h1><p>Vue 3 光晕按钮示例。在本地模拟一次部署，查看前置图标、加载文字动画和完成状态。查看 Halo Button 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-button.json" download>组件源码</a>
+      · <a href="../../../r/halo-button-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { HaloButton } from 'cult-ui-vue'
+import { ref, onUnmounted } from 'vue'
+import { ArrowUpRight } from '@lucide/vue'
+const busy = ref(false),
+  done = ref(false)
+let timer: ReturnType&lt;typeof setTimeout&gt;
+function deploy() {
+  busy.value = true
+  timer = setTimeout(() =&gt; {
+    busy.value = false
+    done.value = !done.value
+  }, 1650)
+}
+onUnmounted(() =&gt; clearTimeout(timer))
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HaloButton :is-loading=&quot;busy&quot; loading-text=&quot;Deploying…&quot; @click=&quot;deploy&quot;&gt;
+    &lt;template #leading&gt;&lt;ArrowUpRight :size=&quot;16&quot; /&gt;&lt;/template&gt;{{ done ? 'Deployed' : 'Deploy project' }}
+  &lt;/HaloButton&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

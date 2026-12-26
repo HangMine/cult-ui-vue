@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Terminal Animation · 命令行演示 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 命令行演示示例。播放预设的终端输入和输出，切换标签查看不同命令序列。查看 Terminal Animation 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Terminal Animation · 命令行演示 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 命令行演示示例。播放预设的终端输入和输出，切换标签查看不同命令序列。查看 Terminal Animation 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/terminal-animation/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/terminal-animation/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/terminal-animation/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/terminal-animation/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/terminal-animation/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/terminal-animation/" lang="en">English</a></nav><h1>Terminal Animation · 命令行演示</h1><p>Vue 3 命令行演示示例。播放预设的终端输入和输出，切换标签查看不同命令序列。查看 Terminal Animation 的 API 和 TypeScript 源码。</p><p><a href="../../../r/terminal-animation.json" download>组件源码</a>
+      · <a href="../../../r/terminal-animation-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  TerminalAnimationRoot,
+  TerminalAnimationBackgroundGradient,
+  TerminalAnimationContainer,
+  TerminalAnimationWindow,
+  TerminalAnimationContent,
+  TerminalAnimationCommandBar,
+  TerminalAnimationOutput,
+  TerminalAnimationTrailingPrompt,
+  TerminalAnimationTabList,
+  TerminalAnimationTabTrigger,
+} from 'cult-ui-vue'
+const tabs = [
+  {
+    label: 'create',
+    command: 'pnpm create vite studio --template vue-ts',
+    lines: [
+      { text: '◇ Scaffolding project…', delay: 450 },
+      { text: '✓ Studio is ready.', color: '#73edb9' },
+    ],
+  },
+  {
+    label: 'dev',
+    command: 'pnpm dev',
+    lines: [
+      { text: 'VITE  ready in 209 ms', color: '#b3a1ff' },
+      { text: '➜ Local  http://localhost:5173/', color: '#86e8f8' },
+    ],
+  },
+  {
+    label: 'build',
+    command: 'pnpm build',
+    lines: [
+      { text: 'Transforming modules…', delay: 450 },
+      { text: '✓ Build complete.', color: '#7af59e' },
+    ],
+  },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;TerminalAnimationRoot :tabs=&quot;tabs&quot; always-dark&gt;
+    &lt;TerminalAnimationBackgroundGradient /&gt;
+    &lt;TerminalAnimationContainer
+      &gt;&lt;TerminalAnimationWindow min-height=&quot;240px&quot;&gt;
+        &lt;TerminalAnimationTabList&gt;
+          &lt;TerminalAnimationTabTrigger v-for=&quot;(tab, i) of tabs&quot; :key=&quot;tab.label&quot; :index=&quot;i&quot;&gt;{{
+            tab.label
+          }}&lt;/TerminalAnimationTabTrigger&gt;
+        &lt;/TerminalAnimationTabList&gt;
+        &lt;TerminalAnimationContent
+          &gt;&lt;TerminalAnimationCommandBar /&gt;&lt;TerminalAnimationOutput /&gt;&lt;TerminalAnimationTrailingPrompt
+        /&gt;&lt;/TerminalAnimationContent&gt; &lt;/TerminalAnimationWindow
+    &gt;&lt;/TerminalAnimationContainer&gt;
+  &lt;/TerminalAnimationRoot&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

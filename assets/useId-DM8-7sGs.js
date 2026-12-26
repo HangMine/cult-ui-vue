@@ -1,0 +1,1 @@
+import{C as e}from"./useAgentRegistration-Dl7dQFFg.js";import{St as t}from"./index-D0LXMhJn.js";var[n,r]=e(`ConfigProvider`);function i(e,r=`reka`){if(e)return e;let i=n({useId:void 0}),a=i.useId?i.useId():t();return r?`${r}-${a}`:a}export{n,i as t};

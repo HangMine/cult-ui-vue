@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Marketing Hero Analytics · 可探索流量曲线的分析首屏 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 可探索流量曲线的分析首屏示例。在分析产品的首屏上移动鼠标或按方向键，逐点查看流量曲线。查看 Marketing Hero Analytics 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Marketing Hero Analytics · 可探索流量曲线的分析首屏 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 可探索流量曲线的分析首屏示例。在分析产品的首屏上移动鼠标或按方向键，逐点查看流量曲线。查看 Marketing Hero Analytics 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/marketing-hero-analytics/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/marketing-hero-analytics/" lang="en">English</a></nav><h1>Marketing Hero Analytics · 可探索流量曲线的分析首屏</h1><p>Vue 3 可探索流量曲线的分析首屏示例。在分析产品的首屏上移动鼠标或按方向键，逐点查看流量曲线。查看 Marketing Hero Analytics 的 API 和 TypeScript 源码。</p><p><a href="../../../r/marketing-hero-analytics.json" download>组件源码</a>
+      · <a href="../../../r/marketing-hero-analytics-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { AnalyticsHero, ANALYTICS_HERO_LOGS } from 'cult-ui-vue'
+import { ref, useTemplateRef } from 'vue'
+const container = useTemplateRef('container')
+const message = ref('')
+function showChart() {
+  container.value?.querySelector&lt;HTMLElement&gt;('[data-slot=&quot;analytics-hero-chart&quot;]')?.focus()
+  message.value = 'Use the left and right arrows to inspect a sample.'
+}
+function showLogs() {
+  message.value = ANALYTICS_HERO_LOGS.map((l) =&gt; l.method + ' ' + l.path + ' · ' + l.status).join(' / ')
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div ref=&quot;container&quot; style=&quot;width: 100%&quot;&gt;
+    &lt;AnalyticsHero
+      title=&quot;See where traffic comes from.&quot;
+      description=&quot;Move across the chart or use the arrow keys to inspect hourly visitors.&quot;
+      deploy-label=&quot;View chart&quot;
+      demo-label=&quot;Read logs&quot;
+      @deploy=&quot;showChart&quot;
+      @demo=&quot;showLogs&quot;
+    /&gt;
+    &lt;output
+      v-if=&quot;message&quot;
+      style=&quot;display: block; text-align: center; margin-top: 12px; font-size: 13px&quot;
+      &gt;{{ message }}&lt;/output
+    &gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Folded Card · 折角纸卡 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 折角纸卡示例。利用纸张折角、网格和消息气泡组合出团队对话预览。查看 Folded Card 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Folded Card · 折角纸卡 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 折角纸卡示例。利用纸张折角、网格和消息气泡组合出团队对话预览。查看 Folded Card 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/folded-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/folded-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/folded-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/folded-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/folded-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/folded-card/" lang="en">English</a></nav><h1>Folded Card · 折角纸卡</h1><p>Vue 3 折角纸卡示例。利用纸张折角、网格和消息气泡组合出团队对话预览。查看 Folded Card 的 API 和 TypeScript 源码。</p><p><a href="../../../r/folded-card.json" download>组件源码</a>
+      · <a href="../../../r/folded-card-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  FoldedCard,
+  FoldedCardFold,
+  FoldedCardBorder,
+  FoldedCardPreview,
+  FoldedCardGrid,
+  FoldedCardFooter,
+  FoldedCardHeading,
+  FoldedCardTitle,
+  FoldedCardBadge,
+  FoldedCardDescription,
+} from 'cult-ui-vue'
+import { CheckCheck } from '@lucide/vue'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;FoldedCard style=&quot;width: min(100%, 340px)&quot;&gt;
+    &lt;FoldedCardFold /&gt;&lt;FoldedCardBorder /&gt;
+    &lt;FoldedCardPreview&gt;
+      &lt;FoldedCardGrid :rows=&quot;5&quot; :columns=&quot;7&quot; /&gt;
+      &lt;div class=&quot;thread&quot;&gt;
+        &lt;span&gt;Ready to ship?&lt;/span&gt;&lt;span&gt;All checks passed &lt;CheckCheck :size=&quot;15&quot; /&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/FoldedCardPreview&gt;
+    &lt;FoldedCardFooter
+      &gt;&lt;FoldedCardHeading
+        &gt;&lt;FoldedCardTitle&gt;Team chat&lt;/FoldedCardTitle
+        &gt;&lt;FoldedCardBadge&gt;New&lt;/FoldedCardBadge&gt;&lt;/FoldedCardHeading
+      &gt;
+      &lt;FoldedCardDescription&gt;Keep everyone in the loop.&lt;/FoldedCardDescription&gt;&lt;/FoldedCardFooter
+    &gt;
+  &lt;/FoldedCard&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.thread {
+  display: grid;
+  position: relative;
+  justify-items: start;
+  gap: 12px;
+  width: 80%;
+}
+.thread span {
+  background: var(--cu-surface);
+  color: var(--cu-ink);
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 3px;
+  font-size: 13px;
+  box-shadow: var(--cu-shadow);
+}
+.thread span + span {
+  justify-self: end;
+  color: white;
+  background: #346de9;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 18px 18px 3px 18px;
+}
+&lt;/style&gt;</code></pre></main></div>
+  </body>
+</html>

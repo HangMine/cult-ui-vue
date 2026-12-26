@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>AI Blob Warp · 流体着色头像 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 流体着色头像示例。切换头像配色，观察着色器怎样让色块在流动中融合。查看 AI Blob Warp 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI Blob Warp · 流体着色头像 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 流体着色头像示例。切换头像配色，观察着色器怎样让色块在流动中融合。查看 AI Blob Warp 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/ai-blob-warp/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/ai-blob-warp/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/ai-blob-warp/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/ai-blob-warp/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/ai-blob-warp/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/ai-blob-warp/" lang="en">English</a></nav><h1>AI Blob Warp · 流体着色头像</h1><p>Vue 3 流体着色头像示例。切换头像配色，观察着色器怎样让色块在流动中融合。查看 AI Blob Warp 的 API 和 TypeScript 源码。</p><p><a href="../../../r/ai-blob-warp.json" download>组件源码</a>
+      · <a href="../../../r/ai-blob-warp-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { AiBlobWarpAvatar } from 'cult-ui-vue'
+import { ref } from 'vue'
+const colors = [
+  ['#ff0080', '#7928ca', '#00d4ff', '#0070f3'],
+  ['#ffb35b', '#f22468', '#b215ce'],
+  ['#76ff92', '#037f65', '#00f7fe', '#0f93fa'],
+]
+const current = ref(0)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; place-items: center; gap: 20px&quot;&gt;
+    &lt;AiBlobWarpAvatar :size=&quot;120&quot; :warp-props=&quot;{ colors: colors[current], speed: 1.4 }&quot; /&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;button
+        v-for=&quot;(palette, i) in colors&quot;
+        :key=&quot;i&quot;
+        type=&quot;button&quot;
+        :aria-label=&quot;'Palette ' + (i + 1)&quot;
+        :aria-pressed=&quot;current === i&quot;
+        @click=&quot;current = i&quot;
+        :style=&quot;{
+          width: '27px',
+          height: '27px',
+          borderRadius: '50%',
+          border: '2px solid white',
+          background: 'linear-gradient(140deg,' + palette.join(',') + ')',
+          boxShadow: current === i ? '0 0 0 1.5px currentColor' : '0 1px 4px #0002',
+          cursor: 'pointer',
+        }&quot;
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

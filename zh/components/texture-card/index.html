@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Texture Card · 层叠纹理卡 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 层叠纹理卡示例。查看设计评审邀请中的时间和成员头像，尝试接受或拒绝邀请。查看 Texture Card 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Texture Card · 层叠纹理卡 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 层叠纹理卡示例。查看设计评审邀请中的时间和成员头像，尝试接受或拒绝邀请。查看 Texture Card 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/texture-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/texture-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/texture-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/texture-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/texture-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/texture-card/" lang="en">English</a></nav><h1>Texture Card · 层叠纹理卡</h1><p>Vue 3 层叠纹理卡示例。查看设计评审邀请中的时间和成员头像，尝试接受或拒绝邀请。查看 Texture Card 的 API 和 TypeScript 源码。</p><p><a href="../../../r/texture-card.json" download>组件源码</a>
+      · <a href="../../../r/texture-card-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  TextureCardStyled,
+  TextureCardHeader,
+  TextureCardTitle,
+  TextureCardDescription,
+  TextureSeparator,
+  TextureCardContent,
+  TextureCardFooter,
+  TextureButton,
+} from 'cult-ui-vue'
+import { Check } from '@lucide/vue'
+import { ref } from 'vue'
+const response = ref('')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;TextureCardStyled style=&quot;width: min(100%, 328px)&quot;&gt;
+    &lt;TextureCardHeader
+      &gt;&lt;TextureCardTitle&gt;Design review&lt;/TextureCardTitle
+      &gt;&lt;TextureCardDescription&gt;Friday · 10:30 – 11:00 AM&lt;/TextureCardDescription&gt;&lt;/TextureCardHeader
+    &gt;
+    &lt;TextureSeparator /&gt;
+    &lt;TextureCardContent
+      &gt;&lt;div class=&quot;people&quot;&gt;
+        &lt;span v-for=&quot;person in ['J', 'M', 'K']&quot; :key=&quot;person&quot;&gt;{{ person }}&lt;/span&gt;&lt;small
+          &gt;+4 invited&lt;/small
+        &gt;
+      &lt;/div&gt;&lt;/TextureCardContent
+    &gt;
+    &lt;TextureCardFooter
+      &gt;&lt;TextureButton
+        variant=&quot;secondary&quot;
+        size=&quot;sm&quot;
+        :aria-pressed=&quot;response === 'Declined'&quot;
+        @click=&quot;response = 'Declined'&quot;
+        &gt;{{ response === 'Declined' ? 'Declined' : 'Decline' }}&lt;/TextureButton
+      &gt;&lt;TextureButton size=&quot;sm&quot; :aria-pressed=&quot;response === 'Accepted'&quot; @click=&quot;response = 'Accepted'&quot;
+        &gt;&lt;Check :size=&quot;14&quot; /&gt;{{ response === 'Accepted' ? 'Accepted' : 'Accept' }}&lt;/TextureButton
+      &gt;&lt;/TextureCardFooter
+    &gt;
+  &lt;/TextureCardStyled&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.people {
+  display: flex;
+  align-items: center;
+  padding: 2px 0;
+}
+.people span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 650;
+  border: 2px solid var(--cu-surface);
+  background: #b3ecd8;
+  color: #194c47;
+}
+.people span + span {
+  margin-left: -7px;
+  background: #ffcfab;
+  color: #6c362b;
+}
+.people span:nth-child(3) {
+  background: #c4bafe;
+  color: #513791;
+}
+.people small {
+  margin-left: 10px;
+  color: var(--cu-dim);
+}
+&lt;/style&gt;</code></pre></main></div>
+  </body>
+</html>

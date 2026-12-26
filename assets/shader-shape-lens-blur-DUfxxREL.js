@@ -1,0 +1,50 @@
+var e=`<script lang="ts">
+export { default as ShaderAnimation } from '../shared/LensSurface.vue'
+<\/script>
+<script setup lang="ts">
+import { reactive } from 'vue'
+import LensSurface from '../shared/LensSurface.vue'
+import type { ShaderConfig } from '../shared/lens'
+const p = defineProps<{ initialConfig?: Partial<ShaderConfig> }>()
+const config = reactive<ShaderConfig>({
+  variation: 0,
+  color1: '#ff0000',
+  color2: '#00ff00',
+  color3: '#0000ff',
+  color4: '#ffff00',
+  enableHover: true,
+  invertMouse: true,
+  width: '100%',
+  height: '300px',
+  ...p.initialConfig,
+})
+const keys = ['color1', 'color2', 'color3', 'color4'] as const
+defineExpose({ config })
+<\/script>
+<template>
+  <div class="cu-lens-editor">
+    <div class="cu-lens-stage"><LensSurface :config="config" /></div>
+    <div class="cu-lens-controls">
+      <label
+        >Variation
+        <select v-model.number="config.variation" class="cu-action cu-subtle">
+          <option v-for="i in 4" :key="i" :value="i - 1">{{ i - 1 }}</option>
+        </select></label
+      >
+      <div class="cu-inline">
+        <input
+          v-for="name in keys"
+          :key="name"
+          v-model="config[name]"
+          type="color"
+          :aria-label="name"
+        />
+      </div>
+      <label>Width <input class="cu-flow-input" v-model="config.width" /></label>
+      <label>Height <input class="cu-flow-input" v-model="config.height" /></label>
+      <label>Enable hover <input type="checkbox" v-model="config.enableHover" /></label>
+      <label>Invert pointer <input type="checkbox" v-model="config.invertMouse" /></label>
+    </div>
+  </div>
+</template>
+`;export{e as default};

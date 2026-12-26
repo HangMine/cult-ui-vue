@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Apple iPhone 17 Pro Max for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Apple iPhone 17 Pro Max for Vue 3. Change the phone frame color and resize the Dynamic Island in a device mockup. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Apple iPhone 17 Pro Max for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Apple iPhone 17 Pro Max for Vue 3. Change the phone frame color and resize the Dynamic Island in a device mockup. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/apple-iphone-17-pro/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/apple-iphone-17-pro/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/apple-iphone-17-pro/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/apple-iphone-17-pro/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/apple-iphone-17-pro/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/apple-iphone-17-pro/" lang="zh-CN">简体中文</a></nav><h1>Apple iPhone 17 Pro Max for Vue 3</h1><p>Apple iPhone 17 Pro Max for Vue 3. Change the phone frame color and resize the Dynamic Island in a device mockup. View the API and source.</p><p><a href="../../r/apple-iphone-17-pro.json" download>Component source</a>
+      · <a href="../../r/apple-iphone-17-pro-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { IPhone17ProMax } from 'cult-ui-vue'
+import { ref } from 'vue'
+const sizes = ['default', 'compact', 'expanded', 'large', 'ultra'] as const,
+  colors = ['graphite', 'silver', 'gold', 'blue'] as const
+const size = ref&lt;(typeof sizes)[number]&gt;('default'),
+  frame = ref&lt;(typeof colors)[number]&gt;('gold')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; justify-items: center; gap: 20px; width: 100%&quot;&gt;
+    &lt;IPhone17ProMax :frame-color=&quot;frame&quot; v-model:dynamic-island-size=&quot;size&quot; /&gt;
+    &lt;div class=&quot;cu-inline&quot; style=&quot;justify-content: center&quot;&gt;
+      &lt;select class=&quot;cu-action cu-subtle&quot; v-model=&quot;size&quot; aria-label=&quot;Island size&quot;&gt;
+        &lt;option v-for=&quot;v in sizes&quot; :key=&quot;v&quot;&gt;{{ v }}&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;select class=&quot;cu-action cu-subtle&quot; v-model=&quot;frame&quot; aria-label=&quot;Frame color&quot;&gt;
+        &lt;option v-for=&quot;v in colors&quot; :key=&quot;v&quot;&gt;{{ v }}&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

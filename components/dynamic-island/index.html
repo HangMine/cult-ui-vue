@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Dynamic Island for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Dynamic Island for Vue 3. Expand a flight card, switch sizes and watch the layout animate between states. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Dynamic Island for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Dynamic Island for Vue 3. Expand a flight card, switch sizes and watch the layout animate between states. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/dynamic-island/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/dynamic-island/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/dynamic-island/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/dynamic-island/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/dynamic-island/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/dynamic-island/" lang="zh-CN">简体中文</a></nav><h1>Dynamic Island for Vue 3</h1><p>Dynamic Island for Vue 3. Expand a flight card, switch sizes and watch the layout animate between states. View the API and source.</p><p><a href="../../r/dynamic-island.json" download>Component source</a>
+      · <a href="../../r/dynamic-island-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { DynamicIslandProvider, DynamicIsland } from 'cult-ui-vue'
+import { Plane } from '@lucide/vue'
+const sizes = ['default', 'large', 'medium'] as const
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;DynamicIslandProvider v-slot=&quot;{ state, setSize }&quot; initial-size=&quot;large&quot;&gt;
+    &lt;div
+      style=&quot;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 18px;
+        width: 100%;
+        max-width: 380px;
+      &quot;
+    &gt;
+      &lt;DynamicIsland id=&quot;flight&quot; aria-live=&quot;polite&quot;&gt;
+        &lt;button
+          class=&quot;flight&quot;
+          type=&quot;button&quot;
+          @click=&quot;setSize(state.size === 'medium' ? 'large' : 'medium')&quot;
+          :aria-expanded=&quot;state.size === 'medium'&quot;
+        &gt;
+          &lt;span style=&quot;display: flex; align-items: center; gap: 10px; width: 100%&quot;
+            &gt;&lt;span class=&quot;jet&quot;&gt;&lt;Plane :size=&quot;20&quot; /&gt;&lt;/span&gt;
+            &lt;span style=&quot;flex: auto&quot;
+              &gt;&lt;b&gt;CX 830&lt;/b&gt;&lt;small v-if=&quot;state.size !== 'default'&quot;&gt;In flight · On time&lt;/small&gt;&lt;/span
+            &gt;
+            &lt;strong v-if=&quot;state.size !== 'default'&quot;&gt;2h 14m&lt;/strong&gt;
+          &lt;/span&gt;
+          &lt;template v-if=&quot;state.size === 'medium'&quot;&gt;
+            &lt;span style=&quot;display: flex; align-items: center; width: 100%; gap: 14px; font-size: 24px&quot;
+              &gt;HKG&lt;span class=&quot;path&quot;&gt;&lt;Plane :size=&quot;19&quot; /&gt;&lt;/span&gt;JFK&lt;/span
+            &gt;
+            &lt;span
+              style=&quot;
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                font-size: 13px;
+                color: #b1b1b5;
+              &quot;
+              &gt;&lt;span&gt;Hong Kong&lt;/span&gt;&lt;span&gt;New York&lt;/span&gt;&lt;/span
+            &gt;
+          &lt;/template&gt;
+        &lt;/button&gt;
+      &lt;/DynamicIsland&gt;
+      &lt;div class=&quot;cu-inline&quot;&gt;
+        &lt;button
+          v-for=&quot;size in sizes&quot;
+          :key=&quot;size&quot;
+          class=&quot;cu-action cu-subtle&quot;
+          :aria-pressed=&quot;size === state.size&quot;
+          @click=&quot;setSize(size)&quot;
+        &gt;
+          {{ size }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/DynamicIslandProvider&gt;
+&lt;/template&gt;
+&lt;style scoped&gt;
+.flight {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.flight .jet {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fc7226;
+  color: white;
+}
+.flight small {
+  display: block;
+  margin-top: 3px;
+  color: #aeafb3;
+  font: 12px/1.3 sans-serif;
+}
+.flight strong {
+  color: #75e093;
+  font: 550 15px var(--cu-mono);
+}
+.flight .path {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  color: #ff8837;
+}
+.path:before,
+.path:after {
+  content: '';
+  flex: 2;
+  border-top: 1px solid currentColor;
+}
+.path:after {
+  flex: 1;
+  border-top: 1px dashed #777;
+}
+.path svg {
+  transform: rotate(45deg);
+}
+.cu-action[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--cu-ink);
+}
+&lt;/style&gt;</code></pre></main></div>
+  </body>
+</html>

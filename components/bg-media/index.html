@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Bg Media Hero for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Bg Media Hero for Vue 3. Overlay a caption on a looping local video and use the playback control to pause it. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Bg Media Hero for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Bg Media Hero for Vue 3. Overlay a caption on a looping local video and use the playback control to pause it. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/bg-media/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/bg-media/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/bg-media/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/bg-media/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/bg-media/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/bg-media/" lang="zh-CN">简体中文</a></nav><h1>Bg Media Hero for Vue 3</h1><p>Bg Media Hero for Vue 3. Overlay a caption on a looping local video and use the playback control to pause it. View the API and source.</p><p><a href="../../r/bg-media.json" download>Component source</a>
+      · <a href="../../r/bg-media-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { BackgroundMedia } from 'cult-ui-vue'
+import { twilight, twilightPoster } from '../src/demo/demo-media'
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;BackgroundMedia
+    type=&quot;video&quot;
+    variant=&quot;dark&quot;
+    :src=&quot;twilight&quot;
+    :poster=&quot;twilightPoster&quot;
+    loop
+    style=&quot;min-height: 300px; height: auto; aspect-ratio: 16/9&quot;
+    &gt;&lt;div style=&quot;padding: 8%; text-align: left; color: white&quot;&gt;
+      &lt;small style=&quot;letter-spacing: 0.15em&quot;&gt;FIELD NOTES · 01&lt;/small&gt;
+      &lt;h2
+        style=&quot;
+          font-size: clamp(36px, 5vw, 74px);
+          letter-spacing: -0.05em;
+          line-height: 1.1;
+          margin: 8px 0;
+        &quot;
+      &gt;
+        After dusk.
+      &lt;/h2&gt;
+    &lt;/div&gt;&lt;/BackgroundMedia
+  &gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

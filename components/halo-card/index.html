@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Halo Card for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Halo Card for Vue 3. Refresh a sample production report and save it from a card with a frosted border. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Halo Card for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Halo Card for Vue 3. Refresh a sample production report and save it from a card with a frosted border. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/halo-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/halo-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/halo-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/halo-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/halo-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/halo-card/" lang="zh-CN">简体中文</a></nav><h1>Halo Card for Vue 3</h1><p>Halo Card for Vue 3. Refresh a sample production report and save it from a card with a frosted border. View the API and source.</p><p><a href="../../r/halo-card.json" download>Component source</a>
+      · <a href="../../r/halo-card-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  HaloCard,
+  HaloCardHeader,
+  HaloCardTitle,
+  HaloCardAction,
+  HaloCardDescription,
+  HaloCardContent,
+  HaloCardFooter,
+  HaloCardButton,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { Cloud } from '@lucide/vue'
+const saved = ref(false),
+  heights = ref(
+    Array.from({ length: 34 }, (_, i) =&gt;
+      Math.round(57 + 20 * Math.sin(i * 0.6) + 19 * Math.sin(i * 2)),
+    ),
+  )
+function refresh() {
+  heights.value = heights.value.slice(6).concat(heights.value.slice(0, 6))
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;HaloCard style=&quot;width: min(100%, 344px)&quot;&gt;
+    &lt;HaloCardHeader
+      &gt;&lt;HaloCardTitle&gt;Production&lt;/HaloCardTitle&gt;&lt;HaloCardAction&gt;&lt;Cloud :size=&quot;19&quot; /&gt;&lt;/HaloCardAction
+      &gt;&lt;HaloCardDescription&gt;Paris · eu-west-3&lt;/HaloCardDescription&gt;&lt;/HaloCardHeader
+    &gt;
+    &lt;HaloCardContent
+      &gt;&lt;div style=&quot;display: flex; gap: 3px; align-items: end; height: 55px&quot;&gt;
+        &lt;span
+          v-for=&quot;(h, i) in heights&quot;
+          :key=&quot;i&quot;
+          :style=&quot;{
+            flex: 1,
+            borderRadius: '5px',
+            background: i &lt; 27 ? '#41be9a' : '#9ca5ed',
+            height: h + '%',
+          }&quot;
+        /&gt;&lt;/div
+    &gt;&lt;/HaloCardContent&gt;
+    &lt;HaloCardFooter
+      &gt;&lt;HaloCardButton variant=&quot;secondary&quot; @click=&quot;refresh&quot;&gt;Refresh&lt;/HaloCardButton
+      &gt;&lt;HaloCardButton @click=&quot;saved = !saved&quot;&gt;{{
+        saved ? 'Saved' : 'Save report'
+      }}&lt;/HaloCardButton&gt;&lt;/HaloCardFooter
+    &gt;
+  &lt;/HaloCard&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

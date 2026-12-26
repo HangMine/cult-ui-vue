@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Onboarding for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Onboarding for Vue 3. Step through a three-part introduction with a feature carousel and a required choice. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Onboarding for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Onboarding for Vue 3. Step through a three-part introduction with a feature carousel and a required choice. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/onboarding/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/onboarding/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/onboarding/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/onboarding/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/onboarding/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/onboarding/" lang="zh-CN">简体中文</a></nav><h1>Onboarding for Vue 3</h1><p>Onboarding for Vue 3. Step through a three-part introduction with a feature carousel and a required choice. View the API and source.</p><p><a href="../../r/onboarding.json" download>Component source</a>
+      · <a href="../../r/onboarding-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  Onboarding,
+  OnboardingStep,
+  OnboardingStepIndicator,
+  OnboardingHeader,
+  OnboardingNavigation,
+  ChoiceGroup,
+  ChoiceGroupItem,
+  OnboardingFeatureCarousel,
+  OnboardingFeatureCarouselItem,
+  TipsList,
+  TipsListItem,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { LayoutTemplate, FolderPlus, Check } from '@lucide/vue'
+const cards = [
+  { icon: LayoutTemplate, name: 'Use a template' },
+  { icon: FolderPlus, name: 'Start fresh' },
+]
+const choice = ref&lt;string | null&gt;(null),
+  slide = ref(0),
+  done = ref(false)
+function restart() {
+  done.value = false
+  slide.value = 0
+  choice.value = null
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;Onboarding
+    v-if=&quot;!done&quot;
+    :total-steps=&quot;3&quot;
+    :max-step-value=&quot;1&quot;
+    v-model:step-value=&quot;slide&quot;
+    :can-go-next=&quot;(step) =&gt; step !== 2 || !!choice&quot;
+    @complete=&quot;done = true&quot;
+  &gt;
+    &lt;OnboardingStepIndicator variant=&quot;pills&quot; /&gt;
+    &lt;OnboardingStep :step=&quot;1&quot;&gt;
+      &lt;OnboardingHeader title=&quot;Set up your studio&quot; description=&quot;Two ways to begin.&quot; /&gt;
+      &lt;OnboardingFeatureCarousel v-model=&quot;slide&quot; :total-items=&quot;2&quot;&gt;
+        &lt;OnboardingFeatureCarouselItem v-for=&quot;(card, i) of cards&quot; :key=&quot;i&quot; :index=&quot;i&quot;&gt;
+          &lt;component :is=&quot;card.icon&quot; :size=&quot;25&quot; /&gt;{{ card.name }}
+        &lt;/OnboardingFeatureCarouselItem&gt;
+      &lt;/OnboardingFeatureCarousel&gt;
+    &lt;/OnboardingStep&gt;
+    &lt;OnboardingStep :step=&quot;2&quot;&gt;
+      &lt;OnboardingHeader title=&quot;Who is joining?&quot; description=&quot;Select a team size to continue.&quot; /&gt;
+      &lt;ChoiceGroup name=&quot;studio&quot; v-model=&quot;choice&quot;
+        &gt;&lt;ChoiceGroupItem value=&quot;Solo&quot;&gt;Just me&lt;/ChoiceGroupItem
+        &gt;&lt;ChoiceGroupItem value=&quot;Team&quot;&gt;A team&lt;/ChoiceGroupItem&gt;&lt;/ChoiceGroup
+      &gt;
+    &lt;/OnboardingStep&gt;
+    &lt;OnboardingStep :step=&quot;3&quot;
+      &gt;&lt;OnboardingHeader title=&quot;All set&quot; :description=&quot;choice + ' workspace'&quot; /&gt;
+      &lt;TipsList title=&quot;Try this next&quot;
+        &gt;&lt;TipsListItem :number=&quot;1&quot;&gt;Give the space a name.&lt;/TipsListItem
+        &gt;&lt;TipsListItem :number=&quot;2&quot;&gt;Add your first project.&lt;/TipsListItem&gt;&lt;/TipsList
+      &gt;
+    &lt;/OnboardingStep&gt;
+    &lt;OnboardingNavigation complete-label=&quot;Finish&quot; /&gt;
+  &lt;/Onboarding&gt;
+  &lt;button v-else class=&quot;cu-action&quot; @click=&quot;restart&quot;&gt;&lt;Check :size=&quot;17&quot; /&gt;Started · Restart&lt;/button&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

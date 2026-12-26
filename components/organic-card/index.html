@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Organic Card for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Organic Card for Vue 3. Open a photo story with a curved corner and follow its link to the compact layout. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Organic Card for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Organic Card for Vue 3. Open a photo story with a curved corner and follow its link to the compact layout. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/organic-card/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/organic-card/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/organic-card/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/organic-card/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/organic-card/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/organic-card/" lang="zh-CN">简体中文</a></nav><h1>Organic Card for Vue 3</h1><p>Organic Card for Vue 3. Open a photo story with a curved corner and follow its link to the compact layout. View the API and source.</p><p><a href="../../r/organic-card.json" download>Component source</a>
+      · <a href="../../r/organic-card-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  OrganicCard,
+  OrganicCardBody,
+  OrganicCardImage,
+  OrganicCardEyebrow,
+  OrganicCardTitle,
+  OrganicCardDescription,
+  OrganicCardBand,
+  OrganicCardFooter,
+  OrganicCardFooterLabel,
+  OrganicCardFooterIcon,
+} from 'cult-ui-vue'
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 358&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;s&quot; x2=&quot;.2&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#fee1ba&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#ffa788&quot;/&gt;&lt;/linearGradient&gt;&lt;filter id=&quot;n&quot;&gt;&lt;feTurbulence type=&quot;fractalNoise&quot; baseFrequency=&quot;.74&quot; numOctaves=&quot;3&quot; stitchTiles=&quot;stitch&quot;/&gt;&lt;/filter&gt;&lt;/defs&gt;&lt;path fill=&quot;url(#s)&quot; d=&quot;M0 0h640v358H0z&quot;/&gt;&lt;circle cx=&quot;432&quot; cy=&quot;130&quot; r=&quot;80&quot; fill=&quot;#ffeed1&quot;/&gt;&lt;path fill=&quot;#ee8062&quot; d=&quot;M0 232Q79 134 144 172T280 186T425 156T640 142V360H0Z&quot;/&gt;&lt;path fill=&quot;#c15453&quot; d=&quot;M0 170C144 161 256 293 421 209S568 125 640 154V360H0Z&quot;/&gt;&lt;path fill=&quot;#562c42&quot; d=&quot;M0 279C180 148 366 396 640 187V360H0Z&quot;/&gt;&lt;path filter=&quot;url(#n)&quot; d=&quot;M0 0H640V358H0Z&quot; opacity=&quot;.16&quot; style=&quot;mix-blend-mode:multiply&quot;/&gt;&lt;/svg&gt;',
+  )
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;OrganicCard
+    style=&quot;width: min(100%, 352px)&quot;
+    background-color=&quot;light-dark(#f6f0e9,#302a27)&quot;
+    href=&quot;#/organic-card-small&quot;
+  &gt;
+    &lt;OrganicCardBody
+      &gt;&lt;OrganicCardImage :src=&quot;art&quot; alt=&quot;Layered hills under an apricot sky&quot; /&gt;&lt;OrganicCardEyebrow
+        &gt;Field notes · 06&lt;/OrganicCardEyebrow
+      &gt;&lt;OrganicCardTitle&gt;Chasing the last light&lt;/OrganicCardTitle
+      &gt;&lt;OrganicCardDescription
+        &gt;A slow walk through the valley at dusk.&lt;/OrganicCardDescription
+      &gt;&lt;/OrganicCardBody
+    &gt;
+    &lt;OrganicCardBand /&gt;&lt;OrganicCardFooter
+      &gt;&lt;OrganicCardFooterLabel&gt;View compact card&lt;/OrganicCardFooterLabel&gt;&lt;OrganicCardFooterIcon
+    /&gt;&lt;/OrganicCardFooter&gt;
+  &lt;/OrganicCard&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

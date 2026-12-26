@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Marketing Hero Analytics for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Marketing Hero Analytics for Vue 3. Inspect a traffic curve with the pointer or arrow keys in an analytics landing page. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Marketing Hero Analytics for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Marketing Hero Analytics for Vue 3. Inspect a traffic curve with the pointer or arrow keys in an analytics landing page. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/marketing-hero-analytics/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/marketing-hero-analytics/" lang="zh-CN">简体中文</a></nav><h1>Marketing Hero Analytics for Vue 3</h1><p>Marketing Hero Analytics for Vue 3. Inspect a traffic curve with the pointer or arrow keys in an analytics landing page. View the API and source.</p><p><a href="../../r/marketing-hero-analytics.json" download>Component source</a>
+      · <a href="../../r/marketing-hero-analytics-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { AnalyticsHero, ANALYTICS_HERO_LOGS } from 'cult-ui-vue'
+import { ref, useTemplateRef } from 'vue'
+const container = useTemplateRef('container')
+const message = ref('')
+function showChart() {
+  container.value?.querySelector&lt;HTMLElement&gt;('[data-slot=&quot;analytics-hero-chart&quot;]')?.focus()
+  message.value = 'Use the left and right arrows to inspect a sample.'
+}
+function showLogs() {
+  message.value = ANALYTICS_HERO_LOGS.map((l) =&gt; l.method + ' ' + l.path + ' · ' + l.status).join(' / ')
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div ref=&quot;container&quot; style=&quot;width: 100%&quot;&gt;
+    &lt;AnalyticsHero
+      title=&quot;See where traffic comes from.&quot;
+      description=&quot;Move across the chart or use the arrow keys to inspect hourly visitors.&quot;
+      deploy-label=&quot;View chart&quot;
+      demo-label=&quot;Read logs&quot;
+      @deploy=&quot;showChart&quot;
+      @demo=&quot;showLogs&quot;
+    /&gt;
+    &lt;output
+      v-if=&quot;message&quot;
+      style=&quot;display: block; text-align: center; margin-top: 12px; font-size: 13px&quot;
+      &gt;{{ message }}&lt;/output
+    &gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

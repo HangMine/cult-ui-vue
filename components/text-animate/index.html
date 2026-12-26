@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Text Animate for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Text Animate for Vue 3. Choose an entrance effect and replay the animation one character at a time. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Text Animate for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Text Animate for Vue 3. Choose an entrance effect and replay the animation one character at a time. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/text-animate/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/text-animate/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/text-animate/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/text-animate/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/text-animate/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/text-animate/" lang="zh-CN">简体中文</a></nav><h1>Text Animate for Vue 3</h1><p>Text Animate for Vue 3. Choose an entrance effect and replay the animation one character at a time. View the API and source.</p><p><a href="../../r/text-animate.json" download>Component source</a>
+      · <a href="../../r/text-animate-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { TextAnimate } from 'cult-ui-vue'
+import { ref } from 'vue'
+const effects = [
+  'fadeIn',
+  'fadeInUp',
+  'popIn',
+  'shiftInUp',
+  'rollIn',
+  'whipIn',
+  'whipInUp',
+  'calmInUp',
+] as const
+const mode = ref&lt;(typeof effects)[number]&gt;('whipInUp'),
+  replay = ref(0)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 24px; justify-items: center; text-align: center&quot;&gt;
+    &lt;TextAnimate text=&quot;Hello, Vue.&quot; :type=&quot;mode&quot; :key=&quot;replay&quot; /&gt;
+    &lt;div class=&quot;cu-inline&quot;&gt;
+      &lt;select aria-label=&quot;Animation&quot; class=&quot;cu-action cu-subtle&quot; v-model=&quot;mode&quot;&gt;
+        &lt;option v-for=&quot;effect in effects&quot; :key=&quot;effect&quot;&gt;{{ effect }}&lt;/option&gt;&lt;/select
+      &gt;&lt;button class=&quot;cu-action&quot; @click=&quot;replay++&quot;&gt;Replay&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

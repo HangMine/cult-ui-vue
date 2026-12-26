@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-gallery-root="../../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
+    <title>Vote Tally · 点赞计票列表 · Cult UI Vue</title>
+    <meta name="description" content="Vue 3 点赞计票列表示例。查看按得票数排列的列表，直接在每项说明旁点赞。查看 Vote Tally 的 API 和 TypeScript 源码。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Vote Tally · 点赞计票列表 · Cult UI Vue">
+    <meta property="og:description" content="Vue 3 点赞计票列表示例。查看按得票数排列的列表，直接在每项说明旁点赞。查看 Vote Tally 的 API 和 TypeScript 源码。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/vote-tally/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/vote-tally/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/vote-tally/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/vote-tally/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/zh/components/vote-tally/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/vote-tally/" lang="en">English</a></nav><h1>Vote Tally · 点赞计票列表</h1><p>Vue 3 点赞计票列表示例。查看按得票数排列的列表，直接在每项说明旁点赞。查看 Vote Tally 的 API 和 TypeScript 源码。</p><p><a href="../../../r/vote-tally.json" download>组件源码</a>
+      · <a href="../../../r/vote-tally-demo.json" download>含示例的源码</a></p>
+      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  VoteTally,
+  VoteTallyGroup,
+  VoteTallyItem,
+  VoteTallyTrigger,
+  VoteTallyCount,
+  VoteTallyTitle,
+  VoteTallyDescription,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+import { ChevronUp } from '@lucide/vue'
+const votes = ref&lt;Record&lt;string, number&gt;&gt;({ a: 34, b: 33, c: 17 })
+const options = [
+  { id: 'a', name: 'Getting started', detail: 'A hands-on introduction' },
+  { id: 'b', name: 'Motion recipes', detail: 'Micro-interactions in Vue' },
+  { id: 'c', name: 'Accessibility', detail: 'Keyboard and assistive tools' },
+]
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;VoteTally v-model=&quot;votes&quot;&gt;
+    &lt;VoteTallyGroup sort-by=&quot;votes-desc&quot;&gt;
+      &lt;VoteTallyItem v-for=&quot;option in options&quot; :key=&quot;option.id&quot; :value=&quot;option.id&quot;&gt;
+        &lt;VoteTallyTrigger :aria-label=&quot;'Vote for ' + option.name + ' · ' + votes[option.id]&quot;
+          &gt;&lt;ChevronUp :size=&quot;16&quot; /&gt;&lt;VoteTallyCount
+        /&gt;&lt;/VoteTallyTrigger&gt;
+        &lt;div&gt;
+          &lt;VoteTallyTitle&gt;{{ option.name }}&lt;/VoteTallyTitle&gt;&lt;VoteTallyDescription&gt;{{
+            option.detail
+          }}&lt;/VoteTallyDescription&gt;
+        &lt;/div&gt;
+      &lt;/VoteTallyItem&gt;
+    &lt;/VoteTallyGroup&gt;
+  &lt;/VoteTally&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Authentication for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Authentication for Vue 3. Try sign-in form validation with fictional details. This local demo sends and stores nothing. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Authentication for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Authentication for Vue 3. Try sign-in form validation with fictional details. This local demo sends and stores nothing. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/authentication-01/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/authentication-01/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/authentication-01/" lang="zh-CN">简体中文</a></nav><h1>Authentication for Vue 3</h1><p>Authentication for Vue 3. Try sign-in form validation with fictional details. This local demo sends and stores nothing. View the API and source.</p><p><a href="../../r/authentication-01.json" download>Component source</a>
+      · <a href="../../r/authentication-01-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import { LoginForm } from 'cult-ui-vue'
+import { ref } from 'vue'
+const checked = ref(false)
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;LoginForm
+    title=&quot;Sign in&quot;
+    description=&quot;Local demo. Use fictional details only. Nothing is sent or stored.&quot;
+    @submit=&quot;checked = true&quot;
+  &gt;
+    &lt;span v-if=&quot;checked&quot; role=&quot;status&quot; style=&quot;font-size: 13px&quot;
+      &gt;Form validated locally. Password cleared.&lt;/span
+    &gt;
+  &lt;/LoginForm&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>

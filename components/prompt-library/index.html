@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-gallery-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
+    <title>Prompt Library for Vue 3 · Cult UI Vue</title>
+    <meta name="description" content="Prompt Library for Vue 3. Search saved prompts, create a template and insert it into the current draft. View the API and source.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cult UI Vue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Prompt Library for Vue 3 · Cult UI Vue">
+    <meta property="og:description" content="Prompt Library for Vue 3. Search saved prompts, create a template and insert it into the current draft. View the API and source.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/prompt-library/">
+    <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/prompt-library/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/prompt-library/">
+    <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/prompt-library/">
+    <meta property="og:url" content="https://hangmine.github.io/cult-ui-vue/components/prompt-library/">
+    <meta property="og:image" content="https://hangmine.github.io/cult-ui-vue/social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
+    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+  </head>
+  <body>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/prompt-library/" lang="zh-CN">简体中文</a></nav><h1>Prompt Library for Vue 3</h1><p>Prompt Library for Vue 3. Search saved prompts, create a template and insert it into the current draft. View the API and source.</p><p><a href="../../r/prompt-library.json" download>Component source</a>
+      · <a href="../../r/prompt-library-demo.json" download>Source with demo</a></p>
+      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import {
+  PromptLibrary,
+  PromptLibraryTrigger,
+  PromptLibraryContent,
+  PromptLibrarySearch,
+  PromptLibraryList,
+  PromptLibraryFooter,
+  PromptLibraryCreateTrigger,
+  PromptLibraryCreateDialog,
+} from 'cult-ui-vue'
+import { ref } from 'vue'
+const draft = ref('')
+const prompts = ref([
+  {
+    id: 'summarize',
+    title: 'Summarize',
+    description: 'Find the key points',
+    prompt: 'Summarize the following notes in three sentences.',
+  },
+  {
+    id: 'translate',
+    title: 'Translate',
+    description: 'Translate into English',
+    prompt: 'Translate this into clear English. Keep code unchanged.',
+  },
+  {
+    id: 'review',
+    title: 'Review code',
+    description: 'Find maintenance issues',
+    prompt: 'Review this Vue component for accessibility and performance.',
+  },
+])
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div style=&quot;display: grid; gap: 14px; width: min(100%, 340px); justify-items: center&quot;&gt;
+    &lt;PromptLibrary v-model:prompts=&quot;prompts&quot; @insert=&quot;draft = $event&quot;&gt;
+      &lt;PromptLibraryTrigger /&gt;
+      &lt;PromptLibraryContent&gt;
+        &lt;PromptLibrarySearch /&gt;&lt;PromptLibraryList /&gt;&lt;PromptLibraryFooter
+          &gt;&lt;PromptLibraryCreateTrigger
+        /&gt;&lt;/PromptLibraryFooter&gt;
+      &lt;/PromptLibraryContent&gt;
+      &lt;PromptLibraryCreateDialog /&gt;
+    &lt;/PromptLibrary&gt;
+    &lt;textarea
+      class=&quot;cu-flow-input&quot;
+      rows=&quot;3&quot;
+      aria-label=&quot;Prompt&quot;
+      v-model=&quot;draft&quot;
+      placeholder=&quot;Insert a saved prompt…&quot;
+    /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></main></div>
+  </body>
+</html>
