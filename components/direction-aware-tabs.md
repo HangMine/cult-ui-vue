@@ -1,0 +1,168 @@
+# Direction Aware Tabs · Cult UI Vue
+
+Move between tabs and see the content slide in from the direction of travel.
+
+An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
+
+[Live example](https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/direction-aware-tabs.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/direction-aware-tabs-demo.json)
+
+## Installation and dependencies
+
+Run in a project initialized with shadcn-vue. The entry includes its styles.
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/direction-aware-tabs.json
+```
+
+`src/cult-ui/items/direction-aware-tabs.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { DirectionAwareTabs } from './cult-ui/items/direction-aware-tabs'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { DirectionAwareTabs } from '~~/src/cult-ui/items/direction-aware-tabs'
+```
+
+[Namespace and MCP guide](https://hangmine.github.io/cult-ui-vue/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/direction-aware-tabs`
+
+### Package archive
+
+Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { DirectionAwareTabs } from 'cult-ui-vue/direction-aware-tabs'
+import 'cult-ui-vue/styles/direction-aware-tabs.css'
+```
+
+### Source with demo
+
+`Vue ^3.5.22` · `reka-ui@^2.12.0`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/direction-aware-tabs-demo.json
+```
+
+Alternatively, save the demo JSON at the project root and run this command.
+
+```sh
+npx shadcn-vue@2.9.0 add ./direction-aware-tabs-demo.json
+```
+
+`src/cult-ui/examples/direction-aware-tabs.vue`
+
+## API
+
+### `DirectionAwareTabs`
+- `tabs: { id: Id; label: string; content?: string; disabled?: boolean; }[]` (required)
+- `rounded?: string`
+- `roundedInner?: string`
+- `modelValue?: Id`
+- `defaultValue?: Id`
+- `@change (id: Id) => void`
+- `@update:modelValue (id: Id) => void`
+- `#default { tab }`
+
+## Example
+
+This example uses package imports. The CLI demo uses relative imports instead.
+
+```vue
+<script setup lang="ts">
+import { DirectionAwareTabs } from 'cult-ui-vue'
+const tabs = [
+  { id: 1, label: 'Today', content: '1,248 visits' },
+  { id: 2, label: 'Week', content: '8,302 visits' },
+  { id: 3, label: 'Month', content: '31,568 visits' },
+]
+</script>
+<template>
+  <DirectionAwareTabs :tabs="tabs">
+    <template #default="{ tab }"
+      ><strong>{{ tab.content }}</strong></template
+    >
+  </DirectionAwareTabs>
+</template>
+```
+
+## Component source · `direction-aware-tabs.vue`
+
+This is the primary implementation. The source JSON includes related styles and local imports.
+
+```vue
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { TabsRoot, TabsList, TabsTrigger, TabsContent, TabsIndicator } from 'reka-ui'
+import { useControllable } from '../shared/model'
+type Id = number | string
+const p = defineProps<{
+  tabs: { id: Id; label: string; content?: string; disabled?: boolean }[]
+  rounded?: string
+  roundedInner?: string
+  modelValue?: Id
+  defaultValue?: Id
+}>()
+const emit = defineEmits<{ 'update:modelValue': [id: Id]; change: [id: Id] }>()
+const current = useControllable(
+  () => p.modelValue,
+  p.defaultValue ?? p.tabs[0]?.id ?? '',
+  (v) => {
+    emit('update:modelValue', v)
+    emit('change', v)
+  },
+)
+const direction = ref(1)
+const index = (id: Id) => p.tabs.findIndex((t) => t.id === id)
+watch(current, (v, old) => {
+  direction.value = index(v) >= index(old) ? 1 : -1
+})
+watch(
+  () => p.tabs.map((t) => t.id),
+  (ids) => {
+    if (!ids.includes(current.value) && ids.length) current.value = ids[0]!
+  },
+)
+</script>
+<template>
+  <TabsRoot
+    v-model="current"
+    class="cu-dir-tabs"
+    :class="rounded"
+    :style="{ '--cu-direction': direction }"
+  >
+    <TabsList class="cu-tab-list" data-variant="pill" aria-label="Sections">
+      <TabsIndicator class="cu-tab-indicator" />
+      <TabsTrigger
+        v-for="t of tabs"
+        :key="t.id"
+        :value="t.id"
+        class="cu-tab-trigger"
+        :disabled="t.disabled"
+        >{{ t.label }}</TabsTrigger
+      >
+    </TabsList>
+    <div class="cu-dir-clip">
+      <TabsContent
+        v-for="t of tabs"
+        :key="t.id"
+        :value="t.id"
+        class="cu-dir-content"
+        :class="roundedInner"
+        ><slot :name="String(t.id)" :tab="t"
+          ><slot :tab="t">{{ t.content }}</slot></slot
+        ></TabsContent
+      >
+    </div></TabsRoot
+  >
+</template>
+```
+
+MIT · [Credits](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

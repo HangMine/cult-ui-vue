@@ -1,0 +1,1 @@
+import{t}from"./native-attrs-DSZC2_uz.js";import{at as e,ct as n,ft as r}from"./index-DVa54a7u.js";function i(i,a,o,s={}){return t(a,e({name:i,slots:Object,inheritAttrs:!1,props:{as:{type:[String,Object,Function],default:String(a)}},setup(t,{attrs:e,slots:i}){return()=>n(t.as,r({class:o,...s},e),typeof t.as==`string`?i.default?.():i)}}))}export{i as t};

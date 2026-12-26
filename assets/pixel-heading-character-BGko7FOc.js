@@ -1,0 +1,1 @@
+import{$t as e,Q as i,St as n,at as r}from"./index-DVa54a7u.js";import{t}from"./pixel-B9jzp_Sp.js";var a=t(!0),o=r({__name:`pixel-heading-character`,setup(r){return(r,t)=>(n(),i(e(a),{as:`h2`,mode:`multi`,"auto-play":!0,"show-label":``,prefix:`✺ `,"cycle-interval":360,text:`Cult UI Vue`}))}});export{o as default};

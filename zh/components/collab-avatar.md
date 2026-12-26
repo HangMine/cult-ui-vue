@@ -1,0 +1,135 @@
+# Collab Avatar · Cult UI Vue
+
+根据姓名生成首字母头像，用不同背景色区分未设置头像的协作者。
+
+Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
+
+[在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/collab-avatar/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/collab-avatar.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/collab-avatar-demo.json)
+
+## 安装与依赖
+
+在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/collab-avatar.json
+```
+
+`src/cult-ui/items/collab-avatar.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { CollabAvatar } from './cult-ui/items/collab-avatar'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { CollabAvatar } from '~~/src/cult-ui/items/collab-avatar'
+```
+
+[命名空间与 MCP 指南](https://hangmine.github.io/cult-ui-vue/zh/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/collab-avatar`
+
+### 组件包
+
+把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { CollabAvatar } from 'cult-ui-vue/collab-avatar'
+import 'cult-ui-vue/styles/collab-avatar.css'
+```
+
+### 含示例的源码
+
+`Vue ^3.5.22`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/collab-avatar-demo.json
+```
+
+也可以将示例 JSON 下载到工程根目录后执行以下命令。
+
+```sh
+npx shadcn-vue@2.9.0 add ./collab-avatar-demo.json
+```
+
+`src/cult-ui/examples/collab-avatar.vue`
+
+## API
+
+### `CollabAvatar`
+- `name: string`（必填）
+- `color?: string`
+- `size?: number`
+- `className?: string`
+
+## 示例代码
+
+下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+
+```vue
+<script setup lang="ts">
+import { CollabAvatar } from 'cult-ui-vue'
+</script>
+<template>
+  <div class="cu-inline">
+    <CollabAvatar
+      v-for="(name, i) in ['Daniel Lo', 'Mei Wong', 'Lee', 'Taylor Jensen']"
+      :key="name"
+      :name="name"
+      :size="48"
+      :color="['#8461da', '#dc3b6e', '#22946e', '#327bdb'][i]"
+    />
+  </div>
+</template>
+```
+
+## 组件源码 · `collab-avatar.vue`
+
+以下为主要实现文件。相对导入的模块和配套样式可从上方源码 JSON 获取。
+
+```vue
+<script setup lang="ts">
+import { computed } from 'vue'
+const p = withDefaults(
+  defineProps<{ name: string; color?: string; size?: number; className?: string }>(),
+  { color: '#4f46e5', size: 24 },
+)
+const initials = computed(() => {
+  const words = p.name.trim().split(/\s+/)
+  return (
+    words.length > 1
+      ? words
+          .slice(0, 2)
+          .map((w) => [...w][0])
+          .join('')
+      : Array.from(words[0] ?? '')
+          .slice(0, 2)
+          .join('')
+  ).toUpperCase()
+})
+</script>
+<template>
+  <span
+    data-slot="collab-avatar"
+    class="cu-collab-avatar"
+    :class="className"
+    :title="name"
+    role="img"
+    :aria-label="name"
+    :style="{
+      '--person': color,
+      width: size + 'px',
+      height: size + 'px',
+      fontSize: size * 0.38 + 'px',
+    }"
+    ><span aria-hidden="true">{{ initials }}</span></span
+  >
+</template>
+```
+
+MIT · [开源声明](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

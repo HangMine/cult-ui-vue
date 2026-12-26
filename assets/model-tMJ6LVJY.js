@@ -1,1 +1,0 @@
-import{H as e,Rt as t}from"./index-D0LXMhJn.js";function n(n,r,i){let a=t(r);return e({get:()=>n()===void 0?a.value:n(),set:e=>{n()===void 0&&(a.value=e),i(e)}})}var r=(e,t,n)=>Math.min(n,Math.max(t,e));export{n,r as t};

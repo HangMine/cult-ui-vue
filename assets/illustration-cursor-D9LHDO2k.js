@@ -1,0 +1,1 @@
+import{$t as e,Q as t,St as i,at as r}from"./index-DVa54a7u.js";import{n}from"./illustration-cursor-2BAXpu_4.js";var a=r({__name:`illustration-cursor`,setup(r){return(r,a)=>(i(),t(e(n)))}});export{a as default};

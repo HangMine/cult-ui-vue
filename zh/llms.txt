@@ -1,0 +1,179 @@
+# Cult UI Vue
+
+> Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。 141 个交互示例。
+
+Vue ^3.5.22 · cult-ui-vue v0.2.0 · MIT
+
+使用 shadcn-vue 按需安装，或下载源码 JSON、组件压缩包。当前版本未发布到 npm。
+
+## 相关资源
+- [源码注册表](https://hangmine.github.io/cult-ui-vue/r/registry.json)
+- [英文索引](https://hangmine.github.io/cult-ui-vue/llms.txt)
+- [shadcn-vue MCP · Cursor, Claude Code, Codex](https://hangmine.github.io/cult-ui-vue/zh/mcp.md)
+
+## AI 交互
+- [Prompt Composer](https://hangmine.github.io/cult-ui-vue/zh/components/prompt-composer.md): 输入多行提示词、添加附件并发送，在本地查看等待状态和消息预览。
+- [Halo Search](https://hangmine.github.io/cult-ui-vue/zh/components/halo-search.md): 提交搜索后观察加载提示，清空输入框即可重新搜索。
+- [Prompt Library](https://hangmine.github.io/cult-ui-vue/zh/components/prompt-library.md): 搜索已有提示词，创建新模板，再把内容插入当前草稿。
+- [AI Instructions](https://hangmine.github.io/cult-ui-vue/zh/components/ai-instructions.md): 在弹窗中创建、搜索和启用指令，已选规则会显示在菜单下方。
+- [AI Blob Warp](https://hangmine.github.io/cult-ui-vue/zh/components/ai-blob-warp.md): 切换头像配色，观察着色器怎样让色块在流动中融合。
+- [Halo Dropzone](https://hangmine.github.io/cult-ui-vue/zh/components/halo-dropzone.md): 拖入 PNG、JPEG 或 PDF 文件，体验格式与大小校验，文件仅在本地预览。
+- [Choice Poll](https://hangmine.github.io/cult-ui-vue/zh/components/choice-poll.md): 选择喜欢的布局，在本地模拟投票并查看结果。
+- [Feature Poll](https://hangmine.github.io/cult-ui-vue/zh/components/feature-poll.md): 在本地勾选多项功能，模拟投票并查看各选项得票。
+- [Poll Widget](https://hangmine.github.io/cult-ui-vue/zh/components/poll-widget.md): 在气泡弹窗中选择下一个示例，用本地数据体验投票。
+- [Feature Voting](https://hangmine.github.io/cult-ui-vue/zh/components/feature-voting.md): 给功能需求投票，观察列表怎样按票数重新排序。
+- [Vote Tally](https://hangmine.github.io/cult-ui-vue/zh/components/vote-tally.md): 查看按得票数排列的列表，直接在每项说明旁点赞。
+- [Agent Suggest Card Stack](https://hangmine.github.io/cult-ui-vue/zh/components/agent-suggest-card-stack.md): 浏览发布建议卡，查看全部成功和部分成功时进度条的不同表现。
+- [Speech Bubble](https://hangmine.github.io/cult-ui-vue/zh/components/speech-bubble.md): 通过默认插槽放入一段短文本，查看内容与气泡的排版。
+- [Sortable List](https://hangmine.github.io/cult-ui-vue/zh/components/sortable-list.md): 拖动任务调整顺序，勾选完成状态，或一键恢复初始列表。
+- [Code Block](https://hangmine.github.io/cult-ui-vue/zh/components/code-block.md): 切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。
+- [Terminal Animation](https://hangmine.github.io/cult-ui-vue/zh/components/terminal-animation.md): 播放预设的终端输入和输出，切换标签查看不同命令序列。
+- [File Icons](https://hangmine.github.io/cult-ui-vue/zh/components/file-icons.md): 浏览文件与工具图标网格，查看图标在 Vue 中的导入和排列方式。
+
+## 应用与工作区
+- [Analytics Chart](https://hangmine.github.io/cult-ui-vue/zh/components/analytics-chart.md): 沿渐变折线移动指针，查看各数据点的数值和变化趋势。
+- [Kanban Board](https://hangmine.github.io/cult-ui-vue/zh/components/kanban-board.md): 在不同状态列之间移动任务卡片，通过 v-model 同步看板数据。
+- [Timer](https://hangmine.github.io/cult-ui-vue/zh/components/timer.md): 启动计时，暂停后保留已用时间，再由父组件重置计时器。
+- [Collab Avatar](https://hangmine.github.io/cult-ui-vue/zh/components/collab-avatar.md): 根据姓名生成首字母头像，用不同背景色区分未设置头像的协作者。
+- [Collab Toolbar](https://hangmine.github.io/cult-ui-vue/zh/components/collab-toolbar.md): 把设备切换、成员头像和操作按钮组合在同一工具栏，实时显示当前选项。
+
+## 表单控件
+- [Color Picker](https://hangmine.github.io/cult-ui-vue/zh/components/color-picker.md): 在色板上拖动取色并调节色相，直接查看渐变色块的变化。
+- [Halo Input](https://hangmine.github.io/cult-ui-vue/zh/components/halo-input.md): 对比单行邮箱输入框和多行文本框，通过插槽添加前置图标。
+- [Halo Field](https://hangmine.github.io/cult-ui-vue/zh/components/halo-field.md): 把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。
+- [Halo Select](https://hangmine.github.io/cult-ui-vue/zh/components/halo-select.md): 用键盘或鼠标选择城市，体验菜单动画和焦点光环。
+- [Halo Switch](https://hangmine.github.io/cult-ui-vue/zh/components/halo-switch.md): 通过标签切换实时更新，用布尔值绑定开关状态。
+- [Halo Segmented](https://hangmine.github.io/cult-ui-vue/zh/components/halo-segmented.md): 在日、周、月三个选项间切换，观察选中标记沿轨道滑动。
+- [Halo Toggle Group](https://hangmine.github.io/cult-ui-vue/zh/components/halo-toggle-group.md): 用一组图标选择文本对齐方式，一次只保留一个选中项。
+- [Border Beam Input](https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-input.md): 对比带流光边框的邮箱输入框和圆角搜索框，试用内置清空按钮。
+- [Base Select](https://hangmine.github.io/cult-ui-vue/zh/components/base-select.md): 试用浅色、深色和跟随系统三个选项，查看如何设置下拉框的默认值。
+- [Authentication](https://hangmine.github.io/cult-ui-vue/zh/components/authentication-01.md): 使用虚构信息试用登录表单校验，示例只在本地运行，输入内容不会发送或保存。
+
+## 反馈与状态
+- [Halo Badge](https://hangmine.github.io/cult-ui-vue/zh/components/halo-badge.md): 对比在线状态和普通徽标，递增计数，查看数字变长时徽标怎样调整宽度。
+- [Halo Progress](https://hangmine.github.io/cult-ui-vue/zh/components/halo-progress.md): 拖动滑块模拟资源上传，观察进度条和百分比同步变化。
+- [Halo Toast](https://hangmine.github.io/cult-ui-vue/zh/components/halo-toast.md): 连续触发成功与错误消息，查看右下角的提示如何排队和自动消失。
+- [Halo Notification](https://hangmine.github.io/cult-ui-vue/zh/components/halo-notification.md): 关闭版本更新通知，再通过按钮把它调回来。
+- [Dynamic Island](https://hangmine.github.io/cult-ui-vue/zh/components/dynamic-island.md): 点开航班卡片，切换灵动岛尺寸，查看展开和收起时的布局动画。
+
+## 导航与浮层
+- [Direction Aware Tabs](https://hangmine.github.io/cult-ui-vue/zh/components/direction-aware-tabs.md): 来回切换标签，观察内容随切换方向从左右两侧进入。
+- [Halo Tabs](https://hangmine.github.io/cult-ui-vue/zh/components/halo-tabs.md): 切换不同设置面板，观察圆角标签下的选中指示器如何移动。
+- [Gradient Button Group](https://hangmine.github.io/cult-ui-vue/zh/components/gradient-button-group.md): 点击不同导航项，观察渐变高亮怎样跟随当前选项。
+- [MacOS Dock](https://hangmine.github.io/cult-ui-vue/zh/components/dock.md): 沿程序坞移动指针放大附近的图标，再点选应用。
+- [Popover](https://hangmine.github.io/cult-ui-vue/zh/components/popover.md): 打开反馈气泡，保存便签后再次展开并修改文字。
+- [Popover Form](https://hangmine.github.io/cult-ui-vue/zh/components/popover-form.md): 在票据式弹窗中填写留言，提交后查看本地成功提示。
+- [Floating Panel](https://hangmine.github.io/cult-ui-vue/zh/components/floating-panel.md): 展开悬浮便签编辑器，通过同一个按钮再次编辑已保存的内容。
+- [Family Drawer](https://hangmine.github.io/cult-ui-vue/zh/components/family-drawer.md): 在底部抽屉中切换钱包视图，返回上一级时保留抽屉。
+- [Side Panel](https://hangmine.github.io/cult-ui-vue/zh/components/side-panel.md): 展开侧栏，在项目集合之间切换，观察勾选标记的位置。
+- [Morph Surface](https://hangmine.github.io/cult-ui-vue/zh/components/morph-surface.md): 把反馈按钮展开为表单，用本地数据体验提交时的状态变化。
+- [Expandable Screen](https://hangmine.github.io/cult-ui-vue/zh/components/expandable-screen.md): 点击按钮展开全屏画布，关闭后回到原页面。
+- [Base Tooltip](https://hangmine.github.io/cult-ui-vue/zh/components/base-tooltip.md): 将鼠标移到星标上，或用键盘聚焦，阅读提示后切换收藏状态。
+
+## 引导与流程
+- [Onboarding](https://hangmine.github.io/cult-ui-vue/zh/components/onboarding.md): 试用三步引导中的功能轮播和必选项，查看选择如何影响下一步。
+- [Intro Disclosure](https://hangmine.github.io/cult-ui-vue/zh/components/intro-disclosure.md): 打开新功能介绍，在对话框中逐步浏览各项更新。
+- [Wizard Expandable](https://hangmine.github.io/cult-ui-vue/zh/components/wizard-expandable.md): 在展开式向导里填写名称，查看输入校验如何控制下一步。
+- [Toolbar Expandable](https://hangmine.github.io/cult-ui-vue/zh/components/toolbar-expandable.md): 在工具栏中修改文字颜色和字号，再切到预览面板查看结果。
+- [Family Button](https://hangmine.github.io/cult-ui-vue/zh/components/family-button.md): 将按钮展开成操作菜单，选中一项后收起菜单并显示选择结果。
+
+## 按钮
+- [Neumorph Button](https://hangmine.github.io/cult-ui-vue/zh/components/neumorph-button.md): 试点带柔和阴影的确认与取消按钮，查看提交时的加载状态。
+- [Texture Button](https://hangmine.github.io/cult-ui-vue/zh/components/texture-button.md): 保存预设，查看按钮的纹理、图标和文字如何随状态变化。
+- [Bg Animate Button](https://hangmine.github.io/cult-ui-vue/zh/components/bg-animate-button.md): 反复点击同一按钮，在多套动态渐变配色之间切换。
+- [Border Beam Button](https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-button.md): 点击生成按钮，切换沿边框移动的光束配色。
+- [Metal Button](https://hangmine.github.io/cult-ui-vue/zh/components/metal-button.md): 切换不同金属材质，观察按钮边缘流动的反光。
+- [Cosmic Button](https://hangmine.github.io/cult-ui-vue/zh/components/cosmic-button.md): 点击星际主题按钮，在发射与入轨两种状态间切换。
+- [Organic Button](https://hangmine.github.io/cult-ui-vue/zh/components/organic-button.md): 模拟把内容加入收藏库，观察曲线按钮的图标和填充样式变化。
+- [Halo Button](https://hangmine.github.io/cult-ui-vue/zh/components/halo-button.md): 在本地模拟一次部署，查看前置图标、加载文字动画和完成状态。
+- [Copy Button](https://hangmine.github.io/cult-ui-vue/zh/components/copy-button.md): 复制一行安装命令，查看剪贴板按钮给出的操作反馈。
+- [Glowing Button](https://hangmine.github.io/cult-ui-vue/zh/components/glow-button.md): 移动指针控制光晕位置，点击按钮在暖橙和薄荷绿之间切换。
+
+## 卡片
+- [Minimal Card](https://hangmine.github.io/cult-ui-vue/zh/components/minimal-card.md): 将风景图、标题和说明组合为一张紧凑的图片卡片。
+- [Cutout Card](https://hangmine.github.io/cult-ui-vue/zh/components/cutout-card.md): 在带镂空边角的照片上找到收藏按钮，点按切换保存状态。
+- [Texture Card](https://hangmine.github.io/cult-ui-vue/zh/components/texture-card.md): 查看设计评审邀请中的时间和成员头像，尝试接受或拒绝邀请。
+- [Shift Card](https://hangmine.github.io/cult-ui-vue/zh/components/shift-card.md): 展开滑移卡片查看订阅方案和功能清单，再选择该方案。
+- [Folded Card](https://hangmine.github.io/cult-ui-vue/zh/components/folded-card.md): 利用纸张折角、网格和消息气泡组合出团队对话预览。
+- [Shadow Card](https://hangmine.github.io/cult-ui-vue/zh/components/shadow-card.md): 在设计归档封面上叠加像素渐变、光晕与竖排文字。
+- [Organic Card](https://hangmine.github.io/cult-ui-vue/zh/components/organic-card.md): 浏览带曲线切角的图文卡片，点击链接切换到紧凑布局。
+- [Organic Card Small](https://hangmine.github.io/cult-ui-vue/zh/components/organic-card-small.md): 在紧凑的曲边卡片中安排图片、分类、期号与标题。
+- [Halo Card](https://hangmine.github.io/cult-ui-vue/zh/components/halo-card.md): 在带磨砂边框的卡片中刷新示例环境报告，体验保存操作。
+- [Border Beam Card](https://hangmine.github.io/cult-ui-vue/zh/components/border-beam-card.md): 暂停或恢复模拟云同步，查看边框流光如何随连接状态变化。
+- [Expandable Card](https://hangmine.github.io/cult-ui-vue/zh/components/expandable.md): 展开订单卡查看配送详情，再原地收起，观察宽度和高度的过渡。
+
+## 营销页面
+- [Hero Dithering](https://hangmine.github.io/cult-ui-vue/zh/components/hero-dithering.md): 将标题与抖动波纹并排展示，观察连续的波形如何变成运动的像素。
+- [Hero Color Panels](https://hangmine.github.io/cult-ui-vue/zh/components/hero-color-panel.md): 把五块动态色板与主标题、说明和操作链接组合成首屏。
+- [Hero Heatmap](https://hangmine.github.io/cult-ui-vue/zh/components/hero-heatmap.md): 给透明图标添加流动的热力图效果，无 WebGL 时显示 CSS 静态图形。
+- [Hero Liquid Metal](https://hangmine.github.io/cult-ui-vue/zh/components/hero-liquid-metal.md): 给标志添加流动的金属反光，查看无 WebGL 环境下的静态效果。
+- [Hero Static Radial Gradient](https://hangmine.github.io/cult-ui-vue/zh/components/hero-static-radial-gradient.md): 在分栏首屏的径向渐变上加入细颗粒纹理，观察颜色过渡与文字对比度。
+- [Bg Media Hero](https://hangmine.github.io/cult-ui-vue/zh/components/bg-media.md): 在循环播放的本地视频上叠加文字，使用播放控件暂停或继续观看。
+- [Marketing Hero Analytics](https://hangmine.github.io/cult-ui-vue/zh/components/marketing-hero-analytics.md): 在分析产品的首屏上移动鼠标或按方向键，逐点查看流量曲线。
+- [Marketing Feature Code](https://hangmine.github.io/cult-ui-vue/zh/components/marketing-feature-code.md): 并排展示网络策略功能与代码示例，说明如何在产品页中组织技术内容。
+- [Feature Sticky Section](https://hangmine.github.io/cult-ui-vue/zh/components/feature-sticky-section.md): 滚动浏览开源项目，观察固定导航中的选中项如何跟随内容变化。
+- [Feature Carousel](https://hangmine.github.io/cult-ui-vue/zh/components/feature-carousel.md): 浏览四步产品导览，暂停自动轮播，查看两张截图间的切换效果。
+- [Logo Carousel](https://hangmine.github.io/cult-ui-vue/zh/components/logo-carousel.md): 查看四列标志各自轮换时的过渡，整个网格布局保持稳定。
+- [Tweet Grid](https://hangmine.github.io/cult-ui-vue/zh/components/tweet-grid.md): 把本地动态排成三列瀑布流，无需加载第三方嵌入脚本。
+
+## 动态图解
+- [Gateway Endpoint Illustration](https://hangmine.github.io/cult-ui-vue/zh/components/gateway-endpoint-illustration.md): 用 SVG 示意图展示多个模型服务与同一网关端点的连接关系。
+- [Gateway Route Illustration](https://hangmine.github.io/cult-ui-vue/zh/components/gateway-route-illustration.md): 沿弧形连线查看网关与不同服务的路由关系，观察渐变圆环的标注方式。
+- [Gateway SVG Illustration](https://hangmine.github.io/cult-ui-vue/zh/components/gateway-svg-illustration.md): 沿图中的节点和连线查看流量经过网关的路径，并了解 SVG 结构。
+- [Illustration Card Grid](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-card-grid.md): 用图文卡片介绍模型接入、路由和故障切换，查看插图如何与功能说明搭配。
+- [Illustration Cursor](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-cursor.md): 把多个带姓名的光标放在同一画面中，演示多人编辑界面的效果。
+- [Illustration Comment Bubble](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-comment-bubble.md): 在评审气泡中放入作者名、设备图标与行内代码，展示协作评论的排版。
+- [Illustration Fluid Rendering](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-fluid-rendering.md): 沿图中的连线查看内容、店铺和目录之间的关系，了解流式渲染图解的布局。
+- [Illustration Globe Vercel](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-globe-vercel.md): 重播地球动画，查看全球部署网络中各个地点如何相连。
+- [Illustration Graph](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-graph.md): 在十二小时的示例错误率曲线上，查看异常时间段的高亮标记。
+- [Tabs Illustration Vercel](https://hangmine.github.io/cult-ui-vue/zh/components/tabs-illustration-vercel.md): 按生成能力切换演示，暂停动画查看不同阶段的画面。
+- [Circuit Board](https://hangmine.github.io/cult-ui-vue/zh/components/circuit-board.md): 跟随电路上的脉冲观察连线如何汇入中央芯片，查看周围的技术卡片。
+- [Fluid AI Workloads](https://hangmine.github.io/cult-ui-vue/zh/components/fluid-ai-workloads.md): 用移动信号和不同任务状态展示 AI 处理管道的工作过程。
+- [Security Checkpoint](https://hangmine.github.io/cult-ui-vue/zh/components/security-checkpoint.md): 观察示意动画如何从连续信号中标出并拦截异常项。
+- [Merging Bubbles](https://hangmine.github.io/cult-ui-vue/zh/components/merging-bubbles.md): 让两个图标随气泡靠拢并融合，通过插槽替换起始 SVG 图案。
+- [Globe (COBE)](https://hangmine.github.io/cult-ui-vue/zh/components/globe.md): 拖动三维地球仪，或用方向键旋转，查看网络地图上的城市标记。
+
+## 媒体与设备
+- [Browser Window](https://hangmine.github.io/cult-ui-vue/zh/components/mock-browser-window.md): 在模拟浏览器侧栏选择不同页面，观察地址栏中的示例网址同步更新。
+- [Apple iPhone 17 Pro Max](https://hangmine.github.io/cult-ui-vue/zh/components/apple-iphone-17-pro.md): 更换手机模型的边框颜色，切换顶部灵动岛的尺寸。
+- [Apple Keyboard](https://hangmine.github.io/cult-ui-vue/zh/components/apple-keyboard.md): 点按屏幕键盘，在下方查看组件传出的键值。
+- [Apple Watch Ultra](https://hangmine.github.io/cult-ui-vue/zh/components/apple-watch-ultra.md): 转动表盘上的指南针，查看方位、海拔和温度等示例数据。
+- [Mac Screen](https://hangmine.github.io/cult-ui-vue/zh/components/mac-screen.md): 将像素风山景嵌进经典显像管显示器外框，查看图片与屏幕的适配效果。
+- [Apple Pro Display XDR](https://hangmine.github.io/cult-ui-vue/zh/components/apple-pro-display-xdr.md): 切换显示器模型的画面内容，在桌面程序坞中选择应用。
+- [3D Carousel](https://hangmine.github.io/cult-ui-vue/zh/components/three-d-carousel.md): 通过左右方向键转动立体相册，让不同照片依次来到前景。
+- [Hover Video Player](https://hangmine.github.io/cult-ui-vue/zh/components/hover-video-player.md): 将指针移到封面上，短暂延迟后静音预览本地视频的指定片段。
+- [YouTube Video Player](https://hangmine.github.io/cult-ui-vue/zh/components/youtube-video-player.md): 展开本地视频预览，也可以输入 YouTube 链接或视频 ID 按需播放。
+- [Loading Carousel](https://hangmine.github.io/cult-ui-vue/zh/components/loading-carousel.md): 在渐变加载画面上轮换提示文字，也可以通过前后按钮手动浏览。
+
+## 背景与特效
+- [Grid Beam](https://hangmine.github.io/cult-ui-vue/zh/components/grid-beam.md): 在四行五列的网格上切换光束开关和配色，观察线条的发光效果。
+- [Fractal Grid](https://hangmine.github.io/cult-ui-vue/zh/components/bg-animated-fractal-dot-grid.md): 查看标题背后的蓝色点阵和薄荷绿高光怎样组成扩散的波纹。
+- [Canvas Fractal Grid](https://hangmine.github.io/cult-ui-vue/zh/components/canvas-fractal-grid.md): 在 Canvas 点阵上叠加渐变，观察波纹如何在各个点之间传播。
+- [Stripe Bg Guides](https://hangmine.github.io/cult-ui-vue/zh/components/stripe-bg-guides.md): 在八列布局中组合实线与虚线，观察高光沿辅助线移动的效果。
+- [Shader Lens Blur](https://hangmine.github.io/cult-ui-vue/zh/components/shader-lens-blur.md): 拖动滑块切换四种着色器效果，对比光晕的形状和模糊程度。
+- [SVG Shapes](https://hangmine.github.io/cult-ui-vue/zh/components/svg-shapes.md): 从菜单选择几何图形，查看对应 SVG 组件的用法。
+- [SVG Shapes Animated](https://hangmine.github.io/cult-ui-vue/zh/components/svg-shapes-animated.md): 选择不同的 SVG 几何图形，重播动画查看各自的入场过程。
+- [SVG Bands](https://hangmine.github.io/cult-ui-vue/zh/components/svg-bands.md): 切换装饰边框、锯齿分隔带和不同页头边缘，查看区块间的衔接。
+- [Texture Overlay](https://hangmine.github.io/cult-ui-vue/zh/components/texture-overlay.md): 在同一背景上选择不同 CSS 纹理，对比图案的疏密和叠加效果。
+- [Distorted Glass](https://hangmine.github.io/cult-ui-vue/zh/components/distorted-glass.md): 在日落山景上叠加 SVG 扭曲滤镜，观察玻璃波纹造成的局部变形。
+- [Background Texture](https://hangmine.github.io/cult-ui-vue/zh/components/bg-image-texture.md): 在纸张样本上切换背景图片，比较不同材质的颗粒感。
+- [Edge Blur](https://hangmine.github.io/cult-ui-vue/zh/components/edge-blur.md): 通过多层模糊和渐变蒙版柔化山景图的上下边缘，保留中间的清晰细节。
+- [Dither Image](https://hangmine.github.io/cult-ui-vue/zh/components/dither-image.md): 选择一张本地照片，调整 Bayer 矩阵大小，对比不同密度的抖动图案。
+- [Fluted Glass](https://hangmine.github.io/cult-ui-vue/zh/components/fluted-glass.md): 切换玻璃形状并调整扭曲强度，观察照片透过竖纹时的折射变化。
+- [Animated Gradient](https://hangmine.github.io/cult-ui-vue/zh/components/bg-animated-gradient.md): 在标题背后放置动态径向渐变，查看缓慢流动的极光效果。
+- [Shader Shape Lens Blur](https://hangmine.github.io/cult-ui-vue/zh/components/shader-shape-lens-blur.md): 调整透镜的尺寸和着色器参数，实时观察图形与光晕的变化。
+
+## 文字与排版
+- [Text Animate](https://hangmine.github.io/cult-ui-vue/zh/components/text-animate.md): 选择文字入场效果，重播动画，比较每个字符出现时的节奏。
+- [Typewriter](https://hangmine.github.io/cult-ui-vue/zh/components/typewriter.md): 固定句子开头，让结尾的三段短语轮流打出和替换。
+- [Rolling Number](https://hangmine.github.io/cult-ui-vue/zh/components/rolling-number.md): 每次加上或减去 257，观察各数位怎样滚动并回弹到目标值。
+- [Pixel Heading (Char)](https://hangmine.github.io/cult-ui-vue/zh/components/pixel-heading-character.md): 让标题中的字符依次切换像素字体，查看逐字变化的节奏。
+- [Pixel Heading (Word)](https://hangmine.github.io/cult-ui-vue/zh/components/pixel-heading-word.md): 悬停在标题上，让整组文字从方形像素切换成圆点字形。
+- [Pixel Paragraph](https://hangmine.github.io/cult-ui-vue/zh/components/pixel-paragraph-words.md): 在普通句子中选出几个词，单独套用像素字体来突出重点。
+- [Pixel Paragraph Inv](https://hangmine.github.io/cult-ui-vue/zh/components/pixel-paragraph-words-inverse.md): 用圆点像素字体排版段落，再将指定词换成等宽字体形成对比。
+- [Text Gif](https://hangmine.github.io/cult-ui-vue/zh/components/text-gif.md): 把动态 SVG 渐变裁切进大号文字，让颜色在字形内部流动。
+- [Gradient Heading](https://hangmine.github.io/cult-ui-vue/zh/components/gradient-heading.md): 将两行标题设为相同字号与字重，对比两种不同的渐变配色。
+- [Neumorph Eyebrow](https://hangmine.github.io/cult-ui-vue/zh/components/neumorph-eyebrow.md): 对比默认、主要和次要三种标签样式，查看柔和阴影形成的浮雕感。
+- [LightBoard](https://hangmine.github.io/cult-ui-vue/zh/components/lightboard.md): 输入中文，在灯牌上画画，或输入 12:34 切换到七段数字。
+- [Squiggle Arrow](https://hangmine.github.io/cult-ui-vue/zh/components/squiggle-arrow.md): 对比平滑、弹跳和波浪三种手绘箭头，查看如何反转曲线方向。
+- [Type Animate](https://hangmine.github.io/cult-ui-vue/zh/components/type-animate.md): 在输入提示条中轮播项目创意，观察短语自动打出和替换的效果。

@@ -1,0 +1,1 @@
+import{$t as e,Q as i,St as n,at as r}from"./index-DVa54a7u.js";import{t}from"./typewriter-BzIuoNBS.js";var a=r({__name:`typewriter`,setup(r){return(r,a)=>(n(),i(e(t),{"base-text":`Make it `,texts:[`delightful.`,`accessible.`,`yours.`],style:{"font-size":`clamp(22px, 4vw, 38px)`,"letter-spacing":`-0.04em`,"font-weight":`580`}}))}});export{a as default};

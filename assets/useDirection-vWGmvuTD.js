@@ -1,0 +1,1 @@
+import{n}from"./useId-pgbtooIp.js";import{Gt as t,X as e}from"./index-DVa54a7u.js";function r(r){let i=n({dir:t(`ltr`)});return e(()=>r?.value||i.dir?.value||`ltr`)}export{r as t};

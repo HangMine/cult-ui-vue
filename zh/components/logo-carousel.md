@@ -1,0 +1,161 @@
+# Logo Carousel · Cult UI Vue
+
+查看四列标志各自轮换时的过渡，整个网格布局保持稳定。
+
+Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
+
+[在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/logo-carousel/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/logo-carousel.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/logo-carousel-demo.json)
+
+## 安装与依赖
+
+在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/logo-carousel.json
+```
+
+`src/cult-ui/items/logo-carousel.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { LogoCarousel } from './cult-ui/items/logo-carousel'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { LogoCarousel } from '~~/src/cult-ui/items/logo-carousel'
+```
+
+[命名空间与 MCP 指南](https://hangmine.github.io/cult-ui-vue/zh/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/logo-carousel`
+
+### 组件包
+
+把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { LogoCarousel } from 'cult-ui-vue/logo-carousel'
+import 'cult-ui-vue/styles/logo-carousel.css'
+```
+
+### 含示例的源码
+
+`Vue ^3.5.22` · `@lucide/vue@^1.96.0`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/logo-carousel-demo.json
+```
+
+也可以将示例 JSON 下载到工程根目录后执行以下命令。
+
+```sh
+npx shadcn-vue@2.9.0 add ./logo-carousel-demo.json
+```
+
+`src/cult-ui/examples/logo-carousel.vue`
+
+源码需要 Vue JSX 支持。
+
+## API
+
+### `LogoCarousel`
+- `columnCount?: number`
+- `logos?: CarouselLogo[]`
+- `interval?: number`
+- `autoPlay?: boolean`
+- `#default { logo }`
+
+## 示例代码
+
+下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+
+```vue
+<script setup lang="ts">
+import { LogoCarousel } from 'cult-ui-vue'
+</script>
+<template>
+  <LogoCarousel :column-count="4" />
+</template>
+```
+
+## 组件源码 · `logo-carousel.vue`
+
+以下为主要实现文件。相对导入的模块和配套样式可从上方源码 JSON 获取。
+
+```vue
+<script setup lang="ts">
+import { ref, computed, watch, toRaw } from 'vue'
+import { Pause, Play } from '@lucide/vue'
+import { useVisible, useReducedMotion } from '../shared/motion'
+import { brandLogos, type CarouselLogo } from '../shared/brand-logos'
+const props = withDefaults(
+  defineProps<{
+    columnCount?: number
+    logos?: CarouselLogo[]
+    interval?: number
+    autoPlay?: boolean
+  }>(),
+  { columnCount: 2, logos: () => brandLogos, interval: 2000, autoPlay: true },
+)
+const root = ref<HTMLElement | null>(null)
+const visible = useVisible(root),
+  reduced = useReducedMotion(),
+  paused = ref(false),
+  tick = ref(0)
+const count = computed(() =>
+  Math.min(props.logos.length, Math.max(1, Math.floor(props.columnCount) || 1)),
+)
+// Keep the initial frame deterministic for hydration, then stagger columns with CSS.
+const columns = computed(() =>
+  Array.from({ length: count.value }, (_, i) => props.logos.filter((_, j) => j % count.value === i)),
+)
+const current = computed(() =>
+  columns.value.flatMap((column) => column[tick.value % column.length] ?? []),
+)
+const canPlay = computed(() => props.logos.length > count.value && props.autoPlay && !reduced.value)
+watch([visible, paused, canPlay, () => props.interval], ([show, stop, play, interval], _, cleanup) => {
+  if (!show || !play || stop) return
+  const timer = window.setInterval(() => tick.value++, Math.max(700, interval))
+  cleanup(() => window.clearInterval(timer))
+})
+</script>
+<template>
+  <div ref="root" class="cu-logo-rotator" aria-label="Logos" role="group">
+    <!-- Keep a single accessible label per column while old and new logos overlap. -->
+    <div
+      v-for="(logo, i) in current"
+      :key="i"
+      role="img"
+      :aria-label="logo.name"
+      :style="{ '--delay': Math.min(i * 100, 350) + 'ms' }"
+    >
+      <Transition name="cu-logo-cycle">
+        <span :key="logo.id" aria-hidden="true">
+          <slot :logo="logo"
+            ><img v-if="typeof logo.img === 'string'" :src="logo.img" alt="" /><component
+              :is="toRaw(logo.img)"
+              v-else
+              aria-hidden="true"
+          /></slot>
+        </span>
+      </Transition>
+    </div>
+    <button
+      v-if="canPlay"
+      type="button"
+      class="cu-icon-btn"
+      :aria-label="paused ? 'Resume logos' : 'Pause logos'"
+      @click="paused = !paused"
+    >
+      <component :is="paused ? Play : Pause" :size="15" />
+    </button>
+  </div>
+</template>
+```
+
+MIT · [开源声明](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

@@ -7,6 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
     <title>LightBoard for Vue 3 · Cult UI Vue</title>
     <meta name="description" content="LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.">
+    <link rel="alternate" type="text/markdown" href="../lightboard.md">
+    <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="en_US">
@@ -22,11 +24,11 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a></nav><h1>LightBoard for Vue 3</h1><p>LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.</p><p><a href="../../r/lightboard.json" download>Component source</a>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard for Vue 3</h1><p>LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.</p><p><a href="../../r/lightboard.json" download>Component source</a>
       · <a href="../../r/lightboard-demo.json" download>Source with demo</a></p>
       <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { LightBoard } from 'cult-ui-vue'
@@ -41,11 +43,14 @@ const width = ref(0)
 const mobile = computed(() =&gt; narrow.value &amp;&amp; width.value &gt; 0)
 const cover = computed(() =&gt; mobile.value &amp;&amp; props.compact)
 const chinese = computed(() =&gt; props.language === 'zh')
-const presets = computed(() =&gt; [
-  { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
-  { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-  { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
-])
+const presets = computed(
+  () =&gt;
+    [
+      { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
+      { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
+      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+    ] as const,
+)
 const text = ref('CULT UI   VUE 3')
 const paused = ref(false)
 const drawing = ref(false)
@@ -58,6 +63,7 @@ onMounted(() =&gt; {
 let frame = 0
 // The pitch also changes the canvas height. Resize it outside the observer callback.
 useResizeObserver(display, ([entry]) =&gt; {
+  if (!entry) return
   const nextWidth = entry.contentRect.width
   cancelAnimationFrame(frame)
   if (nextWidth !== width.value) frame = requestAnimationFrame(() =&gt; (width.value = nextWidth))
@@ -231,9 +237,9 @@ function selectPreset(message: string) {
 .cu-board-presets button {
   position: relative;
   border-radius: 99px;
-  border: 1px solid var(--line-dark, #d4dbd8);
-  background: var(--surface, white);
-  color: var(--lab-muted, #46544f);
+  border: 1px solid var(--line-dark, var(--border, #d4dbd8));
+  background: var(--surface, var(--card, white));
+  color: var(--lab-muted, var(--card-foreground, #46544f));
   min-height: 36px;
   font-size: 13px;
   padding: 0 clamp(12px, 4.6vw, 20px);
@@ -245,8 +251,8 @@ function selectPreset(message: string) {
   inset: -5px -2px;
 }
 .cu-board-presets button[aria-pressed='true'] {
-  color: var(--accent, #06644a);
-  background: var(--active, #ddf8ea);
+  color: var(--lab-accent, var(--accent-foreground, #06644a));
+  background: var(--active, var(--accent, #ddf8ea));
   border-color: color-mix(in srgb, var(--mint, #12bc83) 45%, transparent);
 }
 @media (max-width: 670px) {

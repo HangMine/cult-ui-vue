@@ -1,0 +1,1 @@
+import{$t as e,Ft as o,Q as n,St as r,at as i,nt as a}from"./index-DVa54a7u.js";import{t}from"./pixel-B9jzp_Sp.js";var s=t(!1),c=i({__name:`pixel-heading-word`,setup(i){return(i,t)=>(r(),n(e(s),{as:`h2`,"initial-font":`square`,"hover-font":`circle`,"show-label":``},{default:o(()=>[...t[0]||=[a(`Hover me`,-1)]]),_:1}))}});export{c as default};

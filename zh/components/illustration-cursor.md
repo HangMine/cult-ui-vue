@@ -1,0 +1,147 @@
+# Illustration Cursor · Cult UI Vue
+
+把多个带姓名的光标放在同一画面中，演示多人编辑界面的效果。
+
+Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
+
+[在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/illustration-cursor/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/illustration-cursor.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/illustration-cursor-demo.json)
+
+## 安装与依赖
+
+在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/illustration-cursor.json
+```
+
+`src/cult-ui/items/illustration-cursor.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { Cursor } from './cult-ui/items/illustration-cursor'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { Cursor } from '~~/src/cult-ui/items/illustration-cursor'
+```
+
+[命名空间与 MCP 指南](https://hangmine.github.io/cult-ui-vue/zh/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/illustration-cursor`
+
+### 组件包
+
+把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { Cursor } from 'cult-ui-vue/illustration-cursor'
+import 'cult-ui-vue/styles/illustration-cursor.css'
+```
+
+### 含示例的源码
+
+`Vue ^3.5.22`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/illustration-cursor-demo.json
+```
+
+也可以将示例 JSON 下载到工程根目录后执行以下命令。
+
+```sh
+npx shadcn-vue@2.9.0 add ./illustration-cursor-demo.json
+```
+
+`src/cult-ui/examples/illustration-cursor.vue`
+
+源码需要 Vue JSX 支持。
+
+## API
+
+### `Cursor`
+- `color: string`（必填）
+- `name: string`（必填）
+- `side?: CursorSide`
+- `delay?: boolean`
+
+### `CursorSvg`
+- `flip?: boolean`
+
+## 示例代码
+
+下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+
+```vue
+<script setup lang="ts">
+import { CursorDemo } from 'cult-ui-vue'
+</script>
+<template>
+  <CursorDemo />
+</template>
+```
+
+## 组件源码 · `illustration-cursor.ts`
+
+以下为主要实现文件。相对导入的模块和配套样式可从上方源码 JSON 获取。
+
+```ts
+import { defineComponent, h, ref, type PropType } from 'vue'
+import { CursorSvg, makeCursors, type CursorSide } from '../shared/cursor'
+import { useFrame } from '../shared/motion'
+export { CursorSvg }
+export const Cursor = defineComponent({
+  name: 'Cursor',
+  props: {
+    name: { type: String, required: true },
+    color: { type: String, required: true },
+    side: { type: String as PropType<CursorSide>, default: 'right' },
+    delay: Boolean,
+  },
+  setup(p) {
+    const float = ref<HTMLElement | null>(null)
+    const phase = [...p.name].reduce((sum, v) => sum + v.charCodeAt(0), 0)
+    useFrame(float, (ms) => {
+      if (!float.value) return
+      const t = ms / 1000
+      const dx = Math.sin(t * 0.77 + phase) * 6 + Math.sin(t * 1.31 + phase * 0.5) * 1.6
+      const dy = Math.sin(t * 0.91 + phase * 0.8) * 4 + Math.cos(t * 1.08 + phase * 0.7)
+      float.value.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
+    })
+    return () =>
+      h(
+        'span',
+        {
+          class: 'cu-illus-cursor',
+          'data-slot': 'collab-cursor',
+          'data-side': p.side,
+          style: { color: p.color, animationDelay: p.delay ? '.8s' : '0s' },
+        },
+        [
+          h('span', { ref: float }, [
+            h(CursorSvg, { flip: p.side === 'right' }),
+            h('b', { style: { backgroundColor: p.color } }, p.name),
+          ]),
+        ],
+      )
+  },
+})
+export const CursorDemo = defineComponent({
+  name: 'CursorDemo',
+  setup() {
+    const cursors = makeCursors()
+    return () =>
+      h(
+        'div',
+        { class: 'cu-cursor-demo' },
+        cursors.map((v) => h(Cursor, { ...v, key: v.name })),
+      )
+  },
+})
+```
+
+MIT · [开源声明](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

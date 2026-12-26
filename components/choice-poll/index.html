@@ -7,6 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
     <title>Choice Poll for Vue 3 · Cult UI Vue</title>
     <meta name="description" content="Choice Poll for Vue 3. Choose a layout in a single-choice poll and reveal the results after voting. View the API and source.">
+    <link rel="alternate" type="text/markdown" href="../choice-poll.md">
+    <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="en_US">
@@ -22,11 +24,11 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-D0LXMhJn.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-MiltGG1j.css">
+    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/choice-poll/" lang="zh-CN">简体中文</a></nav><h1>Choice Poll for Vue 3</h1><p>Choice Poll for Vue 3. Choose a layout in a single-choice poll and reveal the results after voting. View the API and source.</p><p><a href="../../r/choice-poll.json" download>Component source</a>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/choice-poll/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../choice-poll.md">Markdown</a></nav><h1>Choice Poll for Vue 3</h1><p>Choice Poll for Vue 3. Choose a layout in a single-choice poll and reveal the results after voting. View the API and source.</p><p><a href="../../r/choice-poll.json" download>Component source</a>
       · <a href="../../r/choice-poll-demo.json" download>Source with demo</a></p>
       <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import {
@@ -53,7 +55,9 @@ const done = ref(false),
 const value = ref&lt;string | string[]&gt;('')
 function submit(ids: string[]) {
   if (done.value) return
-  ids.forEach((id) =&gt; votes.value[id]++)
+  for (const id of ids) {
+    if (Object.hasOwn(votes.value, id)) votes.value[id] = (votes.value[id] ?? 0) + 1
+  }
   done.value = true
 }
 &lt;/script&gt;

@@ -1,0 +1,273 @@
+# Popover Form · Cult UI Vue
+
+在票据式弹窗中填写留言，提交后查看本地成功提示。
+
+Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
+
+[在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/popover-form/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/popover-form.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/popover-form-demo.json)
+
+## 安装与依赖
+
+在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/popover-form.json
+```
+
+`src/cult-ui/items/popover-form.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { PopoverForm } from './cult-ui/items/popover-form'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { PopoverForm } from '~~/src/cult-ui/items/popover-form'
+```
+
+[命名空间与 MCP 指南](https://hangmine.github.io/cult-ui-vue/zh/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/popover-form`
+
+### 组件包
+
+把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { PopoverForm } from 'cult-ui-vue/popover-form'
+import 'cult-ui-vue/styles/popover-form.css'
+```
+
+### 含示例的源码
+
+`Vue ^3.5.22` · `@lucide/vue@^1.96.0` · `@vueuse/core@^15.1.0`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/popover-form-demo.json
+```
+
+也可以将示例 JSON 下载到工程根目录后执行以下命令。
+
+```sh
+npx shadcn-vue@2.9.0 add ./popover-form-demo.json
+```
+
+`src/cult-ui/examples/popover-form.vue`
+
+## API
+
+### `PopoverForm`
+- `open?: boolean`
+- `modelValue?: boolean`
+- `defaultOpen?: boolean`
+- `setOpen?: ((value: boolean) => void)`
+- `title?: string`
+- `showSuccess?: boolean`
+- `width?: string`
+- `height?: string`
+- `showCloseButton?: boolean`
+- `@update:modelValue (v: boolean) => void`
+- `@update:open (v: boolean) => void`
+- `@openChange (v: boolean) => void`
+- `#trigger`
+- `#successChild { close }`
+- `#success { close }`
+- `#openChild { close }`
+- `#default { close }`
+
+### `PopoverFormButton`
+- `text?: string`
+- `loading?: boolean`
+- `#default`
+
+### `PopoverFormSuccess`
+- `title?: string`
+- `description?: string`
+
+### `PopoverFormSeparator`
+- `height?: number`
+- `width?: string | number`
+
+### `PopoverFormCutOutLeftIcon`
+- `width?: number`
+- `height?: number`
+
+### `PopoverFormCutOutRightIcon`
+- `width?: number`
+- `height?: number`
+
+### `PopoverFormCutOutTopIcon`
+- `width?: number`
+- `height?: number`
+
+## 示例代码
+
+下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+
+```vue
+<script setup lang="ts">
+import { PopoverForm, PopoverFormSeparator, PopoverFormButton } from 'cult-ui-vue'
+import { ref } from 'vue'
+const open = ref(false),
+  success = ref(false),
+  message = ref('')
+function save() {
+  message.value = ''
+  success.value = true
+}
+</script>
+<template>
+  <PopoverForm
+    v-model:open="open"
+    title="Leave a message"
+    show-close-button
+    :show-success="success"
+    @open-change="success = false"
+  >
+    <form @submit.prevent="save">
+      <textarea
+        v-model="message"
+        class="cu-note-textarea"
+        aria-label="Message"
+        placeholder="Let us know…"
+        required
+      />
+      <PopoverFormSeparator />
+      <div style="display: flex; justify-content: flex-end; margin-top: 10px">
+        <PopoverFormButton text="Save note" :loading="false" />
+      </div>
+    </form>
+  </PopoverForm>
+</template>
+```
+
+## 组件源码 · `popover-form.vue`
+
+以下为主要实现文件。相对导入的模块和配套样式可从上方源码 JSON 获取。
+
+```vue
+<script lang="ts">
+export * from '../shared/feedback'
+</script>
+<script setup lang="ts">
+import { onClickOutside } from '@vueuse/core'
+import { useTemplateRef, nextTick, watch } from 'vue'
+import { X } from '@lucide/vue'
+import { PopoverFormSuccess, PopoverFormCutOutTopIcon } from '../shared/feedback'
+import { useControllable } from '../shared/model'
+const props = withDefaults(
+  defineProps<{
+    open?: boolean
+    modelValue?: boolean
+    defaultOpen?: boolean
+    setOpen?: (value: boolean) => void
+    title?: string
+    showSuccess?: boolean
+    width?: string
+    height?: string
+    showCloseButton?: boolean
+  }>(),
+  {
+    open: undefined,
+    modelValue: undefined,
+    defaultOpen: false,
+    title: 'Feedback',
+    width: '364px',
+    height: '192px',
+  },
+)
+const emit = defineEmits<{
+  'update:open': [v: boolean]
+  'update:modelValue': [v: boolean]
+  openChange: [v: boolean]
+}>()
+const value = useControllable(
+  () => props.open ?? props.modelValue,
+  props.defaultOpen,
+  (v) => {
+    props.setOpen?.(v)
+    emit('update:open', v)
+    emit('update:modelValue', v)
+    emit('openChange', v)
+  },
+)
+const root = useTemplateRef('root')
+const trigger = useTemplateRef('trigger')
+const sheet = useTemplateRef('sheet')
+watch(
+  () => props.showSuccess,
+  (success) => {
+    if (value.value && success) nextTick(() => sheet.value?.focus({ preventScroll: true }))
+  },
+)
+function close() {
+  value.value = false
+}
+onClickOutside(root, () => {
+  if (value.value) close()
+})
+watch(value, (v) => {
+  const restore = root.value?.contains(document.activeElement)
+  nextTick(() => {
+    if (v) root.value?.querySelector<HTMLElement>('input,textarea,[autofocus]')?.focus()
+    else if (restore) trigger.value?.focus()
+  })
+})
+</script>
+<template>
+  <div
+    ref="root"
+    class="cu-form-popover"
+    :style="{ width, maxWidth: '100%' }"
+    @keydown.esc.stop="close"
+  >
+    <button
+      ref="trigger"
+      type="button"
+      class="cu-action cu-subtle"
+      @click="value = true"
+      :aria-expanded="value"
+      :inert="value"
+      :style="{ visibility: value ? 'hidden' : 'visible' }"
+    >
+      <slot name="trigger">{{ title }}</slot>
+    </button>
+    <Transition name="cu-feedback">
+      <div
+        v-if="value"
+        ref="sheet"
+        tabindex="-1"
+        class="cu-form-sheet"
+        role="dialog"
+        :aria-label="title"
+        :style="{ minHeight: height }"
+      >
+        <PopoverFormCutOutTopIcon />
+        <div class="cu-note-head">
+          <strong v-if="!showSuccess">{{ title }}</strong><span v-else />
+          <button
+            v-if="showCloseButton"
+            type="button"
+            class="cu-icon-btn"
+            aria-label="Close"
+            @click="close"
+          >
+            <X :size="15" />
+          </button>
+        </div>
+        <slot v-if="showSuccess" name="successChild" :close="close"
+          ><slot name="success" :close="close"><PopoverFormSuccess /></slot
+        ></slot>
+        <slot v-else name="openChild" :close="close"><slot :close="close" /></slot>
+      </div>
+    </Transition>
+  </div>
+</template>
+```
+
+MIT · [开源声明](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

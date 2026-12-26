@@ -1,0 +1,485 @@
+# Gateway Route Illustration · Cult UI Vue
+
+沿弧形连线查看网关与不同服务的路由关系，观察渐变圆环的标注方式。
+
+Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
+
+[在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/gateway-route-illustration/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/gateway-route-illustration.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/gateway-route-illustration-demo.json)
+
+## 安装与依赖
+
+在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/gateway-route-illustration.json
+```
+
+`src/cult-ui/items/gateway-route-illustration.ts`
+
+Vite · `src/App.vue`
+
+```ts
+import { GatewayRouting } from './cult-ui/items/gateway-route-illustration'
+```
+
+Nuxt 4 · `app/app.vue`
+
+```ts
+import { GatewayRouting } from '~~/src/cult-ui/items/gateway-route-illustration'
+```
+
+[命名空间与 MCP 指南](https://hangmine.github.io/cult-ui-vue/zh/mcp.md) · `npx shadcn-vue@2.9.0 add @cult-ui-vue/gateway-route-illustration`
+
+### 组件包
+
+把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+
+```sh
+npm install ./cult-ui-vue-0.2.0.tgz
+```
+
+```ts
+import { GatewayRouting } from 'cult-ui-vue/gateway-route-illustration'
+import 'cult-ui-vue/styles/gateway-route-illustration.css'
+```
+
+### 含示例的源码
+
+`Vue ^3.5.22` · `clsx@2.1.1`
+
+```sh
+npx shadcn-vue@2.9.0 add https://hangmine.github.io/cult-ui-vue/r/gateway-route-illustration-demo.json
+```
+
+也可以将示例 JSON 下载到工程根目录后执行以下命令。
+
+```sh
+npx shadcn-vue@2.9.0 add ./gateway-route-illustration-demo.json
+```
+
+`src/cult-ui/examples/gateway-route-illustration.vue`
+
+源码需要 Vue JSX 支持。
+
+## API
+
+### `GatewayRouting`
+- `width?: number`
+- `height?: number`
+- `backgroundColor?: string`
+- `borderColor?: string`
+- `iconBoxFill?: string`
+- `iconBoxStroke?: string`
+- `logoColor?: string`
+- `innerCircleColor?: string`
+- `topArcColor?: string`
+- `bottomArcColor?: string`
+- `leftArcColor?: string`
+- `iconColor?: string`
+- `topIcon?: VNodeChild`
+- `leftIcon?: VNodeChild`
+- `rightIcon?: VNodeChild`
+- `showGradientRing?: boolean`
+- `gradientColor?: string`
+- `className?: string`
+- `#topIcon`
+- `#leftIcon`
+- `#rightIcon`
+
+### `GatewayRoutingSvg`
+- `className?: string`
+
+### `GatewayRoutingDefs`
+- `ids: GatewayRoutingIds`（必填）
+
+### `GatewayRoutingScene`
+- `ids: GatewayRoutingIds`（必填）
+
+### `GatewayRoutingBackground`
+- `backgroundColor: string`（必填）
+
+### `GatewayRoutingGradientRing`
+- `ids: GatewayRoutingIds`（必填）
+- `gradientColor: string`（必填）
+
+### `GatewayRoutingArcs`
+- `topArcColor: string`（必填）
+- `bottomArcColor: string`（必填）
+- `leftArcColor: string`（必填）
+
+### `GatewayRoutingIconBubble`
+- `x: number`（必填）
+- `y: number`（必填）
+- `fill: string`（必填）
+- `stroke: string`（必填）
+
+### `GatewayRoutingCenter`
+- `logoColor: string`（必填）
+- `innerCircleColor: string`（必填）
+
+### `GeminiIcon`
+- `color?: string`
+
+### `RoutingAnthropicIcon`
+- `color?: string`
+
+### `CohereIcon`
+- `color?: string`
+
+## 示例代码
+
+下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+
+```vue
+<script setup lang="ts">
+import { GatewayRouting } from 'cult-ui-vue'
+</script>
+<template>
+  <div class="cu-gateway-stage"><GatewayRouting /></div>
+</template>
+```
+
+## 组件源码 · `gateway-route-illustration.tsx`
+
+以下为主要实现文件。相对导入的模块和配套样式可从上方源码 JSON 获取。
+
+```tsx
+import { artwork } from '../shared/artwork'
+import {
+  type Slot,
+  type SlotsType,
+  defineComponent,
+  useId,
+  type SVGAttributes,
+  type VNodeChild,
+  type SetupContext,
+} from 'vue'
+import { clsx as cn } from 'clsx'
+type SvgInput = SVGAttributes & { className?: string }
+type SlotContext = Pick<SetupContext, 'slots'>
+type GatewayRoutingIds = {
+  clip: string
+  gradientRingClip: string
+}
+
+export interface GatewayRoutingProps extends Omit<SvgInput, 'width' | 'height'> {
+  width?: number
+  height?: number
+  backgroundColor?: string
+  borderColor?: string
+  iconBoxFill?: string
+  iconBoxStroke?: string
+  logoColor?: string
+  innerCircleColor?: string
+  topArcColor?: string
+  bottomArcColor?: string
+  leftArcColor?: string
+  iconColor?: string
+  topIcon?: VNodeChild
+  leftIcon?: VNodeChild
+  rightIcon?: VNodeChild
+  showGradientRing?: boolean
+  gradientColor?: string
+}
+
+function buildGatewayRoutingIds(id: string): GatewayRoutingIds {
+  const base = id.replaceAll(':', '')
+  return {
+    clip: `${base}-gateway-routing-clip`,
+    gradientRingClip: `${base}-gradient-ring-clip`,
+  }
+}
+
+function GatewayRoutingSvg(
+  { className, width = 264, height = 120, ...props }: SvgInput,
+  { slots }: SlotContext,
+) {
+  return (
+    <svg
+      data-slot="gateway-routing"
+      width={width}
+      height={height}
+      viewBox="0 0 264 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class={cn('cu-illustration', className)}
+      {...props}
+    >
+      {slots.default?.()}
+    </svg>
+  )
+}
+
+function GatewayRoutingDefs({ ids }: { ids: GatewayRoutingIds }) {
+  return (
+    <defs data-slot="gateway-routing-defs">
+      <clipPath id={ids.clip}>
+        <rect width="264" height="120" fill="white" />
+      </clipPath>
+      <clipPath id={ids.gradientRingClip}>
+        <path d="M179 65H178.5C178.5 90.6812 157.681 111.5 132 111.5V112V112.5C158.234 112.5 179.5 91.2335 179.5 65H179ZM132 112V111.5C106.319 111.5 85.5 90.6812 85.5 65H85H84.5C84.5 91.2335 105.766 112.5 132 112.5V112ZM85 65H85.5C85.5 39.3188 106.319 18.5 132 18.5V18V17.5C105.766 17.5 84.5 38.7665 84.5 65H85ZM132 18V18.5C157.681 18.5 178.5 39.3188 178.5 65H179H179.5C179.5 38.7665 158.234 17.5 132 17.5V18Z" />
+      </clipPath>
+    </defs>
+  )
+}
+
+function GatewayRoutingScene({ ids }: { ids: GatewayRoutingIds }, { slots }: SlotContext) {
+  return (
+    <g data-slot="gateway-routing-scene" clip-path={`url(#${ids.clip})`}>
+      {slots.default?.()}
+    </g>
+  )
+}
+
+function GatewayRoutingBackground({ backgroundColor }: { backgroundColor: string }) {
+  return <rect data-slot="gateway-routing-background" width="264" height="120" fill={backgroundColor} />
+}
+
+function GatewayRoutingGradientRing({
+  ids,
+  gradientColor,
+}: {
+  ids: GatewayRoutingIds
+  gradientColor: string
+}) {
+  return (
+    <g data-slot="gateway-routing-gradient-ring" clip-path={`url(#${ids.gradientRingClip})`}>
+      <g transform="matrix(0.0005 -0.0475 0.0475 0.0005 132 65)">
+        <foreignObject x="-1021.05" y="-1021.05" width="2042.1" height="2042.1">
+          <div
+            style={{
+              background: `conic-gradient(from 90deg, ${gradientColor}ed 0deg, ${gradientColor} 10.8835deg, ${gradientColor}33 251.922deg, ${gradientColor}ed 360deg)`,
+              height: '100%',
+              width: '100%',
+              opacity: 1,
+            }}
+          />
+        </foreignObject>
+      </g>
+    </g>
+  )
+}
+
+function GatewayRoutingArcs({
+  topArcColor,
+  bottomArcColor,
+  leftArcColor,
+}: {
+  topArcColor: string
+  bottomArcColor: string
+  leftArcColor: string
+}) {
+  return (
+    <g data-slot="gateway-routing-arcs">
+      <path
+        data-slot="gateway-routing-top-arc"
+        d="M132 18C157.957 18 179 39.0426 179 65C179 73.5607 176.711 81.5869 172.712 88.5"
+        stroke={topArcColor}
+        stroke-width="1"
+        fill="none"
+      />
+      <path
+        data-slot="gateway-routing-bottom-arc"
+        d="M91.5811 89C99.7763 102.772 114.81 112 132 112C148.77 112 163.489 103.217 171.807 90"
+        stroke={bottomArcColor}
+        stroke-width="1"
+        fill="none"
+      />
+      <path
+        data-slot="gateway-routing-left-arc"
+        d="M132 18C106.043 18 85 39.0426 85 65C85 71.3762 86.2697 77.4559 88.5701 83"
+        stroke={leftArcColor}
+        stroke-width="1"
+        fill="none"
+      />
+    </g>
+  )
+}
+
+function GatewayRoutingIconBubble({
+  x,
+  y,
+  fill,
+  stroke,
+}: {
+  x: number
+  y: number
+  fill: string
+  stroke: string
+}) {
+  return (
+    <rect
+      data-slot="gateway-routing-icon-bubble"
+      x={x}
+      y={y}
+      width="32"
+      height="32"
+      rx="16"
+      fill={fill}
+      stroke={stroke}
+    />
+  )
+}
+
+function GatewayRoutingCenter({
+  logoColor,
+  innerCircleColor,
+}: {
+  logoColor: string
+  innerCircleColor: string
+}) {
+  return (
+    <g data-slot="gateway-routing-center">
+      <g data-slot="gateway-routing-vercel-logo" transform="translate(122 55) scale(.2)">
+        {artwork('Tide', logoColor)}
+      </g>
+      <circle
+        data-slot="gateway-routing-inner-circle"
+        cx="132"
+        cy="65"
+        r="20"
+        stroke={innerCircleColor}
+        fill="none"
+      />
+    </g>
+  )
+}
+
+function renderGatewayRouting(
+  instanceId: string,
+  {
+    width = 264,
+    height = 120,
+    //   backgroundColor = "#FAFAFA",
+    backgroundColor = 'transparent',
+    borderColor = '#EAEAEA',
+    iconBoxFill = 'white',
+    iconBoxStroke = '#EAEAEA',
+    logoColor = 'black',
+    innerCircleColor = '#C9C9C9',
+    topArcColor = '#0067D6',
+    bottomArcColor = '#CA2A30',
+    leftArcColor = '#FFB224',
+    iconColor = '#171717',
+    topIcon,
+    leftIcon,
+    rightIcon,
+    showGradientRing = true,
+    gradientColor = '#1F1F1F',
+    className,
+    ...props
+  }: GatewayRoutingProps,
+) {
+  const ids = buildGatewayRoutingIds(instanceId)
+  void borderColor
+
+  return (
+    <GatewayRoutingSvg width={width} height={height} className={className} {...props}>
+      <GatewayRoutingDefs ids={ids} />
+      <GatewayRoutingScene ids={ids}>
+        <GatewayRoutingBackground backgroundColor={backgroundColor} />
+
+        {showGradientRing ? (
+          <GatewayRoutingGradientRing ids={ids} gradientColor={gradientColor} />
+        ) : null}
+
+        <GatewayRoutingArcs
+          topArcColor={topArcColor}
+          bottomArcColor={bottomArcColor}
+          leftArcColor={leftArcColor}
+        />
+
+        <GatewayRoutingIconBubble x={155} y={74} fill={iconBoxFill} stroke={iconBoxStroke} />
+        {rightIcon ?? <CohereIcon color={iconColor} />}
+
+        <GatewayRoutingIconBubble x={76} y={73} fill={iconBoxFill} stroke={iconBoxStroke} />
+        {leftIcon ?? <AnthropicIcon color={iconColor} />}
+
+        <GatewayRoutingIconBubble x={116} y={4} fill={iconBoxFill} stroke={iconBoxStroke} />
+        {topIcon ?? <GeminiIcon color={iconColor} />}
+
+        <GatewayRoutingCenter logoColor={logoColor} innerCircleColor={innerCircleColor} />
+      </GatewayRoutingScene>
+    </GatewayRoutingSvg>
+  )
+}
+
+function GeminiIcon({ color = '#171717' }: { color?: string }) {
+  return (
+    <g data-slot="gateway-routing-gemini-icon" transform="translate(122 10) scale(.2)">
+      {artwork('Bloom', color)}
+    </g>
+  )
+}
+
+function AnthropicIcon({ color = '#171717' }: { color?: string }) {
+  return (
+    <g data-slot="gateway-routing-anthropic-icon" transform="translate(82 79) scale(.2)">
+      {artwork('Stack', color)}
+    </g>
+  )
+}
+
+function CohereIcon({ color = '#171717' }: { color?: string }) {
+  return (
+    <g data-slot="gateway-routing-cohere-icon" transform="translate(161 80) scale(.2)">
+      {artwork('Tile', color)}
+    </g>
+  )
+}
+
+export {
+  GatewayRouting,
+  GatewayRoutingSvg,
+  GatewayRoutingDefs,
+  GatewayRoutingScene,
+  GatewayRoutingBackground,
+  GatewayRoutingGradientRing,
+  GatewayRoutingArcs,
+  GatewayRoutingIconBubble,
+  GatewayRoutingCenter,
+  GeminiIcon,
+  AnthropicIcon,
+  CohereIcon,
+}
+const GatewayRouting = defineComponent(
+  (props: GatewayRoutingProps, { slots, attrs }) => {
+    const id = useId()
+    return () =>
+      renderGatewayRouting(id, {
+        ...attrs,
+        ...props,
+        topIcon: slots.topIcon?.() ?? props.topIcon,
+        leftIcon: slots.leftIcon?.() ?? props.leftIcon,
+        rightIcon: slots.rightIcon?.() ?? props.rightIcon,
+      })
+  },
+  {
+    inheritAttrs: false,
+    name: 'GatewayRouting',
+    slots: Object as SlotsType<{ topIcon?: Slot; leftIcon?: Slot; rightIcon?: Slot }>,
+    props: [
+      'width',
+      'height',
+      'backgroundColor',
+      'borderColor',
+      'iconBoxFill',
+      'iconBoxStroke',
+      'logoColor',
+      'innerCircleColor',
+      'topArcColor',
+      'bottomArcColor',
+      'leftArcColor',
+      'iconColor',
+      'topIcon',
+      'leftIcon',
+      'rightIcon',
+      'showGradientRing',
+      'gradientColor',
+      'className',
+    ],
+  },
+)
+```
+
+MIT · [开源声明](https://hangmine.github.io/cult-ui-vue/credits.txt) · [Cult UI](https://github.com/nolly-studio/cult-ui)

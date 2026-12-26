@@ -1,0 +1,1 @@
+import{a as e}from"./useAgentRegistration-R3G7Ms90.js";import{Gt as t,X as n}from"./index-DVa54a7u.js";function r(){let r=t();return{primitiveElement:r,currentElement:n(()=>e(r.value))}}export{r as t};

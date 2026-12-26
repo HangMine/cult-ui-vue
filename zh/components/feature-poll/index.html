@@ -7,6 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
     <title>Feature Poll · 功能偏好投票 · Cult UI Vue</title>
     <meta name="description" content="Vue 3 功能偏好投票示例。在本地勾选多项功能，模拟投票并查看各选项得票。查看 Feature Poll 的 API 和 TypeScript 源码。">
+    <link rel="alternate" type="text/markdown" href="../feature-poll.md">
+    <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="zh_CN">
@@ -22,11 +24,11 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-D0LXMhJn.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-MiltGG1j.css">
+    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/feature-poll/" lang="en">English</a></nav><h1>Feature Poll · 功能偏好投票</h1><p>Vue 3 功能偏好投票示例。在本地勾选多项功能，模拟投票并查看各选项得票。查看 Feature Poll 的 API 和 TypeScript 源码。</p><p><a href="../../../r/feature-poll.json" download>组件源码</a>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/feature-poll/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../feature-poll.md">Markdown</a></nav><h1>Feature Poll · 功能偏好投票</h1><p>Vue 3 功能偏好投票示例。在本地勾选多项功能，模拟投票并查看各选项得票。查看 Feature Poll 的 API 和 TypeScript 源码。</p><p><a href="../../../r/feature-poll.json" download>组件源码</a>
       · <a href="../../../r/feature-poll-demo.json" download>含示例的源码</a></p>
       <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import {
@@ -53,7 +55,9 @@ const done = ref(false),
 const value = ref&lt;string | string[]&gt;([])
 function submit(ids: string[]) {
   if (done.value) return
-  ids.forEach((id) =&gt; votes.value[id]++)
+  for (const id of ids) {
+    if (Object.hasOwn(votes.value, id)) votes.value[id] = (votes.value[id] ?? 0) + 1
+  }
   done.value = true
 }
 &lt;/script&gt;

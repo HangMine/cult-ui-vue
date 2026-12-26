@@ -1,0 +1,179 @@
+# Cult UI Vue
+
+> An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React. 141 interactive examples.
+
+Vue ^3.5.22 · cult-ui-vue v0.2.0 · MIT
+
+Install source with shadcn-vue or download a JSON file or package archive. This version is not published on npm.
+
+## Resources
+- [Source registry](https://hangmine.github.io/cult-ui-vue/r/registry.json)
+- [Chinese index](https://hangmine.github.io/cult-ui-vue/zh/llms.txt)
+- [shadcn-vue MCP · Cursor, Claude Code, Codex](https://hangmine.github.io/cult-ui-vue/mcp.md)
+
+## AI
+- [Prompt Composer](https://hangmine.github.io/cult-ui-vue/components/prompt-composer.md): Compose a multiline prompt, attach a file and preview a local message with a loading state.
+- [Halo Search](https://hangmine.github.io/cult-ui-vue/components/halo-search.md): Submit a search, watch the loading indicator and clear the field to start over.
+- [Prompt Library](https://hangmine.github.io/cult-ui-vue/components/prompt-library.md): Search saved prompts, create a template and insert it into the current draft.
+- [AI Instructions](https://hangmine.github.io/cult-ui-vue/components/ai-instructions.md): Create and search reusable instructions, then toggle the rules shown under the menu.
+- [AI Blob Warp](https://hangmine.github.io/cult-ui-vue/components/ai-blob-warp.md): Switch color palettes on a fluid shader avatar and see how the colors blend as it moves.
+- [Halo Dropzone](https://hangmine.github.io/cult-ui-vue/components/halo-dropzone.md): Drop PNG, JPEG or PDF files into a local preview with file type and size validation.
+- [Choice Poll](https://hangmine.github.io/cult-ui-vue/components/choice-poll.md): Choose a layout in a single-choice poll and reveal the results after voting.
+- [Feature Poll](https://hangmine.github.io/cult-ui-vue/components/feature-poll.md): Select several features in one poll and see the results for each option.
+- [Poll Widget](https://hangmine.github.io/cult-ui-vue/components/poll-widget.md): Open a compact poll and try voting for the next demo with local sample data.
+- [Feature Voting](https://hangmine.github.io/cult-ui-vue/components/feature-voting.md): Upvote feature requests and see how ordering by vote count changes their ranking.
+- [Vote Tally](https://hangmine.github.io/cult-ui-vue/components/vote-tally.md): Compare vote counts in a ranked list and upvote an item beside its description.
+- [Agent Suggest Card Stack](https://hangmine.github.io/cult-ui-vue/components/agent-suggest-card-stack.md): Explore a stack of release suggestions with progress bars for successful and mixed checks.
+- [Speech Bubble](https://hangmine.github.io/cult-ui-vue/components/speech-bubble.md): Place a short message in a speech bubble using the default slot.
+- [Sortable List](https://hangmine.github.io/cult-ui-vue/components/sortable-list.md): Drag tasks into a new order, mark them complete and reset the list to its starting state.
+- [Code Block](https://hangmine.github.io/cult-ui-vue/components/code-block.md): Switch between Vue and TypeScript file tabs with syntax highlighting and a copy control.
+- [Terminal Animation](https://hangmine.github.io/cult-ui-vue/components/terminal-animation.md): Play a scripted terminal session and switch tabs to compare command sequences.
+- [File Icons](https://hangmine.github.io/cult-ui-vue/components/file-icons.md): Browse a grid of file and tool icons and inspect the Vue imports behind each symbol.
+
+## App & Workspace
+- [Analytics Chart](https://hangmine.github.io/cult-ui-vue/components/analytics-chart.md): Move along a gradient line chart to inspect individual values and follow the trend.
+- [Kanban Board](https://hangmine.github.io/cult-ui-vue/components/kanban-board.md): Move task cards between columns and keep the board in sync with v-model.
+- [Timer](https://hangmine.github.io/cult-ui-vue/components/timer.md): Start the timer, pause without losing elapsed time and reset it from a parent component.
+- [Collab Avatar](https://hangmine.github.io/cult-ui-vue/components/collab-avatar.md): Render names as color-coded initials for collaborators who have no profile image.
+- [Collab Toolbar](https://hangmine.github.io/cult-ui-vue/components/collab-toolbar.md): Group device controls, team avatars and actions in a toolbar that reports the selected tool.
+
+## Form Controls
+- [Color Picker](https://hangmine.github.io/cult-ui-vue/components/color-picker.md): Drag across the palette and adjust the hue to update a live gradient swatch.
+- [Halo Input](https://hangmine.github.io/cult-ui-vue/components/halo-input.md): Compare a single-line email input with a multiline field and add a leading icon through a slot.
+- [Halo Field](https://hangmine.github.io/cult-ui-vue/components/halo-field.md): Connect a workspace label, input and help text, then try the invalid field state.
+- [Halo Select](https://hangmine.github.io/cult-ui-vue/components/halo-select.md): Choose a city with the keyboard or pointer and try the animated menu and focus ring.
+- [Halo Switch](https://hangmine.github.io/cult-ui-vue/components/halo-switch.md): Toggle live updates with a labeled switch and bind the on or off state to a boolean.
+- [Halo Segmented](https://hangmine.github.io/cult-ui-vue/components/halo-segmented.md): Switch between day, week and month views with a sliding selection indicator.
+- [Halo Toggle Group](https://hangmine.github.io/cult-ui-vue/components/halo-toggle-group.md): Pick a text alignment with an icon group that keeps one option selected at a time.
+- [Border Beam Input](https://hangmine.github.io/cult-ui-vue/components/border-beam-input.md): Compare an email field with a pill-shaped search box and a built-in clear button.
+- [Base Select](https://hangmine.github.io/cult-ui-vue/components/base-select.md): Try a theme selector with light, dark and system options and a default selection.
+- [Authentication](https://hangmine.github.io/cult-ui-vue/components/authentication-01.md): Try sign-in form validation with fictional details. This local demo sends and stores nothing.
+
+## Feedback & Status
+- [Halo Badge](https://hangmine.github.io/cult-ui-vue/components/halo-badge.md): Compare status badges and increase the counter to see how the badge fits extra digits.
+- [Halo Progress](https://hangmine.github.io/cult-ui-vue/components/halo-progress.md): Drag a slider to simulate upload progress and update the percentage beside the bar.
+- [Halo Toast](https://hangmine.github.io/cult-ui-vue/components/halo-toast.md): Queue success and error messages in the bottom corner and watch them dismiss automatically.
+- [Halo Notification](https://hangmine.github.io/cult-ui-vue/components/halo-notification.md): Dismiss a software update notice and bring it back with a button.
+- [Dynamic Island](https://hangmine.github.io/cult-ui-vue/components/dynamic-island.md): Expand a flight card, switch sizes and watch the layout animate between states.
+
+## Navigation & Overlays
+- [Direction Aware Tabs](https://hangmine.github.io/cult-ui-vue/components/direction-aware-tabs.md): Move between tabs and see the content slide in from the direction of travel.
+- [Halo Tabs](https://hangmine.github.io/cult-ui-vue/components/halo-tabs.md): Navigate settings panels with pill-shaped tabs and a moving selection indicator.
+- [Gradient Button Group](https://hangmine.github.io/cult-ui-vue/components/gradient-button-group.md): Select a navigation button and see the gradient accent follow the active item.
+- [MacOS Dock](https://hangmine.github.io/cult-ui-vue/components/dock.md): Move across app icons to magnify the nearest items, then select an app from the dock.
+- [Popover](https://hangmine.github.io/cult-ui-vue/components/popover.md): Open a feedback popover, save a note and reopen it to edit the text.
+- [Popover Form](https://hangmine.github.io/cult-ui-vue/components/popover-form.md): Write a message in a compact popup form and preview the local success state.
+- [Floating Panel](https://hangmine.github.io/cult-ui-vue/components/floating-panel.md): Expand a floating note editor and return to an existing note from the same trigger.
+- [Family Drawer](https://hangmine.github.io/cult-ui-vue/components/family-drawer.md): Navigate between wallet views inside a bottom drawer and return without closing it.
+- [Side Panel](https://hangmine.github.io/cult-ui-vue/components/side-panel.md): Slide open a side panel and switch between project collections with a checkmark.
+- [Morph Surface](https://hangmine.github.io/cult-ui-vue/components/morph-surface.md): Turn a feedback button into a form and preview the submission state with local data.
+- [Expandable Screen](https://hangmine.github.io/cult-ui-vue/components/expandable-screen.md): Open a full-screen canvas from a compact trigger and close it to return to the page.
+- [Base Tooltip](https://hangmine.github.io/cult-ui-vue/components/base-tooltip.md): Hover over a star or focus it with the keyboard to reveal a hint before toggling a favorite.
+
+## Onboarding & Flows
+- [Onboarding](https://hangmine.github.io/cult-ui-vue/components/onboarding.md): Step through a three-part introduction with a feature carousel and a required choice.
+- [Intro Disclosure](https://hangmine.github.io/cult-ui-vue/components/intro-disclosure.md): Open a guided tour of new features and move through its steps in a dialog.
+- [Wizard Expandable](https://hangmine.github.io/cult-ui-vue/components/wizard-expandable.md): Try an expandable setup wizard that checks the current entry before moving forward.
+- [Toolbar Expandable](https://hangmine.github.io/cult-ui-vue/components/toolbar-expandable.md): Change the color and size of sample text, then inspect the result in the preview panel.
+- [Family Button](https://hangmine.github.io/cult-ui-vue/components/family-button.md): Expand a button into a compact action menu and show the chosen action when it closes.
+
+## Buttons
+- [Neumorph Button](https://hangmine.github.io/cult-ui-vue/components/neumorph-button.md): Try soft-shadow confirm and cancel buttons and inspect the loading state after a click.
+- [Texture Button](https://hangmine.github.io/cult-ui-vue/components/texture-button.md): Save a preset and compare the textured button styles and icons before and after saving.
+- [Bg Animate Button](https://hangmine.github.io/cult-ui-vue/components/bg-animate-button.md): Cycle through animated gradient palettes by pressing a single button.
+- [Border Beam Button](https://hangmine.github.io/cult-ui-vue/components/border-beam-button.md): Click Generate to change the color of the light moving around the button border.
+- [Metal Button](https://hangmine.github.io/cult-ui-vue/components/metal-button.md): Switch metal finishes and inspect the animated reflections around the button rim.
+- [Cosmic Button](https://hangmine.github.io/cult-ui-vue/components/cosmic-button.md): Toggle between the launch and orbit labels on a space-themed button.
+- [Organic Button](https://hangmine.github.io/cult-ui-vue/components/organic-button.md): Simulate saving an item to a library and see the icon and textured fill change.
+- [Halo Button](https://hangmine.github.io/cult-ui-vue/components/halo-button.md): Simulate a deployment with an animated loading label, leading icon and completion state.
+- [Copy Button](https://hangmine.github.io/cult-ui-vue/components/copy-button.md): Copy a command from a code snippet and check the feedback on the clipboard button.
+- [Glowing Button](https://hangmine.github.io/cult-ui-vue/components/glow-button.md): Move the pointer over the button to guide the glow, then click to change its color.
+
+## Cards
+- [Minimal Card](https://hangmine.github.io/cult-ui-vue/components/minimal-card.md): Pair a landscape photo with a title and caption in a compact image card.
+- [Cutout Card](https://hangmine.github.io/cult-ui-vue/components/cutout-card.md): Reveal the action on a photo with cutout corners and toggle its saved state.
+- [Texture Card](https://hangmine.github.io/cult-ui-vue/components/texture-card.md): Respond to a design review invitation on a textured card with attendee avatars.
+- [Shift Card](https://hangmine.github.io/cult-ui-vue/components/shift-card.md): Reveal a subscription plan and its features as the card slides, then select the plan.
+- [Folded Card](https://hangmine.github.io/cult-ui-vue/components/folded-card.md): Build a team chat preview with a folded paper corner, a grid and message bubbles.
+- [Shadow Card](https://hangmine.github.io/cult-ui-vue/components/shadow-card.md): Layer a pixel gradient, soft glow and vertical type on an archive cover.
+- [Organic Card](https://hangmine.github.io/cult-ui-vue/components/organic-card.md): Open a photo story with a curved corner and follow its link to the compact layout.
+- [Organic Card Small](https://hangmine.github.io/cult-ui-vue/components/organic-card-small.md): Fit an image, category, edition and title into a compact card with a curved edge.
+- [Halo Card](https://hangmine.github.io/cult-ui-vue/components/halo-card.md): Refresh a sample production report and save it from a card with a frosted border.
+- [Border Beam Card](https://hangmine.github.io/cult-ui-vue/components/border-beam-card.md): Pause and resume simulated cloud sync to see the light around the card turn on and off.
+- [Expandable Card](https://hangmine.github.io/cult-ui-vue/components/expandable.md): Expand a compact order card to inspect shipment details, then collapse it in place.
+
+## Landing Pages
+- [Hero Dithering](https://hangmine.github.io/cult-ui-vue/components/hero-dithering.md): Place a headline beside a dithered wave and see the moving pattern turn into pixels.
+- [Hero Color Panels](https://hangmine.github.io/cult-ui-vue/components/hero-color-panel.md): Combine five moving color panels with a headline, description and action link.
+- [Hero Heatmap](https://hangmine.github.io/cult-ui-vue/components/hero-heatmap.md): Turn a transparent mark into a glowing WebGL heatmap with a CSS fallback.
+- [Hero Liquid Metal](https://hangmine.github.io/cult-ui-vue/components/hero-liquid-metal.md): Give a logo moving metal reflections and keep the mark visible without WebGL.
+- [Hero Static Radial Gradient](https://hangmine.github.io/cult-ui-vue/components/hero-static-radial-gradient.md): Blend fine grain into a radial gradient behind a split hero layout.
+- [Bg Media Hero](https://hangmine.github.io/cult-ui-vue/components/bg-media.md): Overlay a caption on a looping local video and use the playback control to pause it.
+- [Marketing Hero Analytics](https://hangmine.github.io/cult-ui-vue/components/marketing-hero-analytics.md): Inspect a traffic curve with the pointer or arrow keys in an analytics landing page.
+- [Marketing Feature Code](https://hangmine.github.io/cult-ui-vue/components/marketing-feature-code.md): Present network policy features alongside a code example in a two-part section.
+- [Feature Sticky Section](https://hangmine.github.io/cult-ui-vue/components/feature-sticky-section.md): Scroll through open source projects and follow the active section in a sticky navigation list.
+- [Feature Carousel](https://hangmine.github.io/cult-ui-vue/components/feature-carousel.md): Follow a four-step product tour, pause it and inspect the transition between screenshots.
+- [Logo Carousel](https://hangmine.github.io/cult-ui-vue/components/logo-carousel.md): Rotate logos independently in four columns while keeping the grid in place.
+- [Tweet Grid](https://hangmine.github.io/cult-ui-vue/components/tweet-grid.md): Render local posts as a three-column masonry grid without an embedded social media script.
+
+## Illustrations
+- [Gateway Endpoint Illustration](https://hangmine.github.io/cult-ui-vue/components/gateway-endpoint-illustration.md): Show several model providers around a single gateway using a customizable SVG diagram.
+- [Gateway Route Illustration](https://hangmine.github.io/cult-ui-vue/components/gateway-route-illustration.md): Trace paths between a gateway and its providers with curved lines and a gradient ring.
+- [Gateway SVG Illustration](https://hangmine.github.io/cult-ui-vue/components/gateway-svg-illustration.md): Inspect the SVG paths and nodes in a diagram of traffic passing through a gateway.
+- [Illustration Card Grid](https://hangmine.github.io/cult-ui-vue/components/illustration-card-grid.md): Combine gateway diagrams and feature cards to explain model access, routing and failover.
+- [Illustration Cursor](https://hangmine.github.io/cult-ui-vue/components/illustration-cursor.md): Show several named cursors in one workspace to illustrate a collaborative editing session.
+- [Illustration Comment Bubble](https://hangmine.github.io/cult-ui-vue/components/illustration-comment-bubble.md): Combine an author label, device icons and inline code in a review comment bubble.
+- [Illustration Fluid Rendering](https://hangmine.github.io/cult-ui-vue/components/illustration-fluid-rendering.md): Trace the connections between a storefront, its content and a catalog.
+- [Illustration Globe Vercel](https://hangmine.github.io/cult-ui-vue/components/illustration-globe-vercel.md): Replay a globe animation to see how a deployment network connects locations.
+- [Illustration Graph](https://hangmine.github.io/cult-ui-vue/components/illustration-graph.md): Spot the highlighted incident on a chart of API error rates over the last twelve hours.
+- [Tabs Illustration Vercel](https://hangmine.github.io/cult-ui-vue/components/tabs-illustration-vercel.md): Switch between generation demos and pause the illustration to inspect each stage.
+- [Circuit Board](https://hangmine.github.io/cult-ui-vue/components/circuit-board.md): Follow pulses along circuit traces into a central chip framed by technology cards.
+- [Fluid AI Workloads](https://hangmine.github.io/cult-ui-vue/components/fluid-ai-workloads.md): Illustrate an AI processing pipeline with moving signals and distinct workload states.
+- [Security Checkpoint](https://hangmine.github.io/cult-ui-vue/components/security-checkpoint.md): Watch an animated checkpoint separate unusual signals from the rest of the stream.
+- [Merging Bubbles](https://hangmine.github.io/cult-ui-vue/components/merging-bubbles.md): Bring two icons together in merging bubbles and customize the first icon with an SVG slot.
+- [Globe (COBE)](https://hangmine.github.io/cult-ui-vue/components/globe.md): Drag a 3D globe or use the arrow keys to explore city markers on a network map.
+
+## Media & Mockups
+- [Browser Window](https://hangmine.github.io/cult-ui-vue/components/mock-browser-window.md): Switch sidebar pages in a Safari-style mockup and watch its sample address update.
+- [Apple iPhone 17 Pro Max](https://hangmine.github.io/cult-ui-vue/components/apple-iphone-17-pro.md): Change the phone frame color and resize the Dynamic Island in a device mockup.
+- [Apple Keyboard](https://hangmine.github.io/cult-ui-vue/components/apple-keyboard.md): Press a key on the virtual keyboard and inspect its emitted value below the keys.
+- [Apple Watch Ultra](https://hangmine.github.io/cult-ui-vue/components/apple-watch-ultra.md): Rotate the compass on a watch face and inspect the heading, altitude and temperature.
+- [Mac Screen](https://hangmine.github.io/cult-ui-vue/components/mac-screen.md): Place pixel art inside a classic CRT monitor frame and see how the image fits the screen.
+- [Apple Pro Display XDR](https://hangmine.github.io/cult-ui-vue/components/apple-pro-display-xdr.md): Switch display content and select apps in the dock of a desktop monitor mockup.
+- [3D Carousel](https://hangmine.github.io/cult-ui-vue/components/three-d-carousel.md): Rotate a 3D photo carousel with the arrow keys to bring each image to the front.
+- [Hover Video Player](https://hangmine.github.io/cult-ui-vue/components/hover-video-player.md): Hover over a thumbnail to play a muted local video excerpt with a short start delay.
+- [YouTube Video Player](https://hangmine.github.io/cult-ui-vue/components/youtube-video-player.md): Expand a local video preview or enter a YouTube URL or ID to try playback on demand.
+- [Loading Carousel](https://hangmine.github.io/cult-ui-vue/components/loading-carousel.md): Browse helpful tips over a gradient background while a loading screen is displayed.
+
+## Backgrounds & Effects
+- [Grid Beam](https://hangmine.github.io/cult-ui-vue/components/grid-beam.md): Switch the light on and off and try different palettes on a four-by-five grid.
+- [Fractal Grid](https://hangmine.github.io/cult-ui-vue/components/bg-animated-fractal-dot-grid.md): Watch blue dots and mint highlights form ripples behind a heading.
+- [Canvas Fractal Grid](https://hangmine.github.io/cult-ui-vue/components/canvas-fractal-grid.md): Layer a gradient across a canvas dot grid and watch waves travel between the points.
+- [Stripe Bg Guides](https://hangmine.github.io/cult-ui-vue/components/stripe-bg-guides.md): Place moving highlights on an eight-column layout with a mix of solid and dashed guides.
+- [Shader Lens Blur](https://hangmine.github.io/cult-ui-vue/components/shader-lens-blur.md): Drag a slider to compare four variations of a blurred lens shader.
+- [SVG Shapes](https://hangmine.github.io/cult-ui-vue/components/svg-shapes.md): Choose a geometric SVG from the menu and inspect the matching Vue component.
+- [SVG Shapes Animated](https://hangmine.github.io/cult-ui-vue/components/svg-shapes-animated.md): Switch animated SVG shapes and replay the motion to study how each shape appears.
+- [SVG Bands](https://hangmine.github.io/cult-ui-vue/components/svg-bands.md): Compare decorative SVG frames, zigzag dividers and edges for landing page sections.
+- [Texture Overlay](https://hangmine.github.io/cult-ui-vue/components/texture-overlay.md): Compare CSS patterns on the same background by selecting a texture from the menu.
+- [Distorted Glass](https://hangmine.github.io/cult-ui-vue/components/distorted-glass.md): Apply an SVG distortion filter over a sunset landscape to create a rippled glass surface.
+- [Background Texture](https://hangmine.github.io/cult-ui-vue/components/bg-image-texture.md): Switch between image textures under a paper sample to compare the surface grain.
+- [Edge Blur](https://hangmine.github.io/cult-ui-vue/components/edge-blur.md): Soften the top and bottom of a landscape with stacked blur layers and gradient masks.
+- [Dither Image](https://hangmine.github.io/cult-ui-vue/components/dither-image.md): Choose a local photo and change the Bayer matrix size to compare dither patterns.
+- [Fluted Glass](https://hangmine.github.io/cult-ui-vue/components/fluted-glass.md): Change the glass shape and distortion strength to see how a photo refracts behind the ribs.
+- [Animated Gradient](https://hangmine.github.io/cult-ui-vue/components/bg-animated-gradient.md): Place an animated radial gradient behind a title to create an aurora effect.
+- [Shader Shape Lens Blur](https://hangmine.github.io/cult-ui-vue/components/shader-shape-lens-blur.md): Edit the lens dimensions and shader controls while watching the preview update.
+
+## Typography
+- [Text Animate](https://hangmine.github.io/cult-ui-vue/components/text-animate.md): Choose an entrance effect and replay the animation one character at a time.
+- [Typewriter](https://hangmine.github.io/cult-ui-vue/components/typewriter.md): Keep the start of a sentence fixed while the ending types and cycles through three phrases.
+- [Rolling Number](https://hangmine.github.io/cult-ui-vue/components/rolling-number.md): Add or subtract 257 and see individual digits roll into place with spring motion.
+- [Pixel Heading (Char)](https://hangmine.github.io/cult-ui-vue/components/pixel-heading-character.md): Cycle through pixel fonts one character at a time while keeping the title readable.
+- [Pixel Heading (Word)](https://hangmine.github.io/cult-ui-vue/components/pixel-heading-word.md): Hover over a headline to switch the entire word from square pixels to circular dots.
+- [Pixel Paragraph](https://hangmine.github.io/cult-ui-vue/components/pixel-paragraph-words.md): Pick a few words in a sentence and give them a pixel font while the rest stays plain.
+- [Pixel Paragraph Inv](https://hangmine.github.io/cult-ui-vue/components/pixel-paragraph-words-inverse.md): Mix a circular pixel font with selected words in monospace to vary the rhythm of a paragraph.
+- [Text Gif](https://hangmine.github.io/cult-ui-vue/components/text-gif.md): Fill large letters with a moving SVG gradient and clip the animation to the text.
+- [Gradient Heading](https://hangmine.github.io/cult-ui-vue/components/gradient-heading.md): Compare two bold headline gradients at the same size and weight.
+- [Neumorph Eyebrow](https://hangmine.github.io/cult-ui-vue/components/neumorph-eyebrow.md): Compare soft, raised labels in default, primary and secondary styles.
+- [LightBoard](https://hangmine.github.io/cult-ui-vue/components/lightboard.md): Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.
+- [Squiggle Arrow](https://hangmine.github.io/cult-ui-vue/components/squiggle-arrow.md): Compare three hand-drawn arrow styles and see how to reverse the direction of a curve.
+- [Type Animate](https://hangmine.github.io/cult-ui-vue/components/type-animate.md): Cycle through short project ideas inside an animated typing prompt.

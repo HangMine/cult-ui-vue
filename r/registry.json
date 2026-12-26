@@ -10,7 +10,7 @@
       "type": "registry:item",
       "description": "Compose a multiline prompt, attach a file and preview a local message with a loading state.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -119,7 +119,7 @@
       "type": "registry:item",
       "description": "Submit a search, watch the loading indicator and clear the field to start over.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -233,8 +233,8 @@
       "type": "registry:item",
       "description": "Search saved prompts, create a template and insert it into the current draft.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -352,8 +352,8 @@
       "type": "registry:item",
       "description": "Create and search reusable instructions, then toggle the rules shown under the menu.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -554,7 +554,7 @@
       "type": "registry:item",
       "description": "Drop PNG, JPEG or PDF files into a local preview with file type and size validation.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -662,8 +662,8 @@
       "type": "registry:item",
       "description": "Choose a layout in a single-choice poll and reveal the results after voting.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -786,8 +786,8 @@
       "type": "registry:item",
       "description": "Select several features in one poll and see the results for each option.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -910,8 +910,8 @@
       "type": "registry:item",
       "description": "Open a compact poll and try voting for the next demo with local sample data.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1034,7 +1034,7 @@
       "type": "registry:item",
       "description": "Upvote feature requests and see how ordering by vote count changes their ranking.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1117,7 +1117,7 @@
       "type": "registry:item",
       "description": "Compare vote counts in a ranked list and upvote an item beside its description.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1307,7 +1307,7 @@
       "type": "registry:item",
       "description": "Drag tasks into a new order, mark them complete and reset the list to its starting state.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1370,9 +1370,9 @@
       "type": "registry:item",
       "description": "Switch between Vue and TypeScript file tabs with syntax highlighting and a copy control.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "highlight.js@11.13.0",
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1455,7 +1455,7 @@
       "type": "registry:item",
       "description": "Play a scripted terminal session and switch tabs to compare command sequences.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1533,7 +1533,7 @@
       "type": "registry:item",
       "description": "Browse a grid of file and tool icons and inspect the Vue imports behind each symbol.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1586,7 +1586,7 @@
       "type": "registry:item",
       "description": "Move along a gradient line chart to inspect individual values and follow the trend.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -1644,7 +1644,7 @@
       "type": "registry:item",
       "description": "Move task cards between columns and keep the board in sync with v-model.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1722,7 +1722,7 @@
       "type": "registry:item",
       "description": "Start the timer, pause without losing elapsed time and reset it from a parent component.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -1882,8 +1882,8 @@
       "type": "registry:item",
       "description": "Drag across the palette and adjust the hue to update a live gradient swatch.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2103,8 +2103,8 @@
       "type": "registry:item",
       "description": "Choose a city with the keyboard or pointer and try the animated menu and focus ring.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2182,7 +2182,7 @@
       "type": "registry:item",
       "description": "Toggle live updates with a labeled switch and bind the on or off state to a boolean.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2245,7 +2245,7 @@
       "type": "registry:item",
       "description": "Switch between day, week and month views with a sliding selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2308,7 +2308,7 @@
       "type": "registry:item",
       "description": "Pick a text alignment with an icon group that keeps one option selected at a time.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2376,7 +2376,7 @@
       "type": "registry:item",
       "description": "Compare an email field with a pill-shaped search box and a built-in clear button.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -2591,7 +2591,7 @@
       "type": "registry:item",
       "description": "Queue success and error messages in the bottom corner and watch them dismiss automatically.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -2689,7 +2689,7 @@
       "type": "registry:item",
       "description": "Dismiss a software update notice and bring it back with a button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -2848,7 +2848,7 @@
       "type": "registry:item",
       "description": "Move between tabs and see the content slide in from the direction of travel.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2901,7 +2901,7 @@
       "type": "registry:item",
       "description": "Navigate settings panels with pill-shaped tabs and a moving selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2954,7 +2954,7 @@
       "type": "registry:item",
       "description": "Select a navigation button and see the gradient accent follow the active item.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -3073,8 +3073,8 @@
       "type": "registry:item",
       "description": "Open a feedback popover, save a note and reopen it to edit the text.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3177,8 +3177,8 @@
       "type": "registry:item",
       "description": "Write a message in a compact popup form and preview the local success state.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -3241,8 +3241,8 @@
       "type": "registry:item",
       "description": "Expand a floating note editor and return to an existing note from the same trigger.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3345,8 +3345,8 @@
       "type": "registry:item",
       "description": "Navigate between wallet views inside a bottom drawer and return without closing it.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3414,7 +3414,7 @@
       "type": "registry:item",
       "description": "Slide open a side panel and switch between project collections with a checkmark.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -3477,8 +3477,8 @@
       "type": "registry:item",
       "description": "Turn a feedback button into a form and preview the submission state with local data.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -3541,8 +3541,8 @@
       "type": "registry:item",
       "description": "Open a full-screen canvas from a compact trigger and close it to return to the page.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3600,7 +3600,7 @@
       "type": "registry:item",
       "description": "Step through a three-part introduction with a feature carousel and a required choice.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -3683,9 +3683,9 @@
       "type": "registry:item",
       "description": "Open a guided tour of new features and move through its steps in a dialog.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3763,7 +3763,7 @@
       "type": "registry:item",
       "description": "Try an expandable setup wizard that checks the current entry before moving forward.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -3846,7 +3846,7 @@
       "type": "registry:item",
       "description": "Change the color and size of sample text, then inspect the result in the preview panel.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -3924,7 +3924,7 @@
       "type": "registry:item",
       "description": "Expand a button into a compact action menu and show the chosen action when it closes.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -4028,7 +4028,7 @@
       "type": "registry:item",
       "description": "Save a preset and compare the textured button styles and icons before and after saving.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4086,7 +4086,7 @@
       "type": "registry:item",
       "description": "Cycle through animated gradient palettes by pressing a single button.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4144,8 +4144,8 @@
       "type": "registry:item",
       "description": "Click Generate to change the color of the light moving around the button border.",
       "dependencies": [
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4238,8 +4238,8 @@
       "type": "registry:item",
       "description": "Switch metal finishes and inspect the animated reflections around the button rim.",
       "dependencies": [
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4458,8 +4458,8 @@
       "type": "registry:item",
       "description": "Simulate saving an item to a library and see the icon and textured fill change.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4568,7 +4568,7 @@
       "type": "registry:item",
       "description": "Copy a command from a code snippet and check the feedback on the clipboard button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -4961,7 +4961,7 @@
       "type": "registry:item",
       "description": "Layer a pixel gradient, soft glow and vertical type on an archive cover.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -5029,7 +5029,7 @@
       "type": "registry:item",
       "description": "Open a photo story with a curved corner and follow its link to the compact layout.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -5092,7 +5092,7 @@
       "type": "registry:item",
       "description": "Fit an image, category, edition and title into a compact card with a curved edge.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -5241,7 +5241,7 @@
       "type": "registry:item",
       "description": "Pause and resume simulated cloud sync to see the light around the card turn on and off.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -5349,7 +5349,7 @@
       "type": "registry:item",
       "description": "Expand a compact order card to inspect shipment details, then collapse it in place.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -5432,7 +5432,7 @@
       "type": "registry:item",
       "description": "Place a headline beside a dithered wave and see the moving pattern turn into pixels.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -5556,7 +5556,7 @@
       "type": "registry:item",
       "description": "Combine five moving color panels with a headline, description and action link.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -5670,7 +5670,7 @@
       "type": "registry:item",
       "description": "Turn a transparent mark into a glowing WebGL heatmap with a CSS fallback.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -5799,7 +5799,7 @@
       "type": "registry:item",
       "description": "Give a logo moving metal reflections and keep the mark visible without WebGL.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -5923,7 +5923,7 @@
       "type": "registry:item",
       "description": "Blend fine grain into a radial gradient behind a split hero layout.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -6037,7 +6037,7 @@
       "type": "registry:item",
       "description": "Overlay a caption on a looping local video and use the playback control to pause it.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -6090,7 +6090,7 @@
       "type": "registry:item",
       "description": "Inspect a traffic curve with the pointer or arrow keys in an analytics landing page.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -6173,7 +6173,7 @@
       "type": "registry:item",
       "description": "Present network policy features alongside a code example in a two-part section.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "highlight.js@11.13.0"
       ],
       "files": [
@@ -6252,8 +6252,8 @@
       "type": "registry:item",
       "description": "Scroll through open source projects and follow the active section in a sticky navigation list.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -6346,7 +6346,7 @@
       "type": "registry:item",
       "description": "Follow a four-step product tour, pause it and inspect the transition between screenshots.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -6404,7 +6404,7 @@
       "type": "registry:item",
       "description": "Rotate logos independently in four columns while keeping the grid in place.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -6467,7 +6467,7 @@
       "type": "registry:item",
       "description": "Render local posts as a three-column masonry grid without an embedded social media script.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -6957,7 +6957,7 @@
       "type": "registry:item",
       "description": "Replay a globe animation to see how a deployment network connects locations.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7063,7 +7063,7 @@
       "type": "registry:item",
       "description": "Switch between generation demos and pause the illustration to inspect each stage.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7126,7 +7126,7 @@
       "type": "registry:item",
       "description": "Follow pulses along circuit traces into a central chip framed by technology cards.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7354,8 +7354,8 @@
       "type": "registry:item",
       "description": "Drag a 3D globe or use the arrow keys to explore city markers on a network map.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
         "cobe@2.2.1"
       ],
       "files": [
@@ -7439,7 +7439,7 @@
       "type": "registry:item",
       "description": "Switch sidebar pages in a Safari-style mockup and watch its sample address update.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7487,7 +7487,7 @@
       "type": "registry:item",
       "description": "Change the phone frame color and resize the Dynamic Island in a device mockup.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7550,8 +7550,8 @@
       "type": "registry:item",
       "description": "Press a key on the virtual keyboard and inspect its emitted value below the keys.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -7599,7 +7599,7 @@
       "type": "registry:item",
       "description": "Rotate the compass on a watch face and inspect the heading, altitude and temperature.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7764,9 +7764,9 @@
       "type": "registry:item",
       "description": "Rotate a 3D photo carousel with the arrow keys to bring each image to the front.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -7824,7 +7824,7 @@
       "type": "registry:item",
       "description": "Hover over a thumbnail to play a muted local video excerpt with a short start delay.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@vimeo/player@2.30.4"
       ],
       "files": [
@@ -7893,7 +7893,7 @@
       "type": "registry:item",
       "description": "Expand a local video preview or enter a YouTube URL or ID to try playback on demand.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -7951,7 +7951,7 @@
       "type": "registry:item",
       "description": "Browse helpful tips over a gradient background while a loading screen is displayed.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -8019,7 +8019,7 @@
       "type": "registry:item",
       "description": "Switch the light on and off and try different palettes on a four-by-five grid.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -8102,7 +8102,7 @@
       "type": "registry:item",
       "description": "Watch blue dots and mint highlights form ripples behind a heading.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -8195,7 +8195,7 @@
       "type": "registry:item",
       "description": "Layer a gradient across a canvas dot grid and watch waves travel between the points.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -8283,7 +8283,7 @@
       "type": "registry:item",
       "description": "Place moving highlights on an eight-column layout with a mix of solid and dashed guides.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -9459,7 +9459,7 @@
       "type": "registry:item",
       "description": "Compare two bold headline gradients at the same size and weight.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -9726,8 +9726,8 @@
       "type": "registry:item",
       "description": "Try a theme selector with light, dark and system options and a default selection.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -9790,7 +9790,7 @@
       "type": "registry:item",
       "description": "Hover over a star or focus it with the keyboard to reveal a hint before toggling a favorite.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -10367,7 +10367,7 @@
       "type": "registry:item",
       "description": "Compose a multiline prompt, attach a file and preview a local message with a loading state.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -10481,7 +10481,7 @@
       "type": "registry:item",
       "description": "Drop PNG, JPEG or PDF files into a local preview with file type and size validation.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -10731,7 +10731,7 @@
       "type": "registry:item",
       "description": "Dismiss a software update notice and bring it back with a button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -10951,7 +10951,7 @@
       "type": "registry:item",
       "description": "Submit a search, watch the loading indicator and clear the field to start over.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -11070,7 +11070,7 @@
       "type": "registry:item",
       "description": "Switch between day, week and month views with a sliding selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11138,8 +11138,8 @@
       "type": "registry:item",
       "description": "Choose a city with the keyboard or pointer and try the animated menu and focus ring.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11222,7 +11222,7 @@
       "type": "registry:item",
       "description": "Toggle live updates with a labeled switch and bind the on or off state to a boolean.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11290,7 +11290,7 @@
       "type": "registry:item",
       "description": "Navigate settings panels with pill-shaped tabs and a moving selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11348,7 +11348,7 @@
       "type": "registry:item",
       "description": "Queue success and error messages in the bottom corner and watch them dismiss automatically.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -11451,7 +11451,7 @@
       "type": "registry:item",
       "description": "Pick a text alignment with an icon group that keeps one option selected at a time.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11524,7 +11524,7 @@
       "type": "registry:item",
       "description": "Expand a compact order card to inspect shipment details, then collapse it in place.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11607,12 +11607,551 @@
     },
     {
       "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+      "name": "prompt-library-shadcn",
+      "title": "Prompt Library · shadcn-vue",
+      "type": "registry:block",
+      "description": "Use Prompt Library with your shadcn-vue controls and Tailwind CSS v4 theme.",
+      "dependencies": [
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
+      ],
+      "files": [
+        {
+          "path": "registry/cult-ui/shadcn/PromptLibraryShadcn.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/PromptLibraryShadcn.vue"
+        },
+        {
+          "path": "registry/cult-ui/shadcn/LibraryPanel.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/LibraryPanel.vue"
+        },
+        {
+          "path": "registry/cult-ui/components/prompt-library.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/components/prompt-library.ts"
+        },
+        {
+          "path": "registry/cult-ui/items/prompt-library.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/items/prompt-library.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/keyboard.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/keyboard.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/library.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/library.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/model.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/model.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/native-attrs.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/native-attrs.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/primitive.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/primitive.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/public-props.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/public-props.ts"
+        },
+        {
+          "path": "registry/cult-ui/styles/00-base.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/00-base.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/chrome.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/chrome.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/color.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/color.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/dialogs.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/dialogs.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/lens.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/lens.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/library.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/library.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/note.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/note.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/poll.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/poll.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/steps.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/steps.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/surface-cards.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/surface-cards.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/zz-motion.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/zz-motion.css"
+        },
+        {
+          "path": "registry/cult-ui/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/LICENSE.txt"
+        },
+        {
+          "path": "registry/cult-ui/NOTICE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/NOTICE.txt"
+        }
+      ],
+      "docs": "Vue ^3.5.22. Import PromptLibraryShadcn from src/cult-ui/shadcn/PromptLibraryShadcn.vue. Keep existing UI files when prompted.",
+      "registryDependencies": [
+        "button",
+        "command",
+        "dialog",
+        "input",
+        "popover",
+        "textarea"
+      ]
+    },
+    {
+      "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+      "name": "ai-instructions-shadcn",
+      "title": "AI Instructions · shadcn-vue",
+      "type": "registry:block",
+      "description": "Use AI Instructions with your shadcn-vue controls and Tailwind CSS v4 theme.",
+      "dependencies": [
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
+      ],
+      "files": [
+        {
+          "path": "registry/cult-ui/shadcn/InstructionsShadcn.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/InstructionsShadcn.vue"
+        },
+        {
+          "path": "registry/cult-ui/shadcn/LibraryPanel.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/LibraryPanel.vue"
+        },
+        {
+          "path": "registry/cult-ui/components/ai-instructions.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/components/ai-instructions.ts"
+        },
+        {
+          "path": "registry/cult-ui/items/ai-instructions.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/items/ai-instructions.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/keyboard.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/keyboard.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/library.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/library.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/model.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/model.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/native-attrs.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/native-attrs.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/primitive.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/primitive.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/public-props.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/public-props.ts"
+        },
+        {
+          "path": "registry/cult-ui/styles/00-base.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/00-base.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/chrome.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/chrome.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/color.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/color.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/dialogs.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/dialogs.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/lens.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/lens.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/library.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/library.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/note.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/note.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/poll.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/poll.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/steps.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/steps.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/surface-cards.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/surface-cards.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/zz-motion.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/zz-motion.css"
+        },
+        {
+          "path": "registry/cult-ui/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/LICENSE.txt"
+        },
+        {
+          "path": "registry/cult-ui/NOTICE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/NOTICE.txt"
+        }
+      ],
+      "docs": "Vue ^3.5.22. Import InstructionsShadcn from src/cult-ui/shadcn/InstructionsShadcn.vue. Keep existing UI files when prompted.",
+      "registryDependencies": [
+        "button",
+        "command",
+        "dialog",
+        "input",
+        "popover",
+        "textarea"
+      ]
+    },
+    {
+      "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+      "name": "color-picker-shadcn",
+      "title": "Color Picker · shadcn-vue",
+      "type": "registry:block",
+      "description": "Use Color Picker with your shadcn-vue controls and Tailwind CSS v4 theme.",
+      "dependencies": [
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
+      ],
+      "files": [
+        {
+          "path": "registry/cult-ui/shadcn/ColorPickerShadcn.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/ColorPickerShadcn.vue"
+        },
+        {
+          "path": "registry/cult-ui/components/color-picker.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/components/color-picker.vue"
+        },
+        {
+          "path": "registry/cult-ui/items/color-picker.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/items/color-picker.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/color.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/color.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/keyboard.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/keyboard.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/model.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/model.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/native-attrs.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/native-attrs.ts"
+        },
+        {
+          "path": "registry/cult-ui/styles/00-base.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/00-base.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/color.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/color.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/lens.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/lens.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/library.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/library.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/note.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/note.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/poll.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/poll.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/steps.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/steps.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/zz-motion.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/zz-motion.css"
+        },
+        {
+          "path": "registry/cult-ui/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/LICENSE.txt"
+        },
+        {
+          "path": "registry/cult-ui/NOTICE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/NOTICE.txt"
+        }
+      ],
+      "docs": "Vue ^3.5.22. Import ColorPickerShadcn from src/cult-ui/shadcn/ColorPickerShadcn.vue. Keep existing UI files when prompted.",
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+      "name": "border-beam-button-shadcn",
+      "title": "Border Beam Button · shadcn-vue",
+      "type": "registry:block",
+      "description": "Use Border Beam Button with your shadcn-vue controls and Tailwind CSS v4 theme.",
+      "dependencies": [
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
+      ],
+      "files": [
+        {
+          "path": "registry/cult-ui/shadcn/BorderBeamButtonShadcn.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/BorderBeamButtonShadcn.vue"
+        },
+        {
+          "path": "registry/cult-ui/components/border-beam-button.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/components/border-beam-button.ts"
+        },
+        {
+          "path": "registry/cult-ui/items/border-beam-button.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/items/border-beam-button.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/beam.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/beam.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/beam/styles.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/beam/styles.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/beam/types.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/beam/types.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/effect-theme.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/effect-theme.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/motion.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/native-attrs.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/native-attrs.ts"
+        },
+        {
+          "path": "registry/cult-ui/shared/public-props.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shared/public-props.ts"
+        },
+        {
+          "path": "registry/cult-ui/styles/00-base.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/00-base.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/buttons.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/buttons.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/chrome.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/chrome.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/zz-motion.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/zz-motion.css"
+        },
+        {
+          "path": "registry/cult-ui/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/LICENSE.txt"
+        },
+        {
+          "path": "registry/cult-ui/licenses/border-beam.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/licenses/border-beam.txt"
+        },
+        {
+          "path": "registry/cult-ui/NOTICE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/NOTICE.txt"
+        }
+      ],
+      "docs": "Vue ^3.5.22. Import BorderBeamButtonShadcn from src/cult-ui/shadcn/BorderBeamButtonShadcn.vue. Keep existing UI files when prompted.",
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+      "name": "copy-button-shadcn",
+      "title": "Copy Button · shadcn-vue",
+      "type": "registry:block",
+      "description": "Use Copy Button with your shadcn-vue controls and Tailwind CSS v4 theme.",
+      "dependencies": [
+        "@lucide/vue@^1.96.0"
+      ],
+      "files": [
+        {
+          "path": "registry/cult-ui/shadcn/CopyButtonShadcn.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/shadcn/CopyButtonShadcn.vue"
+        },
+        {
+          "path": "registry/cult-ui/components/copy-button.vue",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/components/copy-button.vue"
+        },
+        {
+          "path": "registry/cult-ui/items/copy-button.ts",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/items/copy-button.ts"
+        },
+        {
+          "path": "registry/cult-ui/styles/00-base.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/00-base.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/controls.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/controls.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/network-policy.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/network-policy.css"
+        },
+        {
+          "path": "registry/cult-ui/styles/zz-motion.css",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/styles/zz-motion.css"
+        },
+        {
+          "path": "registry/cult-ui/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/LICENSE.txt"
+        },
+        {
+          "path": "registry/cult-ui/NOTICE.txt",
+          "type": "registry:file",
+          "target": "~/src/cult-ui/NOTICE.txt"
+        }
+      ],
+      "docs": "Vue ^3.5.22. Import CopyButtonShadcn from src/cult-ui/shadcn/CopyButtonShadcn.vue. Keep existing UI files when prompted.",
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "$schema": "https://shadcn-vue.com/schema/registry-item.json",
       "name": "prompt-composer-demo",
       "title": "Prompt Composer example",
       "type": "registry:item",
       "description": "Compose a multiline prompt, attach a file and preview a local message with a loading state.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -11726,7 +12265,7 @@
       "type": "registry:item",
       "description": "Submit a search, watch the loading indicator and clear the field to start over.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -11845,8 +12384,8 @@
       "type": "registry:item",
       "description": "Search saved prompts, create a template and insert it into the current draft.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -11969,8 +12508,8 @@
       "type": "registry:item",
       "description": "Create and search reusable instructions, then toggle the rules shown under the menu.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -12181,7 +12720,7 @@
       "type": "registry:item",
       "description": "Drop PNG, JPEG or PDF files into a local preview with file type and size validation.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -12294,8 +12833,8 @@
       "type": "registry:item",
       "description": "Choose a layout in a single-choice poll and reveal the results after voting.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -12423,8 +12962,8 @@
       "type": "registry:item",
       "description": "Select several features in one poll and see the results for each option.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -12552,8 +13091,8 @@
       "type": "registry:item",
       "description": "Open a compact poll and try voting for the next demo with local sample data.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -12681,7 +13220,7 @@
       "type": "registry:item",
       "description": "Upvote feature requests and see how ordering by vote count changes their ranking.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -12769,7 +13308,7 @@
       "type": "registry:item",
       "description": "Compare vote counts in a ranked list and upvote an item beside its description.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -12974,7 +13513,7 @@
       "type": "registry:item",
       "description": "Drag tasks into a new order, mark them complete and reset the list to its starting state.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -13042,9 +13581,9 @@
       "type": "registry:item",
       "description": "Switch between Vue and TypeScript file tabs with syntax highlighting and a copy control.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "highlight.js@11.13.0",
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -13132,7 +13671,7 @@
       "type": "registry:item",
       "description": "Play a scripted terminal session and switch tabs to compare command sequences.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -13215,7 +13754,7 @@
       "type": "registry:item",
       "description": "Browse a grid of file and tool icons and inspect the Vue imports behind each symbol.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -13273,7 +13812,7 @@
       "type": "registry:item",
       "description": "Move along a gradient line chart to inspect individual values and follow the trend.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -13336,7 +13875,7 @@
       "type": "registry:item",
       "description": "Move task cards between columns and keep the board in sync with v-model.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -13419,7 +13958,7 @@
       "type": "registry:item",
       "description": "Start the timer, pause without losing elapsed time and reset it from a parent component.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -13594,8 +14133,8 @@
       "type": "registry:item",
       "description": "Drag across the palette and adjust the hue to update a live gradient swatch.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -13693,7 +14232,7 @@
       "type": "registry:item",
       "description": "Compare a single-line email input with a multiline field and add a leading icon through a slot.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -13852,8 +14391,8 @@
       "type": "registry:item",
       "description": "Choose a city with the keyboard or pointer and try the animated menu and focus ring.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -13936,7 +14475,7 @@
       "type": "registry:item",
       "description": "Toggle live updates with a labeled switch and bind the on or off state to a boolean.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -14004,7 +14543,7 @@
       "type": "registry:item",
       "description": "Switch between day, week and month views with a sliding selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -14072,8 +14611,8 @@
       "type": "registry:item",
       "description": "Pick a text alignment with an icon group that keeps one option selected at a time.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -14146,8 +14685,8 @@
       "type": "registry:item",
       "description": "Compare an email field with a pill-shaped search box and a built-in clear button.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -14245,7 +14784,7 @@
       "type": "registry:item",
       "description": "Compare status badges and increase the counter to see how the badge fits extra digits.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14379,7 +14918,7 @@
       "type": "registry:item",
       "description": "Queue success and error messages in the bottom corner and watch them dismiss automatically.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14482,7 +15021,7 @@
       "type": "registry:item",
       "description": "Dismiss a software update notice and bring it back with a button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14580,7 +15119,7 @@
       "type": "registry:item",
       "description": "Expand a flight card, switch sizes and watch the layout animate between states.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14653,7 +15192,7 @@
       "type": "registry:item",
       "description": "Move between tabs and see the content slide in from the direction of travel.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -14711,7 +15250,7 @@
       "type": "registry:item",
       "description": "Navigate settings panels with pill-shaped tabs and a moving selection indicator.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -14769,7 +15308,7 @@
       "type": "registry:item",
       "description": "Select a navigation button and see the gradient accent follow the active item.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14832,7 +15371,7 @@
       "type": "registry:item",
       "description": "Move across app icons to magnify the nearest items, then select an app from the dock.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -14900,8 +15439,8 @@
       "type": "registry:item",
       "description": "Open a feedback popover, save a note and reopen it to edit the text.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15009,8 +15548,8 @@
       "type": "registry:item",
       "description": "Write a message in a compact popup form and preview the local success state.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -15078,8 +15617,8 @@
       "type": "registry:item",
       "description": "Expand a floating note editor and return to an existing note from the same trigger.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15187,8 +15726,8 @@
       "type": "registry:item",
       "description": "Navigate between wallet views inside a bottom drawer and return without closing it.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15261,7 +15800,7 @@
       "type": "registry:item",
       "description": "Slide open a side panel and switch between project collections with a checkmark.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -15329,8 +15868,8 @@
       "type": "registry:item",
       "description": "Turn a feedback button into a form and preview the submission state with local data.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -15398,8 +15937,8 @@
       "type": "registry:item",
       "description": "Open a full-screen canvas from a compact trigger and close it to return to the page.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15462,7 +16001,7 @@
       "type": "registry:item",
       "description": "Step through a three-part introduction with a feature carousel and a required choice.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -15550,9 +16089,9 @@
       "type": "registry:item",
       "description": "Open a guided tour of new features and move through its steps in a dialog.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15635,7 +16174,7 @@
       "type": "registry:item",
       "description": "Try an expandable setup wizard that checks the current entry before moving forward.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -15728,7 +16267,7 @@
       "type": "registry:item",
       "description": "Change the color and size of sample text, then inspect the result in the preview panel.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -15811,7 +16350,7 @@
       "type": "registry:item",
       "description": "Expand a button into a compact action menu and show the chosen action when it closes.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -15925,8 +16464,8 @@
       "type": "registry:item",
       "description": "Save a preset and compare the textured button styles and icons before and after saving.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -15989,8 +16528,8 @@
       "type": "registry:item",
       "description": "Cycle through animated gradient palettes by pressing a single button.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -16053,9 +16592,9 @@
       "type": "registry:item",
       "description": "Click Generate to change the color of the light moving around the button border.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -16153,9 +16692,9 @@
       "type": "registry:item",
       "description": "Switch metal finishes and inspect the animated reflections around the button rim.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -16328,7 +16867,7 @@
       "type": "registry:item",
       "description": "Toggle between the launch and orbit labels on a space-themed button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16386,8 +16925,8 @@
       "type": "registry:item",
       "description": "Simulate saving an item to a library and see the icon and textured fill change.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -16445,7 +16984,7 @@
       "type": "registry:item",
       "description": "Simulate a deployment with an animated loading label, leading icon and completion state.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16508,7 +17047,7 @@
       "type": "registry:item",
       "description": "Copy a command from a code snippet and check the feedback on the clipboard button.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16642,7 +17181,7 @@
       "type": "registry:item",
       "description": "Reveal the action on a photo with cutout corners and toggle its saved state.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16720,8 +17259,8 @@
       "type": "registry:item",
       "description": "Respond to a design review invitation on a textured card with attendee avatars.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -16819,7 +17358,7 @@
       "type": "registry:item",
       "description": "Reveal a subscription plan and its features as the card slides, then select the plan.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16882,7 +17421,7 @@
       "type": "registry:item",
       "description": "Build a team chat preview with a folded paper corner, a grid and message bubbles.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -16960,7 +17499,7 @@
       "type": "registry:item",
       "description": "Layer a pixel gradient, soft glow and vertical type on an archive cover.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -17033,7 +17572,7 @@
       "type": "registry:item",
       "description": "Open a photo story with a curved corner and follow its link to the compact layout.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -17101,7 +17640,7 @@
       "type": "registry:item",
       "description": "Fit an image, category, edition and title into a compact card with a curved edge.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -17169,7 +17708,7 @@
       "type": "registry:item",
       "description": "Refresh a sample production report and save it from a card with a frosted border.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -17262,8 +17801,8 @@
       "type": "registry:item",
       "description": "Pause and resume simulated cloud sync to see the light around the card turn on and off.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -17376,8 +17915,8 @@
       "type": "registry:item",
       "description": "Expand a compact order card to inspect shipment details, then collapse it in place.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -17465,7 +18004,7 @@
       "type": "registry:item",
       "description": "Place a headline beside a dithered wave and see the moving pattern turn into pixels.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -17594,7 +18133,7 @@
       "type": "registry:item",
       "description": "Combine five moving color panels with a headline, description and action link.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -17713,7 +18252,7 @@
       "type": "registry:item",
       "description": "Turn a transparent mark into a glowing WebGL heatmap with a CSS fallback.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -17847,7 +18386,7 @@
       "type": "registry:item",
       "description": "Give a logo moving metal reflections and keep the mark visible without WebGL.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -17976,7 +18515,7 @@
       "type": "registry:item",
       "description": "Blend fine grain into a radial gradient behind a split hero layout.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@paper-design/shaders@0.0.84"
       ],
       "files": [
@@ -18095,7 +18634,7 @@
       "type": "registry:item",
       "description": "Overlay a caption on a looping local video and use the playback control to pause it.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -18168,7 +18707,7 @@
       "type": "registry:item",
       "description": "Inspect a traffic curve with the pointer or arrow keys in an analytics landing page.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -18256,7 +18795,7 @@
       "type": "registry:item",
       "description": "Present network policy features alongside a code example in a two-part section.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "highlight.js@11.13.0"
       ],
       "files": [
@@ -18340,8 +18879,8 @@
       "type": "registry:item",
       "description": "Scroll through open source projects and follow the active section in a sticky navigation list.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -18439,7 +18978,7 @@
       "type": "registry:item",
       "description": "Follow a four-step product tour, pause it and inspect the transition between screenshots.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -18532,7 +19071,7 @@
       "type": "registry:item",
       "description": "Rotate logos independently in four columns while keeping the grid in place.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -18600,7 +19139,7 @@
       "type": "registry:item",
       "description": "Render local posts as a three-column masonry grid without an embedded social media script.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19150,7 +19689,7 @@
       "type": "registry:item",
       "description": "Replay a globe animation to see how a deployment network connects locations.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19266,7 +19805,7 @@
       "type": "registry:item",
       "description": "Switch between generation demos and pause the illustration to inspect each stage.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19334,7 +19873,7 @@
       "type": "registry:item",
       "description": "Follow pulses along circuit traces into a central chip framed by technology cards.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19582,8 +20121,8 @@
       "type": "registry:item",
       "description": "Drag a 3D globe or use the arrow keys to explore city markers on a network map.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
         "cobe@2.2.1"
       ],
       "files": [
@@ -19672,7 +20211,7 @@
       "type": "registry:item",
       "description": "Switch sidebar pages in a Safari-style mockup and watch its sample address update.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19725,7 +20264,7 @@
       "type": "registry:item",
       "description": "Change the phone frame color and resize the Dynamic Island in a device mockup.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -19793,8 +20332,8 @@
       "type": "registry:item",
       "description": "Press a key on the virtual keyboard and inspect its emitted value below the keys.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -19847,7 +20386,7 @@
       "type": "registry:item",
       "description": "Rotate the compass on a watch face and inspect the heading, altitude and temperature.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -20027,9 +20566,9 @@
       "type": "registry:item",
       "description": "Rotate a 3D photo carousel with the arrow keys to bring each image to the front.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -20092,7 +20631,7 @@
       "type": "registry:item",
       "description": "Hover over a thumbnail to play a muted local video excerpt with a short start delay.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
+        "@lucide/vue@^1.96.0",
         "@vimeo/player@2.30.4"
       ],
       "files": [
@@ -20181,7 +20720,7 @@
       "type": "registry:item",
       "description": "Expand a local video preview or enter a YouTube URL or ID to try playback on demand.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -20269,7 +20808,7 @@
       "type": "registry:item",
       "description": "Browse helpful tips over a gradient background while a loading screen is displayed.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -20342,7 +20881,7 @@
       "type": "registry:item",
       "description": "Switch the light on and off and try different palettes on a four-by-five grid.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -20430,7 +20969,7 @@
       "type": "registry:item",
       "description": "Watch blue dots and mint highlights form ripples behind a heading.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -20528,7 +21067,7 @@
       "type": "registry:item",
       "description": "Layer a gradient across a canvas dot grid and watch waves travel between the points.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -20621,7 +21160,7 @@
       "type": "registry:item",
       "description": "Place moving highlights on an eight-column layout with a mix of solid and dashed guides.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -21506,7 +22045,7 @@
       "type": "registry:item",
       "description": "Add or subtract 257 and see individual digits roll into place with spring motion.",
       "dependencies": [
-        "@lucide/vue@1.96.0"
+        "@lucide/vue@^1.96.0"
       ],
       "files": [
         {
@@ -21868,7 +22407,7 @@
       "type": "registry:item",
       "description": "Fill large letters with a moving SVG gradient and clip the animation to the text.",
       "dependencies": [
-        "@vueuse/core@15.1.0"
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -21926,7 +22465,7 @@
       "type": "registry:item",
       "description": "Compare two bold headline gradients at the same size and weight.",
       "dependencies": [
-        "reka-ui@2.12.0"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22040,8 +22579,8 @@
       "type": "registry:item",
       "description": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "@vueuse/core@15.1.0"
+        "@lucide/vue@^1.96.0",
+        "@vueuse/core@^15.1.0"
       ],
       "files": [
         {
@@ -22226,8 +22765,8 @@
       "type": "registry:item",
       "description": "Try a theme selector with light, dark and system options and a default selection.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22295,8 +22834,8 @@
       "type": "registry:item",
       "description": "Hover over a star or focus it with the keyboard to reveal a hint before toggling a favorite.",
       "dependencies": [
-        "@lucide/vue@1.96.0",
-        "reka-ui@2.12.0"
+        "@lucide/vue@^1.96.0",
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
