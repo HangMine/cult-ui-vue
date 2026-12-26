@@ -1,0 +1,2 @@
+export { GatewayRouting, GatewayRoutingSvg, GatewayRoutingDefs, GatewayRoutingScene, GatewayRoutingBackground, GatewayRoutingGradientRing, GatewayRoutingArcs, GatewayRoutingIconBubble, GatewayRoutingCenter, GeminiIcon, AnthropicIcon as RoutingAnthropicIcon, CohereIcon, AnthropicIcon } from '../components/gateway-route-illustration'
+export type { GatewayRoutingProps } from '../components/gateway-route-illustration'

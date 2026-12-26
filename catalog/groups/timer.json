@@ -1,0 +1,14 @@
+{
+  "timer": [
+    "Timer",
+    "计时器",
+    "timer.vue",
+    "TimerRoot TimerDisplay TimerIcon useTimer"
+  ],
+  "rolling-number": [
+    "RollingNumber",
+    "弹簧滚动数字",
+    "rolling-number.vue",
+    ""
+  ]
+}

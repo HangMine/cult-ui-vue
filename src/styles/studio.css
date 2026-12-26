@@ -1,0 +1,289 @@
+.cu-studio {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 760px);
+  isolation: isolate;
+  user-select: none;
+  --graphite: linear-gradient(105deg, #424748, #171e1d 20%, #35403d 58%, #1c1e1e 97%, #565a58);
+}
+.cu-studio-frame {
+  position: relative;
+  z-index: 2;
+  background: var(--graphite);
+  border-radius: 1.45cqi;
+  padding: 0.32cqi;
+  box-shadow:
+    0 2cqi 5cqi #1516282e,
+    inset 0 0.18cqi 0.27cqi #fff9,
+    inset 0 -0.22cqi 0.25cqi #0007;
+}
+.cu-studio-frame:before {
+  content: '';
+  position: absolute;
+  inset: 2% 3% 5%;
+  z-index: -1;
+  background: var(--glow);
+  filter: blur(5cqi);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cu-studio-frame:hover:before {
+  opacity: 0.32;
+}
+.cu-studio-glass {
+  padding: 1.1cqi 0.8cqi 1.25cqi;
+  border-radius: 1.03cqi;
+  background: #0b0b0e;
+  position: relative;
+  box-shadow: inset 0 0.12cqi 0.1cqi #fff5;
+}
+.cu-studio-camera {
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 10%;
+  height: 1.1cqi;
+  display: grid;
+  place-items: center;
+}
+.cu-studio-camera i {
+  height: 0.68cqi;
+  width: 0.68cqi;
+  background: radial-gradient(at 38% 39%, #223965, #030308 51%, #2c2f30);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.13cqi #151718;
+}
+.cu-studio-camera[data-led='true'] i {
+  box-shadow:
+    0 0 0 0.12cqi #1f2821,
+    1.6cqi 0 0.22cqi -0.06cqi #31e860;
+}
+.cu-studio-screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #121218;
+  border-radius: 0.7cqi;
+  isolation: isolate;
+}
+.cu-studio-view,
+.cu-studio-cycle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font:
+    520 1.14cqi system-ui,
+    sans-serif;
+}
+.cu-studio-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 0;
+  min-width: 0;
+}
+.cu-studio-cycle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.cu-studio-cycle:focus-visible {
+  outline-offset: -0.55cqi;
+}
+.cu-screen-switch-enter-active,
+.cu-screen-switch-leave-active {
+  transition:
+    opacity 0.38s var(--cu-ease),
+    transform 0.4s var(--cu-ease);
+}
+.cu-screen-switch-enter-from,
+.cu-screen-switch-leave-to {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.cu-studio-gradient {
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 15% 100%, #ffbb7b, transparent 58%),
+    radial-gradient(at 75% 20%, #ff605c 10%, #c33698 40%, #252baa 74%, #11225a);
+}
+.cu-studio-grading,
+.cu-studio-photo {
+  display: grid;
+  grid-template-columns: 18% 64% 18%;
+  grid-template-rows: 7% 93%;
+  height: 100%;
+  background: #29292c;
+}
+.cu-studio-grading {
+  grid-template-columns: 1fr;
+  grid-template-rows: 7% 65% 28%;
+}
+.cu-studio-view header {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 2cqi;
+  align-items: center;
+  padding-inline: 1.4cqi;
+  background: #151518;
+}
+.cu-studio-view header :last-child {
+  margin-left: auto;
+}
+.cu-studio-photo aside {
+  display: grid;
+  align-content: start;
+  gap: 2.4cqi;
+  padding: 2cqi;
+}
+.cu-studio-photo aside i {
+  background: #5e5d66;
+  height: 0.7cqi;
+  border-radius: 2cqi;
+}
+.cu-studio-photo img {
+  padding: 4cqi 2cqi;
+  filter: sepia(0.6) hue-rotate(-45deg);
+}
+.cu-studio-canvas {
+  display: grid;
+  grid-template-columns: 62% 38%;
+  padding: 1.2cqi;
+  min-height: 0;
+  background: #0d0d10;
+}
+.cu-studio-canvas img {
+  filter: hue-rotate(79deg);
+}
+.cu-studio-canvas > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: repeating-linear-gradient(#ffffff08 0 0.14cqi, transparent 0.14cqi 0.6cqi);
+}
+.cu-studio-canvas i {
+  height: 10cqi;
+  width: 10cqi;
+  border-radius: 50%;
+  background:
+    radial-gradient(#101018, #10101866 45%, transparent 48%),
+    conic-gradient(#fc4343, #fbf728, #38b679, #399bff, #a648ce, #fc4343);
+}
+.cu-studio-timeline {
+  display: flex;
+  gap: 0.4cqi;
+  flex-wrap: wrap;
+  padding: 1.5cqi;
+  position: relative;
+}
+.cu-studio-timeline span {
+  flex-basis: 7%;
+  border-radius: 0.3cqi;
+}
+.cu-studio-timeline:after {
+  content: '';
+  position: absolute;
+  left: 38%;
+  top: 0;
+  bottom: 0;
+  width: 0.22cqi;
+  background: #f35454;
+}
+.cu-studio-dock {
+  display: flex;
+  align-items: end;
+  position: absolute;
+  bottom: 1.7cqi;
+  left: 50%;
+  translate: -50%;
+  gap: 2.3cqi;
+  padding: 1.45cqi 2.4cqi;
+  background: linear-gradient(#e8fffb29, #193d386b);
+  backdrop-filter: blur(2.4cqi) saturate(1.25);
+  border-radius: 3.2cqi;
+  border: 1px solid #ffffff52;
+  box-shadow: 0 0.5cqi 1cqi #0002;
+}
+.cu-studio-dock button {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: calc(5.8cqi * var(--scale));
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 24%;
+  filter: drop-shadow(0 0.4cqi 0.3cqi #001d1880);
+  transition: width 0.18s var(--cu-ease);
+  cursor: pointer;
+  color: white;
+}
+@container (max-width:600px) {
+  .cu-studio-dock {
+    gap: 1.5cqi;
+    padding: 1.3cqi 2.3cqi;
+    border-radius: 9px;
+    max-width: 94%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .cu-studio-dock button {
+    flex-shrink: 0;
+    min-width: 26px;
+    min-height: 26px;
+  }
+  .cu-studio-dock button span {
+    display: none !important;
+  }
+}
+.cu-studio-dock button:focus-visible {
+  outline: 2px solid var(--app);
+  outline-offset: 2px;
+}
+.cu-studio-dock button span {
+  position: absolute;
+  bottom: 115%;
+  color: white;
+  background: #25252bea;
+  font-size: 1.25cqi;
+  padding: 0.4cqi 0.9cqi;
+  white-space: nowrap;
+  border-radius: 0.5cqi;
+  display: none;
+}
+.cu-studio-dock button:is(:hover, :focus-visible) span {
+  display: block;
+}
+.cu-studio-dock svg {
+  width: 100%;
+  height: 100%;
+}
+.cu-studio-neck {
+  width: 12%;
+  height: 11cqi;
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  background:
+    linear-gradient(#101614a6, transparent 50%),
+    linear-gradient(90deg, #161a1b, #434947 9%, #161819 38%, #363b3a 85%, #212724);
+  box-shadow: 0 0.3cqi 1.2cqi #0005;
+  border-radius: 0 0 0.85cqi 0.85cqi;
+}
+.cu-studio-foot {
+  width: 51%;
+  height: 3.3cqi;
+  transform: perspective(18cqi) rotateX(26deg);
+  border-radius: 3cqi 3cqi 1.5cqi 1.5cqi;
+  background: linear-gradient(95deg, #2c3230, #676b69 5%, #424644 35%, #505653 91%, #242525);
+  box-shadow:
+    inset 0 0.1cqi 0.25cqi #ffffff5e,
+    0 1.6cqi 0.1cqi #242826,
+    0 2.5cqi 2.8cqi #151c1c55;
+  margin: -1.6cqi auto 2cqi;
+}

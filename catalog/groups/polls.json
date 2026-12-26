@@ -1,0 +1,20 @@
+{
+  "choice-poll": [
+    "ChoicePoll",
+    "选择投票",
+    "choice-poll.ts",
+    "ChoicePollRoot ChoicePollHeader ChoicePollTitle ChoicePollDescription ChoicePollOptions ChoicePollOption ChoicePollIndicator ChoicePollLabel ChoicePollProgress ChoicePollPercentage ChoicePollFooter useChoicePoll"
+  ],
+  "feature-poll": [
+    "FeaturePoll",
+    "功能偏好投票",
+    "feature-poll.ts",
+    "FeaturePollRoot FeaturePollHeader FeaturePollTitle FeaturePollDescription FeaturePollOptions FeaturePollOption FeaturePollIndicator FeaturePollLabel FeaturePollProgress FeaturePollPercentage FeaturePollFooter useFeaturePoll"
+  ],
+  "poll-widget": [
+    "PollWidget",
+    "投票弹窗",
+    "poll-widget.ts",
+    "PollWidgetRoot PollWidgetTrigger PollWidgetContent PollWidgetQuestion PollWidgetOptions PollWidgetOption PollWidgetIndicator PollWidgetLabel PollWidgetPercentage PollWidgetResults PollWidgetSubmit PollWidgetSuccess PollWidgetDialog usePollWidget"
+  ]
+}

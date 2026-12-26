@@ -1,0 +1,89 @@
+.cu-sort-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+.cu-sort-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+.cu-sort-row {
+  position: relative;
+  transition:
+    transform 0.3s var(--cu-ease),
+    box-shadow 0.25s,
+    opacity 0.25s;
+  border-radius: 15px;
+}
+.cu-sort-row[data-drag='true'] {
+  transform: scale(0.97);
+  opacity: 0.7;
+  z-index: 2;
+}
+.cu-sort-row[data-target='true']:not([data-drag='true']) {
+  box-shadow: 0 0 0 2px var(--cu-focus);
+}
+.cu-sort-item {
+  display: grid;
+  align-items: center;
+  gap: 7px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  background: var(--cu-surface);
+  box-shadow: var(--cu-shadow);
+  color: var(--cu-ink);
+  border: 1px solid var(--cu-line);
+  border-radius: inherit;
+  padding: 12px 9px;
+}
+.cu-sort-item .cu-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.cu-sort-item .cu-handle:active {
+  cursor: grabbing;
+}
+.cu-sort-item label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 11px;
+  min-width: 0;
+}
+.cu-sort-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cu-focus);
+  flex: none;
+  margin: 0;
+}
+.cu-sort-item label > span {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.cu-sort-item strong {
+  font-weight: 550;
+}
+.cu-sort-item small {
+  color: var(--cu-dim);
+  font-size: 12px;
+}
+.cu-sort-item[data-checked='true'] strong {
+  text-decoration: line-through;
+  color: var(--cu-dim);
+}
+.cu-sort-leave-active {
+  position: absolute;
+  width: 100%;
+}
+.cu-sort-leave-to,
+.cu-sort-enter-from {
+  opacity: 0;
+  transform: translateX(15px);
+}

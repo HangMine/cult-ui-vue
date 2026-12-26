@@ -1,0 +1,8 @@
+{
+  "hover-video-player": [
+    "HoverVideoPlayer",
+    "悬停视频播放器",
+    "hover-video-player.vue",
+    "HoverVideoPlayerControls HoverVideoPlayerHoverOverlay HoverVideoPlayerPausedOverlay HoverVideoPlayerLoadingOverlay HoverVideoPlayerPlayPauseButton HoverVideoPlayerVolumeControl HoverVideoPlayerProgressBar HoverVideoPlayerPiPButton HoverVideoPaddingWrapper useHoverVideoPlayer"
+  ]
+}

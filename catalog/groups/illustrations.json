@@ -1,0 +1,38 @@
+{
+  "gateway-endpoint-illustration": [
+    "GatewayEndpoint",
+    "模型网关端点",
+    "gateway-endpoint-illustration.tsx",
+    "GatewayEndpointSvg GatewayEndpointDefs GatewayEndpointScene GatewayEndpointBackground GatewayEndpointRadialCircles GatewayEndpointInputLine GatewayEndpointConnectionLines GatewayEndpointCenter GatewayEndpointIconBubble OpenAIIcon AnthropicIcon XAIIcon MoreIcon VercelLogo~EndpointVercelLogo"
+  ],
+  "gateway-route-illustration": [
+    "GatewayRouting",
+    "网关智能路由",
+    "gateway-route-illustration.tsx",
+    "GatewayRoutingSvg GatewayRoutingDefs GatewayRoutingScene GatewayRoutingBackground GatewayRoutingGradientRing GatewayRoutingArcs GatewayRoutingIconBubble GatewayRoutingCenter GeminiIcon AnthropicIcon~RoutingAnthropicIcon CohereIcon"
+  ],
+  "gateway-svg-illustration": [
+    "GatewayOverhead",
+    "网关转发拓扑",
+    "gateway-svg-illustration.tsx",
+    "GatewayOverheadSvg GatewayOverheadDefs GatewayOverheadScene GatewayOverheadBackground GatewayOverheadBackgroundGrid GatewayOverheadBottomLine GatewayOverheadNodeBox GatewayOverheadCenterIcon GatewayOverheadCenterLine GatewayOverheadRightLine GatewayOverheadLeftLine GatewayOverheadHub"
+  ],
+  "illustration-fluid-rendering": [
+    "FluidRendering",
+    "流式渲染图解",
+    "illustration-fluid-rendering.tsx",
+    "FluidRenderingShopifyIcon FluidRenderingBigCommerceIcon FluidRenderingContentfulIcon FluidRenderingStoreIcon"
+  ],
+  "illustration-graph": [
+    "IllustrationGraph",
+    "故障波形图",
+    "illustration-graph.tsx",
+    "IllustrationGraphDefs IllustrationGraphFooter IllustrationGraphChart IllustrationGraphLines defaultDataPoints"
+  ],
+  "fluid-ai-workloads": [
+    "FluidAIWorkloads",
+    "AI 工作负载管道",
+    "fluid-ai-workloads.tsx",
+    "FluidAIWorkloadsDefs FluidAIWorkloadsShadowLayer FluidAIWorkloadsLeftCard FluidAIWorkloadsCenterCard FluidAIWorkloadsBranchLines FluidAIWorkloadsRightCards"
+  ]
+}

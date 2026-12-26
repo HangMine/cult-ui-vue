@@ -1,0 +1,14 @@
+{
+  "loading-carousel": [
+    "LoadingCarousel",
+    "加载提示轮播",
+    "loading-carousel.vue",
+    ""
+  ],
+  "three-d-carousel": [
+    "ThreeDPhotoCarousel",
+    "立体照片轮播",
+    "three-d-carousel.vue",
+    "useMediaQuery ThreeDPhotoCarousel~ThreeDCarousel useIsomorphicLayoutEffect"
+  ]
+}

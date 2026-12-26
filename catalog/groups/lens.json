@@ -1,0 +1,14 @@
+{
+  "shader-lens-blur": [
+    "ShaderLensBlur",
+    "着色器透镜光晕",
+    "shader-lens-blur.vue",
+    "configAtom"
+  ],
+  "shader-shape-lens-blur": [
+    "ImprovedShaderAnimation",
+    "可编辑的透镜形状",
+    "shader-shape-lens-blur.vue",
+    "ShaderAnimation"
+  ]
+}

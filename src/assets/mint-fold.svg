@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460">
+  <title>Mint Fold</title>
+  <defs>
+    <linearGradient id="rim" x1=".25" y1="0" x2=".54" y2="1">
+      <stop stop-color="#4f5954"/>
+      <stop offset=".26" stop-color="#fff"/>
+      <stop offset=".5" stop-color="#2c2f2c"/>
+      <stop offset=".74" stop-color="#faf8f4"/>
+      <stop offset="1" stop-color="#214a3f"/>
+    </linearGradient>
+    <linearGradient id="mint" x1=".6" y1=".25" x2=".74" y2=".96">
+      <stop stop-color="#466e61"/>
+      <stop offset=".24" stop-color="#90ccba"/>
+      <stop offset=".5" stop-color="#c8f8e5"/>
+      <stop offset=".7" stop-color="#e1ffef"/>
+      <stop offset="1" stop-color="#4f8c7d"/>
+    </linearGradient>
+    <linearGradient id="metal" x1=".23" y1=".22" x2=".52" y2=".9">
+      <stop stop-color="#817e78"/>
+      <stop offset=".08" stop-color="#b6b4ae"/>
+      <stop offset=".13" stop-color="#f6f3ef"/>
+      <stop offset=".22" stop-color="#fff"/>
+      <stop offset=".32" stop-color="#e7e6e3"/>
+      <stop offset=".48" stop-color="#999994"/>
+      <stop offset=".5" stop-color="#292b2a"/>
+      <stop offset=".57" stop-color="#121312"/>
+      <stop offset=".65" stop-color="#2f312e"/>
+      <stop offset=".69" stop-color="#b8b5b2"/>
+      <stop offset=".94" stop-color="#fff"/>
+      <stop offset="1" stop-color="#aeb6b2"/>
+    </linearGradient>
+    <linearGradient id="curl" x1=".09" y1=".62" x2=".9" y2=".29">
+      <stop stop-color="#94918b"/>
+      <stop offset=".21" stop-color="#fff"/>
+      <stop offset=".36" stop-color="#373736"/>
+      <stop offset=".42" stop-color="#131614"/>
+      <stop offset=".46" stop-color="#fff"/>
+      <stop offset=".58" stop-color="#8e8d89"/>
+      <stop offset=".71" stop-color="#353430"/>
+      <stop offset=".78" stop-color="#eee9e3"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="back" x1="1" y1=".1" x2=".27" y2=".85">
+      <stop stop-color="#dffdee"/>
+      <stop offset=".12" stop-color="#456e5f"/>
+      <stop offset=".44" stop-color="#12231d"/>
+      <stop offset=".75" stop-color="#8ed4b6"/>
+      <stop offset="1" stop-color="#1f4639"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#back)" stroke="url(#rim)" stroke-width="5" d="M508 121C572 11 644 24 655 84Q678 220 641 202L528 161Z"/>
+  <path fill="url(#mint)" stroke="url(#rim)" stroke-width="4" d="M61 219C57 255 79 282 106 294C168 322 210 387 249 408Q276 425 312 415L398 386Q434 375 462 336L630 78L566 58L289 349L169 204Z"/>
+  <path fill="url(#metal)" stroke="url(#rim)" stroke-width="5" d="M61 219C60 194 126 158 161 173C197 190 240 305 286 303C325 301 365 218 492 65C517 33 536 29 568 35L628 47C651 51 661 86 663 128C650 50 634 46 604 83C503 211 389 307 295 384C273 402 255 401 238 374C152 238 131 246 94 242C72 240 61 235 61 219Z"/>
+  <path fill="url(#curl)" d="M64 219C68 191 133 165 159 175C195 189 244 318 292 305Q319 299 357 244C303 355 270 420 246 379C169 250 157 245 97 239Q65 237 64 219Z"/>
+  <path fill="none" stroke="#fffc" stroke-width="4" stroke-linecap="round" d="M69 224C81 252 141 209 184 285M259 383C287 408 315 285 499 66Q524 34 552 41L620 51"/>
+</svg>

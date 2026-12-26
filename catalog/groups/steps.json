@@ -1,0 +1,14 @@
+{
+  "wizard-expandable": [
+    "WizardExpandable",
+    "展开式步骤向导",
+    "wizard-expandable.ts",
+    "useWizardExpandable"
+  ],
+  "toolbar-expandable": [
+    "ToolbarExpandable",
+    "可展开工具栏",
+    "toolbar-expandable.ts",
+    "DynamicToolbarExpandable"
+  ]
+}

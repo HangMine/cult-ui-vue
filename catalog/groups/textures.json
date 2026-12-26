@@ -1,0 +1,26 @@
+{
+  "texture-overlay": [
+    "TextureOverlay",
+    "纹理叠加层",
+    "texture-overlay.vue",
+    ""
+  ],
+  "bg-image-texture": [
+    "BackgroundImageTexture",
+    "图像纹理背景",
+    "bg-image-texture.vue",
+    ""
+  ],
+  "distorted-glass": [
+    "DistortedGlass",
+    "扭曲玻璃",
+    "distorted-glass.vue",
+    ""
+  ],
+  "edge-blur": [
+    "EdgeBlur",
+    "上下边缘模糊",
+    "edge-blur.ts",
+    "TopBlur BottomBlur"
+  ]
+}

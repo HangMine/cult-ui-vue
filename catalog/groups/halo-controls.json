@@ -1,0 +1,38 @@
+{
+  "halo-button": [
+    "HaloButton",
+    "光晕按钮",
+    "halo-button.vue",
+    ""
+  ],
+  "halo-badge": [
+    "HaloBadge",
+    "光晕徽标",
+    "halo-badge.vue",
+    ""
+  ],
+  "halo-switch": [
+    "HaloSwitch",
+    "光晕开关",
+    "halo-switch.vue",
+    ""
+  ],
+  "halo-progress": [
+    "HaloProgress",
+    "光晕进度条",
+    "halo-progress.vue",
+    ""
+  ],
+  "halo-segmented": [
+    "HaloSegmented",
+    "分段选择器",
+    "halo-segmented.vue",
+    ""
+  ],
+  "halo-toggle-group": [
+    "HaloToggleGroup",
+    "图标切换组",
+    "halo-toggle-group.vue",
+    ""
+  ]
+}

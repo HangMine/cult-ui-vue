@@ -1,0 +1,8 @@
+{
+  "sortable-list": [
+    "SortableList",
+    "可拖动任务列表",
+    "sortable-list.vue",
+    "SortableListItem"
+  ]
+}

@@ -1,0 +1,1 @@
+export { default as BaseSelect, Select, SelectGroup, SelectSeparator, SelectLabel, SelectItem, SelectContent, SelectTrigger, SelectValue, SelectScrollDownButton, SelectScrollUpButton } from '../components/base-select.vue'

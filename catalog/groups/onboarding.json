@@ -1,0 +1,14 @@
+{
+  "onboarding": [
+    "Onboarding",
+    "多步新手引导",
+    "onboarding.ts",
+    "OnboardingStep OnboardingStepIndicator OnboardingHeader OnboardingNavigation StepIndicator ChoiceGroup ChoiceGroupItem OnboardingFeatureCarousel OnboardingFeatureCarouselItem TipsList TipsListItem useOnboarding"
+  ],
+  "intro-disclosure": [
+    "IntroDisclosure",
+    "功能介绍对话框",
+    "intro-disclosure.vue",
+    ""
+  ]
+}

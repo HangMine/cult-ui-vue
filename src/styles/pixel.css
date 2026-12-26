@@ -1,0 +1,92 @@
+@font-face {
+  font-family: 'CU Pixel Square';
+  src: url('../fonts/GeistPixel-Square.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 900;
+}
+.cu-pixel-square {
+  font-family: var(--font-geist-pixel-square, 'CU Pixel Square'), var(--cu-mono);
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'CU Pixel Grid';
+  src: url('../fonts/GeistPixel-Grid.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 900;
+}
+.cu-pixel-grid {
+  font-family: var(--font-geist-pixel-grid, 'CU Pixel Grid'), var(--cu-mono);
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'CU Pixel Circle';
+  src: url('../fonts/GeistPixel-Circle.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 900;
+}
+.cu-pixel-circle {
+  font-family: var(--font-geist-pixel-circle, 'CU Pixel Circle'), var(--cu-mono);
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'CU Pixel Triangle';
+  src: url('../fonts/GeistPixel-Triangle.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 900;
+}
+.cu-pixel-triangle {
+  font-family: var(--font-geist-pixel-triangle, 'CU Pixel Triangle'), var(--cu-mono);
+  font-synthesis: none;
+}
+@font-face {
+  font-family: 'CU Pixel Line';
+  src: url('../fonts/GeistPixel-Line.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 900;
+}
+.cu-pixel-line {
+  font-family: var(--font-geist-pixel-line, 'CU Pixel Line'), var(--cu-mono);
+  font-synthesis: none;
+}
+.cu-pixel-heading {
+  position: relative;
+  display: inline-block;
+  line-height: 1.12;
+  font-size: clamp(32px, 6vw, 80px);
+  margin: 0;
+  letter-spacing: -0.045em;
+  font-weight: 550;
+  outline-offset: 0.15em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cu-pixel-heading[tabindex] {
+  cursor: pointer;
+}
+.cu-pixel-heading [data-font-label] {
+  font: 500 10px/1.2 var(--cu-mono);
+  color: var(--cu-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.cu-pixel-sans {
+  font-family: var(--font-geist-sans, system-ui), sans-serif;
+}
+.cu-pixel-mono {
+  font-family: var(--cu-mono);
+}
+.cu-pixel-paragraph {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

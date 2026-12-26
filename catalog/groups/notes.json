@@ -1,0 +1,14 @@
+{
+  "popover": [
+    "PopoverRoot",
+    "气泡便签",
+    "popover.ts",
+    "PopoverTrigger PopoverContent PopoverNoteForm PopoverLabel PopoverTextarea PopoverHeader PopoverBody PopoverFooter PopoverCloseButton PopoverSubmitButton PopoverButton"
+  ],
+  "floating-panel": [
+    "FloatingPanelRoot",
+    "浮动便签面板",
+    "floating-panel.ts",
+    "FloatingPanelTrigger FloatingPanelContent FloatingPanelForm FloatingPanelLabel FloatingPanelTextarea FloatingPanelHeader FloatingPanelBody FloatingPanelFooter FloatingPanelCloseButton FloatingPanelSubmitButton FloatingPanelButton FloatingPanelTitle FloatingPanel"
+  ]
+}

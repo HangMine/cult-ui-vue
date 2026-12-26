@@ -1,0 +1,299 @@
+.cu-dash {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cu-bg);
+  text-align: left;
+  border: 1px solid var(--cu-line);
+  color: var(--cu-ink);
+  border-radius: 12px;
+}
+.cu-dash-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--cu-line) 1px, transparent 1px),
+    linear-gradient(var(--cu-line) 1px, transparent 1px);
+  opacity: 0.66;
+}
+.cu-dash-cross {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 8.333%;
+  top: 12.5%;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(var(--cu-dim), var(--cu-dim)) center/100% 1px no-repeat,
+    linear-gradient(var(--cu-dim), var(--cu-dim)) center/1px 100% no-repeat;
+}
+.cu-dash-cross:is(.at-se, .at-ne) {
+  left: 91.667%;
+}
+.cu-dash-cross:is(.at-se, .at-sw) {
+  top: 87.5%;
+}
+.cu-dash-plot,
+.cu-dash-chart {
+  position: absolute;
+  inset: 0;
+}
+.cu-dash-chart {
+  cursor: crosshair;
+  touch-action: pan-y;
+  animation: cu-in 0.6s var(--cu-ease) both;
+}
+.cu-dash-chart:focus-visible {
+  outline: 2px solid var(--cu-focus);
+  outline-offset: -3px;
+}
+.cu-dash-chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.cu-dash-chart circle {
+  transition: r 0.12s;
+}
+.cu-dash-tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-line);
+  padding: 10px 12px;
+  border-radius: 9px;
+  box-shadow: var(--cu-shadow);
+  width: min(206px, 100% - 12px);
+  font-size: 13px;
+  transform: translate(-50%, 10px);
+}
+.cu-dash-tooltip[data-above='true'] {
+  transform: translate(-50%, calc(-100% - 10px));
+}
+.cu-dash-tooltip strong,
+.cu-dash-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cu-dash-tooltip small,
+.cu-dash-card header :is(small, time) {
+  font-size: 12px;
+  color: var(--cu-dim);
+  font-weight: 450;
+}
+.cu-dash-foreground {
+  position: relative;
+  min-height: 570px;
+  max-width: 1180px;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4%;
+  padding: 4%;
+  pointer-events: none;
+}
+.cu-dash-copy {
+  animation: cu-slide-up 0.6s var(--cu-ease) both;
+}
+.cu-dash-copy[data-visible='false'] {
+  opacity: 0;
+}
+.cu-dash-copy h2 {
+  font-size: clamp(33px, 5cqw, 65px);
+  font-weight: 585;
+  line-height: 1.06;
+  letter-spacing: -0.057em;
+  margin: 0;
+  text-wrap: balance;
+}
+.cu-dash-copy p {
+  font-size: clamp(15px, 1.65cqw, 19px);
+  line-height: 1.55;
+  color: var(--cu-dim);
+  max-width: 36em;
+  text-wrap: pretty;
+  margin: 18px 0 24px;
+}
+.cu-dash-copy > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cu-dash-copy > div > * {
+  pointer-events: auto;
+  border-radius: 99px;
+  min-height: 42px;
+}
+.cu-dash-copy .cu-subtle {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-line);
+}
+.cu-dash-visual {
+  min-height: 400px;
+  position: relative;
+}
+.cu-dash-card {
+  position: absolute;
+  border: 1px solid var(--cu-line);
+  overflow: hidden;
+  background: var(--cu-surface);
+  box-shadow: var(--cu-shadow);
+  border-radius: 12px;
+  padding: 10px 10px 12px;
+  width: min(270px, 78%);
+  animation: cu-dash-drop 0.55s var(--cu-ease) 0.42s both;
+}
+.cu-dash-card header {
+  font-size: 14px;
+  margin: 2px 6px 10px;
+}
+.cu-dash-log {
+  left: 0;
+  bottom: 0;
+}
+.cu-dash-sources {
+  right: 0;
+  top: 6%;
+  width: min(244px, 70%);
+  animation-delay: 0.28s;
+}
+.cu-dash-record,
+.cu-dash-source {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 1px 0;
+  isolation: isolate;
+  font: 11px var(--cu-mono);
+}
+.cu-dash-record time {
+  font-size: 10px;
+  color: var(--cu-dim);
+}
+.cu-dash-record i {
+  font-style: normal;
+  border: 1px solid var(--cu-line);
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.cu-dash-record b {
+  background: #1695541c;
+  color: light-dark(#086a40, #6ae1a4);
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.cu-dash-record b[data-error='true'] {
+  color: var(--cu-danger);
+  background: #fb46541a;
+}
+.cu-dash-record code {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cu-dash-source {
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 12px;
+  overflow: hidden;
+}
+.cu-dash-source i {
+  position: absolute;
+  left: 0;
+  inset-block: 1px;
+  border-radius: 5px;
+  background: color-mix(in srgb, #738afa 18%, transparent);
+  z-index: -1;
+}
+.cu-dash-source b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.cu-dash-source span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cu-dash-source svg {
+  flex: none;
+}
+@keyframes cu-dash-drop {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(12px);
+  }
+}
+@container (max-width:745px) {
+  .cu-dash-foreground {
+    padding: 28px 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .cu-dash-copy {
+    text-align: center;
+  }
+  .cu-dash-copy p {
+    margin: 15px auto;
+  }
+  .cu-dash-copy > div {
+    justify-content: center;
+  }
+  .cu-dash-plot {
+    top: auto;
+    height: clamp(210px, 48cqw, 280px);
+    bottom: 278px;
+  }
+  .cu-dash-visual {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 10px;
+    margin-top: clamp(160px, 40cqw, 225px);
+  }
+  .cu-dash-card {
+    position: relative;
+    width: 100%;
+    inset: auto;
+    min-width: 0;
+  }
+  .cu-dash-record {
+    gap: 4px;
+    padding-inline: 2px;
+  }
+}
+@container (max-width:515px) {
+  .cu-dash-visual {
+    grid-template-columns: 1fr;
+  }
+  .cu-dash-plot {
+    bottom: 460px;
+  }
+  .cu-dash-card {
+    width: min(100%, 335px);
+    justify-self: center;
+  }
+  .cu-dash-copy .cu-action {
+    padding-inline: 12px;
+  }
+  .cu-dash-copy h2 {
+    font-size: 29px;
+  }
+}

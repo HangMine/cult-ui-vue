@@ -1,0 +1,14 @@
+{
+  "halo-search": [
+    "HaloSearchInput",
+    "光晕搜索框",
+    "halo-search.vue",
+    "DeletedTextBlurReveal"
+  ],
+  "prompt-composer": [
+    "PromptComposer",
+    "AI 提示词输入框",
+    "prompt-composer.vue",
+    "PromptComposer~PromptTextarea"
+  ]
+}

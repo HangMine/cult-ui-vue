@@ -1,0 +1,8 @@
+{
+  "halo-dropzone": [
+    "HaloDropzone",
+    "光晕文件拖放区",
+    "halo-dropzone.vue",
+    "DropzoneFileTypeGlyph DropzoneUploadFileList DropzoneUploadFileRow FileTypePlaceholder formatFileBytes inferPlaceholderKind fileKey"
+  ]
+}

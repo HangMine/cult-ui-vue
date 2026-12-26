@@ -1,0 +1,50 @@
+.cu-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1;
+  color: var(--cu-ink);
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-line);
+  border-radius: 99px;
+  padding: 7px 11px;
+  box-shadow:
+    var(--cu-shadow),
+    inset 0 -2px 1px var(--cu-muted);
+}
+.cu-timer[data-size='sm'] {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.cu-timer[data-size='lg'] {
+  font-size: 17px;
+  padding: 9px 13px;
+}
+.cu-timer[data-variant='destructive'] {
+  background: color-mix(in srgb, var(--cu-danger) 10%, transparent);
+  color: var(--cu-danger);
+  box-shadow: none;
+}
+.cu-timer[data-variant='outline'] {
+  box-shadow: none;
+}
+.cu-timer[data-variant='ghost'] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.cu-timer-icon {
+  display: grid;
+}
+.cu-timer-icon.is-running {
+  animation: cu-spin 3s linear infinite;
+}
+.cu-timer-display {
+  font-variant-numeric: tabular-nums;
+}
+.cu-timer-display span {
+  font-weight: 400;
+  color: var(--cu-dim);
+}

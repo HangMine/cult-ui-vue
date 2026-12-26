@@ -1,0 +1,16 @@
+node_modules/
+dist/
+site/
+artifacts/
+.build/
+coverage/
+test-results/
+playwright-report/
+.vite/
+*.tsbuildinfo
+.env*
+*.local
+*.tgz
+.DS_Store
+.nuxt/
+.output/

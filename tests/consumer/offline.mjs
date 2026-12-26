@@ -1,0 +1,108 @@
+/** File-only acceptance test. No network or dev server is allowed to help. */
+import { strict as assert } from 'node:assert'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { chromium, webkit, firefox } from '@playwright/test'
+const catalog = JSON.parse(readFileSync('catalog/library.json', 'utf8'))
+const { filename, integrity } = JSON.parse(readFileSync('artifacts/pack-report.json', 'utf8'))
+const home = pathToFileURL(resolve('artifacts/cult-ui-vue.html')).href
+const reports = []
+const save = () =>
+  writeFileSync('artifacts/offline-report.json', JSON.stringify({ integrity, reports }, null, 2))
+const selected = process.argv.slice(2)
+for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
+  if (selected.length && !selected.includes(name)) continue
+  const browser = await engine.launch()
+  const report = { name, pages: 0, downloads: [], errors: [] }
+  reports.push(report)
+  const mobile = name === 'webkit'
+  const context = await browser.newContext({
+    locale: 'en-US',
+    viewport: mobile ? { width: 375, height: 840 } : { width: 1280, height: 860 },
+    reducedMotion: 'reduce',
+    offline: true,
+    acceptDownloads: true,
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(15000)
+  let current = 'home'
+  page.on('request', (req) => {
+    if (/^https?:/.test(req.url()))
+      report.errors.push([current, 'Network request: ' + req.url().slice(0, 120)])
+  })
+  page.on('pageerror', (e) => report.errors.push([current, e.message.slice(0, 340)]))
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/WebGL/i.test(m.text()))
+      report.errors.push([current, m.text().slice(0, 340)])
+  })
+  try {
+    await page.goto(home)
+    await page.waitForSelector('.lab-tile-link')
+    assert.equal(await page.locator('.lab-tile-link').count(), catalog.length)
+    async function open(id) {
+      current = id
+      await page.evaluate((id) => {
+        location.hash = '/' + id
+      }, id)
+      const box = page.locator('[data-preview="' + id + '"]:not(.lab-compact)')
+      await box
+        .locator('.lab-preview-inner > :not(.lab-loading)')
+        .first()
+        .waitFor({ state: 'attached' })
+      assert.equal(await box.locator('.lab-error').count(), 0, id)
+      await page.locator('.lab-reference').waitFor()
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
+        report.errors.push([id, 'page overflow'])
+      report.pages++
+    }
+    async function get(label, path) {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.getByRole('link', { name: label }).click(),
+      ])
+      const local = await download.path()
+      assert.equal(download.suggestedFilename(), path.split('/').at(-1))
+      assert(
+        readFileSync(local).equals(readFileSync('site/' + path)),
+        'Embedded content mismatch for ' + path,
+      )
+      report.downloads.push(path)
+    }
+    await get(/MIT · Credits/, 'credits.txt')
+    for (const item of catalog) {
+      if (item.id !== 'hero-heatmap') await open(item.id)
+    }
+    await open('hero-heatmap')
+    await page.locator('.lab-detail-row button').click()
+    await get(/Download package/, filename)
+    await page.getByRole('button', { name: 'Source files' }).click()
+    await get(/Download JSON/, 'r/hero-heatmap-demo.json')
+    await page.getByRole('checkbox').uncheck()
+    await get(/Download JSON/, 'r/hero-heatmap.json')
+    await page.getByRole('button', { name: 'Close', exact: true }).click()
+    await page.getByRole('button', { name: 'Example', exact: true }).click()
+    await page.waitForFunction(() =>
+      document.querySelector('pre.lab-code')?.textContent?.includes('HeroHeatmap'),
+    )
+    await page.getByRole('button', { name: 'Source', exact: true }).click()
+    await page.waitForFunction(() =>
+      document.querySelector('pre.lab-code')?.textContent?.includes('export'),
+    )
+    assert.deepEqual(report.errors, [])
+    console.log(
+      name,
+      'offline',
+      report.pages,
+      'demo visits,',
+      report.downloads.length,
+      'byte-identical downloads',
+    )
+  } catch (e) {
+    console.error(name, JSON.stringify(report.errors.slice(0, 3)), e.message.slice(0, 500))
+    process.exitCode = 1
+  } finally {
+    await browser.close()
+    save()
+  }
+}

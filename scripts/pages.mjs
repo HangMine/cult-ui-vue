@@ -1,0 +1,117 @@
+/** Emit real pages for static hosting. The file:// build keeps its hash router. */
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { strict as assert } from 'node:assert'
+import { pageCopy, pagePath, publicRoot } from '../docs/seo.ts'
+
+const text = (path) => readFileSync(path, 'utf8')
+const escape = (value) =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+
+function head(copy, root, id, en) {
+  const title = escape(copy.title)
+  const summary = escape(copy.description)
+  const tags = [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${summary}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Cult UI Vue">',
+    `<meta property="og:locale" content="${en ? 'en_US' : 'zh_CN'}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${summary}">`,
+    `<meta name="twitter:card" content="${root ? 'summary_large_image' : 'summary'}">`,
+  ]
+  if (root) {
+    const url = (english) => escape(root + pagePath(id, english))
+    tags.push(
+      `<link rel="canonical" href="${url(en)}">`,
+      `<link rel="alternate" hreflang="en" href="${url(true)}">`,
+      `<link rel="alternate" hreflang="zh-CN" href="${url(false)}">`,
+      `<link rel="alternate" hreflang="x-default" href="${url(true)}">`,
+      `<meta property="og:url" content="${url(en)}">`,
+      `<meta property="og:image" content="${escape(root)}social.png">`,
+      '<meta property="og:image:width" content="1280">',
+      '<meta property="og:image:height" content="640">',
+      '<meta property="og:image:alt" content="Cult UI Vue · LightBoard">',
+    )
+  }
+  return tags.join('\n    ')
+}
+
+// Useful without JavaScript as well. Vue replaces this content on mount.
+function content(entries, item, en, base, copy) {
+  const link = (id = '', english = en) => base + pagePath(id, english)
+  const other = `<a href="${link(item?.id, !en)}" lang="${en ? 'zh-CN' : 'en'}">${en ? '简体中文' : 'English'}</a>`
+  const nav = `<nav><a href="${link()}">Cult UI Vue</a> · ${other}</nav>`
+  const title = item ? item.title + (en ? ' for Vue 3' : ' · ' + item.zh) : 'Cult UI Vue'
+  let body = `${nav}<h1>${escape(title)}</h1><p>${escape(copy.description)}</p>`
+  if (item) {
+    const source = escape(text('examples/' + item.id + '.vue').trimEnd())
+    body += `<p><a href="${base}r/${item.id}.json" download>${en ? 'Component source' : '组件源码'}</a>
+      · <a href="${base}r/${item.id}-demo.json" download>${en ? 'Source with demo' : '含示例的源码'}</a></p>
+      <h2>${en ? 'Vue example' : 'Vue 示例'}</h2><pre><code>${source}</code></pre>`
+  } else {
+    body +=
+      '<ul>' +
+      entries
+        .map(
+          (entry) =>
+            `<li><a href="${link(entry.id)}">${escape(entry.title)}</a> · ${escape(en ? entry.group : entry.zh)}</li>`,
+        )
+        .join('\n') +
+      '</ul>'
+  }
+  return `<main class="lab-readable">${body}</main>`
+}
+
+export function writePages({ outDir = 'site', homepage, template }) {
+  const root = publicRoot(homepage)
+  const entries = JSON.parse(text('catalog/library.json'))
+  const pages = []
+  assert(template.includes('<div id="app"></div>') && template.includes('<html lang="en">'))
+  copyFileSync('docs/images/social.png', join(outDir, 'social.png'))
+  for (const item of [undefined, ...entries]) {
+    const id = item?.id ?? ''
+    assert(!id || /^[a-z0-9-]+$/.test(id), 'Invalid component path: ' + id)
+    for (const en of [true, false]) {
+      const path = pagePath(id, en)
+      const base = '../'.repeat(path.split('/').length - 1) || './'
+      const copy = pageCopy(item, en, entries.length)
+      const html = template
+        .replace('<html lang="en">', `<html lang="${en ? 'en' : 'zh-CN'}" data-gallery-root="${base}">`)
+        .replace(/(href|src)="\.\/assets\//g, `$1="${base}assets/`)
+        .replace(/<meta\s+name="description"[^>]*>\s*/, '')
+        .replace(/<title>[^<]+<\/title>/, () => head(copy, root, id, en))
+        .replace(
+          '<div id="app"></div>',
+          () => `<div id="app">${content(entries, item, en, base, copy)}</div>`,
+        )
+      mkdirSync(join(outDir, path), { recursive: true })
+      writeFileSync(join(outDir, path, 'index.html'), html)
+      pages.push(path)
+    }
+  }
+  if (root) {
+    // Publish the generated assets and directory indexes as-is on GitHub Pages.
+    writeFileSync(join(outDir, '.nojekyll'), '')
+    const urls = pages.map((path) => `  <url><loc>${escape(root + path)}</loc></url>`)
+    writeFileSync(
+      join(outDir, 'sitemap.xml'),
+      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        urls.join('\n') +
+        '\n</urlset>\n',
+    )
+    // robots.txt is only authoritative at the host root, never under a project prefix.
+    if (new URL(root).pathname === '/') {
+      writeFileSync(
+        join(outDir, 'robots.txt'),
+        `User-agent: *\nAllow: /\nSitemap: ${root}sitemap.xml\n`,
+      )
+    }
+  }
+  return pages
+}

@@ -1,0 +1,130 @@
+.cu-gradient-heading,
+.cu-text-gif {
+  margin: 0;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  padding-bottom: 0.08em;
+  overflow-wrap: anywhere;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.cu-text-xxs {
+  font-size: clamp(16px, 2vw, 18px);
+}
+.cu-text-xs {
+  font-size: clamp(18px, 2.4vw, 24px);
+}
+.cu-text-sm {
+  font-size: clamp(20px, 3vw, 30px);
+}
+.cu-text-md,
+.cu-text-default {
+  font-size: clamp(24px, 3.8vw, 36px);
+}
+.cu-text-lg {
+  font-size: clamp(30px, 4.8vw, 48px);
+}
+.cu-text-xl {
+  font-size: clamp(36px, 5.8vw, 60px);
+}
+.cu-text-xxl {
+  font-size: clamp(40px, 8.2vw, 96px);
+}
+.cu-text-xll {
+  font-size: clamp(48px, 10vw, 112px);
+}
+.cu-text-xxxl {
+  font-size: clamp(60px, 11vw, 128px);
+}
+.cu-weight-thin {
+  font-weight: 100;
+}
+.cu-weight-base {
+  font-weight: 400;
+}
+.cu-weight-semi {
+  font-weight: 600;
+}
+.cu-weight-bold,
+.cu-weight-default {
+  font-weight: 700;
+}
+.cu-weight-black {
+  font-weight: 900;
+}
+.cu-gradient-default {
+  background-image: linear-gradient(to top, var(--cu-dim), var(--cu-ink) 85%);
+}
+.cu-gradient-secondary {
+  background-image: linear-gradient(
+    to top,
+    var(--cu-dim),
+    color-mix(in srgb, var(--cu-dim) 65%, var(--cu-ink))
+  );
+}
+.cu-gradient-light {
+  background-image: linear-gradient(to top, #e7e7e7, #cfcfcf);
+}
+.cu-gradient-pink {
+  background-image: linear-gradient(to top, #fa91af, #be2866);
+}
+.cu-gif-wrap {
+  display: inline-block;
+  position: relative;
+  text-align: center;
+  max-width: 100%;
+}
+.cu-gif-wrap > img {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.cu-text-gif {
+  display: inline-block;
+  max-width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition-property: color;
+  transition-timing-function: ease-in-out;
+}
+.cu-type-serif {
+  font-family: Georgia, serif;
+}
+.cu-type-mono {
+  font-family: var(--cu-mono);
+}
+.cu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid #e9e3dd;
+  background: #fbfaf9;
+  color: #36322f;
+  font-size: 12px;
+  font-weight: 530;
+  box-shadow:
+    inset 0 -2px #00000008,
+    0 1px 6px #0001;
+}
+.cu-eyebrow[data-intent='primary'] {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+.cu-eyebrow[data-intent='secondary'] {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+@media (forced-colors: active) {
+  .cu-gradient-heading,
+  .cu-text-gif {
+    color: CanvasText !important;
+  }
+}

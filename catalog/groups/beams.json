@@ -1,0 +1,8 @@
+{
+  "grid-beam": [
+    "GridBeam",
+    "发光网格线",
+    "grid-beam.vue",
+    "GridBeamCanvas GridBeamDividers GridBeamContent useGridBeam PALETTES resolveGridBeamPalette"
+  ]
+}

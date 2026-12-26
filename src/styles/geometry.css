@@ -1,0 +1,62 @@
+.cu-svg-band,
+.cu-svg-shape,
+.cu-svg-animated {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: center;
+  color: var(--cu-ink);
+}
+.cu-svg-band {
+  fill: var(--cu-bg);
+}
+.cu-band-tint {
+  fill: color-mix(in srgb, var(--cu-bg) 35%, transparent);
+}
+.cu-svg-shape,
+.cu-svg-animated {
+  stroke-width: 2px;
+  fill: none;
+}
+.cu-svg-animated {
+  color: color-mix(in srgb, var(--cu-ink) 74%, transparent);
+}
+.cu-flip-both {
+  scale: -1 -1;
+}
+.cu-flip-y {
+  scale: 1 -1;
+}
+.cu-flip-x {
+  scale: -1 1;
+}
+@media (max-width: 767px) {
+  .cu-ornament-responsive {
+    transform-origin: top right;
+    scale: 2.5 1.25;
+    translate: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cu-svg-animated[data-cu-draw='pending'] [data-cu-pen] {
+    opacity: 0;
+  }
+  .cu-svg-animated[data-cu-draw='active'] [data-cu-pen] {
+    animation: cu-path-in var(--cu-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--cu-delay) backwards;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .cu-svg-animated[data-cu-draw='active'] [data-cu-pen='dot'] {
+    animation-name: cu-dot-in;
+  }
+}
+@keyframes cu-path-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes cu-dot-in {
+  from {
+    opacity: 0;
+  }
+}

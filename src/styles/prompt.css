@@ -1,0 +1,161 @@
+.cu-ai-input {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--cu-ink);
+  background: var(--cu-surface);
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow:
+    0 0 0 1px var(--cu-line),
+    var(--cu-shadow);
+  transition: box-shadow 0.36s;
+}
+.cu-ai-input:before {
+  content: '';
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  position: absolute;
+  background: linear-gradient(115deg, #ff0080, #7928ca, #00d4ff, #0070f3, #ff70d6);
+  background-size: 190% 150%;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.52;
+  transition: opacity 0.28s;
+}
+.cu-ai-input:focus-within,
+.cu-ai-input[aria-busy='true'] {
+  box-shadow:
+    -5px 1px 22px #ff008023,
+    5px 4px 22px #0070f32e,
+    var(--cu-shadow);
+}
+.cu-ai-input:focus-within:before,
+.cu-ai-input[aria-busy='true']:before {
+  opacity: 1;
+  animation: cu-ai-border 3.2s linear alternate infinite;
+}
+@keyframes cu-ai-border {
+  to {
+    background-position: 100% 50%;
+  }
+}
+.cu-halo-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 99px;
+  min-height: 54px;
+  padding: 9px 15px;
+}
+.cu-ai-edit {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.cu-ai-edit :is(input, textarea) {
+  display: block;
+  appearance: none;
+  color: inherit;
+  background: none;
+  margin: 0;
+  border: none;
+  outline: none;
+  padding: 0;
+  font: inherit;
+  line-height: 1.5;
+  resize: none;
+  width: 100%;
+  caret-color: var(--cu-ink);
+}
+.cu-ai-placeholder,
+.cu-delete-ghost {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cu-dim);
+}
+.cu-ai-placeholder > span {
+  animation: cu-ai-char 0.25s backwards;
+}
+.cu-ai-placeholder[data-running='true'] > span {
+  animation: cu-ai-run 0.84s ease-in-out infinite;
+}
+.cu-delete-ghost {
+  overflow: visible;
+  clip-path: inset(-10px 0);
+}
+.cu-delete-ghost > span {
+  animation: cu-ai-delete 0.34s both;
+}
+@keyframes cu-ai-char {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes cu-ai-run {
+  50% {
+    opacity: 0.45;
+    filter: blur(1px);
+    color: #8b37dc;
+  }
+}
+@keyframes cu-ai-delete {
+  to {
+    opacity: 0;
+    filter: var(--ghost-filter);
+    color: #ba4ae7;
+  }
+}
+.cu-ai-input[data-disabled='true'] {
+  opacity: 0.6;
+}
+.cu-composer {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px 15px 12px 17px;
+  border-radius: 22px;
+}
+.cu-composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cu-composer-send {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--cu-accent);
+  color: var(--cu-on-accent);
+  border-radius: 50%;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.cu-composer-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cu-composer-send:enabled:hover {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cu-delete-ghost {
+    display: none;
+  }
+}

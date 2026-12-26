@@ -1,0 +1,20 @@
+{
+  "gradient-heading": [
+    "GradientHeading",
+    "渐变标题",
+    "gradient-heading.vue",
+    "headingVariants"
+  ],
+  "neumorph-eyebrow": [
+    "NeumorphEyebrow",
+    "微浮雕标签",
+    "neumorph-eyebrow.vue",
+    ""
+  ],
+  "text-gif": [
+    "TextGif",
+    "动态图文字蒙版",
+    "text-gif.vue",
+    ""
+  ]
+}

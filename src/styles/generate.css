@@ -1,0 +1,203 @@
+.cu-generate {
+  --ga-surface: var(--cu-surface);
+  --ga-border-svg: var(--cu-line);
+  --ga-grid: color-mix(in srgb, var(--cu-dim) 45%, transparent);
+  width: min(100%, 970px);
+  container-type: inline-size;
+  color: var(--cu-ink);
+  background: var(--cu-bg);
+  border: 1px solid var(--cu-line);
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cu-generate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 390px;
+}
+.cu-generate-intro,
+.cu-generated {
+  padding: clamp(18px, 4cqw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.cu-generate-intro header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.cu-generate-intro h2 {
+  font-size: clamp(20px, 4cqw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.cu-generate-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding: 9px 0;
+  margin-bottom: 7px;
+  border: none;
+  background: transparent;
+  color: var(--cu-dim);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.cu-generate-nav button span {
+  font-size: 12px;
+  color: light-dark(#075ecb, #75baff);
+  font-weight: 500;
+}
+.cu-generate-nav button[aria-selected='true'] {
+  color: var(--cu-ink);
+  box-shadow: inset 0 -2px var(--cu-line);
+}
+.cu-generate-nav i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+.cu-generate-nav p {
+  max-width: 400px;
+  margin: 0 0 12px;
+  color: var(--cu-dim);
+  font-size: 15px;
+  line-height: 1.6;
+  animation: cu-gen-in 0.4s var(--cu-ease);
+}
+.cu-generated {
+  border-left: 1px solid var(--cu-line);
+  justify-content: flex-end;
+}
+.cu-gen-chat {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  animation: cu-gen-in 0.4s var(--cu-ease);
+}
+.cu-gen-chat > div:first-child {
+  background: var(--ga-surface);
+  box-shadow: var(--cu-shadow);
+  border: 1px solid var(--cu-line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.cu-gen-chat > div:last-child {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.cu-gen-bubble {
+  box-shadow: var(--cu-shadow);
+  border: 1px solid var(--cu-line);
+  border-radius: 24px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  background: var(--ga-surface);
+}
+.cu-gen-bubble p {
+  position: absolute;
+  inset: 0;
+  line-height: 1.65;
+  font-size: clamp(12px, 2.2cqw, 15px);
+  margin: 0;
+  padding: 6%;
+  color: var(--cu-dim);
+  mask-image: linear-gradient(175deg, #000 40%, transparent 90%);
+}
+.cu-gen-bubble p i {
+  height: 1em;
+  border-left: 2px solid currentColor;
+  animation: cu-gen-caret 1s step-end infinite;
+}
+.cu-gen-bubble > .cu-gen-progress {
+  position: absolute;
+  bottom: 10px;
+  left: 5%;
+  right: 5%;
+}
+.cu-gen-progress {
+  height: 3px;
+  background: var(--cu-line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.cu-gen-progress i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.cu-gen-video {
+  height: 100%;
+  position: relative;
+  background: #121214;
+  color: #eee;
+}
+.cu-gen-video > div {
+  display: flex;
+  gap: 1%;
+  align-items: center;
+  position: absolute;
+  inset: 5% 6% 14%;
+}
+.cu-gen-video > div i {
+  flex: 1;
+  border-radius: 3px;
+}
+.cu-gen-video footer {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  inset: auto 12px 10px;
+  gap: 8px;
+  font: 11px var(--cu-mono);
+}
+.cu-gen-video .cu-gen-progress {
+  flex: 1;
+  background: #fff3;
+}
+@container (max-width:630px) {
+  .cu-generate-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .cu-generated {
+    border-left: 0;
+    border-top: 1px solid var(--cu-line);
+  }
+  .cu-generate-intro header {
+    margin-bottom: 8px;
+  }
+  .cu-generate-nav p {
+    font-size: 14px;
+    margin: 0 0 4px;
+  }
+}
+@keyframes cu-gen-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+}
+@keyframes cu-gen-caret {
+  50% {
+    opacity: 0;
+  }
+}

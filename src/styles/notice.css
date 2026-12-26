@@ -1,0 +1,104 @@
+.cu-halo-card.cu-notice {
+  width: min(100%, 365px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 16px;
+  font-size: 14px;
+  color: var(--cu-ink);
+  text-align: left;
+}
+.cu-notice[data-rim='success']:before {
+  background: conic-gradient(from var(--cu-beam-angle), transparent, #4fd7c0, #1ab96a, transparent 75%);
+}
+.cu-notice[data-rim='destructive']:before {
+  background: conic-gradient(from var(--cu-beam-angle), transparent, #f58962, #f33a55, transparent 75%);
+}
+.cu-notice-icon {
+  display: grid;
+  place-items: center;
+  background: var(--cu-muted);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+.cu-notice[data-rim='success'] .cu-notice-icon {
+  color: #007f59;
+  background: #c2f7df;
+}
+.cu-notice[data-rim='destructive'] .cu-notice-icon {
+  color: #bb2c40;
+  background: #ffe0df;
+}
+.cu-notice-line {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.42;
+}
+p.cu-notice-line {
+  margin-top: 3px;
+  color: var(--cu-dim);
+  font-size: 13px;
+}
+.cu-notice-line > span[aria-hidden] > span {
+  animation: cu-notice-char 0.28s both;
+}
+@keyframes cu-notice-char {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+.cu-notice-slide {
+  animation: cu-notice-slide 0.42s var(--cu-ease);
+}
+.cu-notice-slide[data-from='top'] {
+  --cu-notice-offset: -32px;
+}
+@keyframes cu-notice-slide {
+  from {
+    opacity: 0;
+    transform: translateY(var(--cu-notice-offset, 32px)) scale(0.92);
+  }
+}
+.cu-toaster {
+  position: fixed;
+  z-index: 250;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  width: min(365px, calc(100vw - 32px));
+}
+.cu-toaster > * {
+  pointer-events: auto;
+}
+.cu-toaster[data-position^='bottom'] {
+  bottom: max(22px, env(safe-area-inset-bottom));
+}
+.cu-toaster[data-position^='top'] {
+  top: max(20px, env(safe-area-inset-top));
+  flex-direction: column-reverse;
+}
+.cu-toaster[data-position$='left'] {
+  left: 16px;
+}
+.cu-toaster[data-position$='right'] {
+  right: 16px;
+}
+.cu-toaster[data-position$='center'] {
+  left: 50%;
+  translate: -50% 0;
+}
+.cu-toast-enter-active,
+.cu-toast-leave-active,
+.cu-toast-move {
+  transition:
+    transform 0.34s var(--cu-ease),
+    opacity 0.25s;
+}
+.cu-toast-enter-from,
+.cu-toast-leave-to {
+  opacity: 0;
+  transform: scale(0.9) translateY(14px);
+}

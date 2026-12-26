@@ -1,0 +1,3 @@
+export { HeroHeatmap, useHeroHeatmap, HeroHeatmapRoot, HeroHeatmapContainer, HeroHeatmapContent, HeroHeatmapHeading, HeroHeatmapDescription, HeroHeatmapActions, HeroHeatmapCTA, HeroHeatmapBadges, HeroHeatmapVisual, HeroHeatmapMobileVisual, AISDKIcon, NextjsIcon } from '../components/hero-heatmap'
+export type { HeroHeatmapActionsProps, HeroHeatmapBadgesProps, HeroHeatmapCTAProps, HeroHeatmapDescriptionProps, HeroHeatmapHeadingProps, HeroHeatmapMobileVisualProps, HeroHeatmapProps, HeroHeatmapRootProps, HeroHeatmapShaderOverrides, HeroHeatmapTechItem, HeroHeatmapVisualProps } from '../components/hero-heatmap'
+export { HeroHeatmap as default } from '../components/hero-heatmap'

@@ -1,0 +1,209 @@
+.cu-onboarding.cu-surface {
+  display: grid;
+  gap: 22px;
+  width: min(430px, 100%);
+  padding: 26px;
+  border-radius: 24px;
+}
+.cu-steps-indicator {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+.cu-steps-indicator > span {
+  width: 8px;
+  height: 8px;
+  background: var(--cu-line);
+  border-radius: 16px;
+  transition: background 0.25s;
+}
+.cu-steps-indicator[data-variant='pills'] > span {
+  height: 4px;
+  max-width: 32px;
+  flex: 1;
+}
+.cu-steps-indicator > span[data-state='active'] {
+  background: var(--cu-ink);
+}
+.cu-steps-indicator > span[data-state='completed'] {
+  background: var(--cu-dim);
+}
+.cu-onboard-step {
+  display: grid;
+  gap: 18px;
+  animation: cu-slide-up 0.34s var(--cu-ease);
+}
+.cu-onboard-head {
+  display: grid;
+  text-align: center;
+  gap: 6px;
+}
+.cu-onboarding fieldset.cu-step-actions {
+  margin: 0;
+  min-width: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--cu-line);
+}
+.cu-choices {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cu-choices[data-orientation='vertical'] {
+  grid-template-columns: 1fr;
+}
+.cu-choices[data-orientation='horizontal'] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.cu-choice {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  cursor: pointer;
+  border: 1px solid var(--cu-line);
+  border-radius: 13px;
+  padding: 14px 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  background: var(--cu-bg);
+  color: var(--cu-ink);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.cu-choice[data-active='true'] {
+  border-color: var(--cu-accent);
+  background: var(--cu-muted);
+}
+.cu-choice input {
+  margin: 0;
+  accent-color: var(--cu-accent);
+}
+.cu-choice-feature {
+  min-height: 100px;
+  flex-direction: column;
+}
+.cu-tips {
+  font-size: 14px;
+}
+.cu-tips ol {
+  padding-left: 19px;
+  line-height: 1.9;
+  margin: 8px 0;
+}
+.cu-intro {
+  background: var(--cu-surface);
+  color: var(--cu-ink);
+  border-radius: 26px;
+  box-shadow: var(--cu-shadow);
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: 24px;
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+  z-index: 111;
+  width: min(720px, calc(100% - 30px));
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 26px;
+  outline: none;
+}
+.cu-intro[data-state='open'] {
+  animation: cu-slide-up 0.3s var(--cu-ease);
+}
+.cu-intro-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: stretch;
+}
+.cu-intro-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cu-dim);
+  background: none;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+  border-radius: 11px;
+}
+.cu-intro-tabs button[aria-current='step'] {
+  background: var(--cu-muted);
+  color: var(--cu-ink);
+}
+.cu-intro-tabs button > span {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--cu-line);
+  border-radius: 50%;
+}
+.cu-intro .cu-intro-close {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  z-index: 2;
+  background: var(--cu-surface);
+  border-radius: 50%;
+}
+.cu-intro-slide {
+  display: grid;
+  justify-items: stretch;
+  gap: 12px;
+  animation: cu-step 0.32s var(--cu-ease);
+}
+.cu-intro-slide :is(video, img) {
+  display: block;
+  max-height: 240px;
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.cu-intro-main progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--cu-ink);
+  margin-top: 18px;
+}
+.cu-intro-hide {
+  background: none;
+  color: var(--cu-dim);
+  font: inherit;
+  font-size: 12px;
+  border: 0;
+  margin: 14px auto 0;
+  display: block;
+  cursor: pointer;
+}
+.cu-intro[data-variant='mobile'] {
+  grid-template-columns: minmax(0, 1fr);
+  top: auto;
+  bottom: 12px;
+  translate: -50% 0;
+  gap: 10px;
+  padding: 19px;
+}
+.cu-intro[data-variant='mobile'] .cu-intro-tabs {
+  flex-direction: row;
+  justify-content: center;
+  overflow: auto;
+}
+.cu-intro[data-variant='mobile'] .cu-intro-tabs button {
+  padding: 5px;
+}
+.cu-intro[data-variant='mobile'] .cu-intro-tabs b {
+  display: none;
+}

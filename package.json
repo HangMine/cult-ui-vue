@@ -1,0 +1,130 @@
+{
+  "name": "cult-ui-vue",
+  "version": "0.1.0",
+  "homepage": "https://hangmine.github.io/cult-ui-vue/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HangMine/cult-ui-vue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HangMine/cult-ui-vue/issues"
+  },
+  "description": "An independent Vue 3 port of Cult UI. Interactive examples, TypeScript source and individually importable components tested with Nuxt SSR.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-components",
+    "typescript",
+    "shadcn-vue",
+    "nuxt",
+    "ssr",
+    "webgl",
+    "lightboard",
+    "cult-ui"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./styles/*.css": "./dist/styles/*.css",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/items/*.d.ts",
+      "import": "./dist/items/*.js",
+      "default": "./dist/items/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE.md",
+    "README.zh-CN.md",
+    "PORTING.md",
+    "CONTRIBUTING.md",
+    "docs/images/gallery.png",
+    "docs/images/gallery-zh.png",
+    "licenses"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "index": "node scripts/index.mjs --strict && node scripts/coverage.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "build:art": "node scripts/feature-art.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && node scripts/styles.mjs",
+    "build:docs": "node scripts/gallery.mjs",
+    "build:registry": "node scripts/registry.mjs",
+    "pack:local": "node scripts/pack.mjs",
+    "test:registry": "node tests/consumer/registry.mjs && node tests/consumer/registry-browser.mjs",
+    "test:cli": "node tests/consumer/cli.mjs",
+    "test:consumer": "node tests/consumer/pack.mjs",
+    "test:minimum": "node tests/consumer/minimum.mjs",
+    "test:size": "node tests/consumer/size.mjs",
+    "test:hydrate": "node tests/consumer/hydrate.mjs && node tests/consumer/hydrate.mjs --source",
+    "reference": "node scripts/reference.mjs",
+    "test:a11y": "node tests/consumer/accessibility.mjs && node tests/consumer/accessibility.mjs --dark",
+    "build": "pnpm index && pnpm build:lib && pnpm reference && pnpm build:docs && pnpm build:registry && pnpm pack:local",
+    "check": "pnpm index && pnpm api:check && pnpm templates && pnpm typecheck && pnpm test && pnpm build",
+    "templates": "node scripts/templates.mjs",
+    "preview": "vite preview",
+    "prepack": "pnpm index && pnpm build:lib",
+    "api:check": "node scripts/api.mjs --strict",
+    "build:offline": "node scripts/offline.mjs && node scripts/build-phone.mjs",
+    "phone": "node scripts/phone.mjs",
+    "test:phone": "node tests/consumer/phone.mjs",
+    "test:offline": "node tests/consumer/offline.mjs",
+    "delivery": "node scripts/delivery.mjs",
+    "report": "node scripts/report.mjs",
+    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:cli && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
+    "build:masks": "node scripts/hero-masks.mjs",
+    "test:distribution": "node scripts/check-distribution.mjs",
+    "release:check": "node scripts/check-distribution.mjs --public"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.22"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.96.0",
+    "@paper-design/shaders": "0.0.84",
+    "@vimeo/player": "2.30.4",
+    "@vueuse/core": "15.1.0",
+    "clsx": "2.1.1",
+    "cobe": "2.2.1",
+    "highlight.js": "11.13.0",
+    "reka-ui": "2.12.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource/pixelify-sans": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@vitejs/plugin-vue": "6.1.2",
+    "@vitejs/plugin-vue-jsx": "5.1.8",
+    "@vue/compiler-sfc": "3.5.48",
+    "@vue/server-renderer": "3.5.48",
+    "fflate": "0.8.4",
+    "jsqr": "1.4.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "uqr": "0.1.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.4"
+  },
+  "packageManager": "pnpm@10.24.0"
+}

@@ -1,0 +1,3 @@
+export { HeroColorPanels, useHeroColorPanels, HeroColorPanelsRoot, HeroColorPanelsContainer, HeroColorPanelsContent, HeroColorPanelsHeading, HeroColorPanelsDescription, HeroColorPanelsActions, HeroColorPanelsCTA, HeroColorPanelsBadges, HeroColorPanelsVisual, HeroColorPanelsMobileVisual, AISDKIcon, NextjsIcon } from '../components/hero-color-panel'
+export type { HeroColorPanelsActionsProps, HeroColorPanelsBadgesProps, HeroColorPanelsCTAProps, HeroColorPanelsDescriptionProps, HeroColorPanelsHeadingProps, HeroColorPanelsMobileVisualProps, HeroColorPanelsProps, HeroColorPanelsRootProps, HeroColorPanelsTechItem, HeroColorPanelsVisualProps } from '../components/hero-color-panel'
+export { HeroColorPanels as default } from '../components/hero-color-panel'

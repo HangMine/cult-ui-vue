@@ -1,0 +1,26 @@
+{
+  "bg-animated-gradient": [
+    "GradientAnimation",
+    "动态径向渐变",
+    "bg-animated-gradient.vue",
+    ""
+  ],
+  "canvas-fractal-grid": [
+    "CanvasFractalGrid",
+    "渐变点阵波纹",
+    "canvas-fractal-grid.vue",
+    ""
+  ],
+  "bg-animated-fractal-dot-grid": [
+    "FractalDotGrid",
+    "互动点阵波纹",
+    "bg-animated-fractal-dot-grid.vue",
+    ""
+  ],
+  "stripe-bg-guides": [
+    "StripeBgGuides",
+    "条纹动态辅助线",
+    "stripe-bg-guides.vue",
+    ""
+  ]
+}

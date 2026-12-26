@@ -1,0 +1,50 @@
+{
+  "halo-input": [
+    "HaloInput",
+    "输入框与多行文本",
+    "halo-input.ts",
+    "HaloTextarea"
+  ],
+  "halo-field": [
+    "HaloField",
+    "表单字段",
+    "halo-field.ts",
+    "HaloFieldLabel HaloFieldTitle HaloFieldContent HaloFieldDescription HaloFieldError"
+  ],
+  "base-select": [
+    "BaseSelect",
+    "下拉选择",
+    "base-select.vue",
+    "Select SelectGroup SelectSeparator SelectLabel SelectItem SelectContent SelectTrigger SelectValue SelectScrollDownButton SelectScrollUpButton"
+  ],
+  "halo-select": [
+    "HaloSelect",
+    "光晕选择器",
+    "halo-select.vue",
+    "HaloSelectTrigger HaloSelectValue HaloSelectTrailingIndicator HaloSelectContent HaloSelectItem HaloSelectLabel HaloSelectGroup HaloSelectSeparator HaloSelectScrollUpButton HaloSelectScrollDownButton"
+  ],
+  "base-tooltip": [
+    "BaseTooltip",
+    "悬停提示",
+    "base-tooltip.vue",
+    "TooltipProvider Tooltip TooltipTrigger TooltipContent"
+  ],
+  "halo-tabs": [
+    "HaloTabs",
+    "光晕标签页",
+    "halo-tabs.ts",
+    "HaloTabsList HaloTabsIndicator HaloTabsTrigger HaloTabsContent"
+  ],
+  "direction-aware-tabs": [
+    "DirectionAwareTabs",
+    "方向感知标签页",
+    "direction-aware-tabs.vue",
+    ""
+  ],
+  "copy-button": [
+    "CopyButton",
+    "复制按钮",
+    "copy-button.vue",
+    "copyToClipboardWithMeta"
+  ]
+}

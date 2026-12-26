@@ -1,0 +1,2 @@
+export { GatewayEndpoint, GatewayEndpointSvg, GatewayEndpointDefs, GatewayEndpointScene, GatewayEndpointBackground, GatewayEndpointRadialCircles, GatewayEndpointInputLine, GatewayEndpointConnectionLines, GatewayEndpointCenter, GatewayEndpointIconBubble, OpenAIIcon, AnthropicIcon, XAIIcon, MoreIcon, VercelLogo as EndpointVercelLogo, VercelLogo } from '../components/gateway-endpoint-illustration'
+export type { GatewayEndpointProps } from '../components/gateway-endpoint-illustration'

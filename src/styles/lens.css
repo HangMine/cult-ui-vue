@@ -1,0 +1,54 @@
+.cu-lens {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+.cu-lens-editor {
+  width: min(780px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cu-lens-stage {
+  flex: 1 1 320px;
+  max-width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cu-lens-controls {
+  flex: 1 1 175px;
+  max-width: 295px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  font-size: 13px;
+}
+.cu-lens-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cu-lens-controls input[type='color'] {
+  flex: 1;
+  border: 0;
+  min-width: 20px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.cu-lens-controls input[type='checkbox'] {
+  accent-color: var(--cu-ink);
+}
+.cu-lens-controls .cu-flow-input {
+  width: 56%;
+  font: 12px var(--cu-mono);
+  padding: 7px;
+}

@@ -1,0 +1,20 @@
+{
+  "svg-shapes": [
+    "FlowerOfLifeSvg",
+    "静态 SVG 图形",
+    "svg-shapes.tsx",
+    "TriangleShapeSvg CircleShapeSvg EllipseShapeSvg SemicircleShapeSvg RightTriangleShapeSvg KiteShapeSvg PennantShapeSvg RoundedSquareShapeSvg RoundedTriangleShapeSvg SquircleShapeSvg GothicArchPanelSvg QuarterCircleShapeSvg SingleBracketShapeSvg ArrowPentagonShapeSvg VesicaPiscisSvg SeedOfLifeSvg MetatronsCubeSvg SriYantraSvg TetrahedronWireshapeSvg CubeWireshapeSvg OctahedronWireshapeSvg IcosahedronWireshapeSvg DodecahedronWireshapeSvg GoldenSpiralSvg TorusTubeSvg"
+  ],
+  "svg-shapes-animated": [
+    "AnimatedSeedOfLifeSvg",
+    "动态 SVG 图形",
+    "svg-shapes-animated.tsx",
+    "AnimatedTriangleShapeSvg AnimatedCircleShapeSvg AnimatedEllipseShapeSvg AnimatedSemicircleShapeSvg AnimatedRightTriangleShapeSvg AnimatedKiteShapeSvg AnimatedPennantShapeSvg AnimatedRoundedSquareShapeSvg AnimatedRoundedTriangleShapeSvg AnimatedSquircleShapeSvg AnimatedGothicArchPanelSvg AnimatedQuarterCircleShapeSvg AnimatedArrowPentagonShapeSvg DiamondShapeSvg TrapezoidShapeSvg OctagonShapeSvg ParallelogramShapeSvg RibbonBannerShapeSvg HourglassBowtiePanelSvg ScallopedTopPanelSvg RoundedRectCornerBiteShapeSvg DoubleNotchTechShapeSvg OgeeOnionDomePanelSvg ChevronShapeSvg CrossShapeSvg PillShapeSvg InvertedArchPanelSvg AnimatedVesicaPiscisSvg AnimatedFlowerOfLifeSvg AnimatedMetatronsCubeSvg AnimatedSriYantraSvg TetrahedronWireframeSvg CubeWireframeSvg OctahedronWireframeSvg IcosahedronWireframeSvg DodecahedronWireframeSvg AnimatedGoldenSpiralSvg AnimatedTorusTubeSvg"
+  ],
+  "svg-bands": [
+    "CastleWallBandSvg",
+    "分隔带与边框",
+    "svg-bands.tsx",
+    "BandShape FlatSingleAngleBandSvg castleWallBandPath SymmetricVBandSvg NotchedTopBandSvg zigzagSawtoothBandPath ZigzagSawtoothBandSvg CenterTabBandSvg DiagonalSlashBandSvg ArrowChevronBandSvg StaircaseBandSvg SteppedLeftSteepRightBandSvg SteppedInsetFrameSvg AngledCornerPanelSvg DualSideNotchFrameSvg TopBandSteepRightSvg TopBandSteepBothSvg TopBandSteepLeftSvg BottomBandSteepRightSvg WavyBottomEdgeSvg CenterTabTopBandSvg TallAngledHeroPanelSvg PyramidStepBandSvg PyramidStepBandLotsOfStepsSvg"
+  ]
+}

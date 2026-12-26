@@ -1,0 +1,8 @@
+{
+  "marketing-hero-analytics": [
+    "AnalyticsHero",
+    "可探索流量曲线的分析首屏",
+    "marketing-hero-analytics.vue",
+    "ANALYTICS_HERO_CHART_DATA ANALYTICS_HERO_SOURCES ANALYTICS_HERO_LOGS ANALYTICS_HERO_STOPS getAnalyticsHeroColor AnalyticsHeroGoogleIcon AnalyticsHeroVercelIcon AnalyticsHeroXIcon AnalyticsHeroYcIcon AnalyticsHeroSplitbeeIcon AnalyticsHeroLinearIcon AnalyticsHeroGithubIcon ANALYTICS_HERO_ICONS AnalyticsHeroCrosshair AnalyticsHeroGridLines AnalyticsHeroChart AnalyticsHeroTooltip AnalyticsHeroAppLogs AnalyticsHeroTopSources AnalyticsHeroCopy AnalyticsHeroVisual"
+  ]
+}

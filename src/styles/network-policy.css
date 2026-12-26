@@ -1,0 +1,126 @@
+.cu-network-policy {
+  width: 100%;
+  background: var(--cu-bg);
+  color: var(--cu-ink);
+  container-type: inline-size;
+  text-align: left;
+}
+.cu-network-policy-container {
+  padding: clamp(16px, 4.2cqw, 64px);
+  max-width: 1200px;
+  margin: auto;
+}
+.cu-network-policy-header {
+  max-width: 760px;
+}
+.cu-network-policy-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px var(--cu-mono);
+  letter-spacing: 0.01em;
+  color: var(--cu-dim);
+}
+.cu-network-policy-title {
+  font-weight: 560;
+  font-size: clamp(26px, 4.8cqw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+  margin: 18px 0 14px;
+  text-wrap: balance;
+}
+.cu-network-policy-description {
+  font-size: clamp(15px, 2cqw, 19px);
+  color: var(--cu-dim);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 64ch;
+}
+.cu-network-policy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 4cqw, 60px);
+  margin-top: clamp(26px, 4cqw, 48px);
+}
+.cu-network-policy-features {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cu-network-policy-feature-item {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  line-height: 1.55;
+  font-size: clamp(14px, 1.8cqw, 17px);
+}
+.cu-network-policy-feature-icon {
+  display: flex;
+  align-self: flex-start;
+  padding-top: 4px;
+  flex: none;
+}
+.cu-network-policy-feature-title {
+  font-weight: 600;
+}
+.cu-network-policy-feature-description {
+  color: var(--cu-dim);
+}
+.cu-network-policy-code-block {
+  position: relative;
+  min-width: 0;
+  padding: 24px 18px;
+  background: var(--cu-muted);
+  border-radius: 12px;
+  border: 1px solid var(--cu-line);
+}
+.cu-network-policy-code-block .cu-copy {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  z-index: 1;
+  background: var(--cu-surface);
+  border-radius: 8px;
+  border: 1px solid var(--cu-line);
+}
+.cu-network-policy-code {
+  margin: 0 0 0 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: clamp(11px, 1.46cqw, 13px)/1.62 var(--cu-mono);
+  tab-size: 2;
+}
+.cu-network-policy-code-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cu-network-policy-keyword,
+.cu-network-policy-code .hljs-keyword {
+  color: light-dark(#972b88, #eba1dd);
+}
+.cu-network-policy-method,
+.cu-network-policy-code .hljs-title {
+  color: light-dark(#1d4ecb, #9bbbfd);
+}
+.cu-network-policy-string,
+.cu-network-policy-code .hljs-string {
+  color: light-dark(#007254, #59d5b0);
+}
+.cu-network-policy-comment,
+.cu-network-policy-code .hljs-comment {
+  color: var(--cu-dim);
+}
+@container (max-width:740px) {
+  .cu-network-policy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cu-network-policy-code-block {
+    padding: 46px 13px 16px;
+  }
+  .cu-network-policy-features {
+    gap: 14px;
+  }
+}

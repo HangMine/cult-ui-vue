@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: reduce) {
+  :is([class^='cu-'], [class*=' cu-']),
+  :is([class^='cu-'], [class*=' cu-']) :is(*, ::after, ::before),
+  :is([class^='cu-'], [class*=' cu-'])::before,
+  :is([class^='cu-'], [class*=' cu-'])::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

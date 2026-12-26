@@ -1,0 +1,247 @@
+.cu-phone {
+  container-type: inline-size;
+  width: min(334px, 39svh, calc(100% - 12px));
+  aspect-ratio: 71.5/149.6;
+  position: relative;
+  isolation: isolate;
+}
+.cu-phone-frame {
+  position: absolute;
+  inset: 0;
+  background: var(--titanium);
+  padding: 1.1cqi;
+  box-shadow:
+    0 7cqi 14cqi -5cqi #0004,
+    0 4cqi 6cqi -3cqi #0002,
+    inset 0 0 2px #fff;
+  border-radius: 16.4cqi;
+}
+.cu-phone-rail {
+  position: absolute;
+  left: -0.85cqi;
+  top: 19%;
+  width: 1.4cqi;
+  height: 6%;
+  border-radius: 1cqi 0 0 1cqi;
+  background: var(--rail);
+  box-shadow:
+    inset 1px 1px 1px #fff5,
+    0 1px 1px #0008;
+  z-index: -1;
+}
+.cu-phone-rail:nth-child(2) {
+  top: 28%;
+  height: 9%;
+}
+.cu-phone-rail:nth-child(3) {
+  top: 39%;
+  height: 9%;
+}
+.cu-phone-rail:nth-child(4) {
+  top: 30%;
+  height: 13%;
+  left: auto;
+  right: -0.85cqi;
+  rotate: 180deg;
+}
+.cu-phone-display {
+  position: relative;
+  background: black;
+  color: white;
+  overflow: hidden;
+  border: 1.36cqi solid #09090a;
+  border-radius: 15.4cqi;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.cu-phone-wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      125% 52% at 20% 99%,
+      #d34622 10%,
+      #ff9752 30%,
+      #442349 53%,
+      #0c162a 61%,
+      transparent 62%
+    ),
+    radial-gradient(100% 75% at 90% 6%, #212037 18%, #6d3555 51%, #f5772e 64%, #ffcf8b 69%, #160f2d 73%);
+}
+.cu-phone-time {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  display: grid;
+  text-align: center;
+  font-size: 26cqi;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+  font-weight: 590;
+  color: #ffede3e8;
+}
+.cu-phone-time small {
+  font-size: 4cqi;
+  letter-spacing: 0;
+}
+.cu-phone-status,
+.cu-phone-indicators,
+.cu-phone-signal {
+  display: flex;
+  align-items: center;
+}
+.cu-phone-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15cqi;
+  padding-inline: 8cqi 6cqi;
+  justify-content: space-between;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.cu-phone-status[data-hidden='true'] {
+  opacity: 0;
+}
+.cu-phone-status strong {
+  font-size: 4.2cqi;
+}
+.cu-phone-indicators {
+  gap: 1.4cqi;
+}
+.cu-phone-indicators > svg {
+  width: 4.5cqi;
+  height: auto;
+}
+.cu-phone-signal {
+  gap: 0.4cqi;
+  align-items: flex-end;
+}
+.cu-phone-signal i {
+  display: block;
+  width: 0.8cqi;
+  background: currentColor;
+  border-radius: 0.3cqi;
+}
+.cu-phone-battery {
+  position: relative;
+  width: 7cqi;
+  height: 3.5cqi;
+  border-radius: 1.1cqi;
+  border: 1px solid #fffa;
+  padding: 0.35cqi;
+}
+.cu-phone-battery:after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 0.5cqi);
+  top: 24%;
+  height: 52%;
+  width: 0.6cqi;
+  background: #fff9;
+  border-radius: 0.6cqi;
+}
+.cu-phone-battery i {
+  display: block;
+  height: 100%;
+  background: white;
+  border-radius: 0.5cqi;
+}
+.cu-phone-indicator {
+  position: absolute;
+  bottom: 2cqi;
+  width: 39cqi;
+  left: 50%;
+  translate: -50%;
+  height: 1.45cqi;
+  border-radius: 1cqi;
+  background: white;
+  opacity: 0.94;
+  pointer-events: none;
+}
+.cu-phone-island {
+  position: absolute;
+  top: 2.5cqi;
+  left: 50%;
+  translate: -50%;
+  background: #000;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.48s cubic-bezier(0.26, 1.24, 0.42, 1);
+  color: white;
+}
+.cu-phone-island:focus-visible {
+  outline-color: #82e8ac;
+}
+.cu-phone-camera {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  right: 2cqi;
+  width: 4cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(at 56% 35%, #172455, #0c101d 34%, #03040a 55%, #17191b);
+}
+.cu-phone-media {
+  padding: 2.6cqi 4cqi;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  animation: cu-in 0.32s var(--cu-ease);
+  white-space: nowrap;
+}
+.cu-phone-song,
+.cu-phone-skip,
+.cu-phone-timing {
+  display: flex;
+  align-items: center;
+  gap: 3cqi;
+  line-height: 1.17;
+}
+.cu-phone-song > div {
+  display: grid;
+  gap: 0.5cqi;
+  flex: 1;
+}
+.cu-phone-media small {
+  font-size: 3.2cqi;
+  color: #a8a8a8;
+}
+.cu-phone-media b {
+  font-size: 4.4cqi;
+}
+.cu-album,
+.cu-pause {
+  width: 11cqi;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 2.5cqi;
+  background: linear-gradient(-25deg, #262342, #e19482);
+}
+.cu-pause {
+  color: #68da90;
+  border-radius: 50%;
+  background: #0a2210;
+  border: 0.75cqi solid;
+  border-left-color: #114725;
+}
+.cu-phone-track {
+  height: 1cqi;
+  border-radius: 8px;
+  background: linear-gradient(to right, #fff 41%, #434343 41%);
+  margin-top: 4cqi;
+}
+.cu-phone-timing {
+  justify-content: space-between;
+  margin-top: 1cqi;
+}
+.cu-phone-skip {
+  justify-content: space-around;
+  margin-top: 4cqi;
+}
+.cu-phone-island:is([data-size='large'], [data-size='ultra']) .cu-album {
+  width: 15cqi;
+}

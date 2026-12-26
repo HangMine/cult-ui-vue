@@ -1,0 +1,8 @@
+{
+  "dynamic-island": [
+    "DynamicIsland",
+    "灵动岛",
+    "dynamic-island.vue",
+    "DynamicIslandProvider DynamicTitle DynamicDescription DynamicDiv DynamicContainer DynamicIslandSizePresets BlobContext SIZE_PRESETS stiffness damping useDynamicIslandSize useScheduledAnimations"
+  ]
+}

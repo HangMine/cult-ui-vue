@@ -1,0 +1,80 @@
+@property --cu-chrome-spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --cu-tilt {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes cu-chrome-light {
+  to {
+    --cu-chrome-spin: 360deg;
+  }
+}
+.cu-metal {
+  --cu-metal-colors:
+    #8b88e1, #f1fff3 6%, #7157e2 14%, #ee87c4 16%, #fba273 20%, #fffbcc 22%, #e6fcff 23%, #a9ede1 25%,
+    #5ca7dc 29%, #fafcff 37%, #eebbf9 39%, #4833a1 44%, #8b88e1 50%;
+  --cu-metal-glow: #9982ff;
+  --cu-tilt: 0deg;
+  transition:
+    --cu-tilt 0.45s var(--cu-ease),
+    transform 0.22s var(--cu-ease),
+    box-shadow 0.3s;
+}
+.cu-metal[data-preset='gold'] {
+  --cu-metal-colors:
+    #89612e, #e9bc55 7%, #fffac6 12%, #94682c 20%, #ffcf83 21%, #fff7c9 27%, #d6a949 35%, #785126 42%,
+    #fff8db 48%, #89612e 50%;
+  --cu-metal-glow: #efa630;
+}
+.cu-metal[data-preset='silver'] {
+  --cu-metal-colors:
+    #94969f, #fff 6%, #838288 16%, #d0d4e0 18%, #f8f7ff 22%, #767c83 24%, #555a60 26%, #eeeff4 38%,
+    #a6afb6 45%, #94969f 50%;
+  --cu-metal-glow: #b7c2d1;
+}
+.cu-metal:before,
+.cu-metal:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -2px;
+  border-radius: inherit;
+  padding: var(--cu-metal-width);
+  background:
+    radial-gradient(
+      ellipse calc(38% * var(--cu-metal-scale)) 90% at var(--cu-mx, 28%) var(--cu-my, 12%),
+      #fff 0%,
+      transparent 75%
+    ),
+    repeating-conic-gradient(from calc(var(--cu-chrome-spin) + var(--cu-tilt)), var(--cu-metal-colors));
+  opacity: var(--cu-metal-strength);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: cu-chrome-light 7s linear infinite;
+  animation-play-state: var(--cu-metal-state);
+}
+.cu-metal:after {
+  inset: 0;
+  padding: 1px;
+  opacity: 0.7;
+  animation-direction: reverse;
+  animation-duration: 5s;
+  mix-blend-mode: screen;
+}
+.cu-metal[data-glow='true'] {
+  box-shadow:
+    var(--cu-shadow),
+    0 1px 12px color-mix(in srgb, var(--cu-metal-glow) 43%, transparent),
+    inset 0 1px 2px #ffffff85;
+}
+.cu-metal[data-glow='true']:hover {
+  box-shadow:
+    0 2px 18px color-mix(in srgb, var(--cu-metal-glow) 60%, transparent),
+    inset 0 -2px 4px #0003;
+}

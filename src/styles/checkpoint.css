@@ -1,0 +1,141 @@
+.cu-checkpoint {
+  --edge: max(6%, calc(50% - 150px));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 444px);
+  min-height: 200px;
+  padding-block: 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--cu-bg);
+  color: var(--cu-ink);
+}
+.cu-check-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  z-index: 0;
+}
+.cu-check-layer > div {
+  height: 2px;
+}
+.cu-check-layer i {
+  display: block;
+  position: relative;
+  background: linear-gradient(90deg, transparent, #93c5fd33 10%, #60a5fa80 40%, #3b82f6cc);
+  height: 2px;
+  border-radius: 1px;
+  transition: width 1s var(--cu-ease);
+}
+.cu-check-layer.is-red i {
+  transition-duration: 0.8s;
+  background: linear-gradient(90deg, transparent, #ff696955, #f34c4c);
+}
+.cu-check-layer.is-red i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4949;
+  box-shadow: 0 0 13px 4px #ff3a3a88;
+}
+.cu-check-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  text-align: left;
+  gap: 12px;
+  border-radius: 14px;
+  background: var(--cu-surface);
+  box-shadow: var(--cu-shadow);
+  border: 1px solid var(--cu-line);
+  padding: 16px clamp(12px, 4vw, 20px);
+  width: min(88%, 300px);
+  overflow-wrap: anywhere;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.4s var(--cu-ease) 0.1s;
+}
+.cu-check-card[data-mounted='false'] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.cu-check-card > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+.cu-check-card > div::before {
+  content: '';
+  height: 20px;
+  flex: 0 0 3px;
+  border-radius: 2px;
+  background: #2563eb;
+}
+.cu-check-card i {
+  flex: 0 0 5px;
+  margin-left: auto;
+  margin-right: 16px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    8px 0 var(--cu-dim),
+    16px 0 var(--cu-line);
+}
+.cu-check-card p {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--cu-line);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--cu-dim);
+}
+.cu-bubble-join {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  color: var(--cu-ink);
+  max-width: 100%;
+}
+.cu-bubble-join > svg {
+  position: absolute;
+  inset: 0;
+}
+.cu-bubble-join > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--icon);
+  line-height: 1;
+  font-weight: 300;
+  color: var(--cu-dim);
+}
+.cu-bubble-join > span:nth-last-child(2) {
+  left: 28%;
+}
+.cu-bubble-join > span:last-child {
+  left: 72%;
+}
+.cu-bubble-join > span:is(:last-child, :nth-last-child(2)) {
+  color: var(--cu-ink);
+}
+.cu-bubble-join > span > svg {
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,134 @@
+.cu-library.cu-note-panel {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.cu-library-trigger small {
+  font-size: 11px;
+  color: var(--cu-on-accent);
+  background: var(--cu-accent);
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+.cu-library-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cu-dim);
+  border-bottom: 1px solid var(--cu-line);
+  padding: 8px;
+}
+.cu-library-search input {
+  border: 0;
+  background: none;
+  color: var(--cu-ink);
+  min-width: 0;
+  flex: 1;
+  padding: 5px;
+  font: inherit;
+  font-size: 14px;
+}
+.cu-library-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(32vh, 300px);
+}
+.cu-library-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cu-library-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 11px 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  color: var(--cu-ink);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  border: none;
+  background: none;
+  border-radius: 10px;
+}
+.cu-library-item:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: var(--cu-muted);
+  outline-offset: -2px;
+}
+.cu-library-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 13px;
+}
+.cu-library-copy > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cu-library-copy b {
+  font-weight: 550;
+}
+.cu-library-copy small,
+.cu-library-heading,
+.cu-library-empty {
+  color: var(--cu-dim);
+  font-size: 12px;
+}
+.cu-library-heading,
+.cu-library-empty {
+  padding: 10px;
+  display: block;
+}
+.cu-library-foot {
+  border-top: 1px solid var(--cu-line);
+  padding-top: 7px;
+}
+.cu-library-foot button {
+  width: 100%;
+}
+.cu-library-separator {
+  height: 1px;
+  border: 0;
+  background: var(--cu-line);
+}
+.cu-library-preview {
+  background: var(--cu-muted);
+  color: var(--cu-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 11px;
+  padding: 12px;
+  max-height: 120px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cu-library-create.cu-surface {
+  position: fixed;
+  z-index: 114;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(420px, calc(100% - 24px));
+  max-height: 92dvh;
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px;
+  border-radius: 22px;
+}
+.cu-library-create form {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.cu-library-create textarea {
+  resize: vertical;
+}

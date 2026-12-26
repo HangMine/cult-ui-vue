@@ -1,0 +1,283 @@
+.cu-dock {
+  display: inline-flex;
+  align-items: end;
+  justify-content: center;
+  max-width: 100%;
+  gap: clamp(4px, 1vw, 9px);
+  border-radius: 21px;
+  padding: 9px;
+  background: linear-gradient(
+    147deg,
+    var(--cu-surface),
+    color-mix(in srgb, var(--cu-muted) 78%, transparent)
+  );
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--cu-line);
+  box-shadow:
+    var(--cu-shadow),
+    inset 0 1px #ffffff4d;
+  transition: scale 0.34s var(--cu-ease);
+}
+.cu-dock-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: visible;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+  aspect-ratio: 1;
+  width: calc(var(--dock-ratio, 1) * var(--dock-size));
+  height: auto;
+  flex-shrink: 1;
+  padding: 0;
+  border-radius: 25%;
+  transition:
+    width 0.27s cubic-bezier(0.25, 0.95, 0.3, 1.16),
+    transform 0.3s var(--cu-ease);
+}
+.cu-dock-card[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  translate: -50%;
+  width: 4px;
+  height: 4px;
+  background: var(--cu-ink);
+  border-radius: 50%;
+}
+.cu-dock-inner,
+.cu-dock-open {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+}
+.cu-dock-inner img {
+  width: 100%;
+  display: block;
+  border-radius: inherit;
+  height: 100%;
+  object-fit: cover;
+}
+.cu-dock-glow {
+  position: absolute;
+  translate: 0 6px;
+  z-index: -1;
+  opacity: 0.38;
+  filter: blur(6px);
+}
+.cu-dock-open,
+.cu-dock-icon {
+  animation: cu-dock-bounce 0.51s var(--cu-ease);
+}
+.cu-dock-open {
+  background: #fffffff2;
+  box-shadow: var(--cu-shadow);
+  position: absolute;
+  inset: 0;
+}
+.cu-dock-divider {
+  height: calc(var(--dock-size) * 0.74);
+  margin: auto 3px;
+  width: 1px;
+  background: var(--cu-line);
+}
+@keyframes cu-dock-bounce {
+  0% {
+    transform: scale(0.84);
+  }
+  35% {
+    transform: translateY(-11px);
+  }
+  66% {
+    transform: translateY(1px);
+  }
+  82% {
+    transform: translateY(-3px);
+  }
+}
+/* The sliding well and rotating metal rim are separate layers. Hit targets stay fixed. */
+.cu-gradient-group {
+  --nav-lip: #fff;
+  --nav-base: #efeff2;
+  --nav-panel: #fdfdff;
+  --nav-well: #d9d9df;
+  --nav-accent: #3e3d41;
+  --nav-muted: #676772;
+  --nav-slot: #cbccd2;
+  --nav-light: #fffa;
+  --nav-shadow: #0003;
+  --nav-focus: #167dba;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.cu-gradient-group[data-gradient-theme='dark'] {
+  --nav-lip: #343438;
+  --nav-base: #111113;
+  --nav-panel: #1a1a1c;
+  --nav-well: #09090b;
+  --nav-accent: #fafafa;
+  --nav-muted: #a1a1a9;
+  --nav-slot: #101012;
+  --nav-light: #fff2;
+  --nav-shadow: #0009;
+  --nav-focus: #65c9ff;
+}
+.cu-gradient-tray {
+  --key: clamp(38px, calc((100cqi - 16px) / var(--cu-nav-count)), 76px);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  position: relative;
+  border-radius: calc(var(--key) * 0.37);
+  background: linear-gradient(180deg, var(--nav-slot), color-mix(in srgb, var(--nav-slot), #000 6%));
+  box-shadow:
+    inset 0 2px 7px var(--nav-shadow),
+    inset 0 0 0 1px #0001,
+    0 1px 0 var(--nav-light);
+}
+.cu-gradient-well {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid var(--nav-lip);
+  border-radius: calc(var(--key) * 0.37);
+  background: linear-gradient(175deg, var(--nav-panel) 3%, var(--nav-base));
+  box-shadow:
+    0 0 0 1px #0001,
+    0 2px 3px var(--nav-shadow),
+    0 6px 16px #0001,
+    inset 0 1px var(--nav-light);
+}
+.cu-gradient-group button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--key);
+  height: var(--key);
+  padding: 0;
+  border-radius: calc(var(--key) * 0.24);
+  color: var(--nav-muted);
+  transition:
+    color 0.18s,
+    transform 0.25s var(--cu-ease);
+}
+.cu-gradient-group button:focus-visible {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: 0;
+}
+.cu-gradient-group button svg {
+  width: 34%;
+  height: 34%;
+  transition: transform 0.24s var(--cu-ease);
+}
+.cu-gradient-group button:is(:hover, [aria-pressed='true']) {
+  color: var(--nav-accent);
+}
+.cu-gradient-group button:active svg {
+  transform: scale(0.88);
+}
+.cu-gradient-track {
+  --direction: 1;
+  pointer-events: none;
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 7px;
+  width: var(--key);
+  height: var(--key);
+  border-radius: 24%;
+  background: var(--nav-well);
+  box-shadow:
+    inset 0 2px 3px var(--nav-shadow),
+    0 1px var(--nav-light);
+  transform: translate3d(calc(100% * var(--cu-nav-position) * var(--direction)), 0, 0);
+  transition: transform 0.43s cubic-bezier(0.24, 0.86, 0.25, 1.08);
+}
+.cu-gradient-track:dir(rtl) {
+  --direction: -1;
+}
+.cu-gradient-gold,
+.cu-gradient-gold > span {
+  display: block;
+  position: absolute;
+  inset: 4%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 21%;
+}
+.cu-gradient-gold:before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  animation: cu-gold-spin 5s linear infinite;
+  background: conic-gradient(
+    #6c3b0b,
+    #ffe8a7 12%,
+    #ac6821 20%,
+    #fff5cf 23%,
+    #ac7334 32%,
+    #ffc969 45%,
+    #865322 53%,
+    #ffeeb8 63%,
+    #b8803a 68%,
+    #ffedbb 71%,
+    #b4732f 80%,
+    #f3bf54 92%,
+    #6c3b0b
+  );
+}
+@keyframes cu-gold-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.cu-gradient-gold > span {
+  border-radius: 19%;
+  background: var(--nav-well);
+  box-shadow:
+    0 0 0 1px #0004,
+    inset 0 1px 2px #0008;
+}
+.cu-gradient-gold > span:before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 17%;
+  background:
+    radial-gradient(ellipse at 50% 115%, #f3ae4638, transparent 55%),
+    linear-gradient(180deg, var(--nav-panel), var(--nav-base));
+  box-shadow:
+    inset 0 1px 1px var(--nav-light),
+    0 1px 2px var(--nav-shadow);
+}
+.cu-gradient-group .cu-gradient-theme {
+  width: calc(var(--key) * 0.79);
+  height: calc(var(--key) * 0.79);
+  margin-inline: calc(var(--key) * 0.23);
+  color: var(--nav-accent);
+}
+.cu-gradient-group .cu-gradient-theme svg {
+  width: 40%;
+  height: 40%;
+}
+.cu-gradient-theme:hover svg {
+  transform: rotate(20deg);
+}
+@container (max-width:230px) {
+  .cu-gradient-tray {
+    --key: max(30px, calc((100cqi - 16px) / var(--cu-nav-count)));
+  }
+}

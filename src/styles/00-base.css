@@ -1,0 +1,149 @@
+/* Defaults are intentionally scoped to Cult UI elements, including teleported surfaces. */
+:where([class^='cu-'], [class*=' cu-']) {
+  color-scheme: light;
+  --cu-surface: var(--card, #fff);
+  --cu-ink: var(--foreground, #1a1b1f);
+  --cu-dim: var(--muted-foreground, #686a74);
+  --cu-line: var(--border, #e1e1e6);
+  --cu-bg: var(--background, #fafafa);
+  --cu-muted: var(--muted, #f2f2f5);
+  --cu-accent: var(--primary, #171719);
+  --cu-on-accent: var(--primary-foreground, #fff);
+  --cu-focus: var(--ring, #007c72);
+  --cu-danger: var(--destructive, #c72c45);
+  --cu-ease: cubic-bezier(0.2, 0.78, 0.23, 1);
+  --cu-shadow: 0 1px 2px #0000000b, 0 3px 10px #15152b0a, 0 12px 32px #15152b07;
+  --cu-mono: var(--font-mono, ui-monospace, 'Cascadia Code', monospace);
+  box-sizing: border-box;
+  font-family: inherit;
+}
+:where(.dark, [data-theme='dark'], [data-cu-theme='dark']) :where([class^='cu-'], [class*=' cu-']) {
+  color-scheme: dark;
+  --cu-surface: var(--card, #212125);
+  --cu-ink: var(--foreground, #f7f7f8);
+  --cu-dim: var(--muted-foreground, #aaaab3);
+  --cu-line: var(--border, #3a3a41);
+  --cu-bg: var(--background, #121214);
+  --cu-muted: var(--muted, #2b2b30);
+  --cu-accent: var(--primary, #f2f2f3);
+  --cu-on-accent: var(--primary-foreground, #141417);
+  --cu-focus: var(--ring, #58d9bc);
+  --cu-danger: var(--destructive, #ff7283);
+  --cu-shadow: 0 1px 3px #0003, 0 5px 20px #0002;
+}
+:where([class^='cu-'], [class*=' cu-']) :where(*, ::before, ::after) {
+  box-sizing: border-box;
+}
+:where(button[class^='cu-'], button[class*=' cu-'], [class^='cu-'] button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:where([class^='cu-'], [class*=' cu-']) :where(input, textarea, select) {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+:where([class^='cu-'], [class*=' cu-']) :where(a) {
+  color: inherit;
+}
+:where([class^='cu-'], [class*=' cu-']):focus-visible,
+:where([class^='cu-'], [class*=' cu-']) :focus-visible {
+  outline: 2px solid var(--cu-focus);
+  outline-offset: 3px;
+}
+:where([class^='cu-'], [class*=' cu-']):is(:disabled, [data-disabled]:not([data-disabled='false'])),
+:where([class^='cu-'], [class*=' cu-']) button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.cu-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.cu-surface {
+  color: var(--cu-ink);
+  background: var(--cu-surface);
+  box-shadow: var(--cu-shadow);
+  border: 1px solid var(--cu-line);
+  border-radius: 18px;
+}
+.cu-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 10px;
+  color: var(--cu-on-accent);
+  background: var(--cu-accent);
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  line-height: 1.25;
+  transition:
+    transform 0.18s var(--cu-ease),
+    opacity 0.2s;
+}
+.cu-action:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.cu-subtle {
+  background: var(--cu-muted);
+  color: var(--cu-ink);
+}
+.cu-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cu-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  height: 32px;
+  width: 32px;
+  color: var(--cu-dim);
+}
+.cu-icon-btn:hover {
+  background: var(--cu-muted);
+  color: var(--cu-ink);
+}
+.cu-spinner {
+  display: inline-block;
+  width: 1em;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cu-spin 0.8s linear infinite;
+}
+@keyframes cu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cu-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+}
+@keyframes cu-slide-up {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(8px);
+  }
+}

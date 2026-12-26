@@ -1,0 +1,14 @@
+{
+  "dock": [
+    "Dock",
+    "放大程序坞",
+    "dock.ts",
+    "DockCard DockCardInner DockDivider useDock useMousePosition"
+  ],
+  "gradient-button-group": [
+    "GradientButtonGroup",
+    "渐变导航按钮组",
+    "gradient-button-group.vue",
+    ""
+  ]
+}

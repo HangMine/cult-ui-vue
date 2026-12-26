@@ -1,0 +1,211 @@
+.cu-tips {
+  width: min(100%, 470px);
+  background: var(--cu-surface);
+  color: var(--cu-ink);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--cu-shadow);
+  touch-action: pan-y;
+}
+.cu-tip-image {
+  position: relative;
+  z-index: -1;
+  overflow: hidden;
+  width: 100%;
+}
+.cu-tip-image img,
+.cu-tip-gradient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cu-tip-gradient {
+  background: linear-gradient(transparent 20%, #030b21ca);
+}
+.cu-tips-footer {
+  display: grid;
+  padding: 14px 18px;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 510;
+}
+.cu-tips-text a {
+  color: inherit;
+  text-underline-offset: 0.17em;
+}
+.cu-tips[data-position='top'] .cu-tips-footer {
+  order: -1;
+}
+.cu-tips[data-overlay='true'] .cu-tips-footer {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+}
+.cu-tips[data-overlay='true'][data-position='top'] .cu-tips-footer {
+  inset: 0 0 auto;
+}
+.cu-tips[data-position='top'] .cu-tip-gradient {
+  transform: rotate(180deg);
+}
+.cu-tips-controls,
+.cu-tip-pips {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.cu-tips-controls .cu-icon-btn {
+  color: inherit;
+  width: 27px;
+  height: 27px;
+}
+.cu-tips[data-overlay='true'] .cu-tips-controls button:hover {
+  background: #fff2;
+}
+.cu-tip-pips {
+  margin-right: auto;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.cu-tip-pips button {
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  height: 28px;
+  min-width: 26px;
+  padding: 0 6px;
+}
+.cu-tip-pips button:after {
+  content: '';
+  background: currentColor;
+  opacity: 0.46;
+  border-radius: 5px;
+  width: 6px;
+  height: 6px;
+  transition: width 0.32s var(--cu-ease);
+}
+.cu-tip-pips button[aria-pressed='true']:after {
+  opacity: 1;
+  width: 20px;
+}
+.cu-tip-progress {
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+  background: var(--cu-ink);
+  animation: cu-tip-advance linear both;
+}
+.cu-tips[data-overlay='true'] .cu-tip-progress {
+  background: #ffffffad;
+}
+@keyframes cu-tip-advance {
+  from {
+    transform: scaleX(0);
+  }
+}
+.cu-photo-fade-enter-active,
+.cu-photo-fade-leave-active {
+  transition:
+    opacity 0.5s,
+    transform 0.55s var(--cu-ease);
+}
+.cu-photo-fade-enter-from,
+.cu-photo-fade-leave-to {
+  opacity: 0;
+  transform: scale(1.05);
+}
+.cu-three-d {
+  width: min(100%, 820px);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+.cu-three-d output {
+  font: 12px var(--cu-mono);
+}
+.cu-cylinder-stage {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  perspective: 1150px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.cu-cylinder {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.59s cubic-bezier(0.25, 0.82, 0.36, 1.02);
+}
+.cu-cylinder[data-drag='true'] {
+  transition: none;
+  cursor: grabbing;
+}
+.cu-photo-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1.21;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 0;
+  padding: 0;
+  background: var(--cu-muted);
+  box-shadow: 0 5px 12px #0002;
+  transition: filter 0.4s;
+  filter: brightness(0.78);
+  backface-visibility: hidden;
+}
+.cu-photo-face[aria-current='true'] {
+  filter: none;
+}
+.cu-cylinder[data-drag='true'] .cu-photo-face {
+  pointer-events: none;
+}
+.cu-photo-face img {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cu-photo-lightbox {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 1100;
+  max-width: 94vw;
+  animation: cu-in 0.35s var(--cu-ease);
+}
+.cu-photo-lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 86svh;
+  border-radius: 18px;
+  cursor: zoom-out;
+}
+.cu-photo-lightbox > .cu-icon-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  color: #fff;
+  background: #10151c99;
+}

@@ -1,0 +1,14 @@
+{
+  "expandable": [
+    "Expandable",
+    "可展开容器和卡片",
+    "expandable.ts",
+    "ExpandableContent ExpandableContext useExpandable ExpandableCard ExpandableTrigger ExpandableCardHeader ExpandableCardContent ExpandableCardFooter"
+  ],
+  "family-button": [
+    "FamilyButton",
+    "展开操作按钮",
+    "family-button.vue",
+    ""
+  ]
+}

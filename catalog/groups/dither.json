@@ -1,0 +1,8 @@
+{
+  "dither-image": [
+    "DitherImage",
+    "矩阵抖动图像",
+    "dither-image.ts",
+    "DitherImageFrame DitherImageReveal DitherImageContent DitherImageOverlay DitherImageCaption"
+  ]
+}

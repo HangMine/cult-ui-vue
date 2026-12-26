@@ -1,0 +1,1992 @@
+{
+  "revision": "d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
+  "entries": {
+    "prompt-composer": {
+      "values": [
+        "AiBlobWarpAvatar",
+        "PromptComposer",
+        "PromptTextarea"
+      ],
+      "types": [
+        "AiBlobWarpAvatarProps",
+        "PromptComposerProps",
+        "PromptTextareaProps"
+      ]
+    },
+    "halo-search": {
+      "values": [
+        "AiBlobWarpAvatar",
+        "DeletedTextBlurReveal",
+        "HaloSearchInput"
+      ],
+      "types": [
+        "AiBlobWarpAvatarProps"
+      ]
+    },
+    "prompt-library": {
+      "values": [
+        "PromptLibrary",
+        "PromptLibraryContent",
+        "PromptLibraryCreateDialog",
+        "PromptLibraryCreateTrigger",
+        "PromptLibraryEmpty",
+        "PromptLibraryFooter",
+        "PromptLibraryGroup",
+        "PromptLibraryHoverCard",
+        "PromptLibraryItem",
+        "PromptLibraryItemDescription",
+        "PromptLibraryItemTitle",
+        "PromptLibraryList",
+        "PromptLibrarySearch",
+        "PromptLibrarySeparator",
+        "PromptLibraryTrigger",
+        "PromptLibraryWidget",
+        "usePromptLibrary"
+      ],
+      "types": [
+        "Prompt",
+        "PromptLibraryContentProps",
+        "PromptLibraryContextValue",
+        "PromptLibraryCreateDialogProps",
+        "PromptLibraryCreateTriggerProps",
+        "PromptLibraryEmptyProps",
+        "PromptLibraryFooterProps",
+        "PromptLibraryGroupProps",
+        "PromptLibraryHoverCardProps",
+        "PromptLibraryItemDescriptionProps",
+        "PromptLibraryItemProps",
+        "PromptLibraryItemTitleProps",
+        "PromptLibraryListProps",
+        "PromptLibraryProps",
+        "PromptLibrarySearchProps",
+        "PromptLibrarySeparatorProps",
+        "PromptLibraryTriggerProps"
+      ]
+    },
+    "ai-instructions": {
+      "values": [
+        "Instructions",
+        "InstructionsContent",
+        "InstructionsCreateDialog",
+        "InstructionsCreateTrigger",
+        "InstructionsEmpty",
+        "InstructionsFooter",
+        "InstructionsGroup",
+        "InstructionsHoverCard",
+        "InstructionsItem",
+        "InstructionsItemDescription",
+        "InstructionsItemTitle",
+        "InstructionsList",
+        "InstructionsSearch",
+        "InstructionsSeparator",
+        "InstructionsTrigger",
+        "InstructionsWidget",
+        "useInstructions"
+      ],
+      "types": [
+        "Instruction",
+        "InstructionsContentProps",
+        "InstructionsContextValue",
+        "InstructionsCreateDialogProps",
+        "InstructionsCreateTriggerProps",
+        "InstructionsEmptyProps",
+        "InstructionsFooterProps",
+        "InstructionsGroupProps",
+        "InstructionsHoverCardProps",
+        "InstructionsItemDescriptionProps",
+        "InstructionsItemProps",
+        "InstructionsItemTitleProps",
+        "InstructionsListProps",
+        "InstructionsProps",
+        "InstructionsSearchProps",
+        "InstructionsSeparatorProps",
+        "InstructionsTriggerProps"
+      ]
+    },
+    "ai-blob-warp": {
+      "values": [
+        "AiBlobWarpAvatar"
+      ],
+      "types": [
+        "AiBlobWarpAvatarProps"
+      ]
+    },
+    "halo-dropzone": {
+      "values": [
+        "DropzoneFileTypeGlyph",
+        "DropzoneUploadFileList",
+        "DropzoneUploadFileRow",
+        "FileTypePlaceholder",
+        "HaloDropzone",
+        "fileKey",
+        "formatFileBytes",
+        "inferPlaceholderKind"
+      ],
+      "types": [
+        "DropzoneUploadFileRowProps",
+        "FilePlaceholderKind",
+        "HaloDropzoneProps",
+        "QueuedFile"
+      ]
+    },
+    "choice-poll": {
+      "values": [
+        "ChoicePoll",
+        "ChoicePollDescription",
+        "ChoicePollFooter",
+        "ChoicePollHeader",
+        "ChoicePollIndicator",
+        "ChoicePollLabel",
+        "ChoicePollOption",
+        "ChoicePollOptions",
+        "ChoicePollPercentage",
+        "ChoicePollProgress",
+        "ChoicePollRoot",
+        "ChoicePollTitle",
+        "useChoicePoll"
+      ],
+      "types": [
+        "ChoicePollDescriptionProps",
+        "ChoicePollFooterProps",
+        "ChoicePollHeaderProps",
+        "ChoicePollIndicatorProps",
+        "ChoicePollLabelProps",
+        "ChoicePollOptionProps",
+        "ChoicePollOptionsProps",
+        "ChoicePollPercentageProps",
+        "ChoicePollProgressProps",
+        "ChoicePollRootProps",
+        "ChoicePollTitleProps"
+      ]
+    },
+    "feature-poll": {
+      "values": [
+        "FeaturePoll",
+        "FeaturePollDescription",
+        "FeaturePollFooter",
+        "FeaturePollHeader",
+        "FeaturePollIndicator",
+        "FeaturePollLabel",
+        "FeaturePollOption",
+        "FeaturePollOptions",
+        "FeaturePollPercentage",
+        "FeaturePollProgress",
+        "FeaturePollRoot",
+        "FeaturePollTitle",
+        "useFeaturePoll"
+      ],
+      "types": [
+        "FeaturePollDescriptionProps",
+        "FeaturePollFooterProps",
+        "FeaturePollHeaderProps",
+        "FeaturePollIndicatorProps",
+        "FeaturePollLabelProps",
+        "FeaturePollOptionProps",
+        "FeaturePollOptionsProps",
+        "FeaturePollPercentageProps",
+        "FeaturePollProgressProps",
+        "FeaturePollRootProps",
+        "FeaturePollTitleProps"
+      ]
+    },
+    "poll-widget": {
+      "values": [
+        "PollWidget",
+        "PollWidgetContent",
+        "PollWidgetDialog",
+        "PollWidgetIndicator",
+        "PollWidgetLabel",
+        "PollWidgetOption",
+        "PollWidgetOptions",
+        "PollWidgetPercentage",
+        "PollWidgetQuestion",
+        "PollWidgetResults",
+        "PollWidgetRoot",
+        "PollWidgetSubmit",
+        "PollWidgetSuccess",
+        "PollWidgetTrigger",
+        "usePollWidget"
+      ],
+      "types": [
+        "PollOption",
+        "PollWidgetAnimationPhase",
+        "PollWidgetContentProps",
+        "PollWidgetDialogProps",
+        "PollWidgetIndicatorProps",
+        "PollWidgetLabelProps",
+        "PollWidgetMode",
+        "PollWidgetOptionProps",
+        "PollWidgetOptionsProps",
+        "PollWidgetPercentageProps",
+        "PollWidgetQuestionProps",
+        "PollWidgetResultsProps",
+        "PollWidgetRootProps",
+        "PollWidgetSubmitProps",
+        "PollWidgetSuccessProps",
+        "PollWidgetTriggerProps"
+      ]
+    },
+    "feature-voting": {
+      "values": [
+        "FeatureVoting",
+        "FeatureVotingCount",
+        "FeatureVotingDescription",
+        "FeatureVotingGroup",
+        "FeatureVotingItem",
+        "FeatureVotingRoot",
+        "FeatureVotingTitle",
+        "FeatureVotingTrigger",
+        "useFeatureVoting"
+      ],
+      "types": [
+        "FeatureVotingCountProps",
+        "FeatureVotingDescriptionProps",
+        "FeatureVotingGroupProps",
+        "FeatureVotingItemProps",
+        "FeatureVotingRootProps",
+        "FeatureVotingTitleProps",
+        "FeatureVotingTriggerProps",
+        "FeatureVotingValue"
+      ]
+    },
+    "vote-tally": {
+      "values": [
+        "VoteTally",
+        "VoteTallyCount",
+        "VoteTallyDescription",
+        "VoteTallyGroup",
+        "VoteTallyItem",
+        "VoteTallyRoot",
+        "VoteTallyTitle",
+        "VoteTallyTrigger",
+        "useVoteTally"
+      ],
+      "types": [
+        "VoteTallyCountProps",
+        "VoteTallyDescriptionProps",
+        "VoteTallyGroupProps",
+        "VoteTallyItemProps",
+        "VoteTallyRootProps",
+        "VoteTallyTitleProps",
+        "VoteTallyTriggerProps",
+        "VoteTallyValue"
+      ]
+    },
+    "agent-suggest-card-stack": {
+      "values": [
+        "AgentSuggestBotBadge",
+        "AgentSuggestCardFrame",
+        "AgentSuggestCardStack",
+        "AgentSuggestCommitButton",
+        "AgentSuggestDefs",
+        "EyeIcon",
+        "VercelLogo"
+      ],
+      "types": [
+        "AgentSuggestCardStackProps",
+        "SuggestionItem"
+      ]
+    },
+    "speech-bubble": {
+      "values": [
+        "SpeechBubble",
+        "SpeechBubbleBody",
+        "SpeechBubbleCursor",
+        "SpeechBubbleRoot",
+        "SpeechBubbleTail",
+        "SpeechBubbleText"
+      ],
+      "types": []
+    },
+    "sortable-list": {
+      "values": [
+        "SortableList",
+        "SortableListItem"
+      ],
+      "types": [
+        "Item"
+      ],
+      "main": "SortableList"
+    },
+    "code-block": {
+      "values": [
+        "CodeBlock"
+      ],
+      "types": []
+    },
+    "terminal-animation": {
+      "values": [
+        "TerminalAnimationBackgroundGradient",
+        "TerminalAnimationBlinkingCursor",
+        "TerminalAnimationCommandBar",
+        "TerminalAnimationContainer",
+        "TerminalAnimationContent",
+        "TerminalAnimationOutput",
+        "TerminalAnimationOutputLine",
+        "TerminalAnimationRoot",
+        "TerminalAnimationTabList",
+        "TerminalAnimationTabTrigger",
+        "TerminalAnimationTrailingPrompt",
+        "TerminalAnimationWindow",
+        "defaultTerminalTabs",
+        "useTerminalAnimation"
+      ],
+      "types": [
+        "TabContent",
+        "TerminalAnimationBackgroundGradientProps",
+        "TerminalAnimationBlinkingCursorProps",
+        "TerminalAnimationCommandBarProps",
+        "TerminalAnimationContainerProps",
+        "TerminalAnimationContentProps",
+        "TerminalAnimationOutputLineProps",
+        "TerminalAnimationOutputProps",
+        "TerminalAnimationRootProps",
+        "TerminalAnimationTabListProps",
+        "TerminalAnimationTabTriggerProps",
+        "TerminalAnimationTrailingPromptProps",
+        "TerminalAnimationWindowProps",
+        "TerminalLine"
+      ]
+    },
+    "file-icons": {
+      "values": [
+        "Icons",
+        "getIconForLanguageExtension"
+      ],
+      "types": []
+    },
+    "analytics-chart": {
+      "values": [
+        "AnalyticsLineChart",
+        "AnalyticsTooltip",
+        "DEFAULT_DATA",
+        "DEFAULT_GRADIENT",
+        "EASE_OUT",
+        "PALETTE",
+        "dotColor",
+        "fmtDate",
+        "fmtNum"
+      ],
+      "types": [
+        "AnalyticsDataPoint",
+        "AnalyticsGradientStop",
+        "AnalyticsLineChartProps",
+        "AnalyticsTooltipPoint",
+        "AnalyticsTooltipProps"
+      ]
+    },
+    "kanban-board": {
+      "values": [
+        "Column",
+        "gentleSpring"
+      ],
+      "types": [
+        "Assignee",
+        "CardData",
+        "CardTag",
+        "ColumnData",
+        "ColumnProps",
+        "ColumnStatus",
+        "DragState",
+        "TagVariant"
+      ]
+    },
+    "timer": {
+      "values": [
+        "Timer",
+        "TimerDisplay",
+        "TimerIcon",
+        "TimerRoot",
+        "useTimer"
+      ],
+      "types": [
+        "TimerDisplayProps",
+        "TimerIconProps",
+        "TimerProps",
+        "TimerRootProps",
+        "UseTimerOptions",
+        "UseTimerReturn"
+      ]
+    },
+    "collab-avatar": {
+      "values": [
+        "CollabAvatar"
+      ],
+      "types": []
+    },
+    "collab-toolbar": {
+      "values": [
+        "CollabToolbar",
+        "CollabToolbarDivider",
+        "CollabToolbarIcon",
+        "icons"
+      ],
+      "types": [
+        "Collaborator",
+        "IconKey",
+        "ToolbarGroup"
+      ]
+    },
+    "color-picker": {
+      "values": [
+        "ColorPicker"
+      ],
+      "types": [],
+      "main": "ColorPicker"
+    },
+    "halo-input": {
+      "values": [
+        "HaloInput",
+        "HaloTextarea"
+      ],
+      "types": [
+        "HaloInputProps",
+        "HaloTextareaProps"
+      ]
+    },
+    "halo-field": {
+      "values": [
+        "HaloField",
+        "HaloFieldContent",
+        "HaloFieldDescription",
+        "HaloFieldError",
+        "HaloFieldLabel",
+        "HaloFieldTitle"
+      ],
+      "types": [
+        "HaloFieldProps"
+      ]
+    },
+    "halo-select": {
+      "values": [
+        "HaloSelect",
+        "HaloSelectContent",
+        "HaloSelectGroup",
+        "HaloSelectItem",
+        "HaloSelectLabel",
+        "HaloSelectScrollDownButton",
+        "HaloSelectScrollUpButton",
+        "HaloSelectSeparator",
+        "HaloSelectTrailingIndicator",
+        "HaloSelectTrigger",
+        "HaloSelectValue"
+      ],
+      "types": [
+        "HaloSelectProps",
+        "HaloSelectTriggerProps",
+        "PolishedSelectItem"
+      ]
+    },
+    "halo-switch": {
+      "values": [
+        "HaloSwitch"
+      ],
+      "types": [
+        "HaloSwitchProps",
+        "HaloSwitchThumbProps"
+      ]
+    },
+    "halo-segmented": {
+      "values": [
+        "HaloSegmented"
+      ],
+      "types": [
+        "HaloSegmentedItem",
+        "HaloSegmentedProps"
+      ]
+    },
+    "halo-toggle-group": {
+      "values": [
+        "HaloToggleGroup"
+      ],
+      "types": [
+        "HaloToggleGroupItem",
+        "HaloToggleGroupProps"
+      ]
+    },
+    "border-beam-input": {
+      "values": [
+        "BorderBeamInput",
+        "BorderBeamInputGroup",
+        "BorderBeamInputGroupAddon",
+        "BorderBeamInputGroupButton",
+        "BorderBeamInputGroupInput",
+        "BorderBeamInputGroupText",
+        "BorderBeamInputGroupTextarea"
+      ],
+      "types": [
+        "BorderBeamInputGroupProps",
+        "BorderBeamInputProps"
+      ]
+    },
+    "halo-badge": {
+      "values": [
+        "HaloBadge"
+      ],
+      "types": [
+        "HaloBadgeProps"
+      ]
+    },
+    "halo-progress": {
+      "values": [
+        "HaloProgress"
+      ],
+      "types": [
+        "HaloProgressLabelProps",
+        "HaloProgressProps",
+        "HaloProgressValueProps"
+      ]
+    },
+    "halo-toast": {
+      "values": [
+        "PolishedToastSurface",
+        "PolishedToaster",
+        "showPolishedToast"
+      ],
+      "types": [
+        "PolishedToastOptions",
+        "PolishedToastSurfaceProps",
+        "RimVariant"
+      ]
+    },
+    "halo-notification": {
+      "values": [
+        "HaloPolishedNotification",
+        "HaloPolishedToastSurface"
+      ],
+      "types": [
+        "HaloPolishedNotificationProps",
+        "HaloPolishedToastSurfaceProps",
+        "RimVariant"
+      ]
+    },
+    "dynamic-island": {
+      "values": [
+        "BlobContext",
+        "DynamicContainer",
+        "DynamicDescription",
+        "DynamicDiv",
+        "DynamicIsland",
+        "DynamicIslandProvider",
+        "DynamicIslandSizePresets",
+        "DynamicTitle",
+        "SIZE_PRESETS",
+        "damping",
+        "stiffness",
+        "useDynamicIslandSize",
+        "useScheduledAnimations"
+      ],
+      "types": [
+        "SizePresets"
+      ],
+      "main": "DynamicIsland"
+    },
+    "direction-aware-tabs": {
+      "values": [
+        "DirectionAwareTabs"
+      ],
+      "types": []
+    },
+    "halo-tabs": {
+      "values": [
+        "HaloTabs",
+        "HaloTabsContent",
+        "HaloTabsIndicator",
+        "HaloTabsList",
+        "HaloTabsTrigger"
+      ],
+      "types": [
+        "HaloTabsProps",
+        "HaloTabsVariant"
+      ]
+    },
+    "gradient-button-group": {
+      "values": [
+        "GradientButtonGroup"
+      ],
+      "types": []
+    },
+    "dock": {
+      "values": [
+        "Dock",
+        "DockCard",
+        "DockCardInner",
+        "DockDivider",
+        "useDock",
+        "useMousePosition"
+      ],
+      "types": [],
+      "main": "Dock"
+    },
+    "popover": {
+      "values": [
+        "PopoverBody",
+        "PopoverButton",
+        "PopoverCloseButton",
+        "PopoverContent",
+        "PopoverFooter",
+        "PopoverForm",
+        "PopoverHeader",
+        "PopoverLabel",
+        "PopoverRoot",
+        "PopoverSubmitButton",
+        "PopoverTextarea",
+        "PopoverTrigger"
+      ],
+      "types": []
+    },
+    "popover-form": {
+      "values": [
+        "PopoverForm",
+        "PopoverFormButton",
+        "PopoverFormCutOutLeftIcon",
+        "PopoverFormCutOutRightIcon",
+        "PopoverFormSeparator",
+        "PopoverFormSuccess"
+      ],
+      "types": [],
+      "main": "PopoverForm"
+    },
+    "floating-panel": {
+      "values": [
+        "FloatingPanelBody",
+        "FloatingPanelButton",
+        "FloatingPanelCloseButton",
+        "FloatingPanelContent",
+        "FloatingPanelFooter",
+        "FloatingPanelForm",
+        "FloatingPanelHeader",
+        "FloatingPanelLabel",
+        "FloatingPanelRoot",
+        "FloatingPanelSubmitButton",
+        "FloatingPanelTextarea",
+        "FloatingPanelTrigger"
+      ],
+      "types": []
+    },
+    "family-drawer": {
+      "values": [
+        "FamilyDrawerAnimatedContent",
+        "FamilyDrawerAnimatedWrapper",
+        "FamilyDrawerButton",
+        "FamilyDrawerClose",
+        "FamilyDrawerContent",
+        "FamilyDrawerDescription",
+        "FamilyDrawerHeader",
+        "FamilyDrawerOverlay",
+        "FamilyDrawerPortal",
+        "FamilyDrawerRoot",
+        "FamilyDrawerSecondaryButton",
+        "FamilyDrawerTitle",
+        "FamilyDrawerTrigger",
+        "FamilyDrawerViewContent",
+        "useFamilyDrawer"
+      ],
+      "types": [
+        "ViewComponent",
+        "ViewsRegistry"
+      ]
+    },
+    "side-panel": {
+      "values": [
+        "SidePanel"
+      ],
+      "types": [],
+      "main": "SidePanel"
+    },
+    "morph-surface": {
+      "values": [
+        "MorphSurface"
+      ],
+      "types": []
+    },
+    "expandable-screen": {
+      "values": [
+        "ExpandableScreen",
+        "ExpandableScreenBackground",
+        "ExpandableScreenContent",
+        "ExpandableScreenTrigger",
+        "useExpandableScreen"
+      ],
+      "types": []
+    },
+    "onboarding": {
+      "values": [
+        "ChoiceGroup",
+        "FeatureCarousel",
+        "Onboarding",
+        "StepIndicator",
+        "TipsList",
+        "useOnboarding"
+      ],
+      "types": [
+        "ChoiceGroupItemProps",
+        "ChoiceGroupProps",
+        "FeatureCarouselItemProps",
+        "FeatureCarouselProps",
+        "OnboardingContextValue",
+        "OnboardingHeaderProps",
+        "OnboardingNavigationProps",
+        "OnboardingRootProps",
+        "OnboardingStepIndicatorProps",
+        "OnboardingStepProps",
+        "StepIndicatorProps",
+        "TipsListItemProps",
+        "TipsListProps"
+      ]
+    },
+    "intro-disclosure": {
+      "values": [
+        "IntroDisclosure"
+      ],
+      "types": [],
+      "main": "IntroDisclosure"
+    },
+    "wizard-expandable": {
+      "values": [
+        "useWizardExpandable"
+      ],
+      "types": [
+        "WizardExpandableContextValue",
+        "WizardExpandableProps",
+        "WizardNavigateContext",
+        "WizardStep"
+      ],
+      "main": "WizardExpandable"
+    },
+    "toolbar-expandable": {
+      "values": [],
+      "types": [],
+      "main": "ToolbarExpandable"
+    },
+    "family-button": {
+      "values": [
+        "FamilyButton"
+      ],
+      "types": [],
+      "main": "FamilyButton"
+    },
+    "neumorph-button": {
+      "values": [],
+      "types": [
+        "NeumorphButtonProps"
+      ],
+      "main": "NeumorphButton"
+    },
+    "texture-button": {
+      "values": [
+        "TextureButton"
+      ],
+      "types": [
+        "UnifiedButtonProps"
+      ]
+    },
+    "bg-animate-button": {
+      "values": [
+        "BgAnimateButton"
+      ],
+      "types": [
+        "UnifiedButtonProps"
+      ],
+      "main": "BgAnimateButton"
+    },
+    "border-beam-button": {
+      "values": [
+        "BorderBeamButton",
+        "BorderBeamIconButton"
+      ],
+      "types": [
+        "BorderBeamButtonProps",
+        "BorderBeamIconButtonProps"
+      ]
+    },
+    "metal-button": {
+      "values": [
+        "MetalButton",
+        "MetalIconButton"
+      ],
+      "types": [
+        "MetalButtonProps",
+        "MetalIconButtonProps"
+      ]
+    },
+    "cosmic-button": {
+      "values": [
+        "CosmicButton"
+      ],
+      "types": [
+        "CosmicButtonProps"
+      ]
+    },
+    "organic-button": {
+      "values": [
+        "OrganicButton"
+      ],
+      "types": []
+    },
+    "halo-button": {
+      "values": [
+        "HaloButton"
+      ],
+      "types": [
+        "HaloButtonProps"
+      ]
+    },
+    "copy-button": {
+      "values": [
+        "CopyButton",
+        "copyToClipboardWithMeta"
+      ],
+      "types": []
+    },
+    "minimal-card": {
+      "values": [
+        "MinimalCard",
+        "MinimalCardContent",
+        "MinimalCardDescription",
+        "MinimalCardFooter",
+        "MinimalCardImage",
+        "MinimalCardTitle"
+      ],
+      "types": [],
+      "main": "MinimalCard"
+    },
+    "cutout-card": {
+      "values": [
+        "CutoutCard",
+        "CutoutCardAction",
+        "CutoutCardContent",
+        "CutoutCardFooter",
+        "CutoutCardImage",
+        "CutoutCardInsetLabel",
+        "CutoutCardMedia",
+        "CutoutCardOverlay",
+        "CutoutCardPin",
+        "CutoutCorner",
+        "cutoutCardSurfaceClassName",
+        "cutoutCardSurfaceShadowClassName",
+        "useCutoutCard",
+        "useCutoutContentStaggerVariants",
+        "useOptionalCutoutCard"
+      ],
+      "types": [
+        "CutoutCardActionProps",
+        "CutoutCardContentProps",
+        "CutoutCardContextValue",
+        "CutoutCardFooterProps",
+        "CutoutCardImageProps",
+        "CutoutCardInsetLabelProps",
+        "CutoutCardMediaProps",
+        "CutoutCardOverlayProps",
+        "CutoutCardPinProps",
+        "CutoutCardProps",
+        "CutoutCornerProps"
+      ]
+    },
+    "texture-card": {
+      "values": [
+        "TextureCard",
+        "TextureCardContent",
+        "TextureCardDescription",
+        "TextureCardFooter",
+        "TextureCardHeader",
+        "TextureCardStyled",
+        "TextureCardTitle",
+        "TextureSeparator"
+      ],
+      "types": [],
+      "main": "TextureCard"
+    },
+    "shift-card": {
+      "values": [
+        "ShiftCard",
+        "ShiftCardContent",
+        "ShiftCardHeader"
+      ],
+      "types": [],
+      "main": "ShiftCard"
+    },
+    "folded-card": {
+      "values": [
+        "ChatTail",
+        "FoldedCard",
+        "FoldedCardBadge",
+        "FoldedCardBorder",
+        "FoldedCardDescription",
+        "FoldedCardFold",
+        "FoldedCardFooter",
+        "FoldedCardGrid",
+        "FoldedCardHeading",
+        "FoldedCardLink",
+        "FoldedCardPreview",
+        "FoldedCardTitle"
+      ],
+      "types": []
+    },
+    "shadow-card": {
+      "values": [
+        "ShadowCard",
+        "ShadowCardBackdrop",
+        "ShadowCardBevel",
+        "ShadowCardFooter",
+        "ShadowCardGlow",
+        "ShadowCardPixelGradient",
+        "ShadowCardVerticalText"
+      ],
+      "types": [
+        "ShadowCardPixelGradientProps",
+        "ShadowCardProps"
+      ]
+    },
+    "organic-card": {
+      "values": [
+        "OrganicCard",
+        "OrganicCardBand",
+        "OrganicCardBody",
+        "OrganicCardDescription",
+        "OrganicCardEyebrow",
+        "OrganicCardFooter",
+        "OrganicCardFooterIcon",
+        "OrganicCardFooterLabel",
+        "OrganicCardImage",
+        "OrganicCardTitle"
+      ],
+      "types": [
+        "OrganicCardBandProps",
+        "OrganicCardBodyProps",
+        "OrganicCardDescriptionProps",
+        "OrganicCardEyebrowProps",
+        "OrganicCardFooterIconProps",
+        "OrganicCardFooterLabelProps",
+        "OrganicCardFooterProps",
+        "OrganicCardImageProps",
+        "OrganicCardProps",
+        "OrganicCardTitleProps"
+      ]
+    },
+    "organic-card-small": {
+      "values": [
+        "OrganicCardSmall"
+      ],
+      "types": []
+    },
+    "halo-card": {
+      "values": [
+        "HaloCard",
+        "HaloCardAction",
+        "HaloCardButton",
+        "HaloCardContent",
+        "HaloCardDescription",
+        "HaloCardFooter",
+        "HaloCardHeader",
+        "HaloCardPolished",
+        "HaloCardTitle"
+      ],
+      "types": [
+        "HaloCardButtonProps",
+        "HaloCardPolishedProps",
+        "HaloCardProps"
+      ]
+    },
+    "border-beam-card": {
+      "values": [
+        "BorderBeamCard",
+        "BorderBeamCardAction",
+        "BorderBeamCardContent",
+        "BorderBeamCardDescription",
+        "BorderBeamCardFooter",
+        "BorderBeamCardHeader",
+        "BorderBeamCardTitle"
+      ],
+      "types": [
+        "BorderBeamCardProps"
+      ]
+    },
+    "expandable": {
+      "values": [
+        "Expandable",
+        "ExpandableCard",
+        "ExpandableCardContent",
+        "ExpandableCardFooter",
+        "ExpandableCardHeader",
+        "ExpandableContent",
+        "ExpandableContext",
+        "ExpandableTrigger",
+        "useExpandable"
+      ],
+      "types": []
+    },
+    "hero-dithering": {
+      "values": [
+        "AISDKIcon",
+        "HeroDithering",
+        "HeroDitheringActions",
+        "HeroDitheringBadges",
+        "HeroDitheringCTA",
+        "HeroDitheringContainer",
+        "HeroDitheringContent",
+        "HeroDitheringDescription",
+        "HeroDitheringHeading",
+        "HeroDitheringMobileVisual",
+        "HeroDitheringRoot",
+        "HeroDitheringVisual",
+        "NextjsIcon",
+        "useHeroDithering"
+      ],
+      "types": [
+        "HeroDitheringActionsProps",
+        "HeroDitheringBadgesProps",
+        "HeroDitheringCTAProps",
+        "HeroDitheringDescriptionProps",
+        "HeroDitheringHeadingProps",
+        "HeroDitheringMobileVisualProps",
+        "HeroDitheringProps",
+        "HeroDitheringRootProps",
+        "HeroDitheringTechItem",
+        "HeroDitheringVisualProps"
+      ],
+      "main": "HeroDithering"
+    },
+    "hero-color-panel": {
+      "values": [
+        "AISDKIcon",
+        "HeroColorPanels",
+        "HeroColorPanelsActions",
+        "HeroColorPanelsBadges",
+        "HeroColorPanelsCTA",
+        "HeroColorPanelsContainer",
+        "HeroColorPanelsContent",
+        "HeroColorPanelsDescription",
+        "HeroColorPanelsHeading",
+        "HeroColorPanelsMobileVisual",
+        "HeroColorPanelsRoot",
+        "HeroColorPanelsVisual",
+        "NextjsIcon",
+        "useHeroColorPanels"
+      ],
+      "types": [
+        "HeroColorPanelsActionsProps",
+        "HeroColorPanelsBadgesProps",
+        "HeroColorPanelsCTAProps",
+        "HeroColorPanelsDescriptionProps",
+        "HeroColorPanelsHeadingProps",
+        "HeroColorPanelsMobileVisualProps",
+        "HeroColorPanelsProps",
+        "HeroColorPanelsRootProps",
+        "HeroColorPanelsTechItem",
+        "HeroColorPanelsVisualProps"
+      ],
+      "main": "HeroColorPanels"
+    },
+    "hero-heatmap": {
+      "values": [
+        "AISDKIcon",
+        "HeroHeatmap",
+        "HeroHeatmapActions",
+        "HeroHeatmapBadges",
+        "HeroHeatmapCTA",
+        "HeroHeatmapContainer",
+        "HeroHeatmapContent",
+        "HeroHeatmapDescription",
+        "HeroHeatmapHeading",
+        "HeroHeatmapMobileVisual",
+        "HeroHeatmapRoot",
+        "HeroHeatmapVisual",
+        "NextjsIcon",
+        "useHeroHeatmap"
+      ],
+      "types": [
+        "HeroHeatmapActionsProps",
+        "HeroHeatmapBadgesProps",
+        "HeroHeatmapCTAProps",
+        "HeroHeatmapDescriptionProps",
+        "HeroHeatmapHeadingProps",
+        "HeroHeatmapMobileVisualProps",
+        "HeroHeatmapProps",
+        "HeroHeatmapRootProps",
+        "HeroHeatmapShaderOverrides",
+        "HeroHeatmapTechItem",
+        "HeroHeatmapVisualProps"
+      ],
+      "main": "HeroHeatmap"
+    },
+    "hero-liquid-metal": {
+      "values": [
+        "AISDKIcon",
+        "HeroLiquidMetal",
+        "HeroLiquidMetalActions",
+        "HeroLiquidMetalBadges",
+        "HeroLiquidMetalCTA",
+        "HeroLiquidMetalContainer",
+        "HeroLiquidMetalContent",
+        "HeroLiquidMetalDescription",
+        "HeroLiquidMetalHeading",
+        "HeroLiquidMetalMobileVisual",
+        "HeroLiquidMetalRoot",
+        "HeroLiquidMetalVisual",
+        "NextjsIcon",
+        "useHeroLiquidMetal"
+      ],
+      "types": [
+        "HeroLiquidMetalActionsProps",
+        "HeroLiquidMetalBadgesProps",
+        "HeroLiquidMetalCTAProps",
+        "HeroLiquidMetalDescriptionProps",
+        "HeroLiquidMetalHeadingProps",
+        "HeroLiquidMetalMobileVisualProps",
+        "HeroLiquidMetalProps",
+        "HeroLiquidMetalRootProps",
+        "HeroLiquidMetalShaderOverrides",
+        "HeroLiquidMetalTechItem",
+        "HeroLiquidMetalVisualProps"
+      ],
+      "main": "HeroLiquidMetal"
+    },
+    "hero-static-radial-gradient": {
+      "values": [
+        "AISDKIcon",
+        "HeroStaticRadialGradient",
+        "HeroStaticRadialGradientActions",
+        "HeroStaticRadialGradientBadges",
+        "HeroStaticRadialGradientCTA",
+        "HeroStaticRadialGradientContainer",
+        "HeroStaticRadialGradientContent",
+        "HeroStaticRadialGradientDescription",
+        "HeroStaticRadialGradientHeading",
+        "HeroStaticRadialGradientMobileVisual",
+        "HeroStaticRadialGradientRoot",
+        "HeroStaticRadialGradientVisual",
+        "NextjsIcon",
+        "useHeroStaticRadialGradient"
+      ],
+      "types": [
+        "HeroStaticRadialGradientActionsProps",
+        "HeroStaticRadialGradientBadgesProps",
+        "HeroStaticRadialGradientCTAProps",
+        "HeroStaticRadialGradientDescriptionProps",
+        "HeroStaticRadialGradientHeadingProps",
+        "HeroStaticRadialGradientMobileVisualProps",
+        "HeroStaticRadialGradientProps",
+        "HeroStaticRadialGradientRootProps",
+        "HeroStaticRadialGradientTechItem",
+        "HeroStaticRadialGradientVisualProps"
+      ],
+      "main": "HeroStaticRadialGradient"
+    },
+    "bg-media": {
+      "values": [
+        "BackgroundMedia"
+      ],
+      "types": [],
+      "main": "BackgroundMedia"
+    },
+    "marketing-hero-analytics": {
+      "values": [
+        "ANALYTICS_HERO_CHART_DATA",
+        "ANALYTICS_HERO_ICONS",
+        "ANALYTICS_HERO_LOGS",
+        "ANALYTICS_HERO_SOURCES",
+        "ANALYTICS_HERO_STOPS",
+        "AnalyticsHero",
+        "AnalyticsHeroAppLogs",
+        "AnalyticsHeroChart",
+        "AnalyticsHeroCopy",
+        "AnalyticsHeroCrosshair",
+        "AnalyticsHeroGithubIcon",
+        "AnalyticsHeroGoogleIcon",
+        "AnalyticsHeroGridLines",
+        "AnalyticsHeroLinearIcon",
+        "AnalyticsHeroSplitbeeIcon",
+        "AnalyticsHeroTooltip",
+        "AnalyticsHeroTopSources",
+        "AnalyticsHeroVercelIcon",
+        "AnalyticsHeroVisual",
+        "AnalyticsHeroXIcon",
+        "AnalyticsHeroYcIcon",
+        "getAnalyticsHeroColor"
+      ],
+      "types": [
+        "AnalyticsHeroAppLogsProps",
+        "AnalyticsHeroChartDatum",
+        "AnalyticsHeroChartProps",
+        "AnalyticsHeroCopyProps",
+        "AnalyticsHeroCrosshairProps",
+        "AnalyticsHeroGridLinesProps",
+        "AnalyticsHeroLog",
+        "AnalyticsHeroProps",
+        "AnalyticsHeroSource",
+        "AnalyticsHeroSourceIconKey",
+        "AnalyticsHeroTooltipProps",
+        "AnalyticsHeroTopSourcesProps",
+        "AnalyticsHeroVisualProps"
+      ],
+      "main": "AnalyticsHero"
+    },
+    "marketing-feature-code": {
+      "values": [
+        "NetworkPolicy",
+        "NetworkPolicyCode",
+        "NetworkPolicyCodeBlock",
+        "NetworkPolicyCodeLine",
+        "NetworkPolicyComment",
+        "NetworkPolicyContainer",
+        "NetworkPolicyDescription",
+        "NetworkPolicyEyebrow",
+        "NetworkPolicyFeatureDescription",
+        "NetworkPolicyFeatureIcon",
+        "NetworkPolicyFeatureItem",
+        "NetworkPolicyFeatureText",
+        "NetworkPolicyFeatureTitle",
+        "NetworkPolicyFeatures",
+        "NetworkPolicyGrid",
+        "NetworkPolicyHeader",
+        "NetworkPolicyKeyword",
+        "NetworkPolicyMethod",
+        "NetworkPolicySection",
+        "NetworkPolicyString",
+        "NetworkPolicyTitle"
+      ],
+      "types": []
+    },
+    "feature-sticky-section": {
+      "values": [
+        "OSSSection",
+        "OSSSectionComponents",
+        "StickySection",
+        "defaultOSSSectionProjects"
+      ],
+      "types": [
+        "OSSProject",
+        "OSSSectionContainerProps",
+        "OSSSectionPanelContentProps",
+        "OSSSectionPanelGridProps",
+        "OSSSectionPanelImageProps",
+        "OSSSectionPanelsProps",
+        "OSSSectionProps",
+        "OSSSectionSidebarItemProps",
+        "OSSSectionSidebarListProps",
+        "OSSSectionSidebarProps",
+        "StickySectionContentProps",
+        "StickySectionItemProps",
+        "StickySectionListProps",
+        "StickySectionPanelProps",
+        "StickySectionRootProps",
+        "StickySectionTriggerProps",
+        "StickySectionWrapperProps"
+      ]
+    },
+    "feature-carousel": {
+      "values": [
+        "FeatureCarousel"
+      ],
+      "types": [],
+      "main": "FeatureCarousel"
+    },
+    "logo-carousel": {
+      "values": [
+        "LogoCarousel"
+      ],
+      "types": [],
+      "main": "LogoCarousel"
+    },
+    "tweet-grid": {
+      "values": [
+        "TweetGrid"
+      ],
+      "types": [
+        "TweetGridProps"
+      ]
+    },
+    "gateway-endpoint-illustration": {
+      "values": [
+        "AnthropicIcon",
+        "GatewayEndpoint",
+        "GatewayEndpointBackground",
+        "GatewayEndpointCenter",
+        "GatewayEndpointConnectionLines",
+        "GatewayEndpointDefs",
+        "GatewayEndpointIconBubble",
+        "GatewayEndpointInputLine",
+        "GatewayEndpointRadialCircles",
+        "GatewayEndpointScene",
+        "GatewayEndpointSvg",
+        "MoreIcon",
+        "OpenAIIcon",
+        "VercelLogo",
+        "XAIIcon"
+      ],
+      "types": [
+        "GatewayEndpointProps"
+      ]
+    },
+    "gateway-route-illustration": {
+      "values": [
+        "AnthropicIcon",
+        "CohereIcon",
+        "GatewayRouting",
+        "GatewayRoutingArcs",
+        "GatewayRoutingBackground",
+        "GatewayRoutingCenter",
+        "GatewayRoutingDefs",
+        "GatewayRoutingGradientRing",
+        "GatewayRoutingIconBubble",
+        "GatewayRoutingScene",
+        "GatewayRoutingSvg",
+        "GeminiIcon"
+      ],
+      "types": [
+        "GatewayRoutingProps"
+      ]
+    },
+    "gateway-svg-illustration": {
+      "values": [
+        "GatewayOverhead",
+        "GatewayOverheadBackground",
+        "GatewayOverheadBackgroundGrid",
+        "GatewayOverheadBottomLine",
+        "GatewayOverheadCenterIcon",
+        "GatewayOverheadCenterLine",
+        "GatewayOverheadDefs",
+        "GatewayOverheadHub",
+        "GatewayOverheadLeftLine",
+        "GatewayOverheadNodeBox",
+        "GatewayOverheadRightLine",
+        "GatewayOverheadScene",
+        "GatewayOverheadSvg"
+      ],
+      "types": [
+        "GatewayOverheadProps"
+      ],
+      "main": "GatewayOverhead"
+    },
+    "illustration-card-grid": {
+      "values": [
+        "DEFAULT_ILLUSTRATION_CARD_GRID_ITEMS",
+        "IllustrationCardGrid"
+      ],
+      "types": [
+        "IllustrationCardGridItem",
+        "IllustrationCardGridProps"
+      ]
+    },
+    "illustration-cursor": {
+      "values": [
+        "Cursor",
+        "CursorDemo",
+        "CursorSvg"
+      ],
+      "types": [
+        "CursorSide"
+      ]
+    },
+    "illustration-comment-bubble": {
+      "values": [
+        "Code",
+        "CommentBubble",
+        "CommentBubbleDemo"
+      ],
+      "types": []
+    },
+    "illustration-fluid-rendering": {
+      "values": [
+        "FluidRendering",
+        "FluidRenderingBigCommerceIcon",
+        "FluidRenderingContentfulIcon",
+        "FluidRenderingShopifyIcon",
+        "FluidRenderingStoreIcon"
+      ],
+      "types": [
+        "FluidRenderingProps"
+      ]
+    },
+    "illustration-globe-vercel": {
+      "values": [
+        "DEFAULT_NODES",
+        "DemoGlobeVercel",
+        "DemoGlobeVercelControls",
+        "DeployGlobe",
+        "DeployGlobeStatusBadge",
+        "DeployGlobeSvg",
+        "DeployPath",
+        "GlobeWireframe",
+        "MERIDIANS",
+        "NodeMarker",
+        "ROWS"
+      ],
+      "types": [
+        "BuiltInNodeIcon",
+        "CustomNodeIcon",
+        "DeployGlobeProps",
+        "DeployNode",
+        "DeployNodeData",
+        "DeployStatus",
+        "NodeIcon",
+        "TrajectoryStep"
+      ],
+      "main": "DemoGlobeVercel"
+    },
+    "illustration-graph": {
+      "values": [
+        "IllustrationGraph",
+        "IllustrationGraphChart",
+        "IllustrationGraphDefs",
+        "IllustrationGraphFooter",
+        "IllustrationGraphLines",
+        "defaultDataPoints"
+      ],
+      "types": [
+        "DataPoint",
+        "IllustrationGraphProps"
+      ]
+    },
+    "tabs-illustration-vercel": {
+      "values": [],
+      "types": [],
+      "main": "GenerateAnything"
+    },
+    "circuit-board": {
+      "values": [
+        "CircuitBoard"
+      ],
+      "types": []
+    },
+    "fluid-ai-workloads": {
+      "values": [
+        "FluidAIWorkloads",
+        "FluidAIWorkloadsBranchLines",
+        "FluidAIWorkloadsCenterCard",
+        "FluidAIWorkloadsDefs",
+        "FluidAIWorkloadsLeftCard",
+        "FluidAIWorkloadsRightCards",
+        "FluidAIWorkloadsShadowLayer"
+      ],
+      "types": [
+        "FluidAIWorkloadsProps"
+      ]
+    },
+    "security-checkpoint": {
+      "values": [
+        "CHECKPOINT_LINES",
+        "SecurityCheckpoint",
+        "SecurityCheckpointBlueLines",
+        "SecurityCheckpointCard",
+        "SecurityCheckpointRedLines"
+      ],
+      "types": [
+        "CheckpointLine",
+        "SecurityCheckpointCardProps",
+        "SecurityCheckpointDemoProps",
+        "SecurityCheckpointLineLayerProps",
+        "SecurityCheckpointProps"
+      ],
+      "main": "SecurityCheckpointDemo"
+    },
+    "merging-bubbles": {
+      "values": [
+        "MergingBubbles",
+        "NextLogo",
+        "VercelLogo"
+      ],
+      "types": []
+    },
+    "globe": {
+      "values": [
+        "DefaultShowcaseGlobe",
+        "MarketingHeroGlobe",
+        "analyticsMarkers",
+        "barMarkers",
+        "cdnArcs",
+        "cdnMarkers",
+        "flightArcs",
+        "flightMarkers",
+        "getShowcaseArcs",
+        "getShowcaseMarkers",
+        "interactiveMarkers",
+        "labelMarkers",
+        "liveMarkers",
+        "polaroidMarkers",
+        "pulseMarkers",
+        "satelliteMarkers",
+        "showcaseConfigs",
+        "showcaseDefaultArcs",
+        "showcaseDefaultMarkers",
+        "showcases",
+        "stickerMarkers",
+        "weatherMarkers"
+      ],
+      "types": [
+        "DefaultShowcaseGlobeProps",
+        "MarketingHeroGlobeProps",
+        "ShowcaseConfig",
+        "ShowcaseKey"
+      ],
+      "main": "MarketingHeroGlobe"
+    },
+    "mock-browser-window": {
+      "values": [
+        "BrowserWindow"
+      ],
+      "types": []
+    },
+    "apple-iphone-17-pro": {
+      "values": [
+        "IPhone17ProMax"
+      ],
+      "types": [
+        "DynamicIslandSize",
+        "IPhoneProps"
+      ],
+      "main": "IPhone17ProMax"
+    },
+    "apple-keyboard": {
+      "values": [
+        "AppleKeyboard"
+      ],
+      "types": []
+    },
+    "apple-watch-ultra": {
+      "values": [
+        "AppleWatchUltra"
+      ],
+      "types": []
+    },
+    "mac-screen": {
+      "values": [
+        "MacScreen"
+      ],
+      "types": []
+    },
+    "apple-pro-display-xdr": {
+      "values": [
+        "AppleProDisplayXDR"
+      ],
+      "types": [
+        "AppleStudioDisplayProps",
+        "StudioScreenMode"
+      ],
+      "main": "AppleProDisplayXDR"
+    },
+    "three-d-carousel": {
+      "values": [
+        "useIsomorphicLayoutEffect",
+        "useMediaQuery"
+      ],
+      "types": [],
+      "main": "ThreeDPhotoCarousel"
+    },
+    "hover-video-player": {
+      "values": [
+        "HoverVideoPaddingWrapper",
+        "HoverVideoPlayer",
+        "HoverVideoPlayerControls",
+        "HoverVideoPlayerHoverOverlay",
+        "HoverVideoPlayerLoadingOverlay",
+        "HoverVideoPlayerPausedOverlay",
+        "HoverVideoPlayerPiPButton",
+        "HoverVideoPlayerPlayPauseButton",
+        "HoverVideoPlayerProgressBar",
+        "HoverVideoPlayerVolumeControl"
+      ],
+      "types": [],
+      "main": "HoverVideoPlayer"
+    },
+    "youtube-video-player": {
+      "values": [
+        "YouTubePlayer",
+        "YouTubePlayerControls"
+      ],
+      "types": []
+    },
+    "loading-carousel": {
+      "values": [
+        "LoadingCarousel"
+      ],
+      "types": [],
+      "main": "LoadingCarousel"
+    },
+    "grid-beam": {
+      "values": [
+        "GridBeam",
+        "GridBeamCanvas",
+        "GridBeamContent",
+        "GridBeamDividers",
+        "PALETTES",
+        "resolveGridBeamPalette",
+        "useGridBeam"
+      ],
+      "types": [
+        "BeamCanvasRuntimeConfig",
+        "GridBeamCanvasProps",
+        "GridBeamColorScheme",
+        "GridBeamContentProps",
+        "GridBeamDividersProps",
+        "GridBeamPaletteKey",
+        "GridBeamPaletteLayers",
+        "GridBeamProps",
+        "GridBeamThemeProp",
+        "PaletteBand",
+        "RGB",
+        "UseGridBeamOptions",
+        "UseGridBeamResult"
+      ]
+    },
+    "bg-animated-fractal-dot-grid": {
+      "values": [
+        "FractalDotGrid"
+      ],
+      "types": [],
+      "main": "FractalDotGrid"
+    },
+    "canvas-fractal-grid": {
+      "values": [
+        "CanvasFractalGrid"
+      ],
+      "types": []
+    },
+    "stripe-bg-guides": {
+      "values": [
+        "StripeBgGuides"
+      ],
+      "types": []
+    },
+    "shader-lens-blur": {
+      "values": [
+        "ShaderLensBlur",
+        "configAtom"
+      ],
+      "types": [],
+      "main": "ShaderLensBlur"
+    },
+    "svg-shapes": {
+      "values": [
+        "ArrowPentagonShapeSvg",
+        "CircleShapeSvg",
+        "CubeWireshapeSvg",
+        "DodecahedronWireshapeSvg",
+        "EllipseShapeSvg",
+        "FlowerOfLifeSvg",
+        "GoldenSpiralSvg",
+        "GothicArchPanelSvg",
+        "IcosahedronWireshapeSvg",
+        "KiteShapeSvg",
+        "MetatronsCubeSvg",
+        "OctahedronWireshapeSvg",
+        "PennantShapeSvg",
+        "QuarterCircleShapeSvg",
+        "RightTriangleShapeSvg",
+        "RoundedSquareShapeSvg",
+        "RoundedTriangleShapeSvg",
+        "SeedOfLifeSvg",
+        "SemicircleShapeSvg",
+        "SingleBracketShapeSvg",
+        "SquircleShapeSvg",
+        "SriYantraSvg",
+        "TetrahedronWireshapeSvg",
+        "TorusTubeSvg",
+        "TriangleShapeSvg",
+        "VesicaPiscisSvg"
+      ],
+      "types": [
+        "CrosshairReticleSvgProps",
+        "ShapeShapeFlip",
+        "ShapeSvgProps"
+      ]
+    },
+    "svg-shapes-animated": {
+      "values": [
+        "ArrowPentagonShapeSvg",
+        "ChevronShapeSvg",
+        "CircleShapeSvg",
+        "CrossShapeSvg",
+        "CubeWireframeSvg",
+        "DiamondShapeSvg",
+        "DodecahedronWireframeSvg",
+        "DoubleNotchTechShapeSvg",
+        "EllipseShapeSvg",
+        "FlowerOfLifeSvg",
+        "GoldenSpiralSvg",
+        "GothicArchPanelSvg",
+        "HourglassBowtiePanelSvg",
+        "IcosahedronWireframeSvg",
+        "InvertedArchPanelSvg",
+        "KiteShapeSvg",
+        "MetatronsCubeSvg",
+        "OctagonShapeSvg",
+        "OctahedronWireframeSvg",
+        "OgeeOnionDomePanelSvg",
+        "ParallelogramShapeSvg",
+        "PennantShapeSvg",
+        "PillShapeSvg",
+        "QuarterCircleShapeSvg",
+        "RibbonBannerShapeSvg",
+        "RightTriangleShapeSvg",
+        "RoundedRectCornerBiteShapeSvg",
+        "RoundedSquareShapeSvg",
+        "RoundedTriangleShapeSvg",
+        "ScallopedTopPanelSvg",
+        "SeedOfLifeSvg",
+        "SemicircleShapeSvg",
+        "SquircleShapeSvg",
+        "SriYantraSvg",
+        "TetrahedronWireframeSvg",
+        "TorusTubeSvg",
+        "TrapezoidShapeSvg",
+        "TriangleShapeSvg",
+        "VesicaPiscisSvg"
+      ],
+      "types": [
+        "CrosshairReticleSvgProps",
+        "ShapeShapeFlip",
+        "ShapeSvgProps"
+      ]
+    },
+    "svg-bands": {
+      "values": [
+        "AngledCornerPanelSvg",
+        "ArrowChevronBandSvg",
+        "BandShape",
+        "BottomBandSteepRightSvg",
+        "CastleWallBandSvg",
+        "CenterTabBandSvg",
+        "CenterTabTopBandSvg",
+        "DiagonalSlashBandSvg",
+        "DualSideNotchFrameSvg",
+        "FlatSingleAngleBandSvg",
+        "NotchedTopBandSvg",
+        "PyramidStepBandLotsOfStepsSvg",
+        "PyramidStepBandSvg",
+        "StaircaseBandSvg",
+        "SteppedInsetFrameSvg",
+        "SteppedLeftSteepRightBandSvg",
+        "SymmetricVBandSvg",
+        "TallAngledHeroPanelSvg",
+        "TopBandSteepBothSvg",
+        "TopBandSteepLeftSvg",
+        "TopBandSteepRightSvg",
+        "WavyBottomEdgeSvg",
+        "ZigzagSawtoothBandSvg",
+        "castleWallBandPath",
+        "zigzagSawtoothBandPath"
+      ],
+      "types": [
+        "BandShapeFlip",
+        "BandShapeProps"
+      ]
+    },
+    "texture-overlay": {
+      "values": [
+        "TextureOverlay"
+      ],
+      "types": [
+        "TextureType"
+      ]
+    },
+    "distorted-glass": {
+      "values": [
+        "DistortedGlass"
+      ],
+      "types": []
+    },
+    "bg-image-texture": {
+      "values": [
+        "BackgroundImageTexture"
+      ],
+      "types": [
+        "TextureVariant"
+      ]
+    },
+    "edge-blur": {
+      "values": [
+        "BottomBlur",
+        "EdgeBlur",
+        "TopBlur"
+      ],
+      "types": []
+    },
+    "dither-image": {
+      "values": [
+        "DitherImage",
+        "DitherImageCaption",
+        "DitherImageContent",
+        "DitherImageFrame",
+        "DitherImageOverlay",
+        "DitherImageReveal"
+      ],
+      "types": [
+        "DitherAspectRatio",
+        "DitherImageCaptionProps",
+        "DitherImageContentProps",
+        "DitherImageFrameProps",
+        "DitherImageOverlayProps",
+        "DitherImageProps",
+        "DitherImageRevealProps",
+        "DitherRevealDirection",
+        "DitherSize"
+      ]
+    },
+    "fluted-glass": {
+      "values": [
+        "FlutedGlass",
+        "defaultFlutedGlassProps"
+      ],
+      "types": [
+        "FlutedGlassProps"
+      ]
+    },
+    "text-animate": {
+      "values": [
+        "TextAnimate"
+      ],
+      "types": [],
+      "main": "TextAnimate"
+    },
+    "typewriter": {
+      "values": [
+        "Typewriter"
+      ],
+      "types": [
+        "IRepeatedTextAnimationProps",
+        "ITypewriterProps"
+      ]
+    },
+    "rolling-number": {
+      "values": [
+        "RollingNumber"
+      ],
+      "types": []
+    },
+    "pixel-heading-character": {
+      "values": [
+        "PixelHeading"
+      ],
+      "types": [
+        "PixelHeadingMode",
+        "PixelHeadingProps"
+      ]
+    },
+    "pixel-heading-word": {
+      "values": [
+        "PixelHeading"
+      ],
+      "types": [
+        "PixelHeadingProps"
+      ]
+    },
+    "pixel-paragraph-words": {
+      "values": [
+        "PixelParagraph"
+      ],
+      "types": [
+        "PixelParagraphProps"
+      ]
+    },
+    "pixel-paragraph-words-inverse": {
+      "values": [
+        "PixelParagraphInverse"
+      ],
+      "types": [
+        "PixelParagraphInverseProps"
+      ]
+    },
+    "text-gif": {
+      "values": [
+        "TextGif"
+      ],
+      "types": [],
+      "main": "TextGif"
+    },
+    "gradient-heading": {
+      "values": [
+        "GradientHeading",
+        "headingVariants"
+      ],
+      "types": [
+        "HeadingProps",
+        "Size",
+        "Variant",
+        "Weight"
+      ]
+    },
+    "neumorph-eyebrow": {
+      "values": [
+        "NeumorphEyebrow"
+      ],
+      "types": [],
+      "main": "NeumorphEyebrow"
+    },
+    "lightboard": {
+      "values": [
+        "LightBoard"
+      ],
+      "types": [
+        "PatternCell"
+      ]
+    },
+    "squiggle-arrow": {
+      "values": [],
+      "types": [],
+      "main": "SquigglyArrow"
+    },
+    "bg-animated-gradient": {
+      "values": [
+        "GradientAnimation"
+      ],
+      "types": []
+    },
+    "base-select": {
+      "values": [
+        "Select",
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectScrollDownButton",
+        "SelectScrollUpButton",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "types": []
+    },
+    "base-tooltip": {
+      "values": [
+        "Tooltip",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipTrigger"
+      ],
+      "types": []
+    },
+    "glow-button": {
+      "values": [],
+      "types": [],
+      "main": "EnhancedGlowingButton"
+    },
+    "shader-shape-lens-blur": {
+      "values": [
+        "ImprovedShaderAnimation",
+        "ShaderAnimation"
+      ],
+      "types": [],
+      "main": "ImprovedShaderAnimation"
+    },
+    "type-animate": {
+      "values": [
+        "AnimatedContainer"
+      ],
+      "types": [
+        "IRepeatedTextAnimationProps",
+        "ITextAnimationProps"
+      ]
+    },
+    "authentication-01": {
+      "values": [
+        "containerClassName",
+        "description",
+        "iframeHeight"
+      ],
+      "types": [],
+      "main": "LoginForm"
+    }
+  }
+}

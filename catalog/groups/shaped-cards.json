@@ -1,0 +1,20 @@
+{
+  "organic-card": [
+    "OrganicCard",
+    "曲线切角卡片",
+    "organic-card.ts",
+    "OrganicCardBody OrganicCardImage OrganicCardEyebrow OrganicCardTitle OrganicCardDescription OrganicCardBand OrganicCardFooter OrganicCardFooterLabel OrganicCardFooterIcon"
+  ],
+  "organic-card-small": [
+    "OrganicCardSmall",
+    "紧凑曲线卡",
+    "organic-card-small.vue",
+    ""
+  ],
+  "cutout-card": [
+    "CutoutCard",
+    "镂空图片卡",
+    "cutout-card.ts",
+    "CutoutCardMedia CutoutCardImage CutoutCardOverlay CutoutCardContent CutoutCardFooter CutoutCorner CutoutCardInsetLabel CutoutCardPin CutoutCardAction useCutoutCard useOptionalCutoutCard useCutoutContentStaggerVariants cutoutCardSurfaceShadowClassName cutoutCardSurfaceClassName"
+  ]
+}

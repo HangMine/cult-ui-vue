@@ -1,0 +1,52 @@
+.cu-dither {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  gap: 10px;
+  margin: 0;
+}
+.cu-dither-reveal {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+.cu-dither-frame {
+  position: relative;
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.cu-dither-rounded {
+  border-radius: 12px;
+}
+.cu-dither-content,
+.cu-dither-overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cu-dither-content[data-fill='true'],
+.cu-dither-overlay {
+  position: absolute;
+  inset: 0;
+}
+.cu-dither-overlay {
+  pointer-events: none;
+}
+.cu-dither-content[data-fill='false']:is([width], [height]) {
+  width: revert;
+  height: revert;
+  max-width: 100%;
+}
+.cu-dither-caption {
+  font-size: 13px;
+  color: var(--cu-dim);
+}
+:is(.dark, [data-theme='dark']) .cu-dither-frame[data-invert='true'] {
+  filter: grayscale(var(--dither-gray)) brightness(var(--dither-bright)) blur(var(--dither-blur))
+    contrast(var(--dither-contrast)) invert(1);
+}
+:is(.dark, [data-theme='dark']) .cu-dither-frame[data-invert='true'] .cu-dither-content {
+  filter: invert(1);
+}

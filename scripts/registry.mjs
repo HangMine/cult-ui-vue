@@ -1,0 +1,234 @@
+/**
+ * Package a source distribution per component. Shared dependencies keep stable
+ * paths, so adding a second component reuses its ancestors instead of cloning them.
+ * All binary imports are represented as TypeScript data URLs for the JSON transport.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import ts from 'typescript'
+import { parse } from '@vue/compiler-sfc'
+const read = (p) => readFileSync(p, 'utf8').replaceAll('\r', '')
+const json = (p) => JSON.parse(read(p))
+const pkg = json('package.json')
+const upstream = json('catalog/upstream.json')
+const entries = json('catalog/library.json')
+const aliases = { ...upstream.aliases, 'expandable-card': 'expandable' }
+const output = 'site/r'
+mkdirSync(output, { recursive: true })
+const save = (name, v) =>
+  writeFileSync(output + '/' + name + '.json', JSON.stringify(v, null, 2) + '\n')
+import { closure, bundled, css, styleFiles } from './source-files.mjs'
+const filesByTarget = new Map()
+function asFile(target, content) {
+  const path = 'registry/cult-ui/' + target
+  const dest = '~/src/cult-ui/' + target
+  assert(!target.includes('..') && !target.startsWith('/'))
+  if (filesByTarget.has(dest))
+    assert.equal(filesByTarget.get(dest), content, 'Conflicting content at ' + dest)
+  filesByTarget.set(dest, content)
+  return { path, type: 'registry:file', target: dest, content }
+}
+// Until a public site is configured, identify this project's local Vite preview.
+const homepage = pkg.homepage || 'http://localhost:4173/'
+// The CLI also runs its import transformer on registry:file text documents.
+// Comments preserve attribution verbatim and keep that parser from treating it as code.
+const license = (name, source) => asFile(name, '/*\n' + read(source).trimEnd() + '\n*/\n')
+const manifest = [],
+  examples = []
+const baseLicenses = [license('LICENSE.txt', 'LICENSE')]
+// Split imports from the full library into the subpaths actually used by a demo.
+// Parse only JavaScript declarations. Displayed code samples must remain unchanged.
+const owners = new Map(entries.flatMap((e) => [e.component, ...e.parts].map((n) => [n, e.id])))
+function rewriteExample(entry, imports, dependencies) {
+  const name = 'examples/' + entry.id + '.vue'
+  let result = read(name)
+  const { descriptor } = parse(result, { filename: name })
+  const replacements = []
+  for (const block of [descriptor.script, descriptor.scriptSetup].filter(Boolean)) {
+    const tree = ts.createSourceFile(
+      name + '.ts',
+      block.content,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TS,
+    )
+    for (const node of tree.statements) {
+      if (!ts.isImportDeclaration(node)) continue
+      const spec = node.moduleSpecifier.text
+      const offset = block.loc.start.offset
+      if (/^\.\.\/src\/demo\/[a-z-]+$/.test(spec)) {
+        const module = spec.slice('../src/'.length)
+        imports.push(module + '.ts')
+        replacements.push([
+          offset + node.moduleSpecifier.getStart(tree),
+          offset + node.moduleSpecifier.end,
+          "'../" + module + "'",
+        ])
+        continue
+      }
+      if (!/^cult-ui-vue($|\/)/.test(spec)) {
+        if (spec === 'vue') continue
+        const dep = spec
+          .split('/')
+          .slice(0, spec.startsWith('@') ? 2 : 1)
+          .join('/')
+        assert(pkg.dependencies[dep], 'Undeclared demo dependency ' + dep + ' in ' + name)
+        dependencies.add(dep)
+        continue
+      }
+      const child = spec.split('/')[1]
+      if (child) {
+        imports.push('items/' + child + '.ts')
+        replacements.push([
+          offset + node.moduleSpecifier.getStart(tree),
+          offset + node.moduleSpecifier.end,
+          "'../items/" + child + "'",
+        ])
+        continue
+      }
+      const groups = new Map()
+      const bindings = node.importClause?.namedBindings
+      assert(bindings && ts.isNamedImports(bindings), 'Expected named imports in ' + name)
+      for (const part of bindings.elements) {
+        const value = part.propertyName?.text ?? part.name.text
+        const target = owners.get(value) ?? entry.id
+        if (!groups.has(target)) groups.set(target, [])
+        groups.get(target).push(part.getText(tree))
+      }
+      const lines = []
+      for (const [target, names] of groups) {
+        imports.push('items/' + target + '.ts')
+        lines.push(
+          'import ' +
+            (node.importClause.isTypeOnly ? 'type ' : '') +
+            '{ ' +
+            names.join(', ') +
+            " } from '../items/" +
+            target +
+            "'",
+        )
+      }
+      replacements.push([offset + node.getStart(tree), offset + node.end, lines.join('\n')])
+    }
+  }
+  for (const [start, end, text] of replacements.sort((a, b) => b[0] - a[0]))
+    result = result.slice(0, start) + text + result.slice(end)
+  return result
+}
+function declaration(name, entry, demo = false) {
+  const main = 'items/' + name + '.ts'
+  const imports = [main]
+  const demoDeps = new Set()
+  let example = demo ? rewriteExample(entry, imports, demoDeps) : ''
+  const { files, deps: moduleDeps } = closure(imports)
+  const deps = [...new Set([...moduleDeps, ...demoDeps])].sort()
+  const styleList = styleFiles(files, example)
+  // A demo may use an additional utility class on its own wrapper. Keep those
+  // sheets local to the demo so the component entry remains byte-identical.
+  if (demo) {
+    const included = new Set(imports.flatMap((file) => styleFiles(closure([file]).files)))
+    const extra = styleList.filter((style) => !included.has(style))
+    if (extra.length) {
+      const { descriptor } = parse(example)
+      const block = descriptor.scriptSetup ?? descriptor.script
+      assert(block, 'No script for ' + name)
+      const pos = block.loc.start.offset
+      example =
+        example.slice(0, pos) +
+        '\n' +
+        extra.map((s) => "import '../styles/" + s + "'").join('\n') +
+        '\n' +
+        example.slice(pos)
+    }
+  }
+  const styles = styleList.map((style) => asFile('styles/' + style, css.get(style).content))
+  const modules = files.map((file) => {
+    const { content, target } = bundled(file)
+    // Derive imports from this entry only, so the same source has identical bytes
+    // in individual, demo, and legacy-alias manifests.
+    if (!file.startsWith('items/')) return asFile(target, content)
+    const own = styleFiles(closure([file]).files)
+    return asFile(
+      target,
+      own.map((name) => "import '../styles/" + name + "'").join('\n') + '\n' + content,
+    )
+  })
+  const licenses = [...baseLicenses]
+  if (styleList.includes('pixel.css'))
+    licenses.push(license('licenses/geist-pixel.txt', 'src/fonts/LICENSE.txt'))
+  if (styleList.includes('dither-matrix.css'))
+    licenses.push(license('licenses/dither-plugin.txt', 'licenses/dither-plugin.txt'))
+  if (files.includes('shared/metal/runtime.ts'))
+    licenses.push(license('licenses/metal-fx.txt', 'licenses/metal-fx.txt'))
+  if (files.includes('shared/beam/styles.ts'))
+    licenses.push(license('licenses/border-beam.txt', 'licenses/border-beam.txt'))
+  if (files.includes('shared/land.ts')) licenses.push(license('licenses/cobe.txt', 'licenses/cobe.txt'))
+  if (deps.includes('@paper-design/shaders')) {
+    for (const name of ['paper-shaders', 'paper-shaders-notice'])
+      licenses.push(license('licenses/' + name + '.txt', 'licenses/' + name + '.txt'))
+  }
+  licenses.push(license('NOTICE.txt', 'NOTICE.md'))
+  const tsx = files.some((f) => f.endsWith('.tsx'))
+  const slug = demo ? name + '-demo' : name
+  const result = {
+    $schema: 'https://shadcn-vue.com/schema/registry-item.json',
+    name: slug,
+    title: entry.title + (demo ? ' example' : ''),
+    type: 'registry:item',
+    description: entry.description || entry.zh,
+    dependencies: deps.map((d) => d + '@' + pkg.dependencies[d]),
+    files: [
+      ...modules,
+      ...styles,
+      ...licenses,
+      ...(demo ? [asFile('examples/' + entry.id + '.vue', example)] : []),
+    ],
+    docs:
+      'Vue ' +
+      pkg.peerDependencies.vue +
+      '. Import { ' +
+      entry.component +
+      " } from './cult-ui/items/" +
+      name +
+      "'. Styles are included." +
+      (tsx ? ' Source includes Vue JSX. Use @vitejs/plugin-vue-jsx or Nuxt JSX support.' : ''),
+  }
+  assert.equal(new Set(result.files.map((f) => f.target)).size, result.files.length)
+  save(slug, result)
+  const descriptor = { ...result, files: result.files.map(({ content, ...file }) => file) }
+  ;(demo ? examples : manifest).push(descriptor)
+  return { id: name, files: files.length, styles: styleList, tsx, dependencies: deps }
+}
+const report = {}
+for (const entry of entries) {
+  report[entry.id] = declaration(entry.id, entry)
+  declaration(entry.id, entry, true)
+}
+for (const [old, id] of Object.entries(aliases))
+  declaration(
+    old,
+    entries.find((e) => e.id === id),
+  )
+save('registry', {
+  $schema: 'https://shadcn-vue.com/schema/registry.json',
+  name: pkg.name,
+  homepage,
+  items: [...manifest, ...examples],
+})
+mkdirSync('artifacts', { recursive: true })
+writeFileSync('artifacts/registry-report.json', JSON.stringify(report, null, 2) + '\n')
+console.log(
+  manifest.length,
+  'registry entries and',
+  examples.length,
+  'examples ·',
+  filesByTarget.size,
+  'distinct files',
+)
+console.log(
+  'Check base styles only:',
+  Object.values(report)
+    .filter((d) => d.styles.length === 2)
+    .map((d) => d.id)
+    .join(' '),
+)

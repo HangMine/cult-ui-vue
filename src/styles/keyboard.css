@@ -1,0 +1,206 @@
+.cu-keyboard {
+  position: relative;
+  container-name: keyboard;
+  container-type: inline-size;
+  width: min(100%, 768px);
+  user-select: none;
+  color: #52565f;
+}
+.cu-keys-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 33px;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--cu-dim);
+  margin: 9px auto 0;
+  border-radius: 8px;
+}
+.cu-keys-zoom:hover {
+  color: var(--cu-ink);
+}
+.cu-keyboard[data-enlarged='false'] .cu-keys-zoom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
+@container keyboard (max-width:420px) {
+  .cu-keyboard[data-enlarged='true'] .cu-key-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    border-radius: 2.4cqi;
+  }
+}
+.cu-keyboard-case {
+  background: linear-gradient(#d8dade, #c7c9ce);
+  border-radius: 2.4cqi;
+  box-shadow:
+    0 0.9cqi 3.9cqi #0002,
+    inset 0 0.14cqi #fff9,
+    inset 0 -0.35cqi #989a9e;
+  padding: 1.42cqi 1.48cqi 1.73cqi;
+  display: grid;
+  gap: 0.64cqi;
+}
+.cu-key-row {
+  display: flex;
+  gap: 0.55cqi;
+  height: 5.81cqi;
+  align-items: flex-end;
+}
+.cu-key-row:first-child {
+  height: 4.1cqi;
+}
+.cu-keyboard[data-enlarged='true'] .cu-key-row:first-child {
+  height: 28px;
+}
+@container keyboard (min-width:421px) {
+  .cu-key-row:first-child {
+    height: max(26px, 4.1cqi);
+  }
+  .cu-key-row:last-child {
+    min-height: 52px;
+  }
+  .cu-key-row {
+    min-height: 26px;
+  }
+}
+@container keyboard (max-width:420px) {
+  .cu-keyboard[data-enlarged='true'] .cu-keyboard-case {
+    min-width: 414px;
+    gap: 3px;
+    padding: 6px 6px 8px;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-key-row {
+    gap: 2px;
+    min-height: 32px;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-key-row:last-child {
+    min-height: 52px;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-keyboard-case .cu-key-row .cu-key {
+    font-size: 10px;
+    border-radius: 4px;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-key-row .cu-key.cu-key-edge,
+  .cu-keyboard[data-enlarged='true'] .cu-key-row:first-child .cu-key {
+    font-size: 7px;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-key-edge span:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cu-keyboard[data-enlarged='true'] .cu-keyboard-case .cu-key svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+.cu-key {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  font:
+    500 1.85cqi/1 Arial,
+    sans-serif;
+  color: #4d525c;
+  height: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0.67cqi;
+  cursor: pointer;
+  padding: 0;
+  background: linear-gradient(#fff, #fafafa);
+  box-shadow:
+    0 0.23cqi 0.18cqi #0003,
+    0 0.22cqi 0.02cqi #a1a1a3,
+    0 0 0 0.08cqi #0001,
+    inset 0 -0.1cqi 0.2cqi #0000000a;
+  transition:
+    transform 0.08s,
+    background 0.08s;
+}
+.cu-key:is(:active, [data-held='true']) {
+  background: #d4d8db;
+  transform: translateY(0.22cqi);
+  box-shadow: inset 0 0.1cqi 0.3cqi #0002;
+}
+.cu-key svg {
+  height: 1.85cqi;
+  width: 1.85cqi;
+}
+.cu-key-dual {
+  flex-direction: column;
+  gap: 0.4cqi;
+  font-size: 1.46cqi;
+}
+.cu-key-row:first-child .cu-key {
+  font-size: 1.13cqi;
+  gap: 0.22cqi;
+}
+.cu-key-edge {
+  font-size: 1.33cqi;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-bottom: 0.53cqi;
+  gap: 1.15cqi;
+}
+.cu-key-edge > * {
+  margin-inline: 0.58cqi;
+}
+.cu-key-edge.cu-key-right {
+  align-items: flex-end;
+}
+.cu-key-column {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  height: 100%;
+  flex: 1 1 0;
+}
+.cu-key-column .cu-key {
+  font-size: 1.75cqi;
+}
+.cu-key[data-key='←'],
+.cu-key[data-key='→'] {
+  height: 48%;
+}
+.cu-key[data-key='Touch ID'] svg {
+  border-radius: 50%;
+  box-shadow: inset 0 0.13cqi 0.5cqi #0002;
+  width: 3.2cqi;
+  height: 3.2cqi;
+  padding: 0.63cqi;
+  opacity: 0.5;
+}
+.cu-key-row:first-child .cu-key:first-child {
+  border-top-left-radius: 1.55cqi;
+  font-size: 1.39cqi;
+}
+.cu-key-row:first-child .cu-key:last-child {
+  border-top-right-radius: 1.55cqi;
+}
+.cu-key-row:last-child .cu-key:first-child {
+  border-bottom-left-radius: 1.55cqi;
+}
+.cu-key-row:last-child .cu-key:last-child {
+  border-bottom-right-radius: 1cqi;
+}
+.cu-key:is([data-key='F'], [data-key='J']) {
+  position: relative;
+}
+.cu-key:is([data-key='F'], [data-key='J']):after {
+  content: '';
+  width: 1.12cqi;
+  height: 0.15cqi;
+  background: #babcbe;
+  bottom: 0.57cqi;
+  position: absolute;
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "glow-button",
+    "title": "Glowing Button",
+    "group": "Buttons",
+    "extra": true
+  },
+  {
+    "name": "type-animate",
+    "title": "Type Animate",
+    "group": "Typography",
+    "extra": true
+  },
+  {
+    "name": "shader-shape-lens-blur",
+    "title": "Shader Shape Lens Blur",
+    "group": "Backgrounds & Effects",
+    "extra": true
+  },
+  {
+    "name": "authentication-01",
+    "title": "Authentication",
+    "group": "Form Controls",
+    "extra": true
+  }
+]

@@ -1,0 +1,51 @@
+.cu-agent-stack {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cu-speech-root {
+  max-width: 100%;
+  padding-right: 15px;
+}
+.cu-speech-body {
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  background: var(--cu-ink);
+  color: var(--cu-bg);
+  padding: 20px 30px;
+  position: relative;
+}
+.cu-speech-text {
+  position: relative;
+  text-wrap: balance;
+  line-height: 1.02;
+  font-size: clamp(16px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.cu-speech-tail {
+  position: absolute;
+  color: var(--cu-ink);
+  right: -10px;
+  bottom: 0;
+  transform: rotate(-5deg);
+  width: 41px;
+  height: auto;
+}
+.cu-speech-cursor {
+  display: inline-block;
+  height: 24px;
+  width: 14px;
+  margin-left: 8px;
+  background: var(--cu-dim);
+  animation: cu-cursor 1.2s steps(2) infinite;
+}
+@keyframes cu-cursor {
+  50% {
+    opacity: 0;
+  }
+}

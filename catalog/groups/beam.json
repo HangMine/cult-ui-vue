@@ -1,0 +1,20 @@
+{
+  "border-beam-button": [
+    "BorderBeamButton",
+    "流光边框按钮",
+    "border-beam-button.ts",
+    "BorderBeamIconButton"
+  ],
+  "border-beam-input": [
+    "BorderBeamInput",
+    "流光输入框",
+    "border-beam-input.ts",
+    "BorderBeamInputGroup BorderBeamInputGroupAddon BorderBeamInputGroupButton BorderBeamInputGroupInput BorderBeamInputGroupText BorderBeamInputGroupTextarea"
+  ],
+  "border-beam-card": [
+    "BorderBeamCard",
+    "流光边框卡片",
+    "border-beam-card.ts",
+    "BorderBeamCardHeader BorderBeamCardTitle BorderBeamCardDescription BorderBeamCardAction BorderBeamCardContent BorderBeamCardFooter"
+  ]
+}

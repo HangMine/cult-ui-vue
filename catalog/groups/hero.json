@@ -1,0 +1,32 @@
+{
+  "hero-dithering": [
+    "HeroDithering",
+    "抖动像素波纹首屏",
+    "hero-dithering.ts",
+    "useHeroDithering HeroDitheringRoot HeroDitheringContainer HeroDitheringContent HeroDitheringHeading HeroDitheringDescription HeroDitheringActions HeroDitheringCTA HeroDitheringBadges HeroDitheringVisual HeroDitheringMobileVisual AISDKIcon NextjsIcon"
+  ],
+  "hero-color-panel": [
+    "HeroColorPanels",
+    "彩色面板动画首屏",
+    "hero-color-panel.ts",
+    "useHeroColorPanels HeroColorPanelsRoot HeroColorPanelsContainer HeroColorPanelsContent HeroColorPanelsHeading HeroColorPanelsDescription HeroColorPanelsActions HeroColorPanelsCTA HeroColorPanelsBadges HeroColorPanelsVisual HeroColorPanelsMobileVisual"
+  ],
+  "hero-heatmap": [
+    "HeroHeatmap",
+    "热力图标志首屏",
+    "hero-heatmap.ts",
+    "useHeroHeatmap HeroHeatmapRoot HeroHeatmapContainer HeroHeatmapContent HeroHeatmapHeading HeroHeatmapDescription HeroHeatmapActions HeroHeatmapCTA HeroHeatmapBadges HeroHeatmapVisual HeroHeatmapMobileVisual"
+  ],
+  "hero-liquid-metal": [
+    "HeroLiquidMetal",
+    "液态金属标志首屏",
+    "hero-liquid-metal.ts",
+    "useHeroLiquidMetal HeroLiquidMetalRoot HeroLiquidMetalContainer HeroLiquidMetalContent HeroLiquidMetalHeading HeroLiquidMetalDescription HeroLiquidMetalActions HeroLiquidMetalCTA HeroLiquidMetalBadges HeroLiquidMetalVisual HeroLiquidMetalMobileVisual"
+  ],
+  "hero-static-radial-gradient": [
+    "HeroStaticRadialGradient",
+    "颗粒感径向渐变首屏",
+    "hero-static-radial-gradient.ts",
+    "useHeroStaticRadialGradient HeroStaticRadialGradientRoot HeroStaticRadialGradientContainer HeroStaticRadialGradientContent HeroStaticRadialGradientHeading HeroStaticRadialGradientDescription HeroStaticRadialGradientActions HeroStaticRadialGradientCTA HeroStaticRadialGradientBadges HeroStaticRadialGradientVisual HeroStaticRadialGradientMobileVisual"
+  ]
+}

@@ -1,0 +1,566 @@
+{
+  "prompt-composer": {
+    "en": "Compose a multiline prompt, attach a file and preview a local message with a loading state.",
+    "zh": "输入多行提示词、添加附件并发送，在本地查看等待状态和消息预览。"
+  },
+  "halo-search": {
+    "en": "Submit a search, watch the loading indicator and clear the field to start over.",
+    "zh": "提交搜索后观察加载提示，清空输入框即可重新搜索。"
+  },
+  "prompt-library": {
+    "en": "Search saved prompts, create a template and insert it into the current draft.",
+    "zh": "搜索已有提示词，创建新模板，再把内容插入当前草稿。"
+  },
+  "ai-instructions": {
+    "en": "Create and search reusable instructions, then toggle the rules shown under the menu.",
+    "zh": "在弹窗中创建、搜索和启用指令，已选规则会显示在菜单下方。"
+  },
+  "ai-blob-warp": {
+    "en": "Switch color palettes on a fluid shader avatar and see how the colors blend as it moves.",
+    "zh": "切换头像配色，观察着色器怎样让色块在流动中融合。"
+  },
+  "halo-dropzone": {
+    "en": "Drop PNG, JPEG or PDF files into a local preview with file type and size validation.",
+    "zh": "拖入 PNG、JPEG 或 PDF 文件，体验格式与大小校验，文件仅在本地预览。"
+  },
+  "choice-poll": {
+    "en": "Choose a layout in a single-choice poll and reveal the results after voting.",
+    "zh": "选择喜欢的布局，在本地模拟投票并查看结果。"
+  },
+  "feature-poll": {
+    "en": "Select several features in one poll and see the results for each option.",
+    "zh": "在本地勾选多项功能，模拟投票并查看各选项得票。"
+  },
+  "poll-widget": {
+    "en": "Open a compact poll and try voting for the next demo with local sample data.",
+    "zh": "在气泡弹窗中选择下一个示例，用本地数据体验投票。"
+  },
+  "feature-voting": {
+    "en": "Upvote feature requests and see how ordering by vote count changes their ranking.",
+    "zh": "给功能需求投票，观察列表怎样按票数重新排序。"
+  },
+  "vote-tally": {
+    "en": "Compare vote counts in a ranked list and upvote an item beside its description.",
+    "zh": "查看按得票数排列的列表，直接在每项说明旁点赞。"
+  },
+  "agent-suggest-card-stack": {
+    "en": "Explore a stack of release suggestions with progress bars for successful and mixed checks.",
+    "zh": "浏览发布建议卡，查看全部成功和部分成功时进度条的不同表现。"
+  },
+  "speech-bubble": {
+    "en": "Place a short message in a speech bubble using the default slot.",
+    "zh": "通过默认插槽放入一段短文本，查看内容与气泡的排版。"
+  },
+  "sortable-list": {
+    "en": "Drag tasks into a new order, mark them complete and reset the list to its starting state.",
+    "zh": "拖动任务调整顺序，勾选完成状态，或一键恢复初始列表。"
+  },
+  "code-block": {
+    "en": "Switch between Vue and TypeScript file tabs with syntax highlighting and a copy control.",
+    "zh": "切换 Vue 与 TypeScript 文件标签，查看语法高亮并复制代码。"
+  },
+  "terminal-animation": {
+    "en": "Play a scripted terminal session and switch tabs to compare command sequences.",
+    "zh": "播放预设的终端输入和输出，切换标签查看不同命令序列。"
+  },
+  "file-icons": {
+    "en": "Browse a grid of file and tool icons and inspect the Vue imports behind each symbol.",
+    "zh": "浏览文件与工具图标网格，查看图标在 Vue 中的导入和排列方式。"
+  },
+  "analytics-chart": {
+    "en": "Move along a gradient line chart to inspect individual values and follow the trend.",
+    "zh": "沿渐变折线移动指针，查看各数据点的数值和变化趋势。"
+  },
+  "kanban-board": {
+    "en": "Move task cards between columns and keep the board in sync with v-model.",
+    "zh": "在不同状态列之间移动任务卡片，通过 v-model 同步看板数据。"
+  },
+  "timer": {
+    "en": "Start the timer, pause without losing elapsed time and reset it from a parent component.",
+    "zh": "启动计时，暂停后保留已用时间，再由父组件重置计时器。"
+  },
+  "collab-avatar": {
+    "en": "Render names as color-coded initials for collaborators who have no profile image.",
+    "zh": "根据姓名生成首字母头像，用不同背景色区分未设置头像的协作者。"
+  },
+  "collab-toolbar": {
+    "en": "Group device controls, team avatars and actions in a toolbar that reports the selected tool.",
+    "zh": "把设备切换、成员头像和操作按钮组合在同一工具栏，实时显示当前选项。"
+  },
+  "color-picker": {
+    "en": "Drag across the palette and adjust the hue to update a live gradient swatch.",
+    "zh": "在色板上拖动取色并调节色相，直接查看渐变色块的变化。"
+  },
+  "halo-input": {
+    "en": "Compare a single-line email input with a multiline field and add a leading icon through a slot.",
+    "zh": "对比单行邮箱输入框和多行文本框，通过插槽添加前置图标。"
+  },
+  "halo-field": {
+    "en": "Connect a workspace label, input and help text, then try the invalid field state.",
+    "zh": "把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。"
+  },
+  "halo-select": {
+    "en": "Choose a city with the keyboard or pointer and try the animated menu and focus ring.",
+    "zh": "用键盘或鼠标选择城市，体验菜单动画和焦点光环。"
+  },
+  "halo-switch": {
+    "en": "Toggle live updates with a labeled switch and bind the on or off state to a boolean.",
+    "zh": "通过标签切换实时更新，用布尔值绑定开关状态。"
+  },
+  "halo-segmented": {
+    "en": "Switch between day, week and month views with a sliding selection indicator.",
+    "zh": "在日、周、月三个选项间切换，观察选中标记沿轨道滑动。"
+  },
+  "halo-toggle-group": {
+    "en": "Pick a text alignment with an icon group that keeps one option selected at a time.",
+    "zh": "用一组图标选择文本对齐方式，一次只保留一个选中项。"
+  },
+  "border-beam-input": {
+    "en": "Compare an email field with a pill-shaped search box and a built-in clear button.",
+    "zh": "对比带流光边框的邮箱输入框和圆角搜索框，试用内置清空按钮。"
+  },
+  "halo-badge": {
+    "en": "Compare status badges and increase the counter to see how the badge fits extra digits.",
+    "zh": "对比在线状态和普通徽标，递增计数，查看数字变长时徽标怎样调整宽度。"
+  },
+  "halo-progress": {
+    "en": "Drag a slider to simulate upload progress and update the percentage beside the bar.",
+    "zh": "拖动滑块模拟资源上传，观察进度条和百分比同步变化。"
+  },
+  "halo-toast": {
+    "en": "Queue success and error messages in the bottom corner and watch them dismiss automatically.",
+    "zh": "连续触发成功与错误消息，查看右下角的提示如何排队和自动消失。"
+  },
+  "halo-notification": {
+    "en": "Dismiss a software update notice and bring it back with a button.",
+    "zh": "关闭版本更新通知，再通过按钮把它调回来。"
+  },
+  "dynamic-island": {
+    "en": "Expand a flight card, switch sizes and watch the layout animate between states.",
+    "zh": "点开航班卡片，切换灵动岛尺寸，查看展开和收起时的布局动画。"
+  },
+  "direction-aware-tabs": {
+    "en": "Move between tabs and see the content slide in from the direction of travel.",
+    "zh": "来回切换标签，观察内容随切换方向从左右两侧进入。"
+  },
+  "halo-tabs": {
+    "en": "Navigate settings panels with pill-shaped tabs and a moving selection indicator.",
+    "zh": "切换不同设置面板，观察圆角标签下的选中指示器如何移动。"
+  },
+  "gradient-button-group": {
+    "en": "Select a navigation button and see the gradient accent follow the active item.",
+    "zh": "点击不同导航项，观察渐变高亮怎样跟随当前选项。"
+  },
+  "dock": {
+    "en": "Move across app icons to magnify the nearest items, then select an app from the dock.",
+    "zh": "沿程序坞移动指针放大附近的图标，再点选应用。"
+  },
+  "popover": {
+    "en": "Open a feedback popover, save a note and reopen it to edit the text.",
+    "zh": "打开反馈气泡，保存便签后再次展开并修改文字。"
+  },
+  "popover-form": {
+    "en": "Write a message in a compact popup form and preview the local success state.",
+    "zh": "在票据式弹窗中填写留言，提交后查看本地成功提示。"
+  },
+  "floating-panel": {
+    "en": "Expand a floating note editor and return to an existing note from the same trigger.",
+    "zh": "展开悬浮便签编辑器，通过同一个按钮再次编辑已保存的内容。"
+  },
+  "family-drawer": {
+    "en": "Navigate between wallet views inside a bottom drawer and return without closing it.",
+    "zh": "在底部抽屉中切换钱包视图，返回上一级时保留抽屉。"
+  },
+  "side-panel": {
+    "en": "Slide open a side panel and switch between project collections with a checkmark.",
+    "zh": "展开侧栏，在项目集合之间切换，观察勾选标记的位置。"
+  },
+  "morph-surface": {
+    "en": "Turn a feedback button into a form and preview the submission state with local data.",
+    "zh": "把反馈按钮展开为表单，用本地数据体验提交时的状态变化。"
+  },
+  "expandable-screen": {
+    "en": "Open a full-screen canvas from a compact trigger and close it to return to the page.",
+    "zh": "点击按钮展开全屏画布，关闭后回到原页面。"
+  },
+  "onboarding": {
+    "en": "Step through a three-part introduction with a feature carousel and a required choice.",
+    "zh": "试用三步引导中的功能轮播和必选项，查看选择如何影响下一步。"
+  },
+  "intro-disclosure": {
+    "en": "Open a guided tour of new features and move through its steps in a dialog.",
+    "zh": "打开新功能介绍，在对话框中逐步浏览各项更新。"
+  },
+  "wizard-expandable": {
+    "en": "Try an expandable setup wizard that checks the current entry before moving forward.",
+    "zh": "在展开式向导里填写名称，查看输入校验如何控制下一步。"
+  },
+  "toolbar-expandable": {
+    "en": "Change the color and size of sample text, then inspect the result in the preview panel.",
+    "zh": "在工具栏中修改文字颜色和字号，再切到预览面板查看结果。"
+  },
+  "family-button": {
+    "en": "Expand a button into a compact action menu and show the chosen action when it closes.",
+    "zh": "将按钮展开成操作菜单，选中一项后收起菜单并显示选择结果。"
+  },
+  "neumorph-button": {
+    "en": "Try soft-shadow confirm and cancel buttons and inspect the loading state after a click.",
+    "zh": "试点带柔和阴影的确认与取消按钮，查看提交时的加载状态。"
+  },
+  "texture-button": {
+    "en": "Save a preset and compare the textured button styles and icons before and after saving.",
+    "zh": "保存预设，查看按钮的纹理、图标和文字如何随状态变化。"
+  },
+  "bg-animate-button": {
+    "en": "Cycle through animated gradient palettes by pressing a single button.",
+    "zh": "反复点击同一按钮，在多套动态渐变配色之间切换。"
+  },
+  "border-beam-button": {
+    "en": "Click Generate to change the color of the light moving around the button border.",
+    "zh": "点击生成按钮，切换沿边框移动的光束配色。"
+  },
+  "metal-button": {
+    "en": "Switch metal finishes and inspect the animated reflections around the button rim.",
+    "zh": "切换不同金属材质，观察按钮边缘流动的反光。"
+  },
+  "cosmic-button": {
+    "en": "Toggle between the launch and orbit labels on a space-themed button.",
+    "zh": "点击星际主题按钮，在发射与入轨两种状态间切换。"
+  },
+  "organic-button": {
+    "en": "Simulate saving an item to a library and see the icon and textured fill change.",
+    "zh": "模拟把内容加入收藏库，观察曲线按钮的图标和填充样式变化。"
+  },
+  "halo-button": {
+    "en": "Simulate a deployment with an animated loading label, leading icon and completion state.",
+    "zh": "在本地模拟一次部署，查看前置图标、加载文字动画和完成状态。"
+  },
+  "copy-button": {
+    "en": "Copy a command from a code snippet and check the feedback on the clipboard button.",
+    "zh": "复制一行安装命令，查看剪贴板按钮给出的操作反馈。"
+  },
+  "minimal-card": {
+    "en": "Pair a landscape photo with a title and caption in a compact image card.",
+    "zh": "将风景图、标题和说明组合为一张紧凑的图片卡片。"
+  },
+  "cutout-card": {
+    "en": "Reveal the action on a photo with cutout corners and toggle its saved state.",
+    "zh": "在带镂空边角的照片上找到收藏按钮，点按切换保存状态。"
+  },
+  "texture-card": {
+    "en": "Respond to a design review invitation on a textured card with attendee avatars.",
+    "zh": "查看设计评审邀请中的时间和成员头像，尝试接受或拒绝邀请。"
+  },
+  "shift-card": {
+    "en": "Reveal a subscription plan and its features as the card slides, then select the plan.",
+    "zh": "展开滑移卡片查看订阅方案和功能清单，再选择该方案。"
+  },
+  "folded-card": {
+    "en": "Build a team chat preview with a folded paper corner, a grid and message bubbles.",
+    "zh": "利用纸张折角、网格和消息气泡组合出团队对话预览。"
+  },
+  "shadow-card": {
+    "en": "Layer a pixel gradient, soft glow and vertical type on an archive cover.",
+    "zh": "在设计归档封面上叠加像素渐变、光晕与竖排文字。"
+  },
+  "organic-card": {
+    "en": "Open a photo story with a curved corner and follow its link to the compact layout.",
+    "zh": "浏览带曲线切角的图文卡片，点击链接切换到紧凑布局。"
+  },
+  "organic-card-small": {
+    "en": "Fit an image, category, edition and title into a compact card with a curved edge.",
+    "zh": "在紧凑的曲边卡片中安排图片、分类、期号与标题。"
+  },
+  "halo-card": {
+    "en": "Refresh a sample production report and save it from a card with a frosted border.",
+    "zh": "在带磨砂边框的卡片中刷新示例环境报告，体验保存操作。"
+  },
+  "border-beam-card": {
+    "en": "Pause and resume simulated cloud sync to see the light around the card turn on and off.",
+    "zh": "暂停或恢复模拟云同步，查看边框流光如何随连接状态变化。"
+  },
+  "expandable": {
+    "en": "Expand a compact order card to inspect shipment details, then collapse it in place.",
+    "zh": "展开订单卡查看配送详情，再原地收起，观察宽度和高度的过渡。"
+  },
+  "hero-dithering": {
+    "en": "Place a headline beside a dithered wave and see the moving pattern turn into pixels.",
+    "zh": "将标题与抖动波纹并排展示，观察连续的波形如何变成运动的像素。"
+  },
+  "hero-color-panel": {
+    "en": "Combine five moving color panels with a headline, description and action link.",
+    "zh": "把五块动态色板与主标题、说明和操作链接组合成首屏。"
+  },
+  "hero-heatmap": {
+    "en": "Turn a transparent mark into a glowing WebGL heatmap with a CSS fallback.",
+    "zh": "给透明图标添加流动的热力图效果，无 WebGL 时显示 CSS 静态图形。"
+  },
+  "hero-liquid-metal": {
+    "en": "Give a logo moving metal reflections and keep the mark visible without WebGL.",
+    "zh": "给标志添加流动的金属反光，查看无 WebGL 环境下的静态效果。"
+  },
+  "hero-static-radial-gradient": {
+    "en": "Blend fine grain into a radial gradient behind a split hero layout.",
+    "zh": "在分栏首屏的径向渐变上加入细颗粒纹理，观察颜色过渡与文字对比度。"
+  },
+  "bg-media": {
+    "en": "Overlay a caption on a looping local video and use the playback control to pause it.",
+    "zh": "在循环播放的本地视频上叠加文字，使用播放控件暂停或继续观看。"
+  },
+  "marketing-hero-analytics": {
+    "en": "Inspect a traffic curve with the pointer or arrow keys in an analytics landing page.",
+    "zh": "在分析产品的首屏上移动鼠标或按方向键，逐点查看流量曲线。"
+  },
+  "marketing-feature-code": {
+    "en": "Present network policy features alongside a code example in a two-part section.",
+    "zh": "并排展示网络策略功能与代码示例，说明如何在产品页中组织技术内容。"
+  },
+  "feature-sticky-section": {
+    "en": "Scroll through open source projects and follow the active section in a sticky navigation list.",
+    "zh": "滚动浏览开源项目，观察固定导航中的选中项如何跟随内容变化。"
+  },
+  "feature-carousel": {
+    "en": "Follow a four-step product tour, pause it and inspect the transition between screenshots.",
+    "zh": "浏览四步产品导览，暂停自动轮播，查看两张截图间的切换效果。"
+  },
+  "logo-carousel": {
+    "en": "Rotate logos independently in four columns while keeping the grid in place.",
+    "zh": "查看四列标志各自轮换时的过渡，整个网格布局保持稳定。"
+  },
+  "tweet-grid": {
+    "en": "Render local posts as a three-column masonry grid without an embedded social media script.",
+    "zh": "把本地动态排成三列瀑布流，无需加载第三方嵌入脚本。"
+  },
+  "gateway-endpoint-illustration": {
+    "en": "Show several model providers around a single gateway using a customizable SVG diagram.",
+    "zh": "用 SVG 示意图展示多个模型服务与同一网关端点的连接关系。"
+  },
+  "gateway-route-illustration": {
+    "en": "Trace paths between a gateway and its providers with curved lines and a gradient ring.",
+    "zh": "沿弧形连线查看网关与不同服务的路由关系，观察渐变圆环的标注方式。"
+  },
+  "gateway-svg-illustration": {
+    "en": "Inspect the SVG paths and nodes in a diagram of traffic passing through a gateway.",
+    "zh": "沿图中的节点和连线查看流量经过网关的路径，并了解 SVG 结构。"
+  },
+  "illustration-card-grid": {
+    "en": "Combine gateway diagrams and feature cards to explain model access, routing and failover.",
+    "zh": "用图文卡片介绍模型接入、路由和故障切换，查看插图如何与功能说明搭配。"
+  },
+  "illustration-cursor": {
+    "en": "Show several named cursors in one workspace to illustrate a collaborative editing session.",
+    "zh": "把多个带姓名的光标放在同一画面中，演示多人编辑界面的效果。"
+  },
+  "illustration-comment-bubble": {
+    "en": "Combine an author label, device icons and inline code in a review comment bubble.",
+    "zh": "在评审气泡中放入作者名、设备图标与行内代码，展示协作评论的排版。"
+  },
+  "illustration-fluid-rendering": {
+    "en": "Trace the connections between a storefront, its content and a catalog.",
+    "zh": "沿图中的连线查看内容、店铺和目录之间的关系，了解流式渲染图解的布局。"
+  },
+  "illustration-globe-vercel": {
+    "en": "Replay a globe animation to see how a deployment network connects locations.",
+    "zh": "重播地球动画，查看全球部署网络中各个地点如何相连。"
+  },
+  "illustration-graph": {
+    "en": "Spot the highlighted incident on a chart of API error rates over the last twelve hours.",
+    "zh": "在十二小时的示例错误率曲线上，查看异常时间段的高亮标记。"
+  },
+  "tabs-illustration-vercel": {
+    "en": "Switch between generation demos and pause the illustration to inspect each stage.",
+    "zh": "按生成能力切换演示，暂停动画查看不同阶段的画面。"
+  },
+  "circuit-board": {
+    "en": "Follow pulses along circuit traces into a central chip framed by technology cards.",
+    "zh": "跟随电路上的脉冲观察连线如何汇入中央芯片，查看周围的技术卡片。"
+  },
+  "fluid-ai-workloads": {
+    "en": "Illustrate an AI processing pipeline with moving signals and distinct workload states.",
+    "zh": "用移动信号和不同任务状态展示 AI 处理管道的工作过程。"
+  },
+  "security-checkpoint": {
+    "en": "Watch an animated checkpoint separate unusual signals from the rest of the stream.",
+    "zh": "观察示意动画如何从连续信号中标出并拦截异常项。"
+  },
+  "merging-bubbles": {
+    "en": "Bring two icons together in merging bubbles and customize the first icon with an SVG slot.",
+    "zh": "让两个图标随气泡靠拢并融合，通过插槽替换起始 SVG 图案。"
+  },
+  "globe": {
+    "en": "Drag a 3D globe or use the arrow keys to explore city markers on a network map.",
+    "zh": "拖动三维地球仪，或用方向键旋转，查看网络地图上的城市标记。"
+  },
+  "mock-browser-window": {
+    "en": "Switch sidebar pages in a Safari-style mockup and watch its sample address update.",
+    "zh": "在模拟浏览器侧栏选择不同页面，观察地址栏中的示例网址同步更新。"
+  },
+  "apple-iphone-17-pro": {
+    "en": "Change the phone frame color and resize the Dynamic Island in a device mockup.",
+    "zh": "更换手机模型的边框颜色，切换顶部灵动岛的尺寸。"
+  },
+  "apple-keyboard": {
+    "en": "Press a key on the virtual keyboard and inspect its emitted value below the keys.",
+    "zh": "点按屏幕键盘，在下方查看组件传出的键值。"
+  },
+  "apple-watch-ultra": {
+    "en": "Rotate the compass on a watch face and inspect the heading, altitude and temperature.",
+    "zh": "转动表盘上的指南针，查看方位、海拔和温度等示例数据。"
+  },
+  "mac-screen": {
+    "en": "Place pixel art inside a classic CRT monitor frame and see how the image fits the screen.",
+    "zh": "将像素风山景嵌进经典显像管显示器外框，查看图片与屏幕的适配效果。"
+  },
+  "apple-pro-display-xdr": {
+    "en": "Switch display content and select apps in the dock of a desktop monitor mockup.",
+    "zh": "切换显示器模型的画面内容，在桌面程序坞中选择应用。"
+  },
+  "three-d-carousel": {
+    "en": "Rotate a 3D photo carousel with the arrow keys to bring each image to the front.",
+    "zh": "通过左右方向键转动立体相册，让不同照片依次来到前景。"
+  },
+  "hover-video-player": {
+    "en": "Hover over a thumbnail to play a muted local video excerpt with a short start delay.",
+    "zh": "将指针移到封面上，短暂延迟后静音预览本地视频的指定片段。"
+  },
+  "youtube-video-player": {
+    "en": "Expand a local video preview or enter a YouTube URL or ID to try playback on demand.",
+    "zh": "展开本地视频预览，也可以输入 YouTube 链接或视频 ID 按需播放。"
+  },
+  "loading-carousel": {
+    "en": "Browse helpful tips over a gradient background while a loading screen is displayed.",
+    "zh": "在渐变加载画面上轮换提示文字，也可以通过前后按钮手动浏览。"
+  },
+  "grid-beam": {
+    "en": "Switch the light on and off and try different palettes on a four-by-five grid.",
+    "zh": "在四行五列的网格上切换光束开关和配色，观察线条的发光效果。"
+  },
+  "bg-animated-fractal-dot-grid": {
+    "en": "Watch blue dots and mint highlights form ripples behind a heading.",
+    "zh": "查看标题背后的蓝色点阵和薄荷绿高光怎样组成扩散的波纹。"
+  },
+  "canvas-fractal-grid": {
+    "en": "Layer a gradient across a canvas dot grid and watch waves travel between the points.",
+    "zh": "在 Canvas 点阵上叠加渐变，观察波纹如何在各个点之间传播。"
+  },
+  "stripe-bg-guides": {
+    "en": "Place moving highlights on an eight-column layout with a mix of solid and dashed guides.",
+    "zh": "在八列布局中组合实线与虚线，观察高光沿辅助线移动的效果。"
+  },
+  "shader-lens-blur": {
+    "en": "Drag a slider to compare four variations of a blurred lens shader.",
+    "zh": "拖动滑块切换四种着色器效果，对比光晕的形状和模糊程度。"
+  },
+  "svg-shapes": {
+    "en": "Choose a geometric SVG from the menu and inspect the matching Vue component.",
+    "zh": "从菜单选择几何图形，查看对应 SVG 组件的用法。"
+  },
+  "svg-shapes-animated": {
+    "en": "Switch animated SVG shapes and replay the motion to study how each shape appears.",
+    "zh": "选择不同的 SVG 几何图形，重播动画查看各自的入场过程。"
+  },
+  "svg-bands": {
+    "en": "Compare decorative SVG frames, zigzag dividers and edges for landing page sections.",
+    "zh": "切换装饰边框、锯齿分隔带和不同页头边缘，查看区块间的衔接。"
+  },
+  "texture-overlay": {
+    "en": "Compare CSS patterns on the same background by selecting a texture from the menu.",
+    "zh": "在同一背景上选择不同 CSS 纹理，对比图案的疏密和叠加效果。"
+  },
+  "distorted-glass": {
+    "en": "Apply an SVG distortion filter over a sunset landscape to create a rippled glass surface.",
+    "zh": "在日落山景上叠加 SVG 扭曲滤镜，观察玻璃波纹造成的局部变形。"
+  },
+  "bg-image-texture": {
+    "en": "Switch between image textures under a paper sample to compare the surface grain.",
+    "zh": "在纸张样本上切换背景图片，比较不同材质的颗粒感。"
+  },
+  "edge-blur": {
+    "en": "Soften the top and bottom of a landscape with stacked blur layers and gradient masks.",
+    "zh": "通过多层模糊和渐变蒙版柔化山景图的上下边缘，保留中间的清晰细节。"
+  },
+  "dither-image": {
+    "en": "Choose a local photo and change the Bayer matrix size to compare dither patterns.",
+    "zh": "选择一张本地照片，调整 Bayer 矩阵大小，对比不同密度的抖动图案。"
+  },
+  "fluted-glass": {
+    "en": "Change the glass shape and distortion strength to see how a photo refracts behind the ribs.",
+    "zh": "切换玻璃形状并调整扭曲强度，观察照片透过竖纹时的折射变化。"
+  },
+  "text-animate": {
+    "en": "Choose an entrance effect and replay the animation one character at a time.",
+    "zh": "选择文字入场效果，重播动画，比较每个字符出现时的节奏。"
+  },
+  "typewriter": {
+    "en": "Keep the start of a sentence fixed while the ending types and cycles through three phrases.",
+    "zh": "固定句子开头，让结尾的三段短语轮流打出和替换。"
+  },
+  "rolling-number": {
+    "en": "Add or subtract 257 and see individual digits roll into place with spring motion.",
+    "zh": "每次加上或减去 257，观察各数位怎样滚动并回弹到目标值。"
+  },
+  "pixel-heading-character": {
+    "en": "Cycle through pixel fonts one character at a time while keeping the title readable.",
+    "zh": "让标题中的字符依次切换像素字体，查看逐字变化的节奏。"
+  },
+  "pixel-heading-word": {
+    "en": "Hover over a headline to switch the entire word from square pixels to circular dots.",
+    "zh": "悬停在标题上，让整组文字从方形像素切换成圆点字形。"
+  },
+  "pixel-paragraph-words": {
+    "en": "Pick a few words in a sentence and give them a pixel font while the rest stays plain.",
+    "zh": "在普通句子中选出几个词，单独套用像素字体来突出重点。"
+  },
+  "pixel-paragraph-words-inverse": {
+    "en": "Mix a circular pixel font with selected words in monospace to vary the rhythm of a paragraph.",
+    "zh": "用圆点像素字体排版段落，再将指定词换成等宽字体形成对比。"
+  },
+  "text-gif": {
+    "en": "Fill large letters with a moving SVG gradient and clip the animation to the text.",
+    "zh": "把动态 SVG 渐变裁切进大号文字，让颜色在字形内部流动。"
+  },
+  "gradient-heading": {
+    "en": "Compare two bold headline gradients at the same size and weight.",
+    "zh": "将两行标题设为相同字号与字重，对比两种不同的渐变配色。"
+  },
+  "neumorph-eyebrow": {
+    "en": "Compare soft, raised labels in default, primary and secondary styles.",
+    "zh": "对比默认、主要和次要三种标签样式，查看柔和阴影形成的浮雕感。"
+  },
+  "lightboard": {
+    "en": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
+    "zh": "输入中文，在灯牌上画画，或输入 12:34 切换到七段数字。"
+  },
+  "squiggle-arrow": {
+    "en": "Compare three hand-drawn arrow styles and see how to reverse the direction of a curve.",
+    "zh": "对比平滑、弹跳和波浪三种手绘箭头，查看如何反转曲线方向。"
+  },
+  "bg-animated-gradient": {
+    "en": "Place an animated radial gradient behind a title to create an aurora effect.",
+    "zh": "在标题背后放置动态径向渐变，查看缓慢流动的极光效果。"
+  },
+  "base-select": {
+    "en": "Try a theme selector with light, dark and system options and a default selection.",
+    "zh": "试用浅色、深色和跟随系统三个选项，查看如何设置下拉框的默认值。"
+  },
+  "base-tooltip": {
+    "en": "Hover over a star or focus it with the keyboard to reveal a hint before toggling a favorite.",
+    "zh": "将鼠标移到星标上，或用键盘聚焦，阅读提示后切换收藏状态。"
+  },
+  "glow-button": {
+    "en": "Move the pointer over the button to guide the glow, then click to change its color.",
+    "zh": "移动指针控制光晕位置，点击按钮在暖橙和薄荷绿之间切换。"
+  },
+  "type-animate": {
+    "en": "Cycle through short project ideas inside an animated typing prompt.",
+    "zh": "在输入提示条中轮播项目创意，观察短语自动打出和替换的效果。"
+  },
+  "shader-shape-lens-blur": {
+    "en": "Edit the lens dimensions and shader controls while watching the preview update.",
+    "zh": "调整透镜的尺寸和着色器参数，实时观察图形与光晕的变化。"
+  },
+  "authentication-01": {
+    "en": "Try sign-in form validation with fictional details. This local demo sends and stores nothing.",
+    "zh": "使用虚构信息试用登录表单校验，示例只在本地运行，输入内容不会发送或保存。"
+  }
+}

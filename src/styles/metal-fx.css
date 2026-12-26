@@ -1,0 +1,212 @@
+/* Adapted from metal-fx 1.0.4 by Jakub Antalik. MIT, see licenses/metal-fx.txt. */
+
+.cu-metal-fx-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: visible;
+  background: #272727;
+  color: #f8f8f8;
+}
+.cu-metal-fx-root[data-metal-theme='light'] {
+  background: #ffffff;
+  color: #1d1d1d;
+}
+
+.cu-metal-fx-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 50px 0 rgba(255, 255, 255, 0.02);
+}
+.cu-metal-fx-root[data-metal-theme='light']::before {
+  box-shadow: inset 0 0 50px 0 rgba(0, 0, 0, 0.02);
+}
+
+.cu-metal-fx-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.cu-metal-fx-root[data-metal-theme='light']::after {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.cu-metal-fx-root[data-variant='circle']::after {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+.cu-metal-fx-root[data-metal-theme='light'][data-variant='circle']::after {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.cu-metal-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.cu-metal-fx-inner {
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cu-metal-fx-root[data-variant='button'][data-shape='pill'] .cu-metal-fx-inner {
+  border-radius: calc(var(--mfx-radius, 20px) - 3px);
+}
+.cu-metal-fx-root[data-variant='button'][data-shape='circle'] .cu-metal-fx-inner {
+  border-radius: calc(var(--mfx-radius, 16px) - 3px);
+}
+.cu-metal-fx-root[data-variant='circle'][data-shape='pill'] .cu-metal-fx-inner {
+  inset: 0;
+  border-radius: var(--mfx-radius, 20px);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.cu-metal-fx-root[data-variant='circle'][data-shape='circle'] .cu-metal-fx-inner {
+  inset: 0;
+  border-radius: var(--mfx-radius, 16px);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.cu-metal-fx-root[data-metal-theme='light'][data-variant='circle'][data-shape='pill']
+  .cu-metal-fx-inner,
+.cu-metal-fx-root[data-metal-theme='light'][data-variant='circle'][data-shape='circle']
+  .cu-metal-fx-inner {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0);
+}
+
+.cu-metal-fx-glow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.cu-metal-fx-root[data-metal-theme='light'] .cu-metal-fx-glow-svg {
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  mix-blend-mode: multiply;
+
+  opacity: 0.2746;
+  filter: saturate(5.355) brightness(0.78);
+}
+
+.cu-metal-fx-root[data-variant='circle'][data-shape='circle'][data-metal-theme='light']
+  .cu-metal-fx-glow-svg {
+  filter: saturate(7.5) brightness(0.6);
+}
+
+.cu-metal-fx-content {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+}
+.cu-metal-fx-content > * {
+  pointer-events: auto;
+}
+.cu-metal-fx-root[data-normalize='true'] .cu-metal-fx-content > * {
+  background: transparent !important;
+  border: 0 !important;
+
+  box-shadow: none !important;
+}
+
+[data-cu-metal-fx-reflection] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 0;
+  isolation: isolate;
+}
+.cu-metal-fx-reflection-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: blur(4px) saturate(1.2) brightness(1.58);
+}
+.cu-metal-fx-reflection-stroke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: saturate(1.35) brightness(1.75);
+}
+
+[data-cu-metal-fx-reflect-host] {
+  isolation: isolate;
+}
+
+.cu-metal-fx-root {
+  min-width: 0;
+  vertical-align: middle;
+  line-height: 1;
+}
+.cu-metal-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+}
+.cu-metal-fx-root[data-metal-renderer='webgl'] .cu-metal:before,
+.cu-metal-fx-root[data-metal-renderer='webgl'] .cu-metal:after {
+  display: none;
+}
+.cu-metal-fx-root[data-normalize='true'][data-surface='default'] {
+  background: var(--cu-accent);
+  color: var(--cu-on-accent);
+}
+.cu-metal-fx-root[data-normalize='true']:is(
+    [data-surface='outline'],
+    [data-surface='ghost'],
+    [data-surface='link']
+  ) {
+  background: var(--cu-surface);
+  color: var(--cu-ink);
+}
+.cu-metal-fx-root[data-normalize='true'][data-surface='secondary'] {
+  background: var(--cu-muted);
+  color: var(--cu-ink);
+}
+.cu-metal-fx-root[data-normalize='true'][data-surface='destructive'] {
+  background: var(--cu-danger);
+  color: #fff;
+}
+.cu-metal-fx-root[data-normalize='true'] .cu-metal {
+  color: inherit;
+}
+.cu-metal-fx-root[data-metal-renderer='css'] .cu-metal-fx-inner {
+  visibility: hidden;
+}
+.cu-metal-fx-root[data-metal-renderer='css']:after {
+  display: none;
+}

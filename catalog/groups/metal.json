@@ -1,0 +1,8 @@
+{
+  "metal-button": [
+    "MetalButton",
+    "金属反光按钮",
+    "metal-button.ts",
+    "MetalIconButton"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "globe": [
+    "MarketingHeroGlobe",
+    "可拖动、带城市标记的 3D 地球仪",
+    "globe.vue",
+    "DefaultShowcaseGlobe showcaseDefaultMarkers showcaseDefaultArcs stickerMarkers liveMarkers interactiveMarkers polaroidMarkers pulseMarkers barMarkers analyticsMarkers flightArcs flightMarkers labelMarkers satelliteMarkers cdnMarkers cdnArcs weatherMarkers showcaseConfigs showcases getShowcaseMarkers getShowcaseArcs"
+  ]
+}

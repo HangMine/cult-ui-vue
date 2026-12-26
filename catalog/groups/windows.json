@@ -1,0 +1,14 @@
+{
+  "mock-browser-window": [
+    "BrowserWindow",
+    "浏览器窗口",
+    "mock-browser-window.vue",
+    "BrowserWindow~MockBrowserWindow"
+  ],
+  "mac-screen": [
+    "MacScreen",
+    "经典电脑屏幕",
+    "mac-screen.vue",
+    ""
+  ]
+}

@@ -1,0 +1,110 @@
+.cu-deploy-demo {
+  display: grid;
+  gap: 32px;
+  width: min(100%, 700px);
+  padding: 12px 0;
+}
+.cu-deploy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  --globe-bg: var(--cu-surface);
+  --globe-dot: var(--cu-dim);
+  --globe-wire: var(--cu-line);
+  --globe-error: var(--cu-danger);
+}
+.cu-deploy-svg {
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  display: block;
+  overflow: visible;
+}
+.cu-deploy-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  border: 1px solid var(--globe-wire);
+  background: var(--globe-bg);
+  box-shadow: var(--cu-shadow);
+  border-radius: 8px;
+  font: 12px var(--cu-mono);
+  color: var(--globe-dot);
+  overflow: hidden;
+}
+.cu-deploy-badge span {
+  padding: 8px 16px;
+}
+.cu-deploy[data-status='error'] .cu-deploy-badge span {
+  color: var(--cu-danger);
+}
+.cu-deploy-badge button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: inherit;
+  border-left: 1px solid var(--cu-line);
+  width: 38px;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+}
+.cu-deploy-badge button:is(:hover, :focus-visible) {
+  background: var(--cu-muted);
+  color: var(--cu-ink);
+  outline-offset: -3px;
+}
+.cu-deploy-controls,
+.cu-deploy-controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cu-deploy-controls > div {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--cu-muted);
+}
+.cu-deploy-controls button {
+  min-height: 32px;
+  border-radius: 99px;
+  border: 0;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--cu-ink);
+  font-weight: 500;
+  line-height: 1.1;
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.cu-deploy-controls button[aria-pressed='true'] {
+  background: var(--cu-accent);
+  color: var(--cu-on-accent);
+}
+.cu-deploy-controls button[aria-label] {
+  padding: 6px;
+  width: 32px;
+}
+.cu-deploy-controls button[aria-label]::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  background: var(--swatch);
+}
+.cu-deploy-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

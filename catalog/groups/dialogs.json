@@ -1,0 +1,14 @@
+{
+  "expandable-screen": [
+    "ExpandableScreen",
+    "全屏展开视图",
+    "expandable-screen.ts",
+    "ExpandableScreenTrigger ExpandableScreenContent ExpandableScreenBackground useExpandableScreen"
+  ],
+  "family-drawer": [
+    "FamilyDrawerRoot",
+    "多视图底部抽屉",
+    "family-drawer.ts",
+    "FamilyDrawerTrigger FamilyDrawerPortal FamilyDrawerOverlay FamilyDrawerContent FamilyDrawerAnimatedWrapper FamilyDrawerAnimatedContent FamilyDrawerClose FamilyDrawerTitle FamilyDrawerDescription FamilyDrawerHeader FamilyDrawerButton FamilyDrawerSecondaryButton FamilyDrawerViewContent useFamilyDrawer"
+  ]
+}

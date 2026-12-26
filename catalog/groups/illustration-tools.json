@@ -1,0 +1,20 @@
+{
+  "illustration-card-grid": [
+    "IllustrationCardGrid",
+    "插图卡片组",
+    "illustration-card-grid.ts",
+    "DEFAULT_ILLUSTRATION_CARD_GRID_ITEMS"
+  ],
+  "illustration-cursor": [
+    "Cursor",
+    "协作光标",
+    "illustration-cursor.ts",
+    "CursorSvg CursorDemo"
+  ],
+  "illustration-comment-bubble": [
+    "CommentBubble",
+    "协作评论气泡",
+    "illustration-comment-bubble.ts",
+    "Code CommentBubbleDemo"
+  ]
+}

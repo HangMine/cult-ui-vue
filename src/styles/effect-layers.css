@@ -1,0 +1,26 @@
+.cu-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cu-image-texture {
+  position: relative;
+}
+.cu-edge-blur {
+  pointer-events: none;
+  isolation: isolate;
+  z-index: 40;
+  inset-inline: 0;
+}
+.cu-distortion {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #f5f5f51a;
+}
+.cu-glass-noise {
+  position: absolute;
+  inset: -25px;
+  background: repeating-radial-gradient(circle at 50% 50%, #fff0, #fff3 10px, #fff 31px);
+  background-size: 6px 6px;
+  backdrop-filter: blur(0.25px);
+}

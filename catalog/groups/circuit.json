@@ -1,0 +1,8 @@
+{
+  "circuit-board": [
+    "CircuitBoard",
+    "芯片脉冲连线与技术卡片",
+    "circuit-board.tsx",
+    ""
+  ]
+}

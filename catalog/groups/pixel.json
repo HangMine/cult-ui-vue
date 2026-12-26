@@ -1,0 +1,26 @@
+{
+  "pixel-heading-character": [
+    "PixelHeadingCharacter",
+    "逐字像素标题",
+    "pixel-heading-character.ts",
+    "PixelHeadingCharacter~PixelHeading"
+  ],
+  "pixel-heading-word": [
+    "PixelHeadingWord",
+    "整词像素标题",
+    "pixel-heading-word.ts",
+    "PIXEL_FONTS"
+  ],
+  "pixel-paragraph-words": [
+    "PixelParagraph",
+    "像素关键词",
+    "pixel-paragraph-words.ts",
+    ""
+  ],
+  "pixel-paragraph-words-inverse": [
+    "PixelParagraphInverse",
+    "反转像素段落",
+    "pixel-paragraph-words-inverse.ts",
+    ""
+  ]
+}

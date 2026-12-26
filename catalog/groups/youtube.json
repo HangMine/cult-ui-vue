@@ -1,0 +1,8 @@
+{
+  "youtube-video-player": [
+    "YouTubePlayer",
+    "可展开视频播放器",
+    "youtube-video-player.vue",
+    "YouTubePlayerControls"
+  ]
+}

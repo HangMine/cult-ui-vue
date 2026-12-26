@@ -1,0 +1,101 @@
+.cu-pick-trigger code {
+  font: 500 13px var(--cu-mono);
+  margin-inline: 2px auto;
+}
+.cu-pick-trigger span {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.cu-picker.cu-note-panel {
+  width: min(288px, calc(100vw - 25px));
+  display: grid;
+  gap: 13px;
+}
+.cu-pick-field {
+  cursor: crosshair;
+  position: relative;
+  height: 142px;
+  touch-action: none;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px #0002;
+  background:
+    linear-gradient(to bottom, #fff, transparent 50%, black),
+    linear-gradient(to right, #808080, hsl(var(--chosen-hue) 100% 50%));
+}
+.cu-pick-field span {
+  position: absolute;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px #0003,
+    0 1px 6px #0006;
+}
+.cu-hue {
+  appearance: none;
+  width: 100%;
+  margin: 3px 0;
+  height: 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: linear-gradient(90deg, red, #ff0, #0f0, cyan, blue, magenta, red);
+}
+.cu-hue::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  background: white;
+  box-shadow: 0 0 4px #0005;
+  border-radius: 50%;
+}
+.cu-hue::-moz-range-thumb {
+  border: 0;
+  width: 17px;
+  height: 17px;
+  background: white;
+  box-shadow: 0 0 4px #0005;
+  border-radius: 50%;
+}
+.cu-color-access.cu-sr-only:focus-within {
+  position: static;
+  clip-path: none;
+  clip: auto;
+  width: auto;
+  height: auto;
+  display: grid;
+}
+.cu-color-access label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cu-palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  justify-items: center;
+}
+.cu-palette button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 50%;
+  color: white;
+  transition: transform 0.24s var(--cu-ease);
+}
+.cu-palette button:is(:hover, :focus-visible) {
+  transform: scale(1.12);
+}
+.cu-palette button svg {
+  filter: drop-shadow(0 1px 2px #0007);
+}

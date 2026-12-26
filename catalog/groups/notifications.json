@@ -1,0 +1,14 @@
+{
+  "halo-toast": [
+    "PolishedToaster",
+    "光晕消息队列",
+    "halo-toast.ts",
+    "PolishedToastSurface showPolishedToast dismissPolishedToast HaloToast"
+  ],
+  "halo-notification": [
+    "HaloPolishedNotification",
+    "光晕通知",
+    "halo-notification.ts",
+    "HaloPolishedToastSurface HaloNotification"
+  ]
+}

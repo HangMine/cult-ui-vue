@@ -1,0 +1,188 @@
+.cu-video-pad {
+  padding: 0;
+  position: relative;
+  border-radius: 14px;
+  max-width: 100%;
+  box-shadow:
+    0 0 0 7px var(--cu-surface),
+    0 0 0 8px var(--cu-line),
+    var(--cu-shadow);
+}
+.cu-video,
+.cu-youtube {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  aspect-ratio: 16/9;
+}
+.cu-video,
+.cu-youtube-dialog {
+  background: #0c0d10;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 13px;
+  box-shadow: 0 6px 16px #0001;
+}
+.cu-video-pad > .cu-video {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.cu-video-crop,
+.cu-video-toggle,
+.cu-video-layer,
+.cu-youtube-thumb {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.cu-video-crop video,
+.cu-video-crop img,
+.cu-vimeo,
+.cu-vimeo iframe,
+.cu-youtube-dialog > video,
+.cu-youtube-dialog > iframe,
+.cu-youtube-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+.cu-youtube-thumb,
+.cu-video-toggle,
+.cu-video-button {
+  border: 0;
+  cursor: pointer;
+  color: white;
+  background: transparent;
+}
+.cu-youtube-thumb,
+.cu-video-toggle {
+  width: 100%;
+  height: 100%;
+}
+.cu-youtube-thumb:focus-visible,
+.cu-video-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+}
+.cu-video-layer {
+  pointer-events: none;
+  font-size: 14px;
+  background: #0002;
+  text-shadow: 0 1px 5px #0004;
+  animation: cu-in 0.24s var(--cu-ease);
+}
+.cu-video-tools {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  gap: 7px;
+  padding: 24px 12px 12px;
+  align-items: center;
+  background: linear-gradient(transparent, #000a);
+  transition: opacity 0.2s;
+}
+.cu-video-button {
+  display: grid;
+  place-items: center;
+  background: #181a2355;
+  padding: 0;
+  min-height: 32px;
+  min-width: 32px;
+  border-radius: 24px;
+  transition: background 0.16s;
+}
+.cu-video-button:hover {
+  background: #ffffff30;
+}
+.cu-video-volume {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.cu-video-tools input[type='range'] {
+  min-width: 0;
+  height: 4px;
+  cursor: pointer;
+  accent-color: #fff;
+  flex: 1;
+}
+.cu-video-volume input[type='range'] {
+  width: clamp(24px, 9vw, 60px);
+}
+.cu-video-expand[data-visible='false']:not(:focus-within),
+.cu-video-tools[data-visible='false']:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+.cu-youtube-dialog {
+  padding: 0;
+  border: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+}
+.cu-youtube-dialog:modal {
+  position: fixed;
+  aspect-ratio: 16/9;
+  width: min(94vw, 160svh, 1150px);
+  height: auto;
+  animation: cu-in 0.26s var(--cu-ease);
+}
+.cu-youtube-dialog::backdrop {
+  background: #060912cc;
+  backdrop-filter: blur(7px);
+}
+.cu-youtube-thumb:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 52%, #0009);
+}
+.cu-youtube-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #f22;
+  width: 66px;
+  height: 45px;
+  transition: transform 0.25s var(--cu-ease);
+  box-shadow: 0 4px 18px #0003;
+}
+.cu-youtube-thumb:hover .cu-youtube-play {
+  transform: scale(1.1);
+}
+.cu-youtube-thumb strong {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  right: 5%;
+  font-size: 16px;
+  font-weight: 560;
+  text-align: left;
+  z-index: 1;
+}
+.cu-video-expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  transition: opacity 0.2s;
+}
+.cu-video-expand button {
+  background: #1212159c;
+}
+.cu-video-expand button:hover {
+  background: #121215d0;
+}

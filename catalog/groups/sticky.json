@@ -1,0 +1,8 @@
+{
+  "feature-sticky-section": [
+    "OSSSection",
+    "跟随滚动定位的开源项目导航",
+    "feature-sticky-section.vue",
+    "StickySection defaultOSSSectionProjects OSSSectionComponents"
+  ]
+}

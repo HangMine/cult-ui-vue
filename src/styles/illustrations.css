@@ -1,0 +1,26 @@
+.cu-illustration {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.cu-illustration-stage,
+.cu-gateway-stage {
+  max-width: 100%;
+  width: min(520px, 100%);
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.cu-gateway-stage {
+  width: min(430px, 100%);
+  padding: 7% 5%;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #1719230c;
+}
+.cu-gateway-stage .cu-illustration,
+.cu-illustration-stage .cu-illustration {
+  width: 100%;
+  height: auto;
+}

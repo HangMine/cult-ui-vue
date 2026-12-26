@@ -1,0 +1,14 @@
+{
+  "agent-suggest-card-stack": [
+    "AgentSuggestCardStack",
+    "助手建议卡片组",
+    "agent-suggest-card-stack.tsx",
+    "AgentSuggestDefs AgentSuggestCardFrame AgentSuggestBotBadge AgentSuggestCommitButton VercelLogo EyeIcon"
+  ],
+  "speech-bubble": [
+    "SpeechBubble",
+    "输入对话气泡",
+    "speech-bubble.ts",
+    "SpeechBubbleRoot SpeechBubbleBody SpeechBubbleTail SpeechBubbleText SpeechBubbleCursor"
+  ]
+}

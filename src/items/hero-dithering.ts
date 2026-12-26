@@ -1,0 +1,3 @@
+export { HeroDithering, useHeroDithering, HeroDitheringRoot, HeroDitheringContainer, HeroDitheringContent, HeroDitheringHeading, HeroDitheringDescription, HeroDitheringActions, HeroDitheringCTA, HeroDitheringBadges, HeroDitheringVisual, HeroDitheringMobileVisual, AISDKIcon, NextjsIcon } from '../components/hero-dithering'
+export type { HeroDitheringActionsProps, HeroDitheringBadgesProps, HeroDitheringCTAProps, HeroDitheringDescriptionProps, HeroDitheringHeadingProps, HeroDitheringMobileVisualProps, HeroDitheringProps, HeroDitheringRootProps, HeroDitheringTechItem, HeroDitheringVisualProps } from '../components/hero-dithering'
+export { HeroDithering as default } from '../components/hero-dithering'

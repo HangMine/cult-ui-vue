@@ -1,0 +1,175 @@
+.cu-folded {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--cu-ink);
+  text-decoration: none;
+  background: var(--cu-surface);
+  border-radius: 12px 0 12px 12px;
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 40px) 0,
+    100% 40px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+  transition: transform 0.3s var(--cu-ease);
+}
+.cu-fold-link {
+  display: block;
+}
+.cu-fold-link:hover {
+  transform: translateY(-3px);
+}
+.cu-fold {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(
+    45deg,
+    var(--cu-line),
+    var(--cu-surface) 47%,
+    var(--cu-line) 50%,
+    transparent 51%
+  );
+  border: 1px solid var(--cu-line);
+  border-bottom-left-radius: 8px;
+  box-shadow: -3px 4px 8px #0001;
+}
+.cu-fold-border {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid var(--cu-line);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.cu-fold-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  height: 228px;
+  background: var(--cu-muted);
+  overflow: hidden;
+}
+.cu-fold-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cu-fold-grid i,
+.cu-fold-grid b {
+  position: absolute;
+  display: block;
+  opacity: 0.12;
+}
+.cu-fold-grid i {
+  left: 0;
+  right: 0;
+  border-top: 1px dashed;
+}
+.cu-fold-grid b {
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed;
+}
+.cu-fold-footer {
+  padding: 20px;
+  display: grid;
+  gap: 6px;
+}
+.cu-fold-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cu-fold-badge {
+  display: inline-flex;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 550;
+  border-radius: 99px;
+  background: var(--cu-muted);
+}
+.cu-shadow-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 100%;
+  border-radius: 4px;
+  color: #241924;
+  background: var(--cu-muted);
+  transform: perspective(900px) rotateY(-9deg) rotateX(5deg) rotateZ(-4deg);
+  box-shadow: 10px 17px 26px #26152629;
+  transition: transform 0.55s var(--cu-ease);
+}
+.cu-shadow-card:is(:hover, :focus-within) {
+  transform: perspective(900px) rotateY(0) rotateX(0) rotateZ(0);
+}
+.cu-shadow-backdrop,
+.cu-shadow-glow,
+.cu-shadow-bevel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cu-shadow-glow {
+  background: radial-gradient(circle at 10% 0%, #ffffffba, transparent 58%);
+}
+.cu-shadow-bevel {
+  z-index: 3;
+}
+.cu-shadow-bevel > div {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #0f0b10;
+}
+.cu-shadow-bevel > div:first-child {
+  width: 8px;
+  top: 0;
+}
+.cu-shadow-bevel > div:last-child {
+  height: 8px;
+  left: 0;
+}
+.cu-shadow-pixels {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.cu-shadow-pixels > div {
+  display: flex;
+  flex: 1;
+}
+.cu-shadow-pixels span {
+  flex: 1;
+}
+.cu-shadow-text {
+  position: absolute;
+  right: 17px;
+  top: 20px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-size: 24px;
+}
+.cu-shadow-footer {
+  position: absolute;
+  left: 20px;
+  bottom: 21px;
+  font: 600 10px var(--cu-mono);
+  letter-spacing: 0.04em;
+}

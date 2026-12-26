@@ -1,0 +1,8 @@
+{
+  "fluted-glass": [
+    "FlutedGlass",
+    "竖纹折射玻璃",
+    "fluted-glass.vue",
+    "defaultFlutedGlassProps"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "morph-surface": [
+    "MorphSurface",
+    "变形反馈面板",
+    "morph-surface.vue",
+    ""
+  ],
+  "popover-form": [
+    "PopoverForm",
+    "票据式表单",
+    "popover-form.vue",
+    "PopoverFormButton PopoverFormSuccess PopoverFormSeparator PopoverFormCutOutLeftIcon PopoverFormCutOutRightIcon PopoverFormCutOutTopIcon"
+  ],
+  "side-panel": [
+    "SidePanel",
+    "侧边展开面板",
+    "side-panel.vue",
+    "ResizablePanel"
+  ]
+}

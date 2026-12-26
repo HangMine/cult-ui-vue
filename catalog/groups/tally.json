@@ -1,0 +1,14 @@
+{
+  "feature-voting": [
+    "FeatureVoting",
+    "功能投票排序",
+    "feature-voting.ts",
+    "FeatureVotingRoot FeatureVotingGroup FeatureVotingItem FeatureVotingTrigger FeatureVotingCount FeatureVotingTitle FeatureVotingDescription useFeatureVoting"
+  ],
+  "vote-tally": [
+    "VoteTally",
+    "点赞计票列表",
+    "vote-tally.ts",
+    "VoteTallyRoot VoteTallyGroup VoteTallyItem VoteTallyTrigger VoteTallyCount VoteTallyTitle VoteTallyDescription useVoteTally"
+  ]
+}

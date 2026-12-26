@@ -1,0 +1,26 @@
+{
+  "minimal-card": [
+    "MinimalCard",
+    "极简图片卡",
+    "minimal-card.ts",
+    "MinimalCardImage MinimalCardTitle MinimalCardDescription MinimalCardContent MinimalCardFooter"
+  ],
+  "texture-card": [
+    "TextureCard",
+    "层叠纹理卡",
+    "texture-card.ts",
+    "TextureCardStyled TextureCardHeader TextureCardTitle TextureCardDescription TextureCardContent TextureCardFooter TextureSeparator"
+  ],
+  "halo-card": [
+    "HaloCard",
+    "光晕卡片",
+    "halo-card.ts",
+    "HaloCardHeader HaloCardTitle HaloCardDescription HaloCardAction HaloCardContent HaloCardFooter HaloCardButton HaloCardPolished"
+  ],
+  "shift-card": [
+    "ShiftCard",
+    "悬停滑移卡片",
+    "shift-card.vue",
+    "ShiftCardHeader ShiftCardContent"
+  ]
+}

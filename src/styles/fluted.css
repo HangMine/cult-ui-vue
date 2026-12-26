@@ -1,0 +1,10 @@
+.cu-fluted-glass {
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cu-fluted-fallback {
+  background-position: center;
+  background-size: cover;
+}

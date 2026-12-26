@@ -1,0 +1,394 @@
+{
+  "halo-dropzone": {
+    "shared/files.ts": [
+      "FilePlaceholderKind"
+    ],
+    "shared/upload.ts": [
+      "QueuedFile"
+    ]
+  },
+  "poll-widget": {
+    "shared/poll.ts": [
+      "PollOption"
+    ]
+  },
+  "terminal-animation": {
+    "shared/terminal-data.ts": [
+      "TabContent",
+      "TerminalLine"
+    ]
+  },
+  "analytics-chart": {
+    "shared/analytics.ts": [
+      "AnalyticsDataPoint",
+      "AnalyticsGradientStop",
+      "AnalyticsLineChartProps",
+      "AnalyticsTooltipPoint",
+      "AnalyticsTooltipProps"
+    ]
+  },
+  "kanban-board": {
+    "shared/kanban.ts": [
+      "Assignee",
+      "CardData",
+      "CardTag",
+      "ColumnData",
+      "ColumnStatus",
+      "DragState",
+      "TagVariant"
+    ]
+  },
+  "timer": {
+    "shared/timer.ts": [
+      "UseTimerOptions"
+    ]
+  },
+  "collab-toolbar": {
+    "shared/collab.tsx": [
+      "Collaborator",
+      "IconKey",
+      "ToolbarGroup"
+    ]
+  },
+  "halo-toast": {
+    "components/halo-notification.ts": [
+      "RimVariant"
+    ],
+    "self": [
+      "PolishedToastOptions"
+    ]
+  },
+  "dynamic-island": {
+    "shared/presets.ts": [
+      "SizePresets"
+    ]
+  },
+  "wizard-expandable": {
+    "shared/steps.ts": [
+      "WizardExpandableContextValue",
+      "WizardNavigateContext",
+      "WizardStep"
+    ]
+  },
+  "marketing-hero-analytics": {
+    "shared/analytics-hero-parts.tsx": [
+      "AnalyticsHeroAppLogsProps",
+      "AnalyticsHeroChartProps",
+      "AnalyticsHeroCopyProps",
+      "AnalyticsHeroGridLinesProps",
+      "AnalyticsHeroTooltipProps",
+      "AnalyticsHeroTopSourcesProps",
+      "AnalyticsHeroVisualProps"
+    ],
+    "shared/analytics-hero-data.tsx": [
+      "AnalyticsHeroChartDatum",
+      "AnalyticsHeroLog",
+      "AnalyticsHeroSource",
+      "AnalyticsHeroSourceIconKey"
+    ]
+  },
+  "feature-sticky-section": {
+    "shared/oss-projects.tsx": [
+      "OSSProject"
+    ],
+    "shared/sticky.ts": [
+      "StickySectionContentProps",
+      "StickySectionItemProps",
+      "StickySectionListProps",
+      "StickySectionPanelProps",
+      "StickySectionRootProps",
+      "StickySectionTriggerProps",
+      "StickySectionWrapperProps"
+    ]
+  },
+  "illustration-cursor": {
+    "shared/cursor.tsx": [
+      "CursorSide"
+    ]
+  },
+  "security-checkpoint": {
+    "shared/checkpoint.tsx": [
+      "CheckpointLine",
+      "SecurityCheckpointCardProps",
+      "SecurityCheckpointLineLayerProps"
+    ]
+  },
+  "globe": {
+    "shared/DefaultShowcaseGlobe.vue": [
+      "DefaultShowcaseGlobeProps"
+    ],
+    "shared/globe-presets.ts": [
+      "ShowcaseConfig",
+      "ShowcaseKey"
+    ]
+  },
+  "apple-iphone-17-pro": {
+    "shared/phone.ts": [
+      "DynamicIslandSize"
+    ]
+  },
+  "grid-beam": {
+    "shared/beams.ts": [
+      "BeamCanvasRuntimeConfig",
+      "GridBeamColorScheme",
+      "GridBeamPaletteKey",
+      "GridBeamPaletteLayers",
+      "GridBeamThemeProp",
+      "PaletteBand",
+      "RGB",
+      "UseGridBeamOptions"
+    ]
+  },
+  "texture-overlay": {
+    "shared/texture.ts": [
+      "TextureType"
+    ]
+  },
+  "pixel-heading-character": {
+    "shared/pixel.ts": [
+      "PixelHeadingMode"
+    ]
+  },
+  "gradient-heading": {
+    "shared/headings.ts": [
+      "Size",
+      "Variant",
+      "Weight"
+    ]
+  },
+  "lightboard": {
+    "shared/board-font.ts": [
+      "PatternCell"
+    ]
+  },
+  "agent-suggest-card-stack": {
+    "self": [
+      "AgentSuggestCardStackProps",
+      "SuggestionItem"
+    ]
+  },
+  "halo-notification": {
+    "self": [
+      "RimVariant"
+    ]
+  },
+  "family-drawer": {
+    "self": [
+      "ViewsRegistry"
+    ],
+    "vue": [
+      "Component as ViewComponent"
+    ]
+  },
+  "hero-dithering": {
+    "self": [
+      "HeroDitheringActionsProps",
+      "HeroDitheringBadgesProps",
+      "HeroDitheringCTAProps",
+      "HeroDitheringDescriptionProps",
+      "HeroDitheringHeadingProps",
+      "HeroDitheringMobileVisualProps",
+      "HeroDitheringProps",
+      "HeroDitheringRootProps",
+      "HeroDitheringTechItem",
+      "HeroDitheringVisualProps"
+    ]
+  },
+  "hero-color-panel": {
+    "self": [
+      "HeroColorPanelsActionsProps",
+      "HeroColorPanelsBadgesProps",
+      "HeroColorPanelsCTAProps",
+      "HeroColorPanelsDescriptionProps",
+      "HeroColorPanelsHeadingProps",
+      "HeroColorPanelsMobileVisualProps",
+      "HeroColorPanelsProps",
+      "HeroColorPanelsRootProps",
+      "HeroColorPanelsTechItem",
+      "HeroColorPanelsVisualProps"
+    ]
+  },
+  "hero-heatmap": {
+    "self": [
+      "HeroHeatmapActionsProps",
+      "HeroHeatmapBadgesProps",
+      "HeroHeatmapCTAProps",
+      "HeroHeatmapDescriptionProps",
+      "HeroHeatmapHeadingProps",
+      "HeroHeatmapMobileVisualProps",
+      "HeroHeatmapProps",
+      "HeroHeatmapRootProps",
+      "HeroHeatmapShaderOverrides",
+      "HeroHeatmapTechItem",
+      "HeroHeatmapVisualProps"
+    ]
+  },
+  "hero-liquid-metal": {
+    "self": [
+      "HeroLiquidMetalActionsProps",
+      "HeroLiquidMetalBadgesProps",
+      "HeroLiquidMetalCTAProps",
+      "HeroLiquidMetalDescriptionProps",
+      "HeroLiquidMetalHeadingProps",
+      "HeroLiquidMetalMobileVisualProps",
+      "HeroLiquidMetalProps",
+      "HeroLiquidMetalRootProps",
+      "HeroLiquidMetalShaderOverrides",
+      "HeroLiquidMetalTechItem",
+      "HeroLiquidMetalVisualProps"
+    ]
+  },
+  "hero-static-radial-gradient": {
+    "self": [
+      "HeroStaticRadialGradientActionsProps",
+      "HeroStaticRadialGradientBadgesProps",
+      "HeroStaticRadialGradientCTAProps",
+      "HeroStaticRadialGradientDescriptionProps",
+      "HeroStaticRadialGradientHeadingProps",
+      "HeroStaticRadialGradientMobileVisualProps",
+      "HeroStaticRadialGradientProps",
+      "HeroStaticRadialGradientRootProps",
+      "HeroStaticRadialGradientTechItem",
+      "HeroStaticRadialGradientVisualProps"
+    ]
+  },
+  "gateway-endpoint-illustration": {
+    "self": [
+      "GatewayEndpointProps"
+    ]
+  },
+  "gateway-route-illustration": {
+    "self": [
+      "GatewayRoutingProps"
+    ]
+  },
+  "gateway-svg-illustration": {
+    "self": [
+      "GatewayOverheadProps"
+    ]
+  },
+  "illustration-card-grid": {
+    "self": [
+      "IllustrationCardGridItem"
+    ]
+  },
+  "illustration-fluid-rendering": {
+    "self": [
+      "FluidRenderingProps"
+    ]
+  },
+  "illustration-globe-vercel": {
+    "self": [
+      "BuiltInNodeIcon",
+      "CustomNodeIcon",
+      "DeployGlobeProps",
+      "DeployNode",
+      "DeployNodeData",
+      "DeployStatus",
+      "NodeIcon",
+      "TrajectoryStep"
+    ]
+  },
+  "illustration-graph": {
+    "self": [
+      "DataPoint",
+      "IllustrationGraphProps"
+    ]
+  },
+  "fluid-ai-workloads": {
+    "self": [
+      "FluidAIWorkloadsProps"
+    ]
+  },
+  "apple-pro-display-xdr": {
+    "self": [
+      "StudioScreenMode"
+    ]
+  },
+  "svg-shapes": {
+    "self": [
+      "CrosshairReticleSvgProps",
+      "ShapeShapeFlip",
+      "ShapeSvgProps"
+    ]
+  },
+  "svg-shapes-animated": {
+    "self": [
+      "CrosshairReticleSvgProps",
+      "ShapeShapeFlip",
+      "ShapeSvgProps"
+    ]
+  },
+  "svg-bands": {
+    "self": [
+      "BandShapeFlip",
+      "BandShapeProps"
+    ]
+  },
+  "bg-image-texture": {
+    "self": [
+      "TextureVariant"
+    ]
+  },
+  "dither-image": {
+    "self": [
+      "DitherAspectRatio",
+      "DitherRevealDirection",
+      "DitherSize"
+    ]
+  },
+  "prompt-library": {
+    "shared/library.ts": [
+      "LibraryEntry as Prompt",
+      "LibraryContext as PromptLibraryContextValue"
+    ]
+  },
+  "ai-instructions": {
+    "shared/library.ts": [
+      "LibraryEntry as Instruction",
+      "LibraryContext as InstructionsContextValue"
+    ]
+  },
+  "sortable-list": {
+    "shared/sort.ts": [
+      "SortItem as Item"
+    ]
+  },
+  "onboarding": {
+    "self": [
+      "OnboardingState as OnboardingContextValue"
+    ]
+  },
+  "cutout-card": {
+    "self": [
+      "CutoutContext as CutoutCardContextValue"
+    ]
+  },
+  "halo-switch": {
+    "reka-ui": [
+      "SwitchThumbProps as HaloSwitchThumbProps"
+    ]
+  },
+  "halo-progress": {
+    "vue": [
+      "HTMLAttributes as HaloProgressLabelProps",
+      "HTMLAttributes as HaloProgressValueProps"
+    ]
+  },
+  "feature-carousel": {
+    "self": [
+      "FeatureImageSet",
+      "FeatureStep"
+    ]
+  },
+  "tweet-grid": {
+    "self": [
+      "TweetItem"
+    ]
+  },
+  "logo-carousel": {
+    "shared/brand-logos.tsx": [
+      "CarouselLogo"
+    ]
+  }
+}

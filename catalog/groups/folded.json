@@ -1,0 +1,14 @@
+{
+  "folded-card": [
+    "FoldedCard",
+    "折角纸卡",
+    "folded-card.ts",
+    "FoldedCardFold FoldedCardLink FoldedCardBorder FoldedCardPreview FoldedCardGrid FoldedCardFooter FoldedCardHeading FoldedCardTitle FoldedCardBadge FoldedCardDescription ChatTail"
+  ],
+  "shadow-card": [
+    "ShadowCard",
+    "立体像素卡片",
+    "shadow-card.ts",
+    "ShadowCardBackdrop ShadowCardBevel ShadowCardFooter ShadowCardGlow ShadowCardPixelGradient ShadowCardVerticalText"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "terminal-animation": [
+    "TerminalAnimationRoot",
+    "命令行演示",
+    "terminal-animation.ts",
+    "TerminalAnimationBackgroundGradient TerminalAnimationContainer TerminalAnimationWindow TerminalAnimationContent TerminalAnimationBlinkingCursor TerminalAnimationCommandBar TerminalAnimationOutputLine TerminalAnimationOutput TerminalAnimationTrailingPrompt TerminalAnimationTabList TerminalAnimationTabTrigger defaultTerminalTabs useTerminalAnimation TerminalAnimation"
+  ],
+  "code-block": [
+    "CodeBlock",
+    "代码标签页",
+    "code-block.vue",
+    ""
+  ]
+}

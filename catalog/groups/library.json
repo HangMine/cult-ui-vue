@@ -1,0 +1,14 @@
+{
+  "prompt-library": [
+    "PromptLibrary",
+    "提示词模板库",
+    "prompt-library.ts",
+    "PromptLibraryTrigger PromptLibraryContent PromptLibrarySearch PromptLibraryList PromptLibraryEmpty PromptLibraryGroup PromptLibrarySeparator PromptLibraryItem PromptLibraryItemTitle PromptLibraryItemDescription PromptLibraryHoverCard PromptLibraryFooter PromptLibraryCreateTrigger PromptLibraryCreateDialog PromptLibraryWidget usePromptLibrary"
+  ],
+  "ai-instructions": [
+    "Instructions",
+    "AI 指令管理",
+    "ai-instructions.ts",
+    "InstructionsTrigger InstructionsContent InstructionsSearch InstructionsList InstructionsEmpty InstructionsGroup InstructionsSeparator InstructionsItem InstructionsItemTitle InstructionsItemDescription InstructionsHoverCard InstructionsFooter InstructionsCreateTrigger InstructionsCreateDialog InstructionsWidget useInstructions"
+  ]
+}

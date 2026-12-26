@@ -1,0 +1,8 @@
+{
+  "file-icons": [
+    "FileIcons",
+    "文件与工具图标",
+    "file-icons.tsx",
+    "Icons getIconForLanguageExtension"
+  ]
+}

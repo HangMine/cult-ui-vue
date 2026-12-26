@@ -1,0 +1,26 @@
+{
+  "text-animate": [
+    "TextAnimate",
+    "逐字入场动效",
+    "text-animate.vue",
+    ""
+  ],
+  "typewriter": [
+    "Typewriter",
+    "循环打字机",
+    "typewriter.vue",
+    ""
+  ],
+  "type-animate": [
+    "AnimatedContainer",
+    "自动输入提示条",
+    "type-animate.vue",
+    ""
+  ],
+  "squiggle-arrow": [
+    "SquigglyArrow",
+    "手绘波浪箭头",
+    "squiggle-arrow.vue",
+    "SquigglyArrow~SquiggleArrow"
+  ]
+}

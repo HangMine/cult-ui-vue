@@ -1,0 +1,200 @@
+.cu-morph,
+.cu-form-sheet {
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+  background: var(--cu-surface);
+  color: var(--cu-ink);
+  border: 1px solid var(--cu-line);
+  border-radius: 20px;
+  box-shadow: var(--cu-shadow);
+  font-size: 14px;
+}
+.cu-morph {
+  interpolate-size: allow-keywords;
+  transition:
+    width var(--morph-duration) var(--cu-ease),
+    min-height var(--morph-duration) var(--cu-ease),
+    border-radius 0.3s;
+  transition-delay: var(--morph-delay);
+}
+.cu-morph[data-open='false'] {
+  border-radius: 99px;
+}
+.cu-morph-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 21px;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.cu-morph-launch svg:last-child {
+  margin-left: auto;
+}
+.cu-morph-dot {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  width: 5px;
+  height: 5px;
+  translate: 0 -50%;
+  background: #28c385;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #28c38566;
+  transition:
+    top 0.3s,
+    left 0.3s;
+}
+.cu-morph[data-open='true'] .cu-morph-dot {
+  top: 31px;
+  left: 10px;
+}
+.cu-morph-open {
+  padding: 14px 20px;
+  animation: cu-slide-up var(--morph-duration) var(--cu-ease);
+}
+.cu-form-popover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 260px;
+}
+.cu-form-sheet {
+  position: absolute;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px 16px;
+  box-shadow:
+    0 2px 3px #0001,
+    0 18px 42px #0001,
+    inset 0 0 0 4px var(--cu-muted);
+}
+.cu-form-success {
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  align-content: center;
+  min-height: 105px;
+  text-align: center;
+  padding-bottom: 10px;
+  animation: cu-in 0.3s;
+}
+.cu-form-success svg {
+  color: #129063;
+}
+.cu-form-separator {
+  position: relative;
+  border-top: 2px dashed var(--cu-line);
+  width: 100%;
+  max-width: 100%;
+}
+.cu-form-notch {
+  position: absolute;
+  color: var(--cu-muted);
+}
+.cu-notch-Top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cu-notch-Left {
+  top: -10px;
+  left: -15px;
+  transform: rotate(-90deg);
+}
+.cu-notch-Right {
+  top: -10px;
+  right: -15px;
+  transform: rotate(90deg);
+}
+.cu-feedback-enter-active,
+.cu-feedback-leave-active {
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--cu-ease),
+    filter 0.25s;
+}
+.cu-feedback-enter-from,
+.cu-feedback-leave-to {
+  opacity: 0;
+  transform: scale(0.62, 0.42);
+  filter: blur(6px);
+}
+.cu-side-frame {
+  display: flex;
+  align-items: center;
+  width: min(100%, 600px);
+  min-height: 130px;
+  overflow: hidden;
+}
+.cu-side-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(180px, 100%);
+  color: white;
+  background: #161618;
+  border-radius: 0 38px 38px 0;
+  padding: 10px 12px;
+  transition:
+    width 0.46s var(--cu-ease),
+    border-radius 0.38s;
+}
+.cu-side-panel[data-open='true'] {
+  width: 97%;
+  border-radius: 0 24px 24px 0;
+}
+.cu-side-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  min-height: 36px;
+}
+.cu-side-toggle svg:last-child {
+  transition: transform 0.3s;
+}
+.cu-side-panel[data-open='true'] .cu-side-toggle svg:last-child {
+  transform: rotate(90deg);
+}
+.cu-side-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.48s var(--cu-ease),
+    opacity 0.22s;
+}
+.cu-side-panel[data-open='true'] .cu-side-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.cu-side-drawer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.cu-side-content {
+  padding: 10px 5px 0;
+  font-size: 14px;
+}
+.cu-side-content video {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}

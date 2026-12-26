@@ -1,0 +1,94 @@
+.cu-note-root {
+  display: inline-flex;
+  position: relative;
+}
+.cu-note-panel {
+  color: var(--cu-ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-line);
+  box-shadow:
+    var(--cu-shadow),
+    0 10px 36px #0002;
+  border-radius: 18px;
+  padding: 14px;
+  isolation: isolate;
+  z-index: 100;
+  width: min(364px, calc(100vw - 28px));
+  max-height: min(80dvh, var(--reka-popover-content-available-height, 80dvh));
+  overflow: auto;
+  transform-origin: var(--reka-popover-content-transform-origin);
+}
+.cu-note-panel[data-state='open'] {
+  animation: cu-note-open 0.32s var(--cu-ease);
+}
+.cu-note-panel[data-state='closed'] {
+  animation: cu-note-close 0.16s ease-in;
+}
+@keyframes cu-note-open {
+  from {
+    opacity: 0;
+    transform: scale(0.77);
+    filter: blur(5px);
+  }
+}
+@keyframes cu-note-close {
+  to {
+    opacity: 0;
+    transform: scale(0.91);
+  }
+}
+.cu-note-floating {
+  border-radius: 23px;
+  border-width: 4px;
+  border-color: var(--cu-muted);
+}
+.cu-note-form {
+  display: grid;
+  gap: 10px;
+}
+.cu-note-head,
+.cu-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.cu-note-head strong {
+  font-weight: 600;
+}
+.cu-note-body {
+  position: relative;
+}
+.cu-note-panel .cu-note-textarea,
+.cu-morph .cu-note-textarea,
+.cu-form-sheet .cu-note-textarea {
+  display: block;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 0;
+  background: none;
+  color: inherit;
+  resize: vertical;
+  width: 100%;
+  min-height: 78px;
+  max-height: 38vh;
+  outline-offset: 1px;
+}
+.cu-note-label {
+  font-size: 13px;
+  color: var(--cu-dim);
+}
+.cu-note-foot {
+  font-size: 13px;
+  color: var(--cu-dim);
+}
+.cu-note-foot .cu-action {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 13px;
+}

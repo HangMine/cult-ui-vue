@@ -1,0 +1,20 @@
+{
+  "logo-carousel": [
+    "LogoCarousel",
+    "多列轮换的品牌标志",
+    "logo-carousel.vue",
+    ""
+  ],
+  "bg-media": [
+    "BackgroundMedia",
+    "图片与可暂停的视频背景",
+    "bg-media.vue",
+    ""
+  ],
+  "tweet-grid": [
+    "TweetGrid",
+    "无需嵌入脚本的社交动态瀑布流",
+    "tweet-grid.vue",
+    ""
+  ]
+}
