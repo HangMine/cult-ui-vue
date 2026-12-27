@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { Check, Copy, Download, RefreshCcw, ArrowUpRight } from '@lucide/vue'
-import { CopyButton } from 'cult-ui-vue'
+import { Copy, Download, RefreshCcw, ArrowUpRight } from '@lucide/vue'
+import CopyLabel from './CopyLabel.vue'
 import { english, t } from './catalog'
 import {
   canDownload,
@@ -82,10 +82,7 @@ watch(
       <button v-if="failed" type="button" class="lab-doc-action" @click="attempt++">
         <RefreshCcw :size="14" />{{ t('重试加载文档', 'Retry loading docs') }}
       </button>
-      <CopyButton v-else-if="text" :value="text" :tooltip="label" v-slot="{ copied }">
-        <Check v-if="copied" :size="15" /><Copy v-else :size="15" />
-        {{ copied ? t('已复制', 'Copied') : label }}
-      </CopyButton>
+      <CopyLabel v-else-if="text" :value="text" :label="label" />
       <button v-else disabled type="button" class="lab-doc-action" aria-busy="true">
         <Copy :size="15" />{{ label }}
       </button>

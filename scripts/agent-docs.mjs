@@ -1,12 +1,17 @@
 /** Human-readable docs for the same entries and dependency graph as the source registry. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { prepareDemo } from '../docs/demo.ts'
+import { demoSnippet, starter } from '../docs/starters.ts'
 import { groupEntries, groups } from '../docs/groups.ts'
 import { publicRoot, pagePath } from '../docs/seo.ts'
 import {
   entryFile,
   importSnippet,
   itemName,
+  jsxConfig,
+  jsxInstall,
+  jsxNote,
   packageCommand,
   registryConfig,
   remoteCommand,
@@ -179,7 +184,8 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       const block = blocks.find((entry) => entry.name === itemName(id, 'shadcn'))
       const summary = t(item.descriptionZh, item.description)
       const base = root || (en ? '../' : '../../')
-      const example = read('examples/' + id + '.vue')
+      const prepared = prepareDemo(item, JSON.parse(read(join(outDir, 'r', id + '-demo.json'))))
+      const example = prepared.code('source', 'vite')
       const sourceCode = read('src/components/' + source)
       const api = apiText(reference[id] ?? {}, en)
       const lines = [
@@ -192,6 +198,7 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
           ' · ' +
           link(t('含示例的 JSON', 'Source with example'), base + 'r/' + id + '-demo.json'),
         '## ' + t('安装与依赖', 'Installation and dependencies'),
+        ...(prepared.tsx ? [jsxNote(en), fence('sh', jsxInstall), fence('ts', jsxConfig)] : []),
         ...(root
           ? [
               t(
@@ -202,6 +209,7 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
               literal(entryFile(id, 'component')),
               'Vite · ' + literal('src/App.vue'),
               fence('ts', sourceImport(item, 'component')),
+              fence('vue', starter(item, prepared, 'source', 'vite', false, en)),
               'Nuxt 4 · ' + literal('app/app.vue'),
               fence('ts', sourceImport(item, 'component', true)),
               link(t('命名空间与 MCP 指南', 'Namespace and MCP guide'), root + prefix + 'mcp.md') +
@@ -230,6 +238,7 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
           t('下载到工程根目录后执行以下命令。', 'in the project root and run the following command.'),
         fence('sh', packageCommand(archive)),
         fence('ts', importSnippet(item)),
+        fence('vue', starter(item, prepared, 'package', 'vite', false, en)),
         '### ' + t('含示例的源码', 'Source with demo'),
         [vue, ...demo.dependencies].map(literal).join(' · '),
         ...(root ? [fence('sh', remoteCommand(id + '-demo', root))] : []),
@@ -239,10 +248,12 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
         ),
         fence('sh', sourceCommand(id + '-demo.json')),
         literal('src/cult-ui/examples/' + id + '.vue'),
+        'Vite · ' + literal('src/App.vue'),
+        fence('vue', demoSnippet(item, 'vite', en)),
+        'Nuxt 4 · ' + literal('app/app.vue'),
+        fence('vue', demoSnippet(item, 'nuxt', en)),
       ]
-      if (demo.files.some((file) => file.target.endsWith('.tsx')))
-        lines.push(t('源码需要 Vue JSX 支持。', 'Enable Vue JSX support for the source files.'))
-      if (example.includes('../src/demo/'))
+      if (prepared.media)
         lines.push(
           t(
             '示例引用本地素材。使用含示例的 JSON 一起导入。',
@@ -260,8 +271,8 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       lines.push(
         '## ' + t('示例代码', 'Example'),
         t(
-          '下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。',
-          'This example uses package imports. The CLI demo uses relative imports instead.',
+          '安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。',
+          'After installing the source with demo, paste this editable example into src/App.vue in Vite.',
         ),
         fence('vue', example),
         '## ' + t('组件源码', 'Component source') + ' · ' + literal(source),

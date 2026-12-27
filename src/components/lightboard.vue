@@ -134,21 +134,32 @@ function resize() {
   if (!el) return
   const pixelRatio = Math.min(3, window.devicePixelRatio || 1)
   columns = Math.ceil(el.clientWidth / step.value)
-  el.width = Math.round(el.clientWidth * pixelRatio)
-  el.height = Math.round(height.value * pixelRatio)
+  const w = Math.round(el.clientWidth * pixelRatio)
+  const h = Math.round(height.value * pixelRatio)
+  if (el.width !== w) el.width = w
+  if (el.height !== h) el.height = h
   el.getContext('2d')?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
   paint()
 }
 let resizeObserver: ResizeObserver | undefined
+let resizeFrame = 0
 onMounted(() => {
   reset()
   resize()
   if (canvas.value && typeof ResizeObserver !== 'undefined') {
-    resizeObserver = new ResizeObserver(resize)
+    // Updating the canvas backing size affects its intrinsic aspect ratio.
+    // Defer the write so WebKit can finish observing the current layout.
+    resizeObserver = new ResizeObserver(() => {
+      cancelAnimationFrame(resizeFrame)
+      resizeFrame = requestAnimationFrame(resize)
+    })
     resizeObserver.observe(canvas.value)
   }
 })
-onBeforeUnmount(() => resizeObserver?.disconnect())
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  cancelAnimationFrame(resizeFrame)
+})
 watch([() => props.text, () => props.font, rows], reset)
 watch([step, height], resize, { flush: 'post' })
 watch(colors, paint)

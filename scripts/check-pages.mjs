@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { prepareDemo } from '../docs/demo.ts'
+import { demoSnippet } from '../docs/starters.ts'
 import { publicRoot } from '../docs/seo.ts'
-import { registryConfig, remoteCommand, sourceImport } from '../docs/usage.ts'
+import { jsxConfig, jsxInstall, registryConfig, remoteCommand, sourceImport } from '../docs/usage.ts'
 import { integrations } from '../registry/integrations.ts'
 import { clients, mcpConfig } from '../docs/mcp.ts'
 
@@ -99,12 +101,24 @@ export function checkPages(homepage) {
       const markdown = read(local(mdLink))
       assert(markdown.startsWith('# ' + item.title + ' · Cult UI Vue\n'), file)
       assert(markdown.includes(prefix ? item.descriptionZh : item.description), file)
-      assert(markdown.includes(example.replaceAll('\r', '')), 'Missing example for ' + file)
+      assert(html.includes(' add ./' + item.id + '-demo.json'), file)
+      for (const framework of ['vite', 'nuxt']) {
+        const snippet = demoSnippet(item, framework, !prefix)
+        assert(markdown.includes(snippet), 'Missing ' + framework + ' example for ' + file)
+        assert(html.includes(snippet.split('\n')[1]), 'Missing ' + framework + ' import for ' + file)
+      }
       const implementation = read('src/components/' + item.source)
         .replaceAll('\r', '')
         .trimEnd()
       assert(markdown.includes(implementation), 'Missing source for ' + file)
       const demo = JSON.parse(read('site/r/' + item.id + '-demo.json'))
+      const prepared = prepareDemo(item, demo)
+      for (const text of [html, markdown]) {
+        assert.equal(text.includes(jsxInstall), prepared.tsx, 'Incorrect JSX installation in ' + file)
+        assert.equal(text.includes(jsxConfig), prepared.tsx, 'Incorrect Vite config in ' + file)
+      }
+      const full = prepared.code('source', 'vite').trimEnd()
+      assert(markdown.includes(full), 'Missing standalone example for ' + file)
       for (const dependency of demo.dependencies)
         assert(markdown.includes('`' + dependency + '`'), 'Missing ' + dependency + ' for ' + file)
       assert(markdown.includes(' add ./' + item.id + '-demo.json'), file)

@@ -2,8 +2,12 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 export { expect }
 export async function changeGallerySetting(page: Page, name: string) {
   const menu = page.locator('.lab-header .lab-mobile.lab-icon')
-  if (await menu.isVisible()) await menu.click()
-  await page.getByRole('button', { name }).click()
+  const mobile = await menu.isVisible()
+  if (mobile) await menu.click()
+  await page
+    .locator(mobile ? '.lab-drawer' : '.lab-header')
+    .getByRole('button', { name })
+    .click()
   await expect(page.locator('.lab-drawer')).toHaveCount(0)
 }
 

@@ -67,6 +67,25 @@ const standalone = json('registry-browser')
 assert.deepEqual(standalone.checked.sort(), ids)
 assert.deepEqual(standalone.errors, [])
 assert.deepEqual(standalone.styles, [])
+const playground = json('quick-start-report')
+assert.equal(playground.integrity, pack.integrity)
+assert.deepEqual(playground.errors, [])
+assert.deepEqual(
+  playground.checked.sort(),
+  ids
+    .flatMap((id) => [
+      'src/' + id + '-quick.vue',
+      'src/' + id + '-wrapper.vue',
+      'src/' + id + '-full.vue',
+      'package/src/' + id + '-quick.vue',
+      'package/src/' + id + '-full.vue',
+    ])
+    .sort(),
+)
+const quickNuxt = json('quick-start-nuxt')
+assert.equal(quickNuxt.integrity, pack.integrity)
+assert.deepEqual(quickNuxt.errors, [])
+assert.deepEqual(quickNuxt.checked.sort(), playground.checked)
 const registry = json('registry-consumer')
 assert.equal(registry.modules, read('site/r/registry.json').items.length)
 const cli = json('cli-report')
@@ -88,6 +107,7 @@ assert.deepEqual(offline.reports.map((report) => report.name).sort(), ['chromium
 for (const report of offline.reports) {
   assert.deepEqual(report.errors, [])
   assert.equal(report.downloads.length, read('package.json').homepage ? 7 : 6)
+  assert(report.projectFiles > 0)
   assert.equal(report.pages, count)
 }
 const phone = json('phone-report')
@@ -177,7 +197,17 @@ const md = [
     json('a11y-light/report').version +
     '。桌面浅色 1366 px 和手机深色 375 px，各检查首页和 ' +
     count +
-    ' 个示例范围，无自动检测违规 |',
+    ' 个组件详情页，无自动检测违规 |',
+  '| 快速接入 | Vite ' +
+    playground.vite +
+    '，' +
+    playground.checked.length +
+    ' 份组件和示例代码通过类型检查、构建和 Chromium 挂载。在线运行测试在本地截获 SDK 表单，不向 StackBlitz 提交 |',
+  '| Nuxt 快速接入 | Nuxt ' +
+    quickNuxt.nuxt +
+    '，分别构建源码和组件包项目，' +
+    quickNuxt.checked.length +
+    ' 份代码通过服务端渲染和 Chromium 水合检查 |',
   '| 源码安装 | ' +
     registry.modules +
     ' 个 JSON 条目，' +
@@ -225,7 +255,7 @@ const md = [
     offline.reports.map((r) => r.name + ' ' + r.pages + ' 次示例访问').join('，') +
     '。每个浏览器核对 ' +
     offline.reports[0].downloads.length +
-    ' 个下载文件，包含 llms.txt 和组件 Markdown，无 HTTP 请求 |',
+    ' 个下载文件，包含 llms.txt 和组件 Markdown。另逐文件校验示例工程 ZIP，无 HTTP 请求 |',
   '| 发布内容 | ' +
     distribution.components +
     ' 个组件入口和 ' +

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { ArrowUpRight, Check, ChevronLeft, FileDown, PackageOpen } from '@lucide/vue'
+import type { InstallChoice } from './demo'
 import { items, t, type Entry } from './catalog'
 import { integrations } from '../registry/integrations'
 import {
@@ -27,7 +28,7 @@ import {
 import McpGuide from './McpGuide.vue'
 import CodeSnippet from './CodeSnippet.vue'
 
-const props = defineProps<{ item?: Entry }>()
+const props = defineProps<{ item?: Entry; initial?: InstallChoice }>()
 const picked = ref('lightboard')
 const selected = computed(
   () => props.item ?? items.find((entry) => entry.id === picked.value) ?? items[0],
@@ -35,9 +36,11 @@ const selected = computed(
 const id = computed(() => selected.value.id)
 const hasBlock = computed(() => Object.hasOwn(integrations, id.value))
 const remote = publicSite && !offline
-const mode = ref<'remote' | 'local' | 'package'>(remote ? 'remote' : 'package')
+const mode = ref<'remote' | 'local' | 'package'>(
+  props.initial === 'package' ? 'package' : remote ? 'remote' : props.initial ? 'local' : 'package',
+)
 const named = ref(false)
-const flavor = ref<Flavor>('component')
+const flavor = ref<Flavor>(props.initial === 'demo' ? 'demo' : 'component')
 const includeDemo = computed({
   get: () => flavor.value === 'demo',
   set: (enabled: boolean) => {

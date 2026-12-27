@@ -58,6 +58,7 @@ import {
   matches,
 } from './catalog'
 import Install from './Install.vue'
+import type { InstallChoice } from './demo'
 import AgentDocs from './AgentDocs.vue'
 import {
   version,
@@ -70,6 +71,11 @@ import {
 
 void refreshDownloads()
 const panel = ref<'menu' | 'search' | 'install' | 'repository' | 'docs' | null>(null)
+const installChoice = ref<InstallChoice>()
+function openInstall(choice?: InstallChoice) {
+  installChoice.value = choice
+  panel.value = 'install'
+}
 const github = !repository || repository.startsWith('https://github.com/')
 const query = ref('')
 const cursor = ref(0)
@@ -220,6 +226,7 @@ watchEffect(() => {
         </button>
         <button
           class="lab-icon lab-desktop"
+          :class="{ 'lab-detail-theme': selection }"
           @click="toggleTheme"
           :aria-label="t('切换主题', 'Toggle theme')"
           :title="t('切换主题', 'Toggle theme')"
@@ -227,7 +234,7 @@ watchEffect(() => {
           <Sun v-if="dark" /><Moon v-else />
         </button>
         <a
-          v-if="repository"
+          v-if="repository && !selection"
           :href="repository"
           target="_blank"
           rel="noreferrer"
@@ -238,7 +245,7 @@ watchEffect(() => {
           <GitHubMark v-if="github" /><GitBranch v-else />
         </a>
         <a
-          v-else
+          v-else-if="!repository"
           v-bind="pageLink('lightboard')"
           class="lab-icon lab-desktop"
           :aria-label="t('打开 LightBoard 示例和源码', 'Open the LightBoard demo and source')"
@@ -246,13 +253,19 @@ watchEffect(() => {
         >
           <CodeXml />
         </a>
-        <button class="lab-cta" :aria-label="t('安装', 'Install')" @click="panel = 'install'">
+        <button
+          v-if="!selection || !repository"
+          class="lab-cta"
+          :aria-label="t('安装', 'Install')"
+          @click="openInstall()"
+        >
           <Download class="lab-download" :size="17" />
           <span>{{ t('安装', 'Install') }}</span><ArrowUpRight :size="14" />
         </button>
         <a
           v-if="repository"
           class="lab-mobile lab-repository"
+          :class="{ 'lab-detail-repository': selection }"
           :href="repository"
           target="_blank"
           rel="noreferrer"
@@ -301,7 +314,7 @@ watchEffect(() => {
         >
           <PanelLeft />
         </button>
-        <Detail v-if="selection" :key="selection.id" :item="selection" @install="panel = 'install'" />
+        <Detail v-if="selection" :key="selection.id" :item="selection" @install="openInstall" />
         <template v-else>
           <div class="lab-title-row">
             <div>
@@ -477,7 +490,7 @@ watchEffect(() => {
       <p v-if="panel === 'repository'" class="lab-callout">
         {{ t('本地预览，尚未配置公开仓库。', 'Local preview. No public repository is configured.') }}
       </p>
-      <Install :item="selection" />
+      <Install :item="selection" :initial="installChoice" />
     </Sheet>
   </div>
 </template>

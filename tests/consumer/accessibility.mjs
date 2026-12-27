@@ -53,12 +53,14 @@ try {
         .locator('.lab-preview-inner > :not(.lab-loading)')
         .first()
         .waitFor({ state: 'attached' })
+      await page.locator('.quick-example code').waitFor()
+      await page.locator('.lab-reference').waitFor()
       await panel.scrollIntoViewIfNeeded()
     }
     const detail = await page.evaluate(async (id) => {
       await document.fonts.ready
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-      const zone = id === 'home' ? document : document.querySelector('.lab-preview:not(.lab-compact)')
+      const zone = id === 'home' ? document : document.querySelector('.lab-detail')
       const result = await window.axe.run(zone, {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
         resultTypes: ['violations'],

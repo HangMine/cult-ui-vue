@@ -6,6 +6,9 @@ import jsx from '@vitejs/plugin-vue-jsx'
 
 export default defineConfig({
   base: './',
+  // Consumer fixtures include multiple standalone installations and build
+  // outputs. They do not participate in the gallery's hot module updates.
+  server: { watch: { ignored: ['**/artifacts/**', '**/site/**', '**/dist/**'] } },
   // Only the gallery is a dev entry. Local consumer fixtures have their own dependencies.
   optimizeDeps: { entries: ['index.html'] },
   resolve: {

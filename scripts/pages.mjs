@@ -2,6 +2,8 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { strict as assert } from 'node:assert'
+import { demoSnippet } from '../docs/starters.ts'
+import { jsxConfig, jsxInstall, jsxNote, sourceCommand } from '../docs/usage.ts'
 import { pageCopy, pagePath, publicRoot } from '../docs/seo.ts'
 
 const text = (path) => readFileSync(path, 'utf8')
@@ -52,10 +54,20 @@ function content(entries, item, en, base, copy) {
   const title = item ? item.title + (en ? ' for Vue 3' : ' · ' + item.zh) : 'Cult UI Vue'
   let body = `${nav}<h1>${escape(title)}</h1><p>${escape(copy.description)}</p>`
   if (item) {
+    const jsx = item.jsx
+      ? `<p>${escape(jsxNote(en))}</p><pre class="jsx"><code>${escape(jsxInstall)}</code></pre>
+        <pre class="jsx-config"><code>${escape(jsxConfig)}</code></pre>`
+      : ''
     const source = escape(text('examples/' + item.id + '.vue').trimEnd())
     body += `<p><a href="${base}r/${item.id}.json" download>${en ? 'Component source' : '组件源码'}</a>
       · <a href="${base}r/${item.id}-demo.json" download>${en ? 'Source with demo' : '含示例的源码'}</a></p>
-      <h2>${en ? 'Vue example' : 'Vue 示例'}</h2><pre><code>${source}</code></pre>`
+      <h2>${en ? 'Quick start' : '快速接入'}</h2>
+      <p>${en ? 'Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.' : '把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。'}</p>
+      <pre class="install"><code>${escape(sourceCommand(item.id + '-demo.json'))}</code></pre>
+      ${jsx}
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>${escape(demoSnippet(item, 'vite', en))}</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>${escape(demoSnippet(item, 'nuxt', en))}</code></pre>
+      <details><summary>${en ? 'Original example from the gallery repository' : '查看演示站仓库内的原始示例'}</summary><pre><code>${source}</code></pre></details>`
   } else {
     body +=
       '<ul>' +

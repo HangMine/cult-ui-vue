@@ -3,6 +3,17 @@ import { integrations } from '../registry/integrations.ts'
 
 // Keep copyable commands and imports identical in the gallery and Markdown.
 export const packageCommand = (archive: string) => 'npm install ./' + archive
+export const jsxInstall = 'npm install -D @vitejs/plugin-vue-jsx'
+export const jsxNote = (en: boolean) =>
+  en
+    ? 'For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.'
+    : '在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。'
+export const jsxConfig = `import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })`
+
 export const cliVersion = '2.9.0'
 export const cli = 'shadcn-vue@' + cliVersion
 export const namespace = '@cult-ui-vue'

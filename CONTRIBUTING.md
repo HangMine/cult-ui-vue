@@ -10,6 +10,14 @@ pnpm dev
 
 Use `pnpm check` for a full local build. Use `pnpm verify` for the full set of local and isolated consumer checks, the verification summary and the two ZIP files. This longer command accesses the public npm registry to install new consumer fixtures. It populates `site/`, including the documentation downloads. The dev server continues to use the live source files. Rebuild before checking the registry, tarball, gallery downloads or the offline file.
 
+### Quick start and runnable examples
+
+`pnpm dev` generates registry files before starting Vite. The preview uses the live component. After editing source or demos, run `pnpm build:registry` and reload the page to refresh the installable code. Run `pnpm build` to refresh the package as well.
+
+Use `docs/starters.ts` when a component needs required props, slots, external media or extra packages for the full demo. A basic snippet must work with only the component installation and Vue. Keep full examples in `examples/`. Both StackBlitz and the offline ZIP use `docs/playground.ts` and the same source registry. The Vite 7 toolchain in those projects avoids native Rolldown bindings in WebContainers.
+
+After building, `pnpm test:playground` checks the copied imports and mounts five variants per component in Chromium. Run `pnpm test:playground:nuxt` to render and hydrate the same five variants in Nuxt 4. The source and package versions use separate app roots so a missing media import fails the build. Both checks run in `pnpm verify`. The SDK test intercepts the form before submission. No external project is created.
+
 ## Where to edit
 
 | Path                               | Purpose                                                            |

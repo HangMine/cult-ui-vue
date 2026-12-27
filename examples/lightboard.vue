@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LightBoard } from 'cult-ui-vue'
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
@@ -19,14 +19,22 @@ const presets = computed(
       { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
     ] as const,
 )
-const text = ref('CULT UI   VUE 3')
-const paused = ref(false)
+const greeting = 'HELLO VUE'
+const text = ref(props.compact ? 'CULT UI   VUE 3' : greeting)
+const paused = ref(!props.compact)
 const drawing = ref(false)
+const pristine = ref(true)
+watch(
+  [text, paused, drawing],
+  () => {
+    pristine.value = false
+  },
+  { once: true },
+)
 const board = useTemplateRef<InstanceType<typeof LightBoard>>('board')
 const display = useTemplateRef<HTMLDivElement>('display')
 onMounted(() => {
   width.value = display.value?.clientWidth ?? 0
-  if (mobile.value) text.value = presets.value[chinese.value ? 0 : 1].text
 })
 let frame = 0
 // The pitch also changes the canvas height. Resize it outside the observer callback.
@@ -39,11 +47,12 @@ useResizeObserver(display, ([entry]) => {
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 const detailed = computed(() => !cover.value && /[^\x00-\x7f]/.test(text.value))
 const digital = computed(() => !cover.value && /^[\d:.\s-]+$/.test(text.value))
+const welcome = computed(() => !props.compact && text.value === greeting)
 const holding = computed(() => board.value?.isPaused ?? paused.value)
 
 // Fit the starting messages and leave room to draw. Longer text scrolls.
 const pitch = computed(() => {
-  if (cover.value) return width.value / 55
+  if (cover.value || welcome.value) return (width.value || 360) / 55
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
@@ -59,15 +68,18 @@ function selectPreset(message: string) {
   <div class="cu-board-example">
     <div class="cu-board-demo" :class="{ 'cu-board-cover': cover }">
       <div class="cu-board-status">
-        <span><i></i>MATRIX / 01</span><span>{{ drawing ? 'DRAW' : holding ? 'PAUSED' : 'LIVE' }}</span>
+        <span><i></i>MATRIX / 01</span
+        ><span>{{
+          drawing ? 'DRAW' : holding ? (pristine && welcome ? 'READY' : 'PAUSED') : 'LIVE'
+        }}</span>
       </div>
       <div ref="display" class="cu-board-display">
         <LightBoard
           ref="board"
-          :text="cover ? 'HELLO VUE' : text"
+          :text="cover ? greeting : text"
           :font="digital ? '7segment' : 'default'"
-          :light-size="mobile ? pitch * 0.77 : detailed ? 2 : 5"
-          :gap="mobile ? pitch * 0.23 : detailed ? 0.5 : 1.5"
+          :light-size="mobile || welcome ? pitch * 0.77 : detailed ? 2 : 5"
+          :gap="mobile || welcome ? pitch * 0.23 : detailed ? 0.5 : 1.5"
           :rows="detailed ? 16 : 8"
           :update-interval="82"
           :paused="cover || paused || drawing"
@@ -75,8 +87,13 @@ function selectPreset(message: string) {
           :disable-drawing="!drawing"
           :colors="{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }"
         />
-        <!-- The decorative heart occupies the word space in the 55-column gallery tile. -->
-        <svg v-if="cover" aria-hidden="true" class="cu-board-heart" viewBox="0 0 55 7.77">
+        <!-- Leave the canvas unobstructed for playback and freehand drawing. -->
+        <svg
+          v-if="cover || (welcome && pristine && holding && !drawing)"
+          aria-hidden="true"
+          class="cu-board-heart"
+          viewBox="0 0 55 7.77"
+        >
           <g fill="#ffe37c" transform="translate(28 1)">
             <g
               v-for="(line, y) in ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000']"
@@ -153,7 +170,7 @@ function selectPreset(message: string) {
   align-items: center;
   justify-content: space-between;
   font:
-    11px ui-monospace,
+    11px var(--font-mono, ui-monospace),
     monospace;
   letter-spacing: 0.09em;
 }
@@ -183,7 +200,7 @@ function selectPreset(message: string) {
   min-width: 0;
   padding: 0 10px;
   font:
-    12px ui-monospace,
+    13px var(--font-mono, ui-monospace),
     monospace;
 }
 .cu-board-demo button {
@@ -223,6 +240,13 @@ function selectPreset(message: string) {
   background: var(--active, var(--accent, #ddf8ea));
   border-color: color-mix(in srgb, var(--mint, #12bc83) 45%, transparent);
 }
+.cu-board-heart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 @media (max-width: 670px) {
   .cu-board-demo {
     padding: 15px;
@@ -254,13 +278,6 @@ function selectPreset(message: string) {
   }
   .cu-board-cover .cu-board-display {
     margin: 25px 0 21px;
-  }
-  .cu-board-heart {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
   }
 }
 </style>

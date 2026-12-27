@@ -69,6 +69,10 @@ pnpm dev
 
 打开 Vite 输出的地址，第一张卡片就是 LightBoard。按 **Ctrl/⌘ K** 搜索中英文名称。点击分类名浏览整组，点击箭头展开组件列表。在详情页可以切换预览、示例代码和组件源码。
 
+在「快速接入」中选择 shadcn-vue 或下载的组件包，再切换 Vite 或 Nuxt 4，安装命令和导入路径会同步更新。打开「包含交互示例」后，CLI 会一起安装完整示例、样式和依赖。要自己改示例，可以切到「示例代码」，组件包版本用到的额外素材也能在那里下载。
+
+点击「在线运行」会把当前示例的源码和依赖清单发送到 StackBlitz。预览中输入的内容留在本地。离线画廊提供独立的 Vite 工程 ZIP，解压后在该目录运行 `npm install` 和 `npm run dev`，安装依赖时需要联网。
+
 构建后的画廊为每个示例提供独立地址。以画廊根目录为起点，灯牌的中文页是 `zh/components/lightboard/`，英文页是 `components/lightboard/`。静态站、开发模式和单文件离线版都兼容原来的 `#/lightboard` 链接。
 
 ### 生成下载文件
@@ -99,10 +103,10 @@ pnpm preview
 
 ## 使用预编译组件包
 
-已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
+已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 按需导入一个按钮和对应样式即可使用。

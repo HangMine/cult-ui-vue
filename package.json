@@ -1,6 +1,6 @@
 {
   "name": "cult-ui-vue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "homepage": "https://hangmine.github.io/cult-ui-vue/",
   "repository": {
     "type": "git",
@@ -56,7 +56,7 @@
     "licenses"
   ],
   "scripts": {
-    "dev": "vite",
+    "dev": "pnpm build:registry && vite",
     "index": "node scripts/index.mjs --strict && node scripts/coverage.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "build:art": "node scripts/feature-art.mjs",
@@ -72,6 +72,8 @@
     "test:shadcn": "node tests/consumer/shadcn.mjs",
     "test:shadcn:nuxt": "node tests/consumer/shadcn.mjs --nuxt",
     "test:consumer": "node tests/consumer/pack.mjs",
+    "test:playground": "node tests/consumer/playground.mjs",
+    "test:playground:nuxt": "node tests/consumer/playground-nuxt.mjs",
     "test:minimum": "node tests/consumer/minimum.mjs",
     "test:size": "node tests/consumer/size.mjs",
     "test:hydrate": "node tests/consumer/hydrate.mjs && node tests/consumer/hydrate.mjs --source",
@@ -89,7 +91,7 @@
     "test:offline": "node tests/consumer/offline.mjs",
     "delivery": "node scripts/delivery.mjs",
     "report": "node scripts/report.mjs",
-    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:cli && pnpm test:shadcn && pnpm test:shadcn:nuxt && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
+    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:playground && pnpm test:playground:nuxt && pnpm test:cli && pnpm test:shadcn && pnpm test:shadcn:nuxt && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
     "build:masks": "node scripts/hero-masks.mjs",
     "test:distribution": "node scripts/check-distribution.mjs",
     "release:check": "node scripts/check-distribution.mjs --public"
@@ -113,6 +115,7 @@
     "@fontsource-variable/geist-mono": "5.3.1",
     "@fontsource/pixelify-sans": "5.3.1",
     "@playwright/test": "1.66.1",
+    "@stackblitz/sdk": "1.11.1",
     "@types/node": "24.19.5",
     "@vitejs/plugin-vue": "6.1.2",
     "@vitejs/plugin-vue-jsx": "5.1.8",

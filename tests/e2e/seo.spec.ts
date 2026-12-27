@@ -61,7 +61,14 @@ test.describe('static pages', () => {
     await page.getByRole('link', { name: 'LightBoard', exact: true }).click()
     await expect(page).toHaveURL(root + '/zh/components/lightboard/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('LightBoard · LED 点阵灯牌')
-    await expect(page.locator('pre code')).toHaveText(
+    await expect(page.locator('pre.install code')).toContainText(' add ./lightboard-demo.json')
+    await expect(page.locator('pre.vite code')).toContainText(
+      "from './cult-ui/examples/lightboard.vue'",
+    )
+    await expect(page.locator('pre.nuxt code')).toContainText(
+      "from '~~/src/cult-ui/examples/lightboard.vue'",
+    )
+    await expect(page.locator('details pre code')).toHaveText(
       readFileSync('examples/lightboard.vue', 'utf8').trimEnd(),
     )
     const json = page.getByRole('link', { name: '含示例的源码' })

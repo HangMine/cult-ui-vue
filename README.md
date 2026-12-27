@@ -69,6 +69,10 @@ pnpm dev
 
 Open the address printed by Vite. LightBoard is the first tile. Press **Ctrl/⌘ K** to search in English or Chinese. Select a category to browse its gallery or expand the arrow to jump to a component. Switch between the preview, example and source to see how it works.
 
+Under **Quick start**, choose shadcn-vue or the downloaded package, then Vite or Nuxt 4. The command and imports update together. **Include demo** installs the interactive example, its styles and its dependencies. The **Example** tab shows editable code and links any extra media required by the package version.
+
+**Run in StackBlitz** sends the selected example's source and dependencies to StackBlitz only when you click it. Your preview input stays local. The offline gallery downloads a standalone Vite project as a ZIP. Extract it, then run `npm install` and `npm run dev` in that folder. Installing dependencies requires network access.
+
 The built gallery has a shareable page for each example. LightBoard opens at `components/lightboard/` in English and `zh/components/lightboard/` in Chinese, relative to the gallery root. Existing links such as `#/lightboard` still work in the built site, during development and in the single-file gallery.
 
 ### Build the downloads
@@ -99,10 +103,10 @@ To try it over a trusted LAN, run `phone.cmd` on Windows or `node phone/preview.
 
 ## Use the compiled package
 
-Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) into your project root, or copy it from a local build in `site/`. Then run
+Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) into your project root, or copy it from a local build in `site/`. Then run
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```vue

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, defineAsyncComponent } from 'vue'
+import { computed, ref, shallowRef, watch, defineAsyncComponent, onBeforeUnmount, nextTick } from 'vue'
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,10 +13,23 @@ import {
   FileCode,
   Eye,
   Download,
+  ChevronRight,
+  RotateCw,
 } from '@lucide/vue'
 import { highlightCode } from './highlight'
-import { importSnippet } from './usage'
-import { CopyButton } from 'cult-ui-vue'
+import { CopyButton } from 'cult-ui-vue/copy-button'
+import { readDemo, downloadProject, offline } from './distribution'
+import {
+  appFile,
+  mediaFiles,
+  prepareDemo,
+  type Framework,
+  type InstallMode,
+  type InstallChoice,
+  type PreparedDemo,
+} from './demo'
+import QuickStart from './QuickStart.vue'
+import RunExample from './RunExample.vue'
 import {
   items,
   original,
@@ -33,13 +46,20 @@ import { pageLink } from './navigation'
 
 const Reference = defineAsyncComponent(() => import('./Reference.vue'))
 const props = defineProps<{ item: Entry }>()
-defineEmits<{ install: [] }>()
-const exampleFiles = import.meta.glob<string>('../examples/*.vue', { query: '?raw', import: 'default' })
+const isDev = import.meta.env.DEV
+defineEmits<{ install: [choice: InstallChoice] }>()
 const sourceFiles = import.meta.glob<string>('../src/components/*.{ts,vue,tsx}', {
   query: '?raw',
   import: 'default',
 })
-const samples = ref('')
+const demo = shallowRef<PreparedDemo>()
+const installMode = ref<InstallMode>('source')
+const framework = ref<Framework>('vite')
+const withDemo = ref(false)
+const failed = ref(false)
+const sourceFailed = ref(false)
+const mediaFailed = ref(false)
+const runError = ref<'download' | 'online'>()
 const source = ref('')
 const panel = ref<'preview' | 'example' | 'source'>('preview')
 const key = ref(0)
@@ -49,7 +69,14 @@ const index = items.findIndex((e) => e.id === props.item.id)
 const prev = items[(index + items.length - 1) % items.length]!
 const next = items[(index + 1) % items.length]!
 const oldNames = Object.keys(aliases).filter((k) => aliases[k] === props.item.id)
-const raw = computed(() => (panel.value === 'source' ? source.value : samples.value))
+const raw = computed(() =>
+  panel.value === 'source'
+    ? source.value
+    : (demo.value?.code(installMode.value, framework.value) ?? ''),
+)
+const usingSource = computed(() => installMode.value === 'source')
+const extra = computed(() => demo.value?.examplePackages.join(' ') ?? '')
+const installExtra = computed(() => 'npm install ' + extra.value)
 const highlighted = computed(() =>
   highlightCode(raw.value, panel.value === 'source' ? props.item.source : 'example.vue'),
 )
@@ -58,26 +85,57 @@ const panes = computed(() => [
   { key: 'example' as const, label: t('示例代码', 'Example'), icon: CodeXml },
   { key: 'source' as const, label: t('组件源码', 'Source'), icon: FileCode },
 ])
-const usage = computed(() => importSnippet(props.item))
-const highlightedUsage = computed(() => highlightCode(usage.value, 'import.ts'))
-exampleFiles['../examples/' + props.item.id + '.vue']?.().then((s) => (samples.value = s))
+// App.vue keys this view by component id. Cancel a pending request on navigation.
+const request = new AbortController()
+onBeforeUnmount(() => request.abort())
+async function loadDemo() {
+  failed.value = false
+  try {
+    const data = await readDemo(props.item.id, request.signal)
+    if (!request.signal.aborted) demo.value = prepareDemo(props.item, data)
+  } catch {
+    if (!request.signal.aborted) failed.value = true
+  }
+}
+async function loadSource() {
+  sourceFailed.value = false
+  try {
+    source.value = await sourceFiles['../src/components/' + props.item.source]!()
+  } catch {
+    sourceFailed.value = true
+  }
+}
+void loadDemo()
 watch(panel, (v) => {
-  if (v === 'source' && !source.value)
-    sourceFiles['../src/components/' + props.item.source]?.().then((s) => (source.value = s))
+  if (v === 'source' && !source.value) void loadSource()
 })
+async function useDemo() {
+  withDemo.value = true
+  await nextTick()
+  document.getElementById('quick-start')?.scrollIntoView({ block: 'start' })
+  document.querySelector<HTMLButtonElement>('.quick-command button')?.focus({ preventScroll: true })
+}
+async function media() {
+  if (!demo.value) return
+  mediaFailed.value = false
+  try {
+    await downloadProject(mediaFiles(demo.value), props.item.id + '-media.zip')
+  } catch {
+    mediaFailed.value = true
+  }
+}
 </script>
 <template>
   <div class="lab-detail">
     <div class="lab-crumb">
-      <a v-bind="pageLink()"><ArrowLeft :size="15" />{{ t('组件库', 'Library') }}</a
-      ><span>/</span>
+      <a v-bind="pageLink()">{{ t('组件库', 'Library') }}</a>
+      <ChevronRight :size="13" />
       <a :href="'#/group/' + encodeURIComponent(item.group)">{{ groupName(item.group) }}</a>
+      <ChevronRight :size="13" />
+      <span>{{ item.title }}</span>
     </div>
     <div class="lab-detail-head">
-      <div>
-        <h1>{{ item.title }}<b>.</b></h1>
-        <p>{{ t(item.zh, item.description) }}</p>
-      </div>
+      <h1>{{ item.title }}<b>.</b></h1>
       <div class="lab-actions">
         <AgentDocument :id="item.id" compact />
         <button
@@ -92,6 +150,7 @@ watch(panel, (v) => {
           >{{ t('查看原版', 'Original') }}<ArrowUpRight :size="14"
         /></a>
       </div>
+      <p>{{ t(item.descriptionZh, item.description) }}</p>
     </div>
     <section class="lab-play">
       <div class="lab-toolrow">
@@ -105,23 +164,36 @@ watch(panel, (v) => {
             <component :is="p.icon" :size="15" />{{ p.label }}
           </button>
         </div>
-        <div class="lab-actions" v-if="panel === 'preview'">
-          <button
-            class="lab-icon lab-desktop"
-            v-for="(icon, i) in devices"
-            :key="i"
-            :aria-label="['Desktop', 'Tablet', 'Mobile'][i]"
-            :aria-pressed="mode === i"
-            @click="mode = i"
-          >
-            <component :is="icon" />
-          </button>
-          <button class="lab-icon" :aria-label="t('重播', 'Replay')" @click="key++">
-            <RotateCcw />
-          </button>
+        <div class="lab-actions">
+          <div class="lab-devices" v-if="panel === 'preview'">
+            <button
+              class="lab-icon lab-desktop"
+              v-for="(icon, i) in devices"
+              :key="i"
+              :aria-label="['Desktop', 'Tablet', 'Mobile'][i]"
+              :aria-pressed="mode === i"
+              @click="mode = i"
+            >
+              <component :is="icon" />
+            </button>
+            <button class="lab-icon lab-replay" :aria-label="t('重播', 'Replay')" @click="key++">
+              <RotateCcw />
+            </button>
+          </div>
+          <CopyButton v-else-if="raw" :value="raw" :tooltip="t('复制代码', 'Copy code')" />
+          <RunExample v-if="!failed" :demo="demo" @error="runError = $event" />
         </div>
-        <CopyButton v-else :value="raw" :tooltip="t('复制代码', 'Copy code')" />
       </div>
+      <p v-if="runError" class="lab-example-note" role="alert">
+        {{
+          runError === 'online'
+            ? t(
+                '未能打开 StackBlitz。可以用上方 ZIP 按钮下载示例工程。',
+                'Could not open StackBlitz. Use the ZIP button above to download the project.',
+              )
+            : t('工程下载失败，请重试。', 'The project download failed. Please try again.')
+        }}
+      </p>
       <div v-if="panel === 'preview'" class="lab-canvas">
         <div
           class="lab-screen"
@@ -131,23 +203,92 @@ watch(panel, (v) => {
           <Preview :item="item" :key="key" />
         </div>
       </div>
-      <pre v-else class="lab-code" tabindex="0"><code v-html="highlighted"></code></pre>
-      <p v-if="panel === 'example' && raw.includes('../src/demo/')" class="lab-callout">
-        {{
-          t(
-            '此示例引用本地媒体。在「安装说明」中选择「包含可运行示例」可一并下载素材。',
-            'This example uses local media. In Install → Source files, include the working demo to download its assets.',
-          )
-        }}
+      <div v-else class="lab-code-panel">
+        <div class="lab-filebar">
+          <span class="lab-file"
+            ><FileCode :size="15" />{{ panel === 'source' ? item.source : appFile(framework) }}</span
+          >
+          <select
+            v-if="panel === 'example'"
+            v-model="installMode"
+            :aria-label="t('示例安装方式', 'Example install method')"
+          >
+            <option value="source">shadcn-vue</option>
+            <option value="package">{{ t('组件包', 'Package') }}</option>
+          </select>
+        </div>
+        <div v-if="panel === 'example' && demo" class="lab-example-note">
+          <template v-if="usingSource && (withDemo || demo.needsDemo || extra)">
+            {{
+              withDemo
+                ? t(
+                    '安装命令已包含完整示例和所有依赖。',
+                    'The install command includes this demo and its dependencies.',
+                  )
+                : t(
+                    '完整示例还需要额外文件或依赖。',
+                    'The full example needs additional files or dependencies.',
+                  )
+            }}
+            <button @click="useDemo">
+              {{
+                withDemo ? t('查看安装命令', 'View install command') : t('包含交互示例', 'Include demo')
+              }}
+              ↓
+            </button>
+          </template>
+          <template v-else-if="!usingSource">
+            <span v-if="demo.media">
+              <button @click="media">
+                <Download :size="14" />{{ t('下载示例素材', 'Download media') }}
+              </button>
+              {{
+                t(
+                  '解压到项目根目录，保留 src/cult-ui 路径。',
+                  'Extract at the project root, keeping the src/cult-ui path.',
+                )
+              }}
+              <span role="alert" v-if="mediaFailed">{{
+                t('下载失败，请重试。', 'Download failed. Please retry.')
+              }}</span>
+            </span>
+            <span v-if="extra" class="lab-extra-deps">
+              {{ t('补充依赖', 'Also install') }} <code>{{ installExtra }}</code>
+              <CopyButton
+                :value="installExtra"
+                :tooltip="t('复制依赖命令', 'Copy dependency command')"
+              />
+            </span>
+          </template>
+        </div>
+        <pre
+          v-if="raw"
+          :key="panel"
+          class="lab-code lab-syntax"
+          tabindex="0"
+        ><code v-html="highlighted"></code></pre>
+        <button class="lab-retry" v-else-if="panel === 'source' && sourceFailed" @click="loadSource">
+          <RotateCw :size="14" />{{ t('重试加载源码', 'Retry source') }}
+        </button>
+        <p v-else-if="!failed" class="lab-callout" role="status">{{ t('加载中…', 'Loading…') }}</p>
+      </div>
+      <p v-if="failed" class="lab-example-note" role="alert">
+        {{ t('示例文件暂时不可用。', 'The example files are unavailable.') }}
+        <span v-if="!offline && isDev">{{
+          t('请先运行 pnpm build:registry。', 'Run pnpm build:registry first.')
+        }}</span>
+        <button @click="loadDemo"><RotateCw :size="14" />{{ t('重新加载', 'Retry') }}</button>
       </p>
     </section>
-    <div class="lab-detail-row">
-      <h2>{{ t('从组件包导入', 'Import from the package') }}</h2>
-      <button @click="$emit('install')"><Download :size="15" />{{ t('安装说明', 'Install') }}</button>
-    </div>
-    <div class="lab-command lab-import">
-      <CopyButton :value="usage" /><code v-html="highlightedUsage"></code>
-    </div>
+    <QuickStart
+      :item="item"
+      :demo="demo"
+      :failed="failed"
+      v-model:mode="installMode"
+      v-model:framework="framework"
+      v-model:with-demo="withDemo"
+      @install="$emit('install', !usingSource ? 'package' : withDemo ? 'demo' : 'component')"
+    />
     <Reference :item="item" />
     <div v-if="item.parts.length" class="lab-meta">
       <b>{{ t('组合接口', 'Parts') }}</b><code v-for="name in item.parts" :key="name">{{ name }}</code>

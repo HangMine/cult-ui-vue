@@ -36,7 +36,11 @@ test('both code tabs highlight Vue scripts and preserve every source character',
   ]) {
     await tabs.getByRole('button', { name }).click()
     await expect(code).toContainText(read(path).trimEnd().slice(-130))
-    expect(await code.textContent()).toBe(read(path))
+    const expected =
+      name === 'Example'
+        ? read(path).replace("from 'cult-ui-vue'", "from './cult-ui/items/lightboard'")
+        : read(path)
+    expect(await code.textContent()).toBe(expected)
     await expect(code.locator('.hljs-keyword').first()).toHaveText('import')
     expect(new Set(await colors()).size).toBe(5)
   }

@@ -2,6 +2,7 @@ import metadata from '../package.json'
 import { shallowRef } from 'vue'
 import { siteRoot } from './navigation'
 import { publicRoot } from './seo'
+import type { DemoItem } from './demo'
 
 export const version = metadata.version
 export const vueRange = metadata.peerDependencies.vue
@@ -38,6 +39,7 @@ interface SourceFile {
 }
 interface SourceEntry {
   name: string
+  dependencies: string[]
   files: SourceFile[]
 }
 interface EmbeddedRegistry {
@@ -84,8 +86,33 @@ export function downloadDocument(text: string, path: string) {
   deliver(new Blob([text], { type: mime + ';charset=utf-8' }), path.split('/').at(-1)!)
 }
 
-/** For a single-file gallery the archive is embedded and registry files share
- * content. Materialize a single selected item when the visitor requests it. */
+async function embeddedItem(slug: string) {
+  if (!source) {
+    const { unzlibSync, strFromU8 } = await import('fflate')
+    source = JSON.parse(strFromU8(unzlibSync(bytes('registry')))) as EmbeddedRegistry
+  }
+  const entry = source.items[slug]
+  if (!entry) throw new Error('Unknown registry entry')
+  const files = entry.files.map((f) => ({ ...f, content: source!.contents[f.target] }))
+  return { ...entry, files }
+}
+
+/** Only read the current demo, from the same origin or the single-file archive. */
+export async function readDemo(id: string, signal: AbortSignal): Promise<DemoItem> {
+  const name = id + '-demo'
+  if (offline) return embeddedItem(name)
+  const response = await fetch(distributionUrl('r/' + name + '.json'), { signal })
+  if (!response.ok) throw new Error('Cannot read ' + name)
+  return response.json()
+}
+
+export async function downloadProject(files: Record<string, string>, filename: string) {
+  const { zipSync, strToU8 } = await import('fflate')
+  const data = Object.fromEntries(Object.entries(files).map(([name, value]) => [name, strToU8(value)]))
+  const bytes = zipSync(data, { level: 4 })
+  deliver(new Blob([new Uint8Array(bytes)], { type: 'application/zip' }), filename)
+}
+
 export async function download(event: MouseEvent, file: string) {
   if (!offline) return
   event.preventDefault()
@@ -97,16 +124,10 @@ export async function download(event: MouseEvent, file: string) {
     deliver(new Blob([bytes('archive')], { type: 'application/gzip' }), archive)
     return
   }
-  if (!source) {
-    const { unzlibSync, strFromU8 } = await import('fflate')
-    source = JSON.parse(strFromU8(unzlibSync(bytes('registry')))) as EmbeddedRegistry
-  }
   const slug = file.replace(/^r\//, '').replace(/\.json$/, '')
-  const entry = source.items[slug]
-  if (!entry) throw new Error('Unknown registry entry')
-  const files = entry.files.map((f) => ({ ...f, content: source!.contents[f.target] }))
+  const entry = await embeddedItem(slug)
   deliver(
-    new Blob([JSON.stringify({ ...entry, files }, null, 2) + '\n'], { type: 'application/json' }),
+    new Blob([JSON.stringify(entry, null, 2) + '\n'], { type: 'application/json' }),
     slug + '.json',
   )
 }
