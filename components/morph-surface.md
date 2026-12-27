@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { MorphSurface } from './cult-ui/items/morph-surface'
 ```
 
+```vue
+<script setup lang="ts">
+import { MorphSurface } from './cult-ui/items/morph-surface'
+const notes: string[] = []
+async function save(data: FormData) {
+  notes.push(String(data.get('message')))
+}
+</script>
+<template>
+  <MorphSurface collapsed-width="auto" trigger-label="Send feedback" :on-submit="save" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { MorphSurface } from '~~/src/cult-ui/items/morph-surface'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MorphSurface } from 'cult-ui-vue/morph-surface'
 import 'cult-ui-vue/styles/morph-surface.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/morph-surface.css'
+import { MorphSurface } from 'cult-ui-vue/morph-surface'
+const notes: string[] = []
+async function save(data: FormData) {
+  notes.push(String(data.get('message')))
+}
+</script>
+<template>
+  <MorphSurface collapsed-width="auto" trigger-label="Send feedback" :on-submit="save" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./morph-surface-demo.json
 ```
 
 `src/cult-ui/examples/morph-surface.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MorphSurfaceDemo from './cult-ui/examples/morph-surface.vue'
+</script>
+
+<template>
+  <MorphSurfaceDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MorphSurfaceDemo from '~~/src/cult-ui/examples/morph-surface.vue'
+</script>
+
+<template>
+  <MorphSurfaceDemo />
+</template>
+```
 
 ## API
 
@@ -91,11 +142,11 @@ npx shadcn-vue@2.9.0 add ./morph-surface-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { MorphSurface } from 'cult-ui-vue'
+import { MorphSurface } from './cult-ui/items/morph-surface'
 const notes: string[] = []
 async function save(data: FormData) {
   notes.push(String(data.get('message')))

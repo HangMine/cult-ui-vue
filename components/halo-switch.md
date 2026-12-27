@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { HaloSwitch } from './cult-ui/items/halo-switch'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloSwitch } from './cult-ui/items/halo-switch'
+import { ref } from 'vue'
+const enabled = ref(true)
+</script>
+<template>
+  <label style="display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500">
+    <HaloSwitch v-model="enabled" aria-label="Live updates" />Live updates
+  </label>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { HaloSwitch } from '~~/src/cult-ui/items/halo-switch'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloSwitch } from 'cult-ui-vue/halo-switch'
 import 'cult-ui-vue/styles/halo-switch.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/halo-switch.css'
+import { HaloSwitch } from 'cult-ui-vue/halo-switch'
+import { ref } from 'vue'
+const enabled = ref(true)
+</script>
+<template>
+  <label style="display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500">
+    <HaloSwitch v-model="enabled" aria-label="Live updates" />Live updates
+  </label>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./halo-switch-demo.json
 ```
 
 `src/cult-ui/examples/halo-switch.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSwitchDemo from './cult-ui/examples/halo-switch.vue'
+</script>
+
+<template>
+  <HaloSwitchDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSwitchDemo from '~~/src/cult-ui/examples/halo-switch.vue'
+</script>
+
+<template>
+  <HaloSwitchDemo />
+</template>
+```
 
 ## API
 
@@ -77,11 +128,11 @@ npx shadcn-vue@2.9.0 add ./halo-switch-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloSwitch } from 'cult-ui-vue'
+import { HaloSwitch } from './cult-ui/items/halo-switch'
 import { ref } from 'vue'
 const enabled = ref(true)
 </script>

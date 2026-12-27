@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { CopyButton } from './cult-ui/items/copy-button'
 ```
 
+```vue
+<script setup lang="ts">
+import { CopyButton } from './cult-ui/items/copy-button'
+</script>
+
+<template>
+  <CopyButton value="npm install vue" tooltip="Copy command" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -48,15 +58,26 @@ import CopyButtonShadcn from './cult-ui/shadcn/CopyButtonShadcn.vue'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CopyButton } from 'cult-ui-vue/copy-button'
 import 'cult-ui-vue/styles/copy-button.css'
+```
+
+```vue
+<script setup lang="ts">
+import { CopyButton } from 'cult-ui-vue/copy-button'
+import 'cult-ui-vue/styles/copy-button.css'
+</script>
+
+<template>
+  <CopyButton value="npm install vue" tooltip="Copy command" />
+</template>
 ```
 
 ### Source with demo
@@ -75,6 +96,30 @@ npx shadcn-vue@2.9.0 add ./copy-button-demo.json
 
 `src/cult-ui/examples/copy-button.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CopyButtonDemo from './cult-ui/examples/copy-button.vue'
+</script>
+
+<template>
+  <CopyButtonDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CopyButtonDemo from '~~/src/cult-ui/examples/copy-button.vue'
+</script>
+
+<template>
+  <CopyButtonDemo />
+</template>
+```
+
 ## API
 
 ### `CopyButton`
@@ -91,11 +136,11 @@ npx shadcn-vue@2.9.0 add ./copy-button-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { CopyButton } from 'cult-ui-vue'
+import { CopyButton } from './cult-ui/items/copy-button'
 </script>
 <template>
   <div

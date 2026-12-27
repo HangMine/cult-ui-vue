@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,16 @@ Vite · `src/App.vue`
 import { CommentBubble } from './cult-ui/items/illustration-comment-bubble'
 ```
 
+```vue
+<script setup lang="ts">
+import { CommentBubble } from './cult-ui/items/illustration-comment-bubble'
+</script>
+
+<template>
+  <CommentBubble user="Jane">Ready to ship?</CommentBubble>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,26 @@ import { CommentBubble } from '~~/src/cult-ui/items/illustration-comment-bubble'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CommentBubble } from 'cult-ui-vue/illustration-comment-bubble'
 import 'cult-ui-vue/styles/illustration-comment-bubble.css'
+```
+
+```vue
+<script setup lang="ts">
+import { CommentBubble } from 'cult-ui-vue/illustration-comment-bubble'
+import 'cult-ui-vue/styles/illustration-comment-bubble.css'
+</script>
+
+<template>
+  <CommentBubble user="Jane">Ready to ship?</CommentBubble>
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +94,29 @@ npx shadcn-vue@2.9.0 add ./illustration-comment-bubble-demo.json
 
 `src/cult-ui/examples/illustration-comment-bubble.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CommentBubbleDemo from './cult-ui/examples/illustration-comment-bubble.vue'
+</script>
+
+<template>
+  <CommentBubbleDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CommentBubbleDemo from '~~/src/cult-ui/examples/illustration-comment-bubble.vue'
+</script>
+
+<template>
+  <CommentBubbleDemo />
+</template>
+```
 
 ## API
 
@@ -78,11 +135,12 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { CommentBubble, Code, Cursor } from 'cult-ui-vue'
+import { CommentBubble, Code } from './cult-ui/items/illustration-comment-bubble'
+import { Cursor } from './cult-ui/items/illustration-cursor'
 </script>
 <template>
   <div style="width: min(100%, 350px); padding: 0 12px 32px">

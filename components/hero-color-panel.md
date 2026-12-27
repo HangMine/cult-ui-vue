@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,25 @@ Vite · `src/App.vue`
 import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
 ```
 
+```vue
+<script setup lang="ts">
+import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
+</script>
+<template>
+  <HeroColorPanels
+    title="Color in motion."
+    subtitle="Five panels."
+    description="Build a spectrum of moving light from a few colors. The layout adapts to the space it has."
+    :desktop-shader-props="{ density: 5, angle1: 0.65, speed: 1.75 }"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/bg-animated-gradient', target: '_self' }"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +65,35 @@ import { HeroColorPanels } from '~~/src/cult-ui/items/hero-color-panel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HeroColorPanels } from 'cult-ui-vue/hero-color-panel'
 import 'cult-ui-vue/styles/hero-color-panel.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/hero-color-panel.css'
+import { HeroColorPanels } from 'cult-ui-vue/hero-color-panel'
+</script>
+<template>
+  <HeroColorPanels
+    title="Color in motion."
+    subtitle="Five panels."
+    description="Build a spectrum of moving light from a few colors. The layout adapts to the space it has."
+    :desktop-shader-props="{ density: 5, angle1: 0.65, speed: 1.75 }"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/bg-animated-gradient', target: '_self' }"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +112,29 @@ npx shadcn-vue@2.9.0 add ./hero-color-panel-demo.json
 
 `src/cult-ui/examples/hero-color-panel.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HeroColorPanelsDemo from './cult-ui/examples/hero-color-panel.vue'
+</script>
+
+<template>
+  <HeroColorPanelsDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HeroColorPanelsDemo from '~~/src/cult-ui/examples/hero-color-panel.vue'
+</script>
+
+<template>
+  <HeroColorPanelsDemo />
+</template>
+```
 
 ## API
 
@@ -273,11 +348,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HeroColorPanels } from 'cult-ui-vue'
+import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
 </script>
 <template>
   <HeroColorPanels

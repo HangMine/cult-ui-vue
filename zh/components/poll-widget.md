@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { PollWidget } from './cult-ui/items/poll-widget'
 ```
 
+```vue
+<script setup lang="ts">
+import { PollWidget } from './cult-ui/items/poll-widget'
+</script>
+
+<template>
+  <PollWidget
+    question="Pick a layout"
+    mode="popover"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { PollWidget } from '~~/src/cult-ui/items/poll-widget'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PollWidget } from 'cult-ui-vue/poll-widget'
 import 'cult-ui-vue/styles/poll-widget.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PollWidget } from 'cult-ui-vue/poll-widget'
+import 'cult-ui-vue/styles/poll-widget.css'
+</script>
+
+<template>
+  <PollWidget
+    question="Pick a layout"
+    mode="popover"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./poll-widget-demo.json
 ```
 
 `src/cult-ui/examples/poll-widget.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PollWidgetDemo from './cult-ui/examples/poll-widget.vue'
+</script>
+
+<template>
+  <PollWidgetDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PollWidgetDemo from '~~/src/cult-ui/examples/poll-widget.vue'
+</script>
+
+<template>
+  <PollWidgetDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -157,20 +210,11 @@ npx shadcn-vue@2.9.0 add ./poll-widget-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  PollWidget,
-  PollWidgetTrigger,
-  PollWidgetContent,
-  PollWidgetQuestion,
-  PollWidgetOptions,
-  PollWidgetOption,
-  PollWidgetResults,
-  PollWidgetSubmit,
-} from 'cult-ui-vue'
+import { PollWidget, PollWidgetTrigger, PollWidgetContent, PollWidgetQuestion, PollWidgetOptions, PollWidgetOption, PollWidgetResults, PollWidgetSubmit } from './cult-ui/items/poll-widget'
 import { ref } from 'vue'
 const options = [
   { id: '0', label: 'Dynamic island' },

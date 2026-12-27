@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { ExpandableScreen } from './cult-ui/items/expandable-screen'
 ```
 
+```vue
+<script setup lang="ts">
+import { ExpandableScreen, ExpandableScreenTrigger, ExpandableScreenContent } from './cult-ui/items/expandable-screen'
+</script>
+
+<template>
+  <ExpandableScreen>
+    <ExpandableScreenTrigger>Open canvas</ExpandableScreenTrigger>
+    <ExpandableScreenContent aria-label="Canvas">Hello Vue</ExpandableScreenContent>
+  </ExpandableScreen>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { ExpandableScreen } from '~~/src/cult-ui/items/expandable-screen'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ExpandableScreen } from 'cult-ui-vue/expandable-screen'
 import 'cult-ui-vue/styles/expandable-screen.css'
+```
+
+```vue
+<script setup lang="ts">
+import { ExpandableScreen, ExpandableScreenTrigger, ExpandableScreenContent } from 'cult-ui-vue/expandable-screen'
+import 'cult-ui-vue/styles/expandable-screen.css'
+</script>
+
+<template>
+  <ExpandableScreen>
+    <ExpandableScreenTrigger>Open canvas</ExpandableScreenTrigger>
+    <ExpandableScreenContent aria-label="Canvas">Hello Vue</ExpandableScreenContent>
+  </ExpandableScreen>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./expandable-screen-demo.json
 ```
 
 `src/cult-ui/examples/expandable-screen.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableScreenDemo from './cult-ui/examples/expandable-screen.vue'
+</script>
+
+<template>
+  <ExpandableScreenDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableScreenDemo from '~~/src/cult-ui/examples/expandable-screen.vue'
+</script>
+
+<template>
+  <ExpandableScreenDemo />
+</template>
+```
 
 ## API
 
@@ -90,11 +141,11 @@ npx shadcn-vue@2.9.0 add ./expandable-screen-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { ExpandableScreen, ExpandableScreenTrigger, ExpandableScreenContent } from 'cult-ui-vue'
+import { ExpandableScreen, ExpandableScreenTrigger, ExpandableScreenContent } from './cult-ui/items/expandable-screen'
 import { Maximize2 } from '@lucide/vue'
 </script>
 <template>

@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { AnalyticsLineChart } from './cult-ui/items/analytics-chart'
 ```
 
+```vue
+<script setup lang="ts">
+import { AnalyticsLineChart } from './cult-ui/items/analytics-chart'
+</script>
+<template>
+  <AnalyticsLineChart style="max-width: 600px" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { AnalyticsLineChart } from '~~/src/cult-ui/items/analytics-chart'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AnalyticsLineChart } from 'cult-ui-vue/analytics-chart'
 import 'cult-ui-vue/styles/analytics-chart.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/analytics-chart.css'
+import { AnalyticsLineChart } from 'cult-ui-vue/analytics-chart'
+</script>
+<template>
+  <AnalyticsLineChart style="max-width: 600px" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +77,30 @@ npx shadcn-vue@2.9.0 add ./analytics-chart-demo.json
 ```
 
 `src/cult-ui/examples/analytics-chart.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AnalyticsLineChartDemo from './cult-ui/examples/analytics-chart.vue'
+</script>
+
+<template>
+  <AnalyticsLineChartDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AnalyticsLineChartDemo from '~~/src/cult-ui/examples/analytics-chart.vue'
+</script>
+
+<template>
+  <AnalyticsLineChartDemo />
+</template>
+```
 
 ## API
 
@@ -87,11 +130,11 @@ npx shadcn-vue@2.9.0 add ./analytics-chart-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AnalyticsLineChart } from 'cult-ui-vue'
+import { AnalyticsLineChart } from './cult-ui/items/analytics-chart'
 </script>
 <template>
   <AnalyticsLineChart style="max-width: 600px" />

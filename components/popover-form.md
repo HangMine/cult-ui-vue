@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { PopoverForm } from './cult-ui/items/popover-form'
 ```
 
+```vue
+<script setup lang="ts">
+import { PopoverForm } from './cult-ui/items/popover-form'
+</script>
+
+<template>
+  <PopoverForm title="New note" show-close-button>
+    <template #default="{ close }">
+      <textarea aria-label="Note" placeholder="Write a note" />
+      <button @click="close">Close</button>
+    </template>
+  </PopoverForm>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { PopoverForm } from '~~/src/cult-ui/items/popover-form'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PopoverForm } from 'cult-ui-vue/popover-form'
 import 'cult-ui-vue/styles/popover-form.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PopoverForm } from 'cult-ui-vue/popover-form'
+import 'cult-ui-vue/styles/popover-form.css'
+</script>
+
+<template>
+  <PopoverForm title="New note" show-close-button>
+    <template #default="{ close }">
+      <textarea aria-label="Note" placeholder="Write a note" />
+      <button @click="close">Close</button>
+    </template>
+  </PopoverForm>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +89,30 @@ npx shadcn-vue@2.9.0 add ./popover-form-demo.json
 ```
 
 `src/cult-ui/examples/popover-form.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PopoverFormDemo from './cult-ui/examples/popover-form.vue'
+</script>
+
+<template>
+  <PopoverFormDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PopoverFormDemo from '~~/src/cult-ui/examples/popover-form.vue'
+</script>
+
+<template>
+  <PopoverFormDemo />
+</template>
+```
 
 ## API
 
@@ -107,11 +162,11 @@ npx shadcn-vue@2.9.0 add ./popover-form-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { PopoverForm, PopoverFormSeparator, PopoverFormButton } from 'cult-ui-vue'
+import { PopoverForm, PopoverFormSeparator, PopoverFormButton } from './cult-ui/items/popover-form'
 import { ref } from 'vue'
 const open = ref(false),
   success = ref(false),

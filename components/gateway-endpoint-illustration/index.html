@@ -24,17 +24,40 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/gateway-endpoint-illustration/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../gateway-endpoint-illustration.md">Markdown</a></nav><h1>Gateway Endpoint Illustration for Vue 3</h1><p>Gateway Endpoint Illustration for Vue 3. Show several model providers around a single gateway using a customizable SVG diagram. View the API and source.</p><p><a href="../../r/gateway-endpoint-illustration.json" download>Component source</a>
       · <a href="../../r/gateway-endpoint-illustration-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./gateway-endpoint-illustration-demo.json</code></pre>
+      <p>For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.</p><pre class="jsx"><code>npm install -D @vitejs/plugin-vue-jsx</code></pre>
+        <pre class="jsx-config"><code>import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })</code></pre>
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import GatewayEndpointDemo from './cult-ui/examples/gateway-endpoint-illustration.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;GatewayEndpointDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import GatewayEndpointDemo from '~~/src/cult-ui/examples/gateway-endpoint-illustration.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;GatewayEndpointDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { GatewayEndpoint } from 'cult-ui-vue'
 &lt;/script&gt;
 &lt;template&gt;
   &lt;div class=&quot;cu-gateway-stage&quot;&gt;&lt;GatewayEndpoint /&gt;&lt;/div&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

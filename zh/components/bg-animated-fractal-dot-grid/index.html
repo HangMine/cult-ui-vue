@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/bg-animated-fractal-dot-grid/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../bg-animated-fractal-dot-grid.md">Markdown</a></nav><h1>Fractal Grid · 互动点阵波纹</h1><p>Vue 3 互动点阵波纹示例。查看标题背后的蓝色点阵和薄荷绿高光怎样组成扩散的波纹。查看 Fractal Grid 的 API 和 TypeScript 源码。</p><p><a href="../../../r/bg-animated-fractal-dot-grid.json" download>组件源码</a>
       · <a href="../../../r/bg-animated-fractal-dot-grid-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./bg-animated-fractal-dot-grid-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import FractalDotGridDemo from './cult-ui/examples/bg-animated-fractal-dot-grid.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FractalDotGridDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import FractalDotGridDemo from '~~/src/cult-ui/examples/bg-animated-fractal-dot-grid.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FractalDotGridDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { FractalDotGrid } from 'cult-ui-vue'
 &lt;/script&gt;
 &lt;template&gt;
@@ -43,6 +61,6 @@ import { FractalDotGrid } from 'cult-ui-vue'
       :dot-opacity=&quot;0.62&quot;
     /&gt;&lt;strong style=&quot;color: white&quot;&gt;Ripple&lt;/strong&gt;
   &lt;/div&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

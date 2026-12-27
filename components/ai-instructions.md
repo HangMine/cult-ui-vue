@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { Instructions } from './cult-ui/items/ai-instructions'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  Instructions,
+  InstructionsTrigger,
+  InstructionsContent,
+  InstructionsList,
+  InstructionsCreateTrigger,
+  InstructionsCreateDialog,
+} from './cult-ui/items/ai-instructions'
+</script>
+
+<template>
+  <Instructions>
+    <InstructionsTrigger />
+    <InstructionsContent>
+      <InstructionsList />
+      <InstructionsCreateTrigger />
+    </InstructionsContent>
+    <InstructionsCreateDialog />
+  </Instructions>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -48,15 +72,40 @@ import InstructionsShadcn from './cult-ui/shadcn/InstructionsShadcn.vue'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Instructions } from 'cult-ui-vue/ai-instructions'
 import 'cult-ui-vue/styles/ai-instructions.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  Instructions,
+  InstructionsTrigger,
+  InstructionsContent,
+  InstructionsList,
+  InstructionsCreateTrigger,
+  InstructionsCreateDialog,
+} from 'cult-ui-vue/ai-instructions'
+import 'cult-ui-vue/styles/ai-instructions.css'
+</script>
+
+<template>
+  <Instructions>
+    <InstructionsTrigger />
+    <InstructionsContent>
+      <InstructionsList />
+      <InstructionsCreateTrigger />
+    </InstructionsContent>
+    <InstructionsCreateDialog />
+  </Instructions>
+</template>
 ```
 
 ### Source with demo
@@ -74,6 +123,30 @@ npx shadcn-vue@2.9.0 add ./ai-instructions-demo.json
 ```
 
 `src/cult-ui/examples/ai-instructions.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import InstructionsDemo from './cult-ui/examples/ai-instructions.vue'
+</script>
+
+<template>
+  <InstructionsDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import InstructionsDemo from '~~/src/cult-ui/examples/ai-instructions.vue'
+</script>
+
+<template>
+  <InstructionsDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -184,20 +257,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  Instructions,
-  InstructionsTrigger,
-  InstructionsContent,
-  InstructionsSearch,
-  InstructionsList,
-  InstructionsFooter,
-  InstructionsCreateTrigger,
-  InstructionsCreateDialog,
-} from 'cult-ui-vue'
+import { Instructions, InstructionsTrigger, InstructionsContent, InstructionsSearch, InstructionsList, InstructionsFooter, InstructionsCreateTrigger, InstructionsCreateDialog } from './cult-ui/items/ai-instructions'
 import { ref } from 'vue'
 const selected = ref(['tone'])
 const rules = ref([

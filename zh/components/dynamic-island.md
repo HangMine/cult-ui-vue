@@ -22,6 +22,22 @@ Vite · `src/App.vue`
 import { DynamicIsland } from './cult-ui/items/dynamic-island'
 ```
 
+```vue
+<script setup lang="ts">
+import { DynamicIslandProvider, DynamicIsland } from './cult-ui/items/dynamic-island'
+</script>
+
+<template>
+  <DynamicIslandProvider v-slot="{ state, setSize }" initial-size="large">
+    <DynamicIsland id="flight">
+      <button @click="setSize(state.size === 'large' ? 'medium' : 'large')">
+        {{ state.size === 'large' ? 'Flight details' : 'SFO → JFK' }}
+      </button>
+    </DynamicIsland>
+  </DynamicIslandProvider>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +48,32 @@ import { DynamicIsland } from '~~/src/cult-ui/items/dynamic-island'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { DynamicIsland } from 'cult-ui-vue/dynamic-island'
 import 'cult-ui-vue/styles/dynamic-island.css'
+```
+
+```vue
+<script setup lang="ts">
+import { DynamicIslandProvider, DynamicIsland } from 'cult-ui-vue/dynamic-island'
+import 'cult-ui-vue/styles/dynamic-island.css'
+</script>
+
+<template>
+  <DynamicIslandProvider v-slot="{ state, setSize }" initial-size="large">
+    <DynamicIsland id="flight">
+      <button @click="setSize(state.size === 'large' ? 'medium' : 'large')">
+        {{ state.size === 'large' ? 'Flight details' : 'SFO → JFK' }}
+      </button>
+    </DynamicIsland>
+  </DynamicIslandProvider>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +91,30 @@ npx shadcn-vue@2.9.0 add ./dynamic-island-demo.json
 ```
 
 `src/cult-ui/examples/dynamic-island.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import DynamicIslandDemo from './cult-ui/examples/dynamic-island.vue'
+</script>
+
+<template>
+  <DynamicIslandDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import DynamicIslandDemo from '~~/src/cult-ui/examples/dynamic-island.vue'
+</script>
+
+<template>
+  <DynamicIslandDemo />
+</template>
+```
 
 ## API
 
@@ -93,11 +150,11 @@ npx shadcn-vue@2.9.0 add ./dynamic-island-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { DynamicIslandProvider, DynamicIsland } from 'cult-ui-vue'
+import { DynamicIslandProvider, DynamicIsland } from './cult-ui/items/dynamic-island'
 import { Plane } from '@lucide/vue'
 const sizes = ['default', 'large', 'medium'] as const
 </script>

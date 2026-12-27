@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { AppleKeyboard } from './cult-ui/items/apple-keyboard'
 ```
 
+```vue
+<script setup lang="ts">
+import { AppleKeyboard } from './cult-ui/items/apple-keyboard'
+import { ref } from 'vue'
+const last = ref('')
+</script>
+<template>
+  <div style="width: min(100%, 780px); display: grid; gap: 20px; justify-items: center">
+    <AppleKeyboard @press="last = $event" /><output style="font: 500 13px var(--cu-mono)">{{
+      last || 'Press a key'
+    }}</output>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { AppleKeyboard } from '~~/src/cult-ui/items/apple-keyboard'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AppleKeyboard } from 'cult-ui-vue/apple-keyboard'
 import 'cult-ui-vue/styles/apple-keyboard.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/apple-keyboard.css'
+import { AppleKeyboard } from 'cult-ui-vue/apple-keyboard'
+import { ref } from 'vue'
+const last = ref('')
+</script>
+<template>
+  <div style="width: min(100%, 780px); display: grid; gap: 20px; justify-items: center">
+    <AppleKeyboard @press="last = $event" /><output style="font: 500 13px var(--cu-mono)">{{
+      last || 'Press a key'
+    }}</output>
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +90,30 @@ npx shadcn-vue@2.9.0 add ./apple-keyboard-demo.json
 
 `src/cult-ui/examples/apple-keyboard.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AppleKeyboardDemo from './cult-ui/examples/apple-keyboard.vue'
+</script>
+
+<template>
+  <AppleKeyboardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AppleKeyboardDemo from '~~/src/cult-ui/examples/apple-keyboard.vue'
+</script>
+
+<template>
+  <AppleKeyboardDemo />
+</template>
+```
+
 ## API
 
 ### `AppleKeyboard`
@@ -67,11 +122,11 @@ npx shadcn-vue@2.9.0 add ./apple-keyboard-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AppleKeyboard } from 'cult-ui-vue'
+import { AppleKeyboard } from './cult-ui/items/apple-keyboard'
 import { ref } from 'vue'
 const last = ref('')
 </script>

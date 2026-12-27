@@ -8,6 +8,20 @@ Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导
 
 ## 安装与依赖
 
+在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
 
 ```sh
@@ -22,6 +36,25 @@ Vite · `src/App.vue`
 import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
 ```
 
+```vue
+<script setup lang="ts">
+import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
+</script>
+<template>
+  <HeroColorPanels
+    title="Color in motion."
+    subtitle="Five panels."
+    description="Build a spectrum of moving light from a few colors. The layout adapts to the space it has."
+    :desktop-shader-props="{ density: 5, angle1: 0.65, speed: 1.75 }"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/bg-animated-gradient', target: '_self' }"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +65,35 @@ import { HeroColorPanels } from '~~/src/cult-ui/items/hero-color-panel'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HeroColorPanels } from 'cult-ui-vue/hero-color-panel'
 import 'cult-ui-vue/styles/hero-color-panel.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/hero-color-panel.css'
+import { HeroColorPanels } from 'cult-ui-vue/hero-color-panel'
+</script>
+<template>
+  <HeroColorPanels
+    title="Color in motion."
+    subtitle="Five panels."
+    description="Build a spectrum of moving light from a few colors. The layout adapts to the space it has."
+    :desktop-shader-props="{ density: 5, angle1: 0.65, speed: 1.75 }"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/bg-animated-gradient', target: '_self' }"
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,7 +112,29 @@ npx shadcn-vue@2.9.0 add ./hero-color-panel-demo.json
 
 `src/cult-ui/examples/hero-color-panel.vue`
 
-源码需要 Vue JSX 支持。
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HeroColorPanelsDemo from './cult-ui/examples/hero-color-panel.vue'
+</script>
+
+<template>
+  <HeroColorPanelsDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HeroColorPanelsDemo from '~~/src/cult-ui/examples/hero-color-panel.vue'
+</script>
+
+<template>
+  <HeroColorPanelsDemo />
+</template>
+```
 
 ## API
 
@@ -273,11 +348,11 @@ npx shadcn-vue@2.9.0 add ./hero-color-panel-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { HeroColorPanels } from 'cult-ui-vue'
+import { HeroColorPanels } from './cult-ui/items/hero-color-panel'
 </script>
 <template>
   <HeroColorPanels

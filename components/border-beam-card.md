@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { BorderBeamCard } from './cult-ui/items/border-beam-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle } from './cult-ui/items/border-beam-card'
+</script>
+
+<template>
+  <BorderBeamCard active color-variant="ocean">
+    <BorderBeamCardHeader>
+      <BorderBeamCardTitle>Background sync</BorderBeamCardTitle>
+    </BorderBeamCardHeader>
+  </BorderBeamCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { BorderBeamCard } from '~~/src/cult-ui/items/border-beam-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BorderBeamCard } from 'cult-ui-vue/border-beam-card'
 import 'cult-ui-vue/styles/border-beam-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle } from 'cult-ui-vue/border-beam-card'
+import 'cult-ui-vue/styles/border-beam-card.css'
+</script>
+
+<template>
+  <BorderBeamCard active color-variant="ocean">
+    <BorderBeamCardHeader>
+      <BorderBeamCardTitle>Background sync</BorderBeamCardTitle>
+    </BorderBeamCardHeader>
+  </BorderBeamCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./border-beam-card-demo.json
 ```
 
 `src/cult-ui/examples/border-beam-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamCardDemo from './cult-ui/examples/border-beam-card.vue'
+</script>
+
+<template>
+  <BorderBeamCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamCardDemo from '~~/src/cult-ui/examples/border-beam-card.vue'
+</script>
+
+<template>
+  <BorderBeamCardDemo />
+</template>
+```
 
 ## API
 
@@ -108,18 +161,11 @@ npx shadcn-vue@2.9.0 add ./border-beam-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  BorderBeamCard,
-  BorderBeamCardHeader,
-  BorderBeamCardTitle,
-  BorderBeamCardDescription,
-  BorderBeamCardAction,
-  BorderBeamCardFooter,
-} from 'cult-ui-vue'
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle, BorderBeamCardDescription, BorderBeamCardAction, BorderBeamCardFooter } from './cult-ui/items/border-beam-card'
 import { Cloud } from '@lucide/vue'
 import { ref } from 'vue'
 const active = ref(true)

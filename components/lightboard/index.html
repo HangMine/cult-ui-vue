@@ -24,15 +24,33 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard for Vue 3</h1><p>LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.</p><p><a href="../../r/lightboard.json" download>Component source</a>
       · <a href="../../r/lightboard-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./lightboard-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import LightBoardDemo from './cult-ui/examples/lightboard.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;LightBoardDemo language=&quot;en&quot; /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import LightBoardDemo from '~~/src/cult-ui/examples/lightboard.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;LightBoardDemo language=&quot;en&quot; /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { LightBoard } from 'cult-ui-vue'
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
@@ -51,14 +69,22 @@ const presets = computed(
       { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
     ] as const,
 )
-const text = ref('CULT UI   VUE 3')
-const paused = ref(false)
+const greeting = 'HELLO VUE'
+const text = ref(props.compact ? 'CULT UI   VUE 3' : greeting)
+const paused = ref(!props.compact)
 const drawing = ref(false)
+const pristine = ref(true)
+watch(
+  [text, paused, drawing],
+  () =&gt; {
+    pristine.value = false
+  },
+  { once: true },
+)
 const board = useTemplateRef&lt;InstanceType&lt;typeof LightBoard&gt;&gt;('board')
 const display = useTemplateRef&lt;HTMLDivElement&gt;('display')
 onMounted(() =&gt; {
   width.value = display.value?.clientWidth ?? 0
-  if (mobile.value) text.value = presets.value[chinese.value ? 0 : 1].text
 })
 let frame = 0
 // The pitch also changes the canvas height. Resize it outside the observer callback.
@@ -71,11 +97,12 @@ useResizeObserver(display, ([entry]) =&gt; {
 onBeforeUnmount(() =&gt; cancelAnimationFrame(frame))
 const detailed = computed(() =&gt; !cover.value &amp;&amp; /[^\x00-\x7f]/.test(text.value))
 const digital = computed(() =&gt; !cover.value &amp;&amp; /^[\d:.\s-]+$/.test(text.value))
+const welcome = computed(() =&gt; !props.compact &amp;&amp; text.value === greeting)
 const holding = computed(() =&gt; board.value?.isPaused ?? paused.value)
 
 // Fit the starting messages and leave room to draw. Longer text scrolls.
 const pitch = computed(() =&gt; {
-  if (cover.value) return width.value / 55
+  if (cover.value || welcome.value) return (width.value || 360) / 55
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
@@ -91,15 +118,18 @@ function selectPreset(message: string) {
   &lt;div class=&quot;cu-board-example&quot;&gt;
     &lt;div class=&quot;cu-board-demo&quot; :class=&quot;{ 'cu-board-cover': cover }&quot;&gt;
       &lt;div class=&quot;cu-board-status&quot;&gt;
-        &lt;span&gt;&lt;i&gt;&lt;/i&gt;MATRIX / 01&lt;/span&gt;&lt;span&gt;{{ drawing ? 'DRAW' : holding ? 'PAUSED' : 'LIVE' }}&lt;/span&gt;
+        &lt;span&gt;&lt;i&gt;&lt;/i&gt;MATRIX / 01&lt;/span
+        &gt;&lt;span&gt;{{
+          drawing ? 'DRAW' : holding ? (pristine &amp;&amp; welcome ? 'READY' : 'PAUSED') : 'LIVE'
+        }}&lt;/span&gt;
       &lt;/div&gt;
       &lt;div ref=&quot;display&quot; class=&quot;cu-board-display&quot;&gt;
         &lt;LightBoard
           ref=&quot;board&quot;
-          :text=&quot;cover ? 'HELLO VUE' : text&quot;
+          :text=&quot;cover ? greeting : text&quot;
           :font=&quot;digital ? '7segment' : 'default'&quot;
-          :light-size=&quot;mobile ? pitch * 0.77 : detailed ? 2 : 5&quot;
-          :gap=&quot;mobile ? pitch * 0.23 : detailed ? 0.5 : 1.5&quot;
+          :light-size=&quot;mobile || welcome ? pitch * 0.77 : detailed ? 2 : 5&quot;
+          :gap=&quot;mobile || welcome ? pitch * 0.23 : detailed ? 0.5 : 1.5&quot;
           :rows=&quot;detailed ? 16 : 8&quot;
           :update-interval=&quot;82&quot;
           :paused=&quot;cover || paused || drawing&quot;
@@ -107,8 +137,13 @@ function selectPreset(message: string) {
           :disable-drawing=&quot;!drawing&quot;
           :colors=&quot;{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }&quot;
         /&gt;
-        &lt;!-- The decorative heart occupies the word space in the 55-column gallery tile. --&gt;
-        &lt;svg v-if=&quot;cover&quot; aria-hidden=&quot;true&quot; class=&quot;cu-board-heart&quot; viewBox=&quot;0 0 55 7.77&quot;&gt;
+        &lt;!-- Leave the canvas unobstructed for playback and freehand drawing. --&gt;
+        &lt;svg
+          v-if=&quot;cover || (welcome &amp;&amp; pristine &amp;&amp; holding &amp;&amp; !drawing)&quot;
+          aria-hidden=&quot;true&quot;
+          class=&quot;cu-board-heart&quot;
+          viewBox=&quot;0 0 55 7.77&quot;
+        &gt;
           &lt;g fill=&quot;#ffe37c&quot; transform=&quot;translate(28 1)&quot;&gt;
             &lt;g
               v-for=&quot;(line, y) in ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000']&quot;
@@ -185,7 +220,7 @@ function selectPreset(message: string) {
   align-items: center;
   justify-content: space-between;
   font:
-    11px ui-monospace,
+    11px var(--font-mono, ui-monospace),
     monospace;
   letter-spacing: 0.09em;
 }
@@ -215,7 +250,7 @@ function selectPreset(message: string) {
   min-width: 0;
   padding: 0 10px;
   font:
-    12px ui-monospace,
+    13px var(--font-mono, ui-monospace),
     monospace;
 }
 .cu-board-demo button {
@@ -255,6 +290,13 @@ function selectPreset(message: string) {
   background: var(--active, var(--accent, #ddf8ea));
   border-color: color-mix(in srgb, var(--mint, #12bc83) 45%, transparent);
 }
+.cu-board-heart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 @media (max-width: 670px) {
   .cu-board-demo {
     padding: 15px;
@@ -287,14 +329,7 @@ function selectPreset(message: string) {
   .cu-board-cover .cu-board-display {
     margin: 25px 0 21px;
   }
-  .cu-board-heart {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
 }
-&lt;/style&gt;</code></pre></main></div>
+&lt;/style&gt;</code></pre></details></main></div>
   </body>
 </html>

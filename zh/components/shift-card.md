@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { ShiftCard } from './cult-ui/items/shift-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { ShiftCard } from './cult-ui/items/shift-card'
+</script>
+
+<template>
+  <ShiftCard>
+    <template #topContent>Subscription</template>
+    <template #middleContent>Studio</template>
+    <template #topAnimateContent>Unlimited projects</template>
+    <template #bottomContent>Manage plan</template>
+  </ShiftCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { ShiftCard } from '~~/src/cult-ui/items/shift-card'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ShiftCard } from 'cult-ui-vue/shift-card'
 import 'cult-ui-vue/styles/shift-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { ShiftCard } from 'cult-ui-vue/shift-card'
+import 'cult-ui-vue/styles/shift-card.css'
+</script>
+
+<template>
+  <ShiftCard>
+    <template #topContent>Subscription</template>
+    <template #middleContent>Studio</template>
+    <template #topAnimateContent>Unlimited projects</template>
+    <template #bottomContent>Manage plan</template>
+  </ShiftCard>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +89,30 @@ npx shadcn-vue@2.9.0 add ./shift-card-demo.json
 ```
 
 `src/cult-ui/examples/shift-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ShiftCardDemo from './cult-ui/examples/shift-card.vue'
+</script>
+
+<template>
+  <ShiftCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ShiftCardDemo from '~~/src/cult-ui/examples/shift-card.vue'
+</script>
+
+<template>
+  <ShiftCardDemo />
+</template>
+```
 
 ## API
 
@@ -81,11 +136,11 @@ npx shadcn-vue@2.9.0 add ./shift-card-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { ShiftCard } from 'cult-ui-vue'
+import { ShiftCard } from './cult-ui/items/shift-card'
 import { Layers, Check } from '@lucide/vue'
 import { ref } from 'vue'
 const selected = ref(false)

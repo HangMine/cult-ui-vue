@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/distorted-glass/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../distorted-glass.md">Markdown</a></nav><h1>Distorted Glass for Vue 3</h1><p>Distorted Glass for Vue 3. Apply an SVG distortion filter over a sunset landscape to create a rippled glass surface. View the API and source.</p><p><a href="../../r/distorted-glass.json" download>Component source</a>
       · <a href="../../r/distorted-glass-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./distorted-glass-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import DistortedGlassDemo from './cult-ui/examples/distorted-glass.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;DistortedGlassDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import DistortedGlassDemo from '~~/src/cult-ui/examples/distorted-glass.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;DistortedGlassDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { DistortedGlass } from 'cult-ui-vue'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
@@ -43,6 +61,6 @@ const art =
     &lt;img :src=&quot;art&quot; alt=&quot;Hills at sunset&quot; style=&quot;width: 100%; display: block&quot; /&gt;
     &lt;DistortedGlass style=&quot;left: 38%; border-left: 1px solid #fff4&quot; /&gt;
   &lt;/div&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

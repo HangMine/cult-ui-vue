@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { BorderBeamInput } from './cult-ui/items/border-beam-input'
 ```
 
+```vue
+<script setup lang="ts">
+import { BorderBeamInput } from './cult-ui/items/border-beam-input'
+</script>
+
+<template>
+  <BorderBeamInput aria-label="Email" placeholder="Email" color-variant="sunset" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { BorderBeamInput } from '~~/src/cult-ui/items/border-beam-input'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BorderBeamInput } from 'cult-ui-vue/border-beam-input'
 import 'cult-ui-vue/styles/border-beam-input.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BorderBeamInput } from 'cult-ui-vue/border-beam-input'
+import 'cult-ui-vue/styles/border-beam-input.css'
+</script>
+
+<template>
+  <BorderBeamInput aria-label="Email" placeholder="Email" color-variant="sunset" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./border-beam-input-demo.json
 ```
 
 `src/cult-ui/examples/border-beam-input.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamInputDemo from './cult-ui/examples/border-beam-input.vue'
+</script>
+
+<template>
+  <BorderBeamInputDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamInputDemo from '~~/src/cult-ui/examples/border-beam-input.vue'
+</script>
+
+<template>
+  <BorderBeamInputDemo />
+</template>
+```
 
 ## API
 
@@ -160,17 +205,11 @@ npx shadcn-vue@2.9.0 add ./border-beam-input-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  BorderBeamInput,
-  BorderBeamInputGroup,
-  BorderBeamInputGroupInput,
-  BorderBeamInputGroupAddon,
-  BorderBeamInputGroupButton,
-} from 'cult-ui-vue'
+import { BorderBeamInput, BorderBeamInputGroup, BorderBeamInputGroupInput, BorderBeamInputGroupAddon, BorderBeamInputGroupButton } from './cult-ui/items/border-beam-input'
 import { Search, X } from '@lucide/vue'
 import { ref } from 'vue'
 const email = ref(''),

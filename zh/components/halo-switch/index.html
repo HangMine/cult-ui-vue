@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/halo-switch/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../halo-switch.md">Markdown</a></nav><h1>Halo Switch · 光晕开关</h1><p>Vue 3 光晕开关示例。通过标签切换实时更新，用布尔值绑定开关状态。查看 Halo Switch 的 API 和 TypeScript 源码。</p><p><a href="../../../r/halo-switch.json" download>组件源码</a>
       · <a href="../../../r/halo-switch-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./halo-switch-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import HaloSwitchDemo from './cult-ui/examples/halo-switch.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;HaloSwitchDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import HaloSwitchDemo from '~~/src/cult-ui/examples/halo-switch.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;HaloSwitchDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { HaloSwitch } from 'cult-ui-vue'
 import { ref } from 'vue'
 const enabled = ref(true)
@@ -39,6 +57,6 @@ const enabled = ref(true)
   &lt;label style=&quot;display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500&quot;&gt;
     &lt;HaloSwitch v-model=&quot;enabled&quot; aria-label=&quot;Live updates&quot; /&gt;Live updates
   &lt;/label&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

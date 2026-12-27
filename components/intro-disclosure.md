@@ -22,6 +22,24 @@ Vite · `src/App.vue`
 import { IntroDisclosure } from './cult-ui/items/intro-disclosure'
 ```
 
+```vue
+<script setup lang="ts">
+import { IntroDisclosure } from './cult-ui/items/intro-disclosure'
+import { ref } from 'vue'
+
+const open = ref(false)
+const steps = [{
+  title: 'Search', short_description: 'Discover',
+  full_description: 'Find components by name.',
+}]
+</script>
+
+<template>
+  <button @click="open = true">Tour</button>
+  <IntroDisclosure v-model:open="open" :steps="steps" feature-id="search-tour" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +50,34 @@ import { IntroDisclosure } from '~~/src/cult-ui/items/intro-disclosure'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { IntroDisclosure } from 'cult-ui-vue/intro-disclosure'
 import 'cult-ui-vue/styles/intro-disclosure.css'
+```
+
+```vue
+<script setup lang="ts">
+import { IntroDisclosure } from 'cult-ui-vue/intro-disclosure'
+import 'cult-ui-vue/styles/intro-disclosure.css'
+import { ref } from 'vue'
+
+const open = ref(false)
+const steps = [{
+  title: 'Search', short_description: 'Discover',
+  full_description: 'Find components by name.',
+}]
+</script>
+
+<template>
+  <button @click="open = true">Tour</button>
+  <IntroDisclosure v-model:open="open" :steps="steps" feature-id="search-tour" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +95,30 @@ npx shadcn-vue@2.9.0 add ./intro-disclosure-demo.json
 ```
 
 `src/cult-ui/examples/intro-disclosure.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import IntroDisclosureDemo from './cult-ui/examples/intro-disclosure.vue'
+</script>
+
+<template>
+  <IntroDisclosureDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import IntroDisclosureDemo from '~~/src/cult-ui/examples/intro-disclosure.vue'
+</script>
+
+<template>
+  <IntroDisclosureDemo />
+</template>
+```
 
 ## API
 
@@ -78,11 +139,11 @@ npx shadcn-vue@2.9.0 add ./intro-disclosure-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { IntroDisclosure } from 'cult-ui-vue'
+import { IntroDisclosure } from './cult-ui/items/intro-disclosure'
 import { ref, useTemplateRef } from 'vue'
 import { Sparkles, Search, Bookmark, FileCode } from '@lucide/vue'
 const intro = useTemplateRef('intro'),

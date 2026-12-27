@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { ShiftCard } from './cult-ui/items/shift-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { ShiftCard } from './cult-ui/items/shift-card'
+</script>
+
+<template>
+  <ShiftCard>
+    <template #topContent>Subscription</template>
+    <template #middleContent>Studio</template>
+    <template #topAnimateContent>Unlimited projects</template>
+    <template #bottomContent>Manage plan</template>
+  </ShiftCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { ShiftCard } from '~~/src/cult-ui/items/shift-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ShiftCard } from 'cult-ui-vue/shift-card'
 import 'cult-ui-vue/styles/shift-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { ShiftCard } from 'cult-ui-vue/shift-card'
+import 'cult-ui-vue/styles/shift-card.css'
+</script>
+
+<template>
+  <ShiftCard>
+    <template #topContent>Subscription</template>
+    <template #middleContent>Studio</template>
+    <template #topAnimateContent>Unlimited projects</template>
+    <template #bottomContent>Manage plan</template>
+  </ShiftCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +89,30 @@ npx shadcn-vue@2.9.0 add ./shift-card-demo.json
 ```
 
 `src/cult-ui/examples/shift-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ShiftCardDemo from './cult-ui/examples/shift-card.vue'
+</script>
+
+<template>
+  <ShiftCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ShiftCardDemo from '~~/src/cult-ui/examples/shift-card.vue'
+</script>
+
+<template>
+  <ShiftCardDemo />
+</template>
+```
 
 ## API
 
@@ -81,11 +136,11 @@ npx shadcn-vue@2.9.0 add ./shift-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { ShiftCard } from 'cult-ui-vue'
+import { ShiftCard } from './cult-ui/items/shift-card'
 import { Layers, Check } from '@lucide/vue'
 import { ref } from 'vue'
 const selected = ref(false)

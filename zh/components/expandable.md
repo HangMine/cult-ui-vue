@@ -22,6 +22,26 @@ Vite · `src/App.vue`
 import { Expandable } from './cult-ui/items/expandable'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  Expandable,
+  ExpandableCard,
+  ExpandableTrigger,
+  ExpandableContent,
+} from './cult-ui/items/expandable'
+</script>
+
+<template>
+  <Expandable>
+    <ExpandableCard>
+      <ExpandableTrigger>Order details</ExpandableTrigger>
+      <ExpandableContent>Arriving on Friday</ExpandableContent>
+    </ExpandableCard>
+  </Expandable>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +52,36 @@ import { Expandable } from '~~/src/cult-ui/items/expandable'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Expandable } from 'cult-ui-vue/expandable'
 import 'cult-ui-vue/styles/expandable.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  Expandable,
+  ExpandableCard,
+  ExpandableTrigger,
+  ExpandableContent,
+} from 'cult-ui-vue/expandable'
+import 'cult-ui-vue/styles/expandable.css'
+</script>
+
+<template>
+  <Expandable>
+    <ExpandableCard>
+      <ExpandableTrigger>Order details</ExpandableTrigger>
+      <ExpandableContent>Arriving on Friday</ExpandableContent>
+    </ExpandableCard>
+  </Expandable>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +99,30 @@ npx shadcn-vue@2.9.0 add ./expandable-demo.json
 ```
 
 `src/cult-ui/examples/expandable.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableDemo from './cult-ui/examples/expandable.vue'
+</script>
+
+<template>
+  <ExpandableDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableDemo from '~~/src/cult-ui/examples/expandable.vue'
+</script>
+
+<template>
+  <ExpandableDemo />
+</template>
+```
 
 ## API
 
@@ -113,18 +178,11 @@ npx shadcn-vue@2.9.0 add ./expandable-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  Expandable,
-  ExpandableCard,
-  ExpandableCardHeader,
-  ExpandableContent,
-  ExpandableCardFooter,
-  ExpandableTrigger,
-} from 'cult-ui-vue'
+import { Expandable, ExpandableCard, ExpandableCardHeader, ExpandableContent, ExpandableCardFooter, ExpandableTrigger } from './cult-ui/items/expandable'
 import { ref } from 'vue'
 import { ChevronDown, Box } from '@lucide/vue'
 const expanded = ref(false)

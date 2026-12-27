@@ -1,0 +1,10 @@
+import{$ as e,Et as h,J as b,Lt as x,Nt as y,Pt as v,Q as o,at as s,et as c,ht as l,it as u,nt as d,on as f,qt as p,st as m,t,tn as g,wt as _}from"./index-BNXF5ORj.js";import{a,i,n,r,t as S}from"./TabsTrigger-DUiZYczw.js";import{t as C}from"./file-icons-CieVrFBo.js";import{t as w}from"./highlight-Dh0heb0F.js";var T=[`innerHTML`],E=m({__name:`code-block`,props:{tabs:{},code:{default:``},language:{default:`bash`}},setup(m){let E=m,D=p(`0`),O=o(()=>E.tabs?.length?E.tabs:[{label:E.language,code:E.code,language:E.language}]),k=o(()=>O.value[Number(D.value)]?.code??O.value[0]?.code??E.code),A=y(`pre`);return v(O,e=>{e[Number(D.value)]||(D.value=`0`)}),v(D,async()=>{await l(),A.value?.forEach(e=>e.scrollTo?.(0,0))}),(y,v)=>(_(),c(g(a),{class:`cu-code`,modelValue:D.value,"onUpdate:modelValue":v[0]||=e=>D.value=e},{default:x(()=>[e(`header`,null,[s(g(n),{"aria-label":`Files`,class:`cu-code-list`},{default:x(()=>[(_(!0),d(b,null,h(O.value,(e,h)=>(_(),c(g(S),{key:h,class:`cu-code-tab`,value:String(h)},{default:x(()=>[s(g(C),{language:e.language||e.label,width:`15`,height:`15`},null,8,[`language`]),u(f(e.label),1)]),_:2},1032,[`value`]))),128)),s(g(r),{class:`cu-code-line`})]),_:1}),s(t,{value:k.value,tooltip:`Copy code`},null,8,[`value`])]),(_(!0),d(b,null,h(O.value,(h,b)=>(_(),c(g(i),{key:b,value:String(b),class:`cu-code-pane`},{default:x(()=>[e(`pre`,{ref_for:!0,ref_key:`pre`,ref:A},[e(`code`,{innerHTML:g(w)(h.code,h.language??m.language)},null,8,T)],512)]),_:2},1032,[`value`]))),128))]),_:1},8,[`modelValue`]))}}),D=m({__name:`code-block`,setup(e){let h=[{label:`App.vue`,language:`vue`,code:`<template>
+  <HaloButton>Save</HaloButton>
+</template>`},{label:`main.ts`,language:`typescript`,code:`import { createApp } from 'vue'
+import App from './App.vue'
+import 'cult-ui-vue/style.css'
+
+createApp(App).mount('#app')`},{label:`styles.css`,language:`css`,code:`.studio {
+  color: #16b981;
+  display: grid;
+}`}];return(e,b)=>(_(),c(g(E),{tabs:h}))}});export{D as default};

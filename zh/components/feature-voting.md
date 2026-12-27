@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { FeatureVoting } from './cult-ui/items/feature-voting'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  FeatureVoting,
+  FeatureVotingGroup,
+  FeatureVotingItem,
+  FeatureVotingTrigger,
+  FeatureVotingCount,
+  FeatureVotingTitle,
+} from './cult-ui/items/feature-voting'
+</script>
+
+<template>
+  <FeatureVoting>
+    <FeatureVotingGroup>
+      <FeatureVotingItem value="dark">
+        <FeatureVotingTrigger>Vote <FeatureVotingCount /></FeatureVotingTrigger>
+        <FeatureVotingTitle>Dark mode</FeatureVotingTitle>
+      </FeatureVotingItem>
+    </FeatureVotingGroup>
+  </FeatureVoting>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { FeatureVoting } from '~~/src/cult-ui/items/feature-voting'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FeatureVoting } from 'cult-ui-vue/feature-voting'
 import 'cult-ui-vue/styles/feature-voting.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  FeatureVoting,
+  FeatureVotingGroup,
+  FeatureVotingItem,
+  FeatureVotingTrigger,
+  FeatureVotingCount,
+  FeatureVotingTitle,
+} from 'cult-ui-vue/feature-voting'
+import 'cult-ui-vue/styles/feature-voting.css'
+</script>
+
+<template>
+  <FeatureVoting>
+    <FeatureVotingGroup>
+      <FeatureVotingItem value="dark">
+        <FeatureVotingTrigger>Vote <FeatureVotingCount /></FeatureVotingTrigger>
+        <FeatureVotingTitle>Dark mode</FeatureVotingTitle>
+      </FeatureVotingItem>
+    </FeatureVotingGroup>
+  </FeatureVoting>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./feature-voting-demo.json
 ```
 
 `src/cult-ui/examples/feature-voting.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureVotingDemo from './cult-ui/examples/feature-voting.vue'
+</script>
+
+<template>
+  <FeatureVotingDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureVotingDemo from '~~/src/cult-ui/examples/feature-voting.vue'
+</script>
+
+<template>
+  <FeatureVotingDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -124,19 +197,11 @@ npx shadcn-vue@2.9.0 add ./feature-voting-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  FeatureVoting,
-  FeatureVotingGroup,
-  FeatureVotingItem,
-  FeatureVotingTrigger,
-  FeatureVotingCount,
-  FeatureVotingTitle,
-  FeatureVotingDescription,
-} from 'cult-ui-vue'
+import { FeatureVoting, FeatureVotingGroup, FeatureVotingItem, FeatureVotingTrigger, FeatureVotingCount, FeatureVotingTitle, FeatureVotingDescription } from './cult-ui/items/feature-voting'
 import { ref } from 'vue'
 import { ChevronUp } from '@lucide/vue'
 const votes = ref<Record<string, number>>({ a: 34, b: 33, c: 17 })

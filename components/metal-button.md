@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { MetalButton } from './cult-ui/items/metal-button'
 ```
 
+```vue
+<script setup lang="ts">
+import { MetalButton } from './cult-ui/items/metal-button'
+</script>
+
+<template>
+  <MetalButton>Publish</MetalButton>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { MetalButton } from '~~/src/cult-ui/items/metal-button'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MetalButton } from 'cult-ui-vue/metal-button'
 import 'cult-ui-vue/styles/metal-button.css'
+```
+
+```vue
+<script setup lang="ts">
+import { MetalButton } from 'cult-ui-vue/metal-button'
+import 'cult-ui-vue/styles/metal-button.css'
+</script>
+
+<template>
+  <MetalButton>Publish</MetalButton>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./metal-button-demo.json
 ```
 
 `src/cult-ui/examples/metal-button.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MetalButtonDemo from './cult-ui/examples/metal-button.vue'
+</script>
+
+<template>
+  <MetalButtonDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MetalButtonDemo from '~~/src/cult-ui/examples/metal-button.vue'
+</script>
+
+<template>
+  <MetalButtonDemo />
+</template>
+```
 
 ## API
 
@@ -101,11 +146,11 @@ npx shadcn-vue@2.9.0 add ./metal-button-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { MetalButton, MetalIconButton } from 'cult-ui-vue'
+import { MetalButton, MetalIconButton } from './cult-ui/items/metal-button'
 import { ref, useTemplateRef } from 'vue'
 import { WandSparkles, Pause, Play } from '@lucide/vue'
 const controls = useTemplateRef<HTMLDivElement>('controls')

@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { FeatureVoting } from './cult-ui/items/feature-voting'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  FeatureVoting,
+  FeatureVotingGroup,
+  FeatureVotingItem,
+  FeatureVotingTrigger,
+  FeatureVotingCount,
+  FeatureVotingTitle,
+} from './cult-ui/items/feature-voting'
+</script>
+
+<template>
+  <FeatureVoting>
+    <FeatureVotingGroup>
+      <FeatureVotingItem value="dark">
+        <FeatureVotingTrigger>Vote <FeatureVotingCount /></FeatureVotingTrigger>
+        <FeatureVotingTitle>Dark mode</FeatureVotingTitle>
+      </FeatureVotingItem>
+    </FeatureVotingGroup>
+  </FeatureVoting>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { FeatureVoting } from '~~/src/cult-ui/items/feature-voting'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FeatureVoting } from 'cult-ui-vue/feature-voting'
 import 'cult-ui-vue/styles/feature-voting.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  FeatureVoting,
+  FeatureVotingGroup,
+  FeatureVotingItem,
+  FeatureVotingTrigger,
+  FeatureVotingCount,
+  FeatureVotingTitle,
+} from 'cult-ui-vue/feature-voting'
+import 'cult-ui-vue/styles/feature-voting.css'
+</script>
+
+<template>
+  <FeatureVoting>
+    <FeatureVotingGroup>
+      <FeatureVotingItem value="dark">
+        <FeatureVotingTrigger>Vote <FeatureVotingCount /></FeatureVotingTrigger>
+        <FeatureVotingTitle>Dark mode</FeatureVotingTitle>
+      </FeatureVotingItem>
+    </FeatureVotingGroup>
+  </FeatureVoting>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./feature-voting-demo.json
 ```
 
 `src/cult-ui/examples/feature-voting.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureVotingDemo from './cult-ui/examples/feature-voting.vue'
+</script>
+
+<template>
+  <FeatureVotingDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureVotingDemo from '~~/src/cult-ui/examples/feature-voting.vue'
+</script>
+
+<template>
+  <FeatureVotingDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -124,19 +197,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  FeatureVoting,
-  FeatureVotingGroup,
-  FeatureVotingItem,
-  FeatureVotingTrigger,
-  FeatureVotingCount,
-  FeatureVotingTitle,
-  FeatureVotingDescription,
-} from 'cult-ui-vue'
+import { FeatureVoting, FeatureVotingGroup, FeatureVotingItem, FeatureVotingTrigger, FeatureVotingCount, FeatureVotingTitle, FeatureVotingDescription } from './cult-ui/items/feature-voting'
 import { ref } from 'vue'
 import { ChevronUp } from '@lucide/vue'
 const votes = ref<Record<string, number>>({ a: 34, b: 33, c: 17 })

@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { TweetGrid } from './cult-ui/items/tweet-grid'
 ```
 
+```vue
+<script setup lang="ts">
+import { TweetGrid } from './cult-ui/items/tweet-grid'
+const tweets = [
+  {id: 'a', name: 'Alex', handle: 'alex_demo', text: 'A good example runs on its own.'},
+  {id: 'b', name: 'Sam', handle: 'sam_demo', text: 'I tried it in Nuxt.'},
+]
+</script>
+
+<template>
+  <TweetGrid :tweets="tweets" :columns="2" spacing="md" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { TweetGrid } from '~~/src/cult-ui/items/tweet-grid'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { TweetGrid } from 'cult-ui-vue/tweet-grid'
 import 'cult-ui-vue/styles/tweet-grid.css'
+```
+
+```vue
+<script setup lang="ts">
+import { TweetGrid } from 'cult-ui-vue/tweet-grid'
+import 'cult-ui-vue/styles/tweet-grid.css'
+const tweets = [
+  {id: 'a', name: 'Alex', handle: 'alex_demo', text: 'A good example runs on its own.'},
+  {id: 'b', name: 'Sam', handle: 'sam_demo', text: 'I tried it in Nuxt.'},
+]
+</script>
+
+<template>
+  <TweetGrid :tweets="tweets" :columns="2" spacing="md" />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +88,30 @@ npx shadcn-vue@2.9.0 add ./tweet-grid-demo.json
 
 `src/cult-ui/examples/tweet-grid.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import TweetGridDemo from './cult-ui/examples/tweet-grid.vue'
+</script>
+
+<template>
+  <TweetGridDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import TweetGridDemo from '~~/src/cult-ui/examples/tweet-grid.vue'
+</script>
+
+<template>
+  <TweetGridDemo />
+</template>
+```
+
 ## API
 
 ### `TweetGrid`
@@ -69,11 +122,11 @@ npx shadcn-vue@2.9.0 add ./tweet-grid-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { TweetGrid } from 'cult-ui-vue'
+import { TweetGrid } from './cult-ui/items/tweet-grid'
 const posts = (
   [
     ['Ada', 'A tiny detail I love in a carousel? When it stops moving as soon as I start reading.'],

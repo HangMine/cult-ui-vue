@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { ChoicePoll } from './cult-ui/items/choice-poll'
 ```
 
+```vue
+<script setup lang="ts">
+import { ChoicePoll } from './cult-ui/items/choice-poll'
+</script>
+
+<template>
+  <ChoicePoll
+    question="Pick a layout"
+    :multiple="false"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { ChoicePoll } from '~~/src/cult-ui/items/choice-poll'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ChoicePoll } from 'cult-ui-vue/choice-poll'
 import 'cult-ui-vue/styles/choice-poll.css'
+```
+
+```vue
+<script setup lang="ts">
+import { ChoicePoll } from 'cult-ui-vue/choice-poll'
+import 'cult-ui-vue/styles/choice-poll.css'
+</script>
+
+<template>
+  <ChoicePoll
+    question="Pick a layout"
+    :multiple="false"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./choice-poll-demo.json
 ```
 
 `src/cult-ui/examples/choice-poll.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ChoicePollDemo from './cult-ui/examples/choice-poll.vue'
+</script>
+
+<template>
+  <ChoicePollDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ChoicePollDemo from '~~/src/cult-ui/examples/choice-poll.vue'
+</script>
+
+<template>
+  <ChoicePollDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -151,23 +204,11 @@ npx shadcn-vue@2.9.0 add ./choice-poll-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  ChoicePoll,
-  ChoicePollHeader,
-  ChoicePollTitle,
-  ChoicePollDescription,
-  ChoicePollOptions,
-  ChoicePollOption,
-  ChoicePollIndicator,
-  ChoicePollLabel,
-  ChoicePollProgress,
-  ChoicePollPercentage,
-  ChoicePollFooter,
-} from 'cult-ui-vue'
+import { ChoicePoll, ChoicePollHeader, ChoicePollTitle, ChoicePollDescription, ChoicePollOptions, ChoicePollOption, ChoicePollIndicator, ChoicePollLabel, ChoicePollProgress, ChoicePollPercentage, ChoicePollFooter } from './cult-ui/items/choice-poll'
 import { ref } from 'vue'
 const options = [
   { id: '0', label: 'Grid' },

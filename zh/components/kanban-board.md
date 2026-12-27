@@ -22,6 +22,22 @@ Vite · `src/App.vue`
 import { KanbanBoard } from './cult-ui/items/kanban-board'
 ```
 
+```vue
+<script setup lang="ts">
+import { KanbanBoard } from './cult-ui/items/kanban-board'
+</script>
+
+<template>
+  <KanbanBoard
+    :default-columns="[
+      { id: 'todo', status: 'todo', title: 'To do',
+        cards: [{ id: 'docs', title: 'Update the guide' }] },
+      { id: 'done', status: 'done', title: 'Done', cards: [] },
+    ]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +48,32 @@ import { KanbanBoard } from '~~/src/cult-ui/items/kanban-board'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { KanbanBoard } from 'cult-ui-vue/kanban-board'
 import 'cult-ui-vue/styles/kanban-board.css'
+```
+
+```vue
+<script setup lang="ts">
+import { KanbanBoard } from 'cult-ui-vue/kanban-board'
+import 'cult-ui-vue/styles/kanban-board.css'
+</script>
+
+<template>
+  <KanbanBoard
+    :default-columns="[
+      { id: 'todo', status: 'todo', title: 'To do',
+        cards: [{ id: 'docs', title: 'Update the guide' }] },
+      { id: 'done', status: 'done', title: 'Done', cards: [] },
+    ]"
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +91,30 @@ npx shadcn-vue@2.9.0 add ./kanban-board-demo.json
 ```
 
 `src/cult-ui/examples/kanban-board.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import KanbanBoardDemo from './cult-ui/examples/kanban-board.vue'
+</script>
+
+<template>
+  <KanbanBoardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import KanbanBoardDemo from '~~/src/cult-ui/examples/kanban-board.vue'
+</script>
+
+<template>
+  <KanbanBoardDemo />
+</template>
+```
 
 ## API
 
@@ -86,13 +143,13 @@ npx shadcn-vue@2.9.0 add ./kanban-board-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { KanbanBoard } from 'cult-ui-vue'
+import { KanbanBoard } from './cult-ui/items/kanban-board'
 import { ref } from 'vue'
-import type { ColumnData } from 'cult-ui-vue'
+import type { ColumnData } from './cult-ui/items/kanban-board'
 const columns = ref<ColumnData[]>([
   {
     id: 'todo',

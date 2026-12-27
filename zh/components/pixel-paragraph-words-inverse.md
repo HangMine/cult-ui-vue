@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { PixelParagraphInverse } from './cult-ui/items/pixel-paragraph-words-inverse'
 ```
 
+```vue
+<script setup lang="ts">
+import { PixelParagraphInverse } from './cult-ui/items/pixel-paragraph-words-inverse'
+</script>
+<template>
+  <PixelParagraphInverse
+    text="A different rhythm for every word."
+    :plain-words="['rhythm', 'word']"
+    pixel-font="circle"
+    plain-font="mono"
+    style="max-width: 18ch; font-size: clamp(24px, 4vw, 38px); line-height: 1.2; margin: 0"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { PixelParagraphInverse } from '~~/src/cult-ui/items/pixel-paragraph-word
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PixelParagraphInverse } from 'cult-ui-vue/pixel-paragraph-words-inverse'
 import 'cult-ui-vue/styles/pixel-paragraph-words-inverse.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/pixel-paragraph-words-inverse.css'
+import { PixelParagraphInverse } from 'cult-ui-vue/pixel-paragraph-words-inverse'
+</script>
+<template>
+  <PixelParagraphInverse
+    text="A different rhythm for every word."
+    :plain-words="['rhythm', 'word']"
+    pixel-font="circle"
+    plain-font="mono"
+    style="max-width: 18ch; font-size: clamp(24px, 4vw, 38px); line-height: 1.2; margin: 0"
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +90,30 @@ npx shadcn-vue@2.9.0 add ./pixel-paragraph-words-inverse-demo.json
 
 `src/cult-ui/examples/pixel-paragraph-words-inverse.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PixelParagraphInverseDemo from './cult-ui/examples/pixel-paragraph-words-inverse.vue'
+</script>
+
+<template>
+  <PixelParagraphInverseDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PixelParagraphInverseDemo from '~~/src/cult-ui/examples/pixel-paragraph-words-inverse.vue'
+</script>
+
+<template>
+  <PixelParagraphInverseDemo />
+</template>
+```
+
 ## API
 
 ### `PixelParagraphInverse`
@@ -75,11 +130,11 @@ npx shadcn-vue@2.9.0 add ./pixel-paragraph-words-inverse-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { PixelParagraphInverse } from 'cult-ui-vue'
+import { PixelParagraphInverse } from './cult-ui/items/pixel-paragraph-words-inverse'
 </script>
 <template>
   <PixelParagraphInverse

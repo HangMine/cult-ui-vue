@@ -22,6 +22,27 @@ Vite · `src/App.vue`
 import { HoverVideoPlayer } from './cult-ui/items/hover-video-player'
 ```
 
+```vue
+<script setup lang="ts">
+import { HoverVideoPlayer } from './cult-ui/items/hover-video-player'
+import { ref, onBeforeUnmount } from 'vue'
+
+const src = ref('')
+function select(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  URL.revokeObjectURL(src.value)
+  src.value = URL.createObjectURL(file)
+}
+onBeforeUnmount(() => URL.revokeObjectURL(src.value))
+</script>
+
+<template>
+  <input type="file" accept="video/*" @change="select" />
+  <HoverVideoPlayer v-if="src" :video-src="src" muted enable-controls />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +53,37 @@ import { HoverVideoPlayer } from '~~/src/cult-ui/items/hover-video-player'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HoverVideoPlayer } from 'cult-ui-vue/hover-video-player'
 import 'cult-ui-vue/styles/hover-video-player.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HoverVideoPlayer } from 'cult-ui-vue/hover-video-player'
+import 'cult-ui-vue/styles/hover-video-player.css'
+import { ref, onBeforeUnmount } from 'vue'
+
+const src = ref('')
+function select(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  URL.revokeObjectURL(src.value)
+  src.value = URL.createObjectURL(file)
+}
+onBeforeUnmount(() => URL.revokeObjectURL(src.value))
+</script>
+
+<template>
+  <input type="file" accept="video/*" @change="select" />
+  <HoverVideoPlayer v-if="src" :video-src="src" muted enable-controls />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +101,30 @@ npx shadcn-vue@2.9.0 add ./hover-video-player-demo.json
 ```
 
 `src/cult-ui/examples/hover-video-player.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HoverVideoPlayerDemo from './cult-ui/examples/hover-video-player.vue'
+</script>
+
+<template>
+  <HoverVideoPlayerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HoverVideoPlayerDemo from '~~/src/cult-ui/examples/hover-video-player.vue'
+</script>
+
+<template>
+  <HoverVideoPlayerDemo />
+</template>
+```
 
 示例引用本地素材。使用含示例的 JSON 一起导入。
 
@@ -113,12 +180,12 @@ npx shadcn-vue@2.9.0 add ./hover-video-player-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { HoverVideoPlayer, HoverVideoPaddingWrapper } from 'cult-ui-vue'
-import { twilight, twilightPoster } from '../src/demo/demo-media'
+import { HoverVideoPlayer, HoverVideoPaddingWrapper } from './cult-ui/items/hover-video-player'
+import { twilight, twilightPoster } from './cult-ui/demo/demo-media'
 </script>
 <template>
   <HoverVideoPaddingWrapper :width="16" :height="9" style="width: min(100%, 520px)">

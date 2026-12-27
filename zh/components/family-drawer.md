@@ -22,6 +22,33 @@ Vite · `src/App.vue`
 import { FamilyDrawerRoot } from './cult-ui/items/family-drawer'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  FamilyDrawerRoot,
+  FamilyDrawerTrigger,
+  FamilyDrawerPortal,
+  FamilyDrawerOverlay,
+  FamilyDrawerContent,
+  FamilyDrawerHeader,
+  FamilyDrawerClose,
+} from './cult-ui/items/family-drawer'
+</script>
+
+<template>
+  <FamilyDrawerRoot>
+    <FamilyDrawerTrigger>Wallet</FamilyDrawerTrigger>
+    <FamilyDrawerPortal>
+      <FamilyDrawerOverlay />
+      <FamilyDrawerContent>
+        <FamilyDrawerHeader title="Wallet" description="Recent payments" />
+        <FamilyDrawerClose />
+      </FamilyDrawerContent>
+    </FamilyDrawerPortal>
+  </FamilyDrawerRoot>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +59,43 @@ import { FamilyDrawerRoot } from '~~/src/cult-ui/items/family-drawer'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FamilyDrawerRoot } from 'cult-ui-vue/family-drawer'
 import 'cult-ui-vue/styles/family-drawer.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  FamilyDrawerRoot,
+  FamilyDrawerTrigger,
+  FamilyDrawerPortal,
+  FamilyDrawerOverlay,
+  FamilyDrawerContent,
+  FamilyDrawerHeader,
+  FamilyDrawerClose,
+} from 'cult-ui-vue/family-drawer'
+import 'cult-ui-vue/styles/family-drawer.css'
+</script>
+
+<template>
+  <FamilyDrawerRoot>
+    <FamilyDrawerTrigger>Wallet</FamilyDrawerTrigger>
+    <FamilyDrawerPortal>
+      <FamilyDrawerOverlay />
+      <FamilyDrawerContent>
+        <FamilyDrawerHeader title="Wallet" description="Recent payments" />
+        <FamilyDrawerClose />
+      </FamilyDrawerContent>
+    </FamilyDrawerPortal>
+  </FamilyDrawerRoot>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +113,30 @@ npx shadcn-vue@2.9.0 add ./family-drawer-demo.json
 ```
 
 `src/cult-ui/examples/family-drawer.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FamilyDrawerRootDemo from './cult-ui/examples/family-drawer.vue'
+</script>
+
+<template>
+  <FamilyDrawerRootDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FamilyDrawerRootDemo from '~~/src/cult-ui/examples/family-drawer.vue'
+</script>
+
+<template>
+  <FamilyDrawerRootDemo />
+</template>
+```
 
 ## API
 
@@ -117,23 +196,11 @@ npx shadcn-vue@2.9.0 add ./family-drawer-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  FamilyDrawerRoot,
-  FamilyDrawerTrigger,
-  FamilyDrawerPortal,
-  FamilyDrawerContent,
-  FamilyDrawerOverlay,
-  FamilyDrawerAnimatedWrapper,
-  FamilyDrawerAnimatedContent,
-  FamilyDrawerClose,
-  FamilyDrawerHeader,
-  FamilyDrawerButton,
-  FamilyDrawerSecondaryButton,
-} from 'cult-ui-vue'
+import { FamilyDrawerRoot, FamilyDrawerTrigger, FamilyDrawerPortal, FamilyDrawerContent, FamilyDrawerOverlay, FamilyDrawerAnimatedWrapper, FamilyDrawerAnimatedContent, FamilyDrawerClose, FamilyDrawerHeader, FamilyDrawerButton, FamilyDrawerSecondaryButton } from './cult-ui/items/family-drawer'
 import { ref } from 'vue'
 import { Wallet, History, Check } from '@lucide/vue'
 const open = ref(false),

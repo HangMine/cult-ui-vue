@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { HaloProgress } from './cult-ui/items/halo-progress'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloProgress } from './cult-ui/items/halo-progress'
+</script>
+
+<template>
+  <HaloProgress label="Uploading" :value="68" show-value />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { HaloProgress } from '~~/src/cult-ui/items/halo-progress'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloProgress } from 'cult-ui-vue/halo-progress'
 import 'cult-ui-vue/styles/halo-progress.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloProgress } from 'cult-ui-vue/halo-progress'
+import 'cult-ui-vue/styles/halo-progress.css'
+</script>
+
+<template>
+  <HaloProgress label="Uploading" :value="68" show-value />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./halo-progress-demo.json
 
 `src/cult-ui/examples/halo-progress.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloProgressDemo from './cult-ui/examples/halo-progress.vue'
+</script>
+
+<template>
+  <HaloProgressDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloProgressDemo from '~~/src/cult-ui/examples/halo-progress.vue'
+</script>
+
+<template>
+  <HaloProgressDemo />
+</template>
+```
+
 ## API
 
 ### `HaloProgress`
@@ -74,11 +119,11 @@ npx shadcn-vue@2.9.0 add ./halo-progress-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloProgress } from 'cult-ui-vue'
+import { HaloProgress } from './cult-ui/items/halo-progress'
 import { ref } from 'vue'
 const value = ref(67)
 </script>

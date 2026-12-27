@@ -1,0 +1,1 @@
+import{$t as e,Q as t}from"./index-BNXF5ORj.js";import{c as n}from"./useAgentRegistration-C8DQPasF.js";function r(r){return t(()=>!e(r)||!!n(r)?.closest(`form`))}export{r as t};

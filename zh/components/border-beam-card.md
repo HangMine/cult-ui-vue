@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { BorderBeamCard } from './cult-ui/items/border-beam-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle } from './cult-ui/items/border-beam-card'
+</script>
+
+<template>
+  <BorderBeamCard active color-variant="ocean">
+    <BorderBeamCardHeader>
+      <BorderBeamCardTitle>Background sync</BorderBeamCardTitle>
+    </BorderBeamCardHeader>
+  </BorderBeamCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { BorderBeamCard } from '~~/src/cult-ui/items/border-beam-card'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BorderBeamCard } from 'cult-ui-vue/border-beam-card'
 import 'cult-ui-vue/styles/border-beam-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle } from 'cult-ui-vue/border-beam-card'
+import 'cult-ui-vue/styles/border-beam-card.css'
+</script>
+
+<template>
+  <BorderBeamCard active color-variant="ocean">
+    <BorderBeamCardHeader>
+      <BorderBeamCardTitle>Background sync</BorderBeamCardTitle>
+    </BorderBeamCardHeader>
+  </BorderBeamCard>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./border-beam-card-demo.json
 ```
 
 `src/cult-ui/examples/border-beam-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamCardDemo from './cult-ui/examples/border-beam-card.vue'
+</script>
+
+<template>
+  <BorderBeamCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamCardDemo from '~~/src/cult-ui/examples/border-beam-card.vue'
+</script>
+
+<template>
+  <BorderBeamCardDemo />
+</template>
+```
 
 ## API
 
@@ -108,18 +161,11 @@ npx shadcn-vue@2.9.0 add ./border-beam-card-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  BorderBeamCard,
-  BorderBeamCardHeader,
-  BorderBeamCardTitle,
-  BorderBeamCardDescription,
-  BorderBeamCardAction,
-  BorderBeamCardFooter,
-} from 'cult-ui-vue'
+import { BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle, BorderBeamCardDescription, BorderBeamCardAction, BorderBeamCardFooter } from './cult-ui/items/border-beam-card'
 import { Cloud } from '@lucide/vue'
 import { ref } from 'vue'
 const active = ref(true)

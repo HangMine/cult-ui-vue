@@ -22,6 +22,26 @@ Vite · `src/App.vue`
 import { PixelParagraph } from './cult-ui/items/pixel-paragraph-words'
 ```
 
+```vue
+<script setup lang="ts">
+import { PixelParagraph } from './cult-ui/items/pixel-paragraph-words'
+</script>
+<template>
+  <PixelParagraph
+    text="Build something playful with Vue and a few pixels."
+    :pixel-words="['playful', 'Vue', 'pixels']"
+    font="grid"
+    style="
+      max-width: 20ch;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      margin: 0;
+    "
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +52,36 @@ import { PixelParagraph } from '~~/src/cult-ui/items/pixel-paragraph-words'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PixelParagraph } from 'cult-ui-vue/pixel-paragraph-words'
 import 'cult-ui-vue/styles/pixel-paragraph-words.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/pixel-paragraph-words.css'
+import { PixelParagraph } from 'cult-ui-vue/pixel-paragraph-words'
+</script>
+<template>
+  <PixelParagraph
+    text="Build something playful with Vue and a few pixels."
+    :pixel-words="['playful', 'Vue', 'pixels']"
+    font="grid"
+    style="
+      max-width: 20ch;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      margin: 0;
+    "
+  />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +100,30 @@ npx shadcn-vue@2.9.0 add ./pixel-paragraph-words-demo.json
 
 `src/cult-ui/examples/pixel-paragraph-words.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PixelParagraphDemo from './cult-ui/examples/pixel-paragraph-words.vue'
+</script>
+
+<template>
+  <PixelParagraphDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PixelParagraphDemo from '~~/src/cult-ui/examples/pixel-paragraph-words.vue'
+</script>
+
+<template>
+  <PixelParagraphDemo />
+</template>
+```
+
 ## API
 
 ### `PixelParagraph`
@@ -75,11 +140,11 @@ npx shadcn-vue@2.9.0 add ./pixel-paragraph-words-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { PixelParagraph } from 'cult-ui-vue'
+import { PixelParagraph } from './cult-ui/items/pixel-paragraph-words'
 </script>
 <template>
   <PixelParagraph

@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { BorderBeamButton } from './cult-ui/items/border-beam-button'
 ```
 
+```vue
+<script setup lang="ts">
+import { BorderBeamButton } from './cult-ui/items/border-beam-button'
+</script>
+
+<template>
+  <BorderBeamButton color-variant="sunset">Generate</BorderBeamButton>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -48,15 +58,26 @@ import BorderBeamButtonShadcn from './cult-ui/shadcn/BorderBeamButtonShadcn.vue'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BorderBeamButton } from 'cult-ui-vue/border-beam-button'
 import 'cult-ui-vue/styles/border-beam-button.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BorderBeamButton } from 'cult-ui-vue/border-beam-button'
+import 'cult-ui-vue/styles/border-beam-button.css'
+</script>
+
+<template>
+  <BorderBeamButton color-variant="sunset">Generate</BorderBeamButton>
+</template>
 ```
 
 ### Source with demo
@@ -74,6 +95,30 @@ npx shadcn-vue@2.9.0 add ./border-beam-button-demo.json
 ```
 
 `src/cult-ui/examples/border-beam-button.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamButtonDemo from './cult-ui/examples/border-beam-button.vue'
+</script>
+
+<template>
+  <BorderBeamButtonDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BorderBeamButtonDemo from '~~/src/cult-ui/examples/border-beam-button.vue'
+</script>
+
+<template>
+  <BorderBeamButtonDemo />
+</template>
+```
 
 ## API
 
@@ -119,11 +164,11 @@ npx shadcn-vue@2.9.0 add ./border-beam-button-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { BorderBeamButton, BorderBeamIconButton } from 'cult-ui-vue'
+import { BorderBeamButton, BorderBeamIconButton } from './cult-ui/items/border-beam-button'
 import { ArrowRight, Sparkles } from '@lucide/vue'
 import { ref } from 'vue'
 const n = ref(0),

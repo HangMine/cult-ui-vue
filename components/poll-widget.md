@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { PollWidget } from './cult-ui/items/poll-widget'
 ```
 
+```vue
+<script setup lang="ts">
+import { PollWidget } from './cult-ui/items/poll-widget'
+</script>
+
+<template>
+  <PollWidget
+    question="Pick a layout"
+    mode="popover"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { PollWidget } from '~~/src/cult-ui/items/poll-widget'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PollWidget } from 'cult-ui-vue/poll-widget'
 import 'cult-ui-vue/styles/poll-widget.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PollWidget } from 'cult-ui-vue/poll-widget'
+import 'cult-ui-vue/styles/poll-widget.css'
+</script>
+
+<template>
+  <PollWidget
+    question="Pick a layout"
+    mode="popover"
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./poll-widget-demo.json
 ```
 
 `src/cult-ui/examples/poll-widget.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PollWidgetDemo from './cult-ui/examples/poll-widget.vue'
+</script>
+
+<template>
+  <PollWidgetDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PollWidgetDemo from '~~/src/cult-ui/examples/poll-widget.vue'
+</script>
+
+<template>
+  <PollWidgetDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -157,20 +210,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  PollWidget,
-  PollWidgetTrigger,
-  PollWidgetContent,
-  PollWidgetQuestion,
-  PollWidgetOptions,
-  PollWidgetOption,
-  PollWidgetResults,
-  PollWidgetSubmit,
-} from 'cult-ui-vue'
+import { PollWidget, PollWidgetTrigger, PollWidgetContent, PollWidgetQuestion, PollWidgetOptions, PollWidgetOption, PollWidgetResults, PollWidgetSubmit } from './cult-ui/items/poll-widget'
 import { ref } from 'vue'
 const options = [
   { id: '0', label: 'Dynamic island' },

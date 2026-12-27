@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { SpeechBubble } from './cult-ui/items/speech-bubble'
 ```
 
+```vue
+<script setup lang="ts">
+import { SpeechBubble } from './cult-ui/items/speech-bubble'
+</script>
+<template>
+  <SpeechBubble>Made with Vue</SpeechBubble>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { SpeechBubble } from '~~/src/cult-ui/items/speech-bubble'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { SpeechBubble } from 'cult-ui-vue/speech-bubble'
 import 'cult-ui-vue/styles/speech-bubble.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/speech-bubble.css'
+import { SpeechBubble } from 'cult-ui-vue/speech-bubble'
+</script>
+<template>
+  <SpeechBubble>Made with Vue</SpeechBubble>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +77,30 @@ npx shadcn-vue@2.9.0 add ./speech-bubble-demo.json
 ```
 
 `src/cult-ui/examples/speech-bubble.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import SpeechBubbleDemo from './cult-ui/examples/speech-bubble.vue'
+</script>
+
+<template>
+  <SpeechBubbleDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import SpeechBubbleDemo from '~~/src/cult-ui/examples/speech-bubble.vue'
+</script>
+
+<template>
+  <SpeechBubbleDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -84,11 +127,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { SpeechBubble } from 'cult-ui-vue'
+import { SpeechBubble } from './cult-ui/items/speech-bubble'
 </script>
 <template>
   <SpeechBubble>Made with Vue</SpeechBubble>

@@ -22,6 +22,28 @@ Vite · `src/App.vue`
 import { OrganicCard } from './cult-ui/items/organic-card'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  OrganicCard,
+  OrganicCardBody,
+  OrganicCardEyebrow,
+  OrganicCardTitle,
+  OrganicCardDescription,
+} from './cult-ui/items/organic-card'
+</script>
+
+<template>
+  <OrganicCard>
+    <OrganicCardBody>
+      <OrganicCardEyebrow>Field notes</OrganicCardEyebrow>
+      <OrganicCardTitle>A walk at dusk</OrganicCardTitle>
+      <OrganicCardDescription>An evening in the valley.</OrganicCardDescription>
+    </OrganicCardBody>
+  </OrganicCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +54,38 @@ import { OrganicCard } from '~~/src/cult-ui/items/organic-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { OrganicCard } from 'cult-ui-vue/organic-card'
 import 'cult-ui-vue/styles/organic-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  OrganicCard,
+  OrganicCardBody,
+  OrganicCardEyebrow,
+  OrganicCardTitle,
+  OrganicCardDescription,
+} from 'cult-ui-vue/organic-card'
+import 'cult-ui-vue/styles/organic-card.css'
+</script>
+
+<template>
+  <OrganicCard>
+    <OrganicCardBody>
+      <OrganicCardEyebrow>Field notes</OrganicCardEyebrow>
+      <OrganicCardTitle>A walk at dusk</OrganicCardTitle>
+      <OrganicCardDescription>An evening in the valley.</OrganicCardDescription>
+    </OrganicCardBody>
+  </OrganicCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +103,30 @@ npx shadcn-vue@2.9.0 add ./organic-card-demo.json
 ```
 
 `src/cult-ui/examples/organic-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import OrganicCardDemo from './cult-ui/examples/organic-card.vue'
+</script>
+
+<template>
+  <OrganicCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import OrganicCardDemo from '~~/src/cult-ui/examples/organic-card.vue'
+</script>
+
+<template>
+  <OrganicCardDemo />
+</template>
+```
 
 ## API
 
@@ -98,22 +167,11 @@ npx shadcn-vue@2.9.0 add ./organic-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  OrganicCard,
-  OrganicCardBody,
-  OrganicCardImage,
-  OrganicCardEyebrow,
-  OrganicCardTitle,
-  OrganicCardDescription,
-  OrganicCardBand,
-  OrganicCardFooter,
-  OrganicCardFooterLabel,
-  OrganicCardFooterIcon,
-} from 'cult-ui-vue'
+import { OrganicCard, OrganicCardBody, OrganicCardImage, OrganicCardEyebrow, OrganicCardTitle, OrganicCardDescription, OrganicCardBand, OrganicCardFooter, OrganicCardFooterLabel, OrganicCardFooterIcon } from './cult-ui/items/organic-card'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

@@ -22,6 +22,28 @@ Vite · `src/App.vue`
 import { ColorPicker } from './cult-ui/items/color-picker'
 ```
 
+```vue
+<script setup lang="ts">
+import { ColorPicker } from './cult-ui/items/color-picker'
+import { ref } from 'vue'
+const color = ref('#7254E2')
+</script>
+<template>
+  <div style="display: grid; width: min(100%, 252px); gap: 12px">
+    <div
+      :style="{
+        background:
+          'linear-gradient(145deg, color-mix(in srgb, ' + color + ' 52%, white), ' + color + ')',
+        height: '116px',
+        borderRadius: '18px',
+        boxShadow: 'inset 0 0 0 1px #0001,0 10px 20px #10132219',
+      }"
+    />
+    <ColorPicker v-model="color" format="hex" />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -48,15 +70,38 @@ import ColorPickerShadcn from './cult-ui/shadcn/ColorPickerShadcn.vue'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ColorPicker } from 'cult-ui-vue/color-picker'
 import 'cult-ui-vue/styles/color-picker.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/color-picker.css'
+import { ColorPicker } from 'cult-ui-vue/color-picker'
+import { ref } from 'vue'
+const color = ref('#7254E2')
+</script>
+<template>
+  <div style="display: grid; width: min(100%, 252px); gap: 12px">
+    <div
+      :style="{
+        background:
+          'linear-gradient(145deg, color-mix(in srgb, ' + color + ' 52%, white), ' + color + ')',
+        height: '116px',
+        borderRadius: '18px',
+        boxShadow: 'inset 0 0 0 1px #0001,0 10px 20px #10132219',
+      }"
+    />
+    <ColorPicker v-model="color" format="hex" />
+  </div>
+</template>
 ```
 
 ### 含示例的源码
@@ -74,6 +119,30 @@ npx shadcn-vue@2.9.0 add ./color-picker-demo.json
 ```
 
 `src/cult-ui/examples/color-picker.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ColorPickerDemo from './cult-ui/examples/color-picker.vue'
+</script>
+
+<template>
+  <ColorPickerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ColorPickerDemo from '~~/src/cult-ui/examples/color-picker.vue'
+</script>
+
+<template>
+  <ColorPickerDemo />
+</template>
+```
 
 ## API
 
@@ -93,11 +162,11 @@ npx shadcn-vue@2.9.0 add ./color-picker-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { ColorPicker } from 'cult-ui-vue'
+import { ColorPicker } from './cult-ui/items/color-picker'
 import { ref } from 'vue'
 const color = ref('#7254E2')
 </script>

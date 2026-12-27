@@ -22,6 +22,34 @@ Vite · `src/App.vue`
 import { PolishedToaster } from './cult-ui/items/halo-toast'
 ```
 
+```vue
+<script setup lang="ts">
+import { PolishedToaster, showPolishedToast } from './cult-ui/items/halo-toast'
+function ready() {
+  showPolishedToast({
+    title: 'Report exported',
+    description: 'Your copy is ready.',
+    rimVariant: 'success',
+  })
+}
+function failed() {
+  showPolishedToast({
+    title: 'Upload interrupted',
+    description: 'Try again in a moment.',
+    rimVariant: 'destructive',
+    politeness: 'alert',
+  })
+}
+</script>
+<template>
+  <div class="cu-inline">
+    <button type="button" class="cu-action" @click="ready">Show toast</button>
+    <button type="button" class="cu-action cu-subtle" @click="failed">Error</button>
+  </div>
+  <PolishedToaster position="bottom-right" :duration="3500" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +60,44 @@ import { PolishedToaster } from '~~/src/cult-ui/items/halo-toast'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PolishedToaster } from 'cult-ui-vue/halo-toast'
 import 'cult-ui-vue/styles/halo-toast.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/halo-toast.css'
+import { PolishedToaster, showPolishedToast } from 'cult-ui-vue/halo-toast'
+function ready() {
+  showPolishedToast({
+    title: 'Report exported',
+    description: 'Your copy is ready.',
+    rimVariant: 'success',
+  })
+}
+function failed() {
+  showPolishedToast({
+    title: 'Upload interrupted',
+    description: 'Try again in a moment.',
+    rimVariant: 'destructive',
+    politeness: 'alert',
+  })
+}
+</script>
+<template>
+  <div class="cu-inline">
+    <button type="button" class="cu-action" @click="ready">Show toast</button>
+    <button type="button" class="cu-action cu-subtle" @click="failed">Error</button>
+  </div>
+  <PolishedToaster position="bottom-right" :duration="3500" />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +115,30 @@ npx shadcn-vue@2.9.0 add ./halo-toast-demo.json
 ```
 
 `src/cult-ui/examples/halo-toast.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PolishedToasterDemo from './cult-ui/examples/halo-toast.vue'
+</script>
+
+<template>
+  <PolishedToasterDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PolishedToasterDemo from '~~/src/cult-ui/examples/halo-toast.vue'
+</script>
+
+<template>
+  <PolishedToasterDemo />
+</template>
+```
 
 ## API
 
@@ -99,11 +180,11 @@ npx shadcn-vue@2.9.0 add ./halo-toast-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { PolishedToaster, showPolishedToast } from 'cult-ui-vue'
+import { PolishedToaster, showPolishedToast } from './cult-ui/items/halo-toast'
 function ready() {
   showPolishedToast({
     title: 'Report exported',

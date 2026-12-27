@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,27 @@ Vite · `src/App.vue`
 import { AnalyticsHero } from './cult-ui/items/marketing-hero-analytics'
 ```
 
+```vue
+<script setup lang="ts">
+import { AnalyticsHero } from './cult-ui/items/marketing-hero-analytics'
+import { ref } from 'vue'
+
+const message = ref('')
+</script>
+
+<template>
+  <AnalyticsHero
+    title="Your traffic this week"
+    description="Use the arrow keys to explore hourly visits."
+    deploy-label="Export"
+    demo-label="Read logs"
+    @deploy="message = 'Export requested'"
+    @demo="message = 'Logs requested'"
+  />
+  <output>{{ message }}</output>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +67,37 @@ import { AnalyticsHero } from '~~/src/cult-ui/items/marketing-hero-analytics'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AnalyticsHero } from 'cult-ui-vue/marketing-hero-analytics'
 import 'cult-ui-vue/styles/marketing-hero-analytics.css'
+```
+
+```vue
+<script setup lang="ts">
+import { AnalyticsHero } from 'cult-ui-vue/marketing-hero-analytics'
+import 'cult-ui-vue/styles/marketing-hero-analytics.css'
+import { ref } from 'vue'
+
+const message = ref('')
+</script>
+
+<template>
+  <AnalyticsHero
+    title="Your traffic this week"
+    description="Use the arrow keys to explore hourly visits."
+    deploy-label="Export"
+    demo-label="Read logs"
+    @deploy="message = 'Export requested'"
+    @demo="message = 'Logs requested'"
+  />
+  <output>{{ message }}</output>
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +116,29 @@ npx shadcn-vue@2.9.0 add ./marketing-hero-analytics-demo.json
 
 `src/cult-ui/examples/marketing-hero-analytics.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AnalyticsHeroDemo from './cult-ui/examples/marketing-hero-analytics.vue'
+</script>
+
+<template>
+  <AnalyticsHeroDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AnalyticsHeroDemo from '~~/src/cult-ui/examples/marketing-hero-analytics.vue'
+</script>
+
+<template>
+  <AnalyticsHeroDemo />
+</template>
+```
 
 ## API
 
@@ -125,11 +204,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AnalyticsHero, ANALYTICS_HERO_LOGS } from 'cult-ui-vue'
+import { AnalyticsHero, ANALYTICS_HERO_LOGS } from './cult-ui/items/marketing-hero-analytics'
 import { ref, useTemplateRef } from 'vue'
 const container = useTemplateRef('container')
 const message = ref('')

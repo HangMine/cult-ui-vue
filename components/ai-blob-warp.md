@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { AiBlobWarpAvatar } from './cult-ui/items/ai-blob-warp'
 ```
 
+```vue
+<script setup lang="ts">
+import { AiBlobWarpAvatar } from './cult-ui/items/ai-blob-warp'
+</script>
+
+<template>
+  <AiBlobWarpAvatar :size="120" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { AiBlobWarpAvatar } from '~~/src/cult-ui/items/ai-blob-warp'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AiBlobWarpAvatar } from 'cult-ui-vue/ai-blob-warp'
 import 'cult-ui-vue/styles/ai-blob-warp.css'
+```
+
+```vue
+<script setup lang="ts">
+import { AiBlobWarpAvatar } from 'cult-ui-vue/ai-blob-warp'
+import 'cult-ui-vue/styles/ai-blob-warp.css'
+</script>
+
+<template>
+  <AiBlobWarpAvatar :size="120" />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./ai-blob-warp-demo.json
 
 `src/cult-ui/examples/ai-blob-warp.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AiBlobWarpAvatarDemo from './cult-ui/examples/ai-blob-warp.vue'
+</script>
+
+<template>
+  <AiBlobWarpAvatarDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AiBlobWarpAvatarDemo from '~~/src/cult-ui/examples/ai-blob-warp.vue'
+</script>
+
+<template>
+  <AiBlobWarpAvatarDemo />
+</template>
+```
+
 These demos provide UI and local interactions. Connect your own services in the host app.
 
 ## API
@@ -70,11 +115,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AiBlobWarpAvatar } from 'cult-ui-vue'
+import { AiBlobWarpAvatar } from './cult-ui/items/ai-blob-warp'
 import { ref } from 'vue'
 const colors = [
   ['#ff0080', '#7928ca', '#00d4ff', '#0070f3'],

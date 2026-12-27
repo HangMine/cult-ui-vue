@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,19 @@ Vite · `src/App.vue`
 import { CollabToolbar } from './cult-ui/items/collab-toolbar'
 ```
 
+```vue
+<script setup lang="ts">
+import { CollabToolbar } from './cult-ui/items/collab-toolbar'
+</script>
+
+<template>
+  <CollabToolbar
+    :groups="[['desktop', 'phone'], 'avatars', ['chat', 'layers']]"
+    :avatars="[{ name: 'Alex', color: '#25826f' }]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +59,29 @@ import { CollabToolbar } from '~~/src/cult-ui/items/collab-toolbar'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CollabToolbar } from 'cult-ui-vue/collab-toolbar'
 import 'cult-ui-vue/styles/collab-toolbar.css'
+```
+
+```vue
+<script setup lang="ts">
+import { CollabToolbar } from 'cult-ui-vue/collab-toolbar'
+import 'cult-ui-vue/styles/collab-toolbar.css'
+</script>
+
+<template>
+  <CollabToolbar
+    :groups="[['desktop', 'phone'], 'avatars', ['chat', 'layers']]"
+    :avatars="[{ name: 'Alex', color: '#25826f' }]"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +100,29 @@ npx shadcn-vue@2.9.0 add ./collab-toolbar-demo.json
 
 `src/cult-ui/examples/collab-toolbar.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CollabToolbarDemo from './cult-ui/examples/collab-toolbar.vue'
+</script>
+
+<template>
+  <CollabToolbarDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CollabToolbarDemo from '~~/src/cult-ui/examples/collab-toolbar.vue'
+</script>
+
+<template>
+  <CollabToolbarDemo />
+</template>
+```
 
 ## API
 
@@ -77,11 +140,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { CollabToolbar } from 'cult-ui-vue'
+import { CollabToolbar } from './cult-ui/items/collab-toolbar'
 import { ref } from 'vue'
 const active = ref<
   | 'desktop'

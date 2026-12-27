@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { SortableList } from './cult-ui/items/sortable-list'
 ```
 
+```vue
+<script setup lang="ts">
+import { SortableList } from './cult-ui/items/sortable-list'
+import { ref } from 'vue'
+const seed = () => [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+</script>
+<template>
+  <div style="width: min(100%, 420px); display: grid; gap: 12px">
+    <SortableList v-model="items" />
+    <div class="cu-inline" style="justify-content: space-between">
+      <small style="opacity: 0.8"
+        >{{ items.filter((i) => i.checked).length }} of {{ items.length }} complete</small
+      >
+      <button class="cu-action cu-subtle" @click="items = seed()">Reset</button>
+    </div>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { SortableList } from '~~/src/cult-ui/items/sortable-list'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { SortableList } from 'cult-ui-vue/sortable-list'
 import 'cult-ui-vue/styles/sortable-list.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/sortable-list.css'
+import { SortableList } from 'cult-ui-vue/sortable-list'
+import { ref } from 'vue'
+const seed = () => [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+</script>
+<template>
+  <div style="width: min(100%, 420px); display: grid; gap: 12px">
+    <SortableList v-model="items" />
+    <div class="cu-inline" style="justify-content: space-between">
+      <small style="opacity: 0.8"
+        >{{ items.filter((i) => i.checked).length }} of {{ items.length }} complete</small
+      >
+      <button class="cu-action cu-subtle" @click="items = seed()">Reset</button>
+    </div>
+  </div>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./sortable-list-demo.json
 ```
 
 `src/cult-ui/examples/sortable-list.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import SortableListDemo from './cult-ui/examples/sortable-list.vue'
+</script>
+
+<template>
+  <SortableListDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import SortableListDemo from '~~/src/cult-ui/examples/sortable-list.vue'
+</script>
+
+<template>
+  <SortableListDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -88,11 +161,11 @@ npx shadcn-vue@2.9.0 add ./sortable-list-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { SortableList } from 'cult-ui-vue'
+import { SortableList } from './cult-ui/items/sortable-list'
 import { ref } from 'vue'
 const seed = () => [
   { id: 1, text: 'Choose a palette', description: 'Design', checked: true },

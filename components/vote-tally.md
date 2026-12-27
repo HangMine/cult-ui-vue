@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { VoteTally } from './cult-ui/items/vote-tally'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  VoteTally,
+  VoteTallyGroup,
+  VoteTallyItem,
+  VoteTallyTrigger,
+  VoteTallyCount,
+  VoteTallyTitle,
+} from './cult-ui/items/vote-tally'
+</script>
+
+<template>
+  <VoteTally>
+    <VoteTallyGroup>
+      <VoteTallyItem value="dark">
+        <VoteTallyTrigger>Vote <VoteTallyCount /></VoteTallyTrigger>
+        <VoteTallyTitle>Dark mode</VoteTallyTitle>
+      </VoteTallyItem>
+    </VoteTallyGroup>
+  </VoteTally>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { VoteTally } from '~~/src/cult-ui/items/vote-tally'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { VoteTally } from 'cult-ui-vue/vote-tally'
 import 'cult-ui-vue/styles/vote-tally.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  VoteTally,
+  VoteTallyGroup,
+  VoteTallyItem,
+  VoteTallyTrigger,
+  VoteTallyCount,
+  VoteTallyTitle,
+} from 'cult-ui-vue/vote-tally'
+import 'cult-ui-vue/styles/vote-tally.css'
+</script>
+
+<template>
+  <VoteTally>
+    <VoteTallyGroup>
+      <VoteTallyItem value="dark">
+        <VoteTallyTrigger>Vote <VoteTallyCount /></VoteTallyTrigger>
+        <VoteTallyTitle>Dark mode</VoteTallyTitle>
+      </VoteTallyItem>
+    </VoteTallyGroup>
+  </VoteTally>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./vote-tally-demo.json
 ```
 
 `src/cult-ui/examples/vote-tally.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import VoteTallyDemo from './cult-ui/examples/vote-tally.vue'
+</script>
+
+<template>
+  <VoteTallyDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import VoteTallyDemo from '~~/src/cult-ui/examples/vote-tally.vue'
+</script>
+
+<template>
+  <VoteTallyDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -124,19 +197,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  VoteTally,
-  VoteTallyGroup,
-  VoteTallyItem,
-  VoteTallyTrigger,
-  VoteTallyCount,
-  VoteTallyTitle,
-  VoteTallyDescription,
-} from 'cult-ui-vue'
+import { VoteTally, VoteTallyGroup, VoteTallyItem, VoteTallyTrigger, VoteTallyCount, VoteTallyTitle, VoteTallyDescription } from './cult-ui/items/vote-tally'
 import { ref } from 'vue'
 import { ChevronUp } from '@lucide/vue'
 const votes = ref<Record<string, number>>({ a: 34, b: 33, c: 17 })

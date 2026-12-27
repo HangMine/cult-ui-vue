@@ -22,6 +22,23 @@ Vite · `src/App.vue`
 import { HaloSelect } from './cult-ui/items/halo-select'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloSelect } from './cult-ui/items/halo-select'
+import { ref } from 'vue'
+const region = ref('fra')
+const regions = [
+  { value: 'sfo', label: 'San Francisco' },
+  { value: 'fra', label: 'Frankfurt' },
+  { value: 'hkg', label: 'Hong Kong' },
+  { value: 'syd', label: 'Sydney', disabled: true },
+]
+</script>
+<template>
+  <HaloSelect v-model="region" :items="regions" label="Region" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +49,33 @@ import { HaloSelect } from '~~/src/cult-ui/items/halo-select'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloSelect } from 'cult-ui-vue/halo-select'
 import 'cult-ui-vue/styles/halo-select.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/halo-select.css'
+import { HaloSelect } from 'cult-ui-vue/halo-select'
+import { ref } from 'vue'
+const region = ref('fra')
+const regions = [
+  { value: 'sfo', label: 'San Francisco' },
+  { value: 'fra', label: 'Frankfurt' },
+  { value: 'hkg', label: 'Hong Kong' },
+  { value: 'syd', label: 'Sydney', disabled: true },
+]
+</script>
+<template>
+  <HaloSelect v-model="region" :items="regions" label="Region" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +93,30 @@ npx shadcn-vue@2.9.0 add ./halo-select-demo.json
 ```
 
 `src/cult-ui/examples/halo-select.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSelectDemo from './cult-ui/examples/halo-select.vue'
+</script>
+
+<template>
+  <HaloSelectDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSelectDemo from '~~/src/cult-ui/examples/halo-select.vue'
+</script>
+
+<template>
+  <HaloSelectDemo />
+</template>
+```
 
 ## API
 
@@ -132,11 +191,11 @@ npx shadcn-vue@2.9.0 add ./halo-select-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloSelect } from 'cult-ui-vue'
+import { HaloSelect } from './cult-ui/items/halo-select'
 import { ref } from 'vue'
 const region = ref('fra')
 const regions = [

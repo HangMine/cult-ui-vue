@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { FeaturePoll } from './cult-ui/items/feature-poll'
 ```
 
+```vue
+<script setup lang="ts">
+import { FeaturePoll } from './cult-ui/items/feature-poll'
+</script>
+
+<template>
+  <FeaturePoll
+    question="Pick a layout"
+    multiple
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { FeaturePoll } from '~~/src/cult-ui/items/feature-poll'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FeaturePoll } from 'cult-ui-vue/feature-poll'
 import 'cult-ui-vue/styles/feature-poll.css'
+```
+
+```vue
+<script setup lang="ts">
+import { FeaturePoll } from 'cult-ui-vue/feature-poll'
+import 'cult-ui-vue/styles/feature-poll.css'
+</script>
+
+<template>
+  <FeaturePoll
+    question="Pick a layout"
+    multiple
+    :options="[{ id: 'grid', label: 'Grid' }, { id: 'list', label: 'List' }]"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./feature-poll-demo.json
 ```
 
 `src/cult-ui/examples/feature-poll.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FeaturePollDemo from './cult-ui/examples/feature-poll.vue'
+</script>
+
+<template>
+  <FeaturePollDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FeaturePollDemo from '~~/src/cult-ui/examples/feature-poll.vue'
+</script>
+
+<template>
+  <FeaturePollDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -151,23 +204,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  FeaturePoll,
-  FeaturePollHeader,
-  FeaturePollTitle,
-  FeaturePollDescription,
-  FeaturePollOptions,
-  FeaturePollOption,
-  FeaturePollIndicator,
-  FeaturePollLabel,
-  FeaturePollProgress,
-  FeaturePollPercentage,
-  FeaturePollFooter,
-} from 'cult-ui-vue'
+import { FeaturePoll, FeaturePollHeader, FeaturePollTitle, FeaturePollDescription, FeaturePollOptions, FeaturePollOption, FeaturePollIndicator, FeaturePollLabel, FeaturePollProgress, FeaturePollPercentage, FeaturePollFooter } from './cult-ui/items/feature-poll'
 import { ref } from 'vue'
 const options = [
   { id: '0', label: 'Shared projects' },

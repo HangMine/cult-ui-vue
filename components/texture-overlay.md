@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { TextureOverlay } from './cult-ui/items/texture-overlay'
 ```
 
+```vue
+<script setup lang="ts">
+import { TextureOverlay } from './cult-ui/items/texture-overlay'
+</script>
+
+<template>
+  <div style="position: relative; padding: 80px; background: #92e5c8">
+    <TextureOverlay texture="grid" />
+    Grid texture
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { TextureOverlay } from '~~/src/cult-ui/items/texture-overlay'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { TextureOverlay } from 'cult-ui-vue/texture-overlay'
 import 'cult-ui-vue/styles/texture-overlay.css'
+```
+
+```vue
+<script setup lang="ts">
+import { TextureOverlay } from 'cult-ui-vue/texture-overlay'
+import 'cult-ui-vue/styles/texture-overlay.css'
+</script>
+
+<template>
+  <div style="position: relative; padding: 80px; background: #92e5c8">
+    <TextureOverlay texture="grid" />
+    Grid texture
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +86,30 @@ npx shadcn-vue@2.9.0 add ./texture-overlay-demo.json
 
 `src/cult-ui/examples/texture-overlay.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import TextureOverlayDemo from './cult-ui/examples/texture-overlay.vue'
+</script>
+
+<template>
+  <TextureOverlayDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import TextureOverlayDemo from '~~/src/cult-ui/examples/texture-overlay.vue'
+</script>
+
+<template>
+  <TextureOverlayDemo />
+</template>
+```
+
 ## API
 
 ### `TextureOverlay`
@@ -68,11 +119,11 @@ npx shadcn-vue@2.9.0 add ./texture-overlay-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { TextureOverlay } from 'cult-ui-vue'
+import { TextureOverlay } from './cult-ui/items/texture-overlay'
 import { ref } from 'vue'
 const names = [
   'dots',

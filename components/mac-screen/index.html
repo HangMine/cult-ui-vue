@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/mac-screen/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../mac-screen.md">Markdown</a></nav><h1>Mac Screen for Vue 3</h1><p>Mac Screen for Vue 3. Place pixel art inside a classic CRT monitor frame and see how the image fits the screen. View the API and source.</p><p><a href="../../r/mac-screen.json" download>Component source</a>
       · <a href="../../r/mac-screen-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./mac-screen-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import MacScreenDemo from './cult-ui/examples/mac-screen.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;MacScreenDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import MacScreenDemo from '~~/src/cult-ui/examples/mac-screen.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;MacScreenDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { MacScreen } from 'cult-ui-vue'
 
 // Draw one column per pixel so the illustration scales with the curved glass.
@@ -64,6 +82,6 @@ const art =
 &lt;/script&gt;
 &lt;template&gt;
   &lt;MacScreen :gif-url=&quot;art&quot; alt=&quot;Pixel mountains&quot; /&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

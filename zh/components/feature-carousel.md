@@ -22,6 +22,26 @@ Vite · `src/App.vue`
 import { FeatureCarousel } from './cult-ui/items/feature-carousel'
 ```
 
+```vue
+<script setup lang="ts">
+import { FeatureCarousel } from './cult-ui/items/feature-carousel'
+const image = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' +
+  '<rect width="480" height="270" fill="#17483e"/>' +
+  '<circle cx="240" cy="135" r="100" fill="#95ffca"/></svg>'
+)
+const slides = {
+  step1light1: image, step1light2: image, step2light1: image,
+  step2light2: image, step3light: image, step4light: image,
+  alt: 'Mint circle',
+}
+</script>
+
+<template>
+  <FeatureCarousel title="Gallery" description="A quick tour" :image="slides" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +52,36 @@ import { FeatureCarousel } from '~~/src/cult-ui/items/feature-carousel'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FeatureCarousel } from 'cult-ui-vue/feature-carousel'
 import 'cult-ui-vue/styles/feature-carousel.css'
+```
+
+```vue
+<script setup lang="ts">
+import { FeatureCarousel } from 'cult-ui-vue/feature-carousel'
+import 'cult-ui-vue/styles/feature-carousel.css'
+const image = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' +
+  '<rect width="480" height="270" fill="#17483e"/>' +
+  '<circle cx="240" cy="135" r="100" fill="#95ffca"/></svg>'
+)
+const slides = {
+  step1light1: image, step1light2: image, step2light1: image,
+  step2light2: image, step3light: image, step4light: image,
+  alt: 'Mint circle',
+}
+</script>
+
+<template>
+  <FeatureCarousel title="Gallery" description="A quick tour" :image="slides" />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +99,30 @@ npx shadcn-vue@2.9.0 add ./feature-carousel-demo.json
 ```
 
 `src/cult-ui/examples/feature-carousel.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureCarouselDemo from './cult-ui/examples/feature-carousel.vue'
+</script>
+
+<template>
+  <FeatureCarouselDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FeatureCarouselDemo from '~~/src/cult-ui/examples/feature-carousel.vue'
+</script>
+
+<template>
+  <FeatureCarouselDemo />
+</template>
+```
 
 示例引用本地素材。使用含示例的 JSON 一起导入。
 
@@ -81,12 +146,12 @@ npx shadcn-vue@2.9.0 add ./feature-carousel-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { FeatureCarousel } from 'cult-ui-vue'
-import { featureImages } from '../src/demo/feature-images'
+import { FeatureCarousel } from './cult-ui/items/feature-carousel'
+import { featureImages } from './cult-ui/demo/feature-images'
 const steps = [
   {
     name: 'Capture',

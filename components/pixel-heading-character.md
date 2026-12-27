@@ -22,6 +22,23 @@ Vite · `src/App.vue`
 import { PixelHeadingCharacter } from './cult-ui/items/pixel-heading-character'
 ```
 
+```vue
+<script setup lang="ts">
+import { PixelHeadingCharacter } from './cult-ui/items/pixel-heading-character'
+</script>
+<template>
+  <PixelHeadingCharacter
+    as="h2"
+    mode="multi"
+    :auto-play="true"
+    show-label
+    prefix="✺ "
+    :cycle-interval="360"
+    text="Cult UI Vue"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +49,33 @@ import { PixelHeadingCharacter } from '~~/src/cult-ui/items/pixel-heading-charac
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PixelHeadingCharacter } from 'cult-ui-vue/pixel-heading-character'
 import 'cult-ui-vue/styles/pixel-heading-character.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/pixel-heading-character.css'
+import { PixelHeadingCharacter } from 'cult-ui-vue/pixel-heading-character'
+</script>
+<template>
+  <PixelHeadingCharacter
+    as="h2"
+    mode="multi"
+    :auto-play="true"
+    show-label
+    prefix="✺ "
+    :cycle-interval="360"
+    text="Cult UI Vue"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +93,30 @@ npx shadcn-vue@2.9.0 add ./pixel-heading-character-demo.json
 ```
 
 `src/cult-ui/examples/pixel-heading-character.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PixelHeadingCharacterDemo from './cult-ui/examples/pixel-heading-character.vue'
+</script>
+
+<template>
+  <PixelHeadingCharacterDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PixelHeadingCharacterDemo from '~~/src/cult-ui/examples/pixel-heading-character.vue'
+</script>
+
+<template>
+  <PixelHeadingCharacterDemo />
+</template>
+```
 
 ## API
 
@@ -103,11 +162,11 @@ npx shadcn-vue@2.9.0 add ./pixel-heading-character-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { PixelHeadingCharacter } from 'cult-ui-vue'
+import { PixelHeadingCharacter } from './cult-ui/items/pixel-heading-character'
 </script>
 <template>
   <PixelHeadingCharacter

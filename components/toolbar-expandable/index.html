@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/toolbar-expandable/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../toolbar-expandable.md">Markdown</a></nav><h1>Toolbar Expandable for Vue 3</h1><p>Toolbar Expandable for Vue 3. Change the color and size of sample text, then inspect the result in the preview panel. View the API and source.</p><p><a href="../../r/toolbar-expandable.json" download>Component source</a>
       · <a href="../../r/toolbar-expandable-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./toolbar-expandable-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import ToolbarExpandableDemo from './cult-ui/examples/toolbar-expandable.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ToolbarExpandableDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import ToolbarExpandableDemo from '~~/src/cult-ui/examples/toolbar-expandable.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ToolbarExpandableDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { ToolbarExpandable } from 'cult-ui-vue'
 import { ref } from 'vue'
 import { Palette, Eye, Type } from '@lucide/vue'
@@ -56,6 +74,6 @@ const color = ref('#8967ea'),
     &gt;
     &lt;template #preview&gt;&lt;b :style=&quot;{ color, fontSize: size + 'px' }&quot;&gt;A new idea.&lt;/b&gt;&lt;/template&gt;
   &lt;/ToolbarExpandable&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

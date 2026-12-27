@@ -22,6 +22,23 @@ Vite · `src/App.vue`
 import { CollabAvatar } from './cult-ui/items/collab-avatar'
 ```
 
+```vue
+<script setup lang="ts">
+import { CollabAvatar } from './cult-ui/items/collab-avatar'
+</script>
+<template>
+  <div class="cu-inline">
+    <CollabAvatar
+      v-for="(name, i) in ['Daniel Lo', 'Mei Wong', 'Lee', 'Taylor Jensen']"
+      :key="name"
+      :name="name"
+      :size="48"
+      :color="['#8461da', '#dc3b6e', '#22946e', '#327bdb'][i]"
+    />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +49,33 @@ import { CollabAvatar } from '~~/src/cult-ui/items/collab-avatar'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CollabAvatar } from 'cult-ui-vue/collab-avatar'
 import 'cult-ui-vue/styles/collab-avatar.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/collab-avatar.css'
+import { CollabAvatar } from 'cult-ui-vue/collab-avatar'
+</script>
+<template>
+  <div class="cu-inline">
+    <CollabAvatar
+      v-for="(name, i) in ['Daniel Lo', 'Mei Wong', 'Lee', 'Taylor Jensen']"
+      :key="name"
+      :name="name"
+      :size="48"
+      :color="['#8461da', '#dc3b6e', '#22946e', '#327bdb'][i]"
+    />
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +94,30 @@ npx shadcn-vue@2.9.0 add ./collab-avatar-demo.json
 
 `src/cult-ui/examples/collab-avatar.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CollabAvatarDemo from './cult-ui/examples/collab-avatar.vue'
+</script>
+
+<template>
+  <CollabAvatarDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CollabAvatarDemo from '~~/src/cult-ui/examples/collab-avatar.vue'
+</script>
+
+<template>
+  <CollabAvatarDemo />
+</template>
+```
+
 ## API
 
 ### `CollabAvatar`
@@ -69,11 +128,11 @@ npx shadcn-vue@2.9.0 add ./collab-avatar-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { CollabAvatar } from 'cult-ui-vue'
+import { CollabAvatar } from './cult-ui/items/collab-avatar'
 </script>
 <template>
   <div class="cu-inline">

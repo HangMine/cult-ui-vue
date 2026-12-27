@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { EdgeBlur } from './cult-ui/items/edge-blur'
 ```
 
+```vue
+<script setup lang="ts">
+import { TopBlur, BottomBlur } from './cult-ui/items/edge-blur'
+</script>
+
+<template>
+  <div style="position: relative; overflow: hidden">
+    <div style="padding: 40px; font-size: 48px">Morning mist</div>
+    <TopBlur contained :height="68" />
+    <BottomBlur contained :height="68" />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { EdgeBlur } from '~~/src/cult-ui/items/edge-blur'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { EdgeBlur } from 'cult-ui-vue/edge-blur'
 import 'cult-ui-vue/styles/edge-blur.css'
+```
+
+```vue
+<script setup lang="ts">
+import { TopBlur, BottomBlur } from 'cult-ui-vue/edge-blur'
+import 'cult-ui-vue/styles/edge-blur.css'
+</script>
+
+<template>
+  <div style="position: relative; overflow: hidden">
+    <div style="padding: 40px; font-size: 48px">Morning mist</div>
+    <TopBlur contained :height="68" />
+    <BottomBlur contained :height="68" />
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./edge-blur-demo.json
 ```
 
 `src/cult-ui/examples/edge-blur.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import EdgeBlurDemo from './cult-ui/examples/edge-blur.vue'
+</script>
+
+<template>
+  <EdgeBlurDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import EdgeBlurDemo from '~~/src/cult-ui/examples/edge-blur.vue'
+</script>
+
+<template>
+  <EdgeBlurDemo />
+</template>
+```
 
 ## API
 
@@ -78,11 +131,11 @@ npx shadcn-vue@2.9.0 add ./edge-blur-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { TopBlur, BottomBlur } from 'cult-ui-vue'
+import { TopBlur, BottomBlur } from './cult-ui/items/edge-blur'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

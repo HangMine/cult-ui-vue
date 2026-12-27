@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { HaloPolishedNotification } from './cult-ui/items/halo-notification'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloPolishedNotification } from './cult-ui/items/halo-notification'
+</script>
+
+<template>
+  <HaloPolishedNotification title="All changes saved" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { HaloPolishedNotification } from '~~/src/cult-ui/items/halo-notification
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloPolishedNotification } from 'cult-ui-vue/halo-notification'
 import 'cult-ui-vue/styles/halo-notification.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloPolishedNotification } from 'cult-ui-vue/halo-notification'
+import 'cult-ui-vue/styles/halo-notification.css'
+</script>
+
+<template>
+  <HaloPolishedNotification title="All changes saved" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./halo-notification-demo.json
 ```
 
 `src/cult-ui/examples/halo-notification.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloPolishedNotificationDemo from './cult-ui/examples/halo-notification.vue'
+</script>
+
+<template>
+  <HaloPolishedNotificationDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloPolishedNotificationDemo from '~~/src/cult-ui/examples/halo-notification.vue'
+</script>
+
+<template>
+  <HaloPolishedNotificationDemo />
+</template>
+```
 
 ## API
 
@@ -105,11 +150,11 @@ npx shadcn-vue@2.9.0 add ./halo-notification-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloPolishedNotification } from 'cult-ui-vue'
+import { HaloPolishedNotification } from './cult-ui/items/halo-notification'
 import { ref } from 'vue'
 const shown = ref(true)
 </script>

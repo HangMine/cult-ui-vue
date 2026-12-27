@@ -22,6 +22,23 @@ Vite · `src/App.vue`
 import { DistortedGlass } from './cult-ui/items/distorted-glass'
 ```
 
+```vue
+<script setup lang="ts">
+import { DistortedGlass } from './cult-ui/items/distorted-glass'
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358"><defs><linearGradient id="s" x2=".2" y2="1"><stop stop-color="#fee1ba"/><stop offset="1" stop-color="#ffa788"/></linearGradient><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/></filter></defs><path fill="url(#s)" d="M0 0h640v358H0z"/><circle cx="432" cy="130" r="80" fill="#ffeed1"/><path fill="#ee8062" d="M0 232Q79 134 144 172T280 186T425 156T640 142V360H0Z"/><path fill="#c15453" d="M0 170C144 161 256 293 421 209S568 125 640 154V360H0Z"/><path fill="#562c42" d="M0 279C180 148 366 396 640 187V360H0Z"/><path filter="url(#n)" d="M0 0H640V358H0Z" opacity=".16" style="mix-blend-mode:multiply"/></svg>',
+  )
+</script>
+<template>
+  <div style="width: min(100%, 440px); position: relative; overflow: hidden; border-radius: 17px">
+    <img :src="art" alt="Hills at sunset" style="width: 100%; display: block" />
+    <DistortedGlass style="left: 38%; border-left: 1px solid #fff4" />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +49,33 @@ import { DistortedGlass } from '~~/src/cult-ui/items/distorted-glass'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { DistortedGlass } from 'cult-ui-vue/distorted-glass'
 import 'cult-ui-vue/styles/distorted-glass.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/distorted-glass.css'
+import { DistortedGlass } from 'cult-ui-vue/distorted-glass'
+const art =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358"><defs><linearGradient id="s" x2=".2" y2="1"><stop stop-color="#fee1ba"/><stop offset="1" stop-color="#ffa788"/></linearGradient><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/></filter></defs><path fill="url(#s)" d="M0 0h640v358H0z"/><circle cx="432" cy="130" r="80" fill="#ffeed1"/><path fill="#ee8062" d="M0 232Q79 134 144 172T280 186T425 156T640 142V360H0Z"/><path fill="#c15453" d="M0 170C144 161 256 293 421 209S568 125 640 154V360H0Z"/><path fill="#562c42" d="M0 279C180 148 366 396 640 187V360H0Z"/><path filter="url(#n)" d="M0 0H640V358H0Z" opacity=".16" style="mix-blend-mode:multiply"/></svg>',
+  )
+</script>
+<template>
+  <div style="width: min(100%, 440px); position: relative; overflow: hidden; border-radius: 17px">
+    <img :src="art" alt="Hills at sunset" style="width: 100%; display: block" />
+    <DistortedGlass style="left: 38%; border-left: 1px solid #fff4" />
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +94,30 @@ npx shadcn-vue@2.9.0 add ./distorted-glass-demo.json
 
 `src/cult-ui/examples/distorted-glass.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import DistortedGlassDemo from './cult-ui/examples/distorted-glass.vue'
+</script>
+
+<template>
+  <DistortedGlassDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import DistortedGlassDemo from '~~/src/cult-ui/examples/distorted-glass.vue'
+</script>
+
+<template>
+  <DistortedGlassDemo />
+</template>
+```
+
 ## API
 
 ### `DistortedGlass`
@@ -69,11 +128,11 @@ npx shadcn-vue@2.9.0 add ./distorted-glass-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { DistortedGlass } from 'cult-ui-vue'
+import { DistortedGlass } from './cult-ui/items/distorted-glass'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

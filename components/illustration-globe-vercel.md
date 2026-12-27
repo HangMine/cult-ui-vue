@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,15 @@ Vite · `src/App.vue`
 import { DeployGlobe } from './cult-ui/items/illustration-globe-vercel'
 ```
 
+```vue
+<script setup lang="ts">
+import { DemoGlobeVercel } from './cult-ui/items/illustration-globe-vercel'
+</script>
+<template>
+  <DemoGlobeVercel />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +55,25 @@ import { DeployGlobe } from '~~/src/cult-ui/items/illustration-globe-vercel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { DeployGlobe } from 'cult-ui-vue/illustration-globe-vercel'
 import 'cult-ui-vue/styles/illustration-globe-vercel.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/illustration-globe-vercel.css'
+import { DemoGlobeVercel } from 'cult-ui-vue/illustration-globe-vercel'
+</script>
+<template>
+  <DemoGlobeVercel />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +92,29 @@ npx shadcn-vue@2.9.0 add ./illustration-globe-vercel-demo.json
 
 `src/cult-ui/examples/illustration-globe-vercel.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import DeployGlobeDemo from './cult-ui/examples/illustration-globe-vercel.vue'
+</script>
+
+<template>
+  <DeployGlobeDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import DeployGlobeDemo from '~~/src/cult-ui/examples/illustration-globe-vercel.vue'
+</script>
+
+<template>
+  <DeployGlobeDemo />
+</template>
+```
 
 ## API
 
@@ -113,11 +168,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { DemoGlobeVercel } from 'cult-ui-vue'
+import { DemoGlobeVercel } from './cult-ui/items/illustration-globe-vercel'
 </script>
 <template>
   <DemoGlobeVercel />

@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { ImprovedShaderAnimation } from './cult-ui/items/shader-shape-lens-blur'
 ```
 
+```vue
+<script setup lang="ts">
+import { ImprovedShaderAnimation } from './cult-ui/items/shader-shape-lens-blur'
+</script>
+<template>
+  <ImprovedShaderAnimation />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { ImprovedShaderAnimation } from '~~/src/cult-ui/items/shader-shape-lens-
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ImprovedShaderAnimation } from 'cult-ui-vue/shader-shape-lens-blur'
 import 'cult-ui-vue/styles/shader-shape-lens-blur.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/shader-shape-lens-blur.css'
+import { ImprovedShaderAnimation } from 'cult-ui-vue/shader-shape-lens-blur'
+</script>
+<template>
+  <ImprovedShaderAnimation />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +78,30 @@ npx shadcn-vue@2.9.0 add ./shader-shape-lens-blur-demo.json
 
 `src/cult-ui/examples/shader-shape-lens-blur.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ImprovedShaderAnimationDemo from './cult-ui/examples/shader-shape-lens-blur.vue'
+</script>
+
+<template>
+  <ImprovedShaderAnimationDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ImprovedShaderAnimationDemo from '~~/src/cult-ui/examples/shader-shape-lens-blur.vue'
+</script>
+
+<template>
+  <ImprovedShaderAnimationDemo />
+</template>
+```
+
 ## API
 
 ### `ImprovedShaderAnimation`
@@ -72,11 +115,11 @@ npx shadcn-vue@2.9.0 add ./shader-shape-lens-blur-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { ImprovedShaderAnimation } from 'cult-ui-vue'
+import { ImprovedShaderAnimation } from './cult-ui/items/shader-shape-lens-blur'
 </script>
 <template>
   <ImprovedShaderAnimation />

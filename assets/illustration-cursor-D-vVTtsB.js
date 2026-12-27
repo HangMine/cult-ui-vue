@@ -1,0 +1,1 @@
+import{et as e,st as t,tn as i,wt as r}from"./index-BNXF5ORj.js";import{n}from"./illustration-cursor-C04_dYt4.js";var a=t({__name:`illustration-cursor`,setup(t){return(t,a)=>(r(),e(i(n)))}});export{a as default};

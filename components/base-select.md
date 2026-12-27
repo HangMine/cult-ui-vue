@@ -22,6 +22,23 @@ Vite · `src/App.vue`
 import { BaseSelect } from './cult-ui/items/base-select'
 ```
 
+```vue
+<script setup lang="ts">
+import { BaseSelect } from './cult-ui/items/base-select'
+</script>
+<template>
+  <BaseSelect
+    default-value="light"
+    label="Theme"
+    :items="[
+      { label: 'Light', value: 'light' },
+      { label: 'Dark', value: 'dark' },
+      { label: 'System', value: 'system' },
+    ]"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +49,33 @@ import { BaseSelect } from '~~/src/cult-ui/items/base-select'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BaseSelect } from 'cult-ui-vue/base-select'
 import 'cult-ui-vue/styles/base-select.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/base-select.css'
+import { BaseSelect } from 'cult-ui-vue/base-select'
+</script>
+<template>
+  <BaseSelect
+    default-value="light"
+    label="Theme"
+    :items="[
+      { label: 'Light', value: 'light' },
+      { label: 'Dark', value: 'dark' },
+      { label: 'System', value: 'system' },
+    ]"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +93,30 @@ npx shadcn-vue@2.9.0 add ./base-select-demo.json
 ```
 
 `src/cult-ui/examples/base-select.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BaseSelectDemo from './cult-ui/examples/base-select.vue'
+</script>
+
+<template>
+  <BaseSelectDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BaseSelectDemo from '~~/src/cult-ui/examples/base-select.vue'
+</script>
+
+<template>
+  <BaseSelectDemo />
+</template>
+```
 
 ## API
 
@@ -145,11 +204,11 @@ npx shadcn-vue@2.9.0 add ./base-select-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { BaseSelect } from 'cult-ui-vue'
+import { BaseSelect } from './cult-ui/items/base-select'
 </script>
 <template>
   <BaseSelect

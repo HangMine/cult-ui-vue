@@ -22,6 +22,24 @@ Vite · `src/App.vue`
 import { HaloCard } from './cult-ui/items/halo-card'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  HaloCard,
+  HaloCardHeader,
+  HaloCardTitle,
+  HaloCardContent,
+} from './cult-ui/items/halo-card'
+</script>
+
+<template>
+  <HaloCard>
+    <HaloCardHeader><HaloCardTitle>Production</HaloCardTitle></HaloCardHeader>
+    <HaloCardContent>All systems online</HaloCardContent>
+  </HaloCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +50,34 @@ import { HaloCard } from '~~/src/cult-ui/items/halo-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloCard } from 'cult-ui-vue/halo-card'
 import 'cult-ui-vue/styles/halo-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  HaloCard,
+  HaloCardHeader,
+  HaloCardTitle,
+  HaloCardContent,
+} from 'cult-ui-vue/halo-card'
+import 'cult-ui-vue/styles/halo-card.css'
+</script>
+
+<template>
+  <HaloCard>
+    <HaloCardHeader><HaloCardTitle>Production</HaloCardTitle></HaloCardHeader>
+    <HaloCardContent>All systems online</HaloCardContent>
+  </HaloCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +95,30 @@ npx shadcn-vue@2.9.0 add ./halo-card-demo.json
 ```
 
 `src/cult-ui/examples/halo-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloCardDemo from './cult-ui/examples/halo-card.vue'
+</script>
+
+<template>
+  <HaloCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloCardDemo from '~~/src/cult-ui/examples/halo-card.vue'
+</script>
+
+<template>
+  <HaloCardDemo />
+</template>
+```
 
 ## API
 
@@ -104,20 +165,11 @@ npx shadcn-vue@2.9.0 add ./halo-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  HaloCard,
-  HaloCardHeader,
-  HaloCardTitle,
-  HaloCardAction,
-  HaloCardDescription,
-  HaloCardContent,
-  HaloCardFooter,
-  HaloCardButton,
-} from 'cult-ui-vue'
+import { HaloCard, HaloCardHeader, HaloCardTitle, HaloCardAction, HaloCardDescription, HaloCardContent, HaloCardFooter, HaloCardButton } from './cult-ui/items/halo-card'
 import { ref } from 'vue'
 import { Cloud } from '@lucide/vue'
 const saved = ref(false),

@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/hover-video-player/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../hover-video-player.md">Markdown</a></nav><h1>Hover Video Player for Vue 3</h1><p>Hover Video Player for Vue 3. Hover over a thumbnail to play a muted local video excerpt with a short start delay. View the API and source.</p><p><a href="../../r/hover-video-player.json" download>Component source</a>
       · <a href="../../r/hover-video-player-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./hover-video-player-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import HoverVideoPlayerDemo from './cult-ui/examples/hover-video-player.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;HoverVideoPlayerDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import HoverVideoPlayerDemo from '~~/src/cult-ui/examples/hover-video-player.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;HoverVideoPlayerDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { HoverVideoPlayer, HoverVideoPaddingWrapper } from 'cult-ui-vue'
 import { twilight, twilightPoster } from '../src/demo/demo-media'
 &lt;/script&gt;
@@ -46,6 +64,6 @@ import { twilight, twilightPoster } from '../src/demo/demo-media'
       :playback-range-end=&quot;4.7&quot;
     /&gt;
   &lt;/HoverVideoPaddingWrapper&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

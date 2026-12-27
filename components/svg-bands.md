@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,16 @@ Vite · `src/App.vue`
 import { CastleWallBandSvg } from './cult-ui/items/svg-bands'
 ```
 
+```vue
+<script setup lang="ts">
+import { CastleWallBandSvg } from './cult-ui/items/svg-bands'
+</script>
+
+<template>
+  <CastleWallBandSvg />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,26 @@ import { CastleWallBandSvg } from '~~/src/cult-ui/items/svg-bands'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CastleWallBandSvg } from 'cult-ui-vue/svg-bands'
 import 'cult-ui-vue/styles/svg-bands.css'
+```
+
+```vue
+<script setup lang="ts">
+import { CastleWallBandSvg } from 'cult-ui-vue/svg-bands'
+import 'cult-ui-vue/styles/svg-bands.css'
+</script>
+
+<template>
+  <CastleWallBandSvg />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +94,29 @@ npx shadcn-vue@2.9.0 add ./svg-bands-demo.json
 
 `src/cult-ui/examples/svg-bands.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CastleWallBandSvgDemo from './cult-ui/examples/svg-bands.vue'
+</script>
+
+<template>
+  <CastleWallBandSvgDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CastleWallBandSvgDemo from '~~/src/cult-ui/examples/svg-bands.vue'
+</script>
+
+<template>
+  <CastleWallBandSvgDemo />
+</template>
+```
 
 ## API
 
@@ -139,12 +196,12 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
 import { ref, computed, type Component } from 'vue'
-import * as shapes from 'cult-ui-vue/svg-bands'
+import * as shapes from './cult-ui/items/svg-bands'
 const all = Object.entries(shapes).filter(([key]) => key.endsWith('Svg') && !key.startsWith('Animated'))
 const selected = ref('CastleWallBandSvg'),
   play = ref(0)

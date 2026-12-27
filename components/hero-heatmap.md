@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,26 @@ Vite · `src/App.vue`
 import { HeroHeatmap } from './cult-ui/items/hero-heatmap'
 ```
 
+```vue
+<script setup lang="ts">
+import { HeroHeatmap } from './cult-ui/items/hero-heatmap'
+</script>
+<template>
+  <HeroHeatmap
+    title="Heat signature."
+    subtitle="One symbol."
+    description="Transform a transparent mark into a glowing field. Adjust the contour and let the colors travel."
+    :inner-glow="0.55"
+    :outer-glow="0.45"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/hero-liquid-metal', target: '_self' }"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +66,36 @@ import { HeroHeatmap } from '~~/src/cult-ui/items/hero-heatmap'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HeroHeatmap } from 'cult-ui-vue/hero-heatmap'
 import 'cult-ui-vue/styles/hero-heatmap.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/hero-heatmap.css'
+import { HeroHeatmap } from 'cult-ui-vue/hero-heatmap'
+</script>
+<template>
+  <HeroHeatmap
+    title="Heat signature."
+    subtitle="One symbol."
+    description="Transform a transparent mark into a glowing field. Adjust the contour and let the colors travel."
+    :inner-glow="0.55"
+    :outer-glow="0.45"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/hero-liquid-metal', target: '_self' }"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +114,29 @@ npx shadcn-vue@2.9.0 add ./hero-heatmap-demo.json
 
 `src/cult-ui/examples/hero-heatmap.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HeroHeatmapDemo from './cult-ui/examples/hero-heatmap.vue'
+</script>
+
+<template>
+  <HeroHeatmapDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HeroHeatmapDemo from '~~/src/cult-ui/examples/hero-heatmap.vue'
+</script>
+
+<template>
+  <HeroHeatmapDemo />
+</template>
+```
 
 ## API
 
@@ -273,11 +350,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HeroHeatmap } from 'cult-ui-vue'
+import { HeroHeatmap } from './cult-ui/items/hero-heatmap'
 </script>
 <template>
   <HeroHeatmap

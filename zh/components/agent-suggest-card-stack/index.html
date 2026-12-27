@@ -24,13 +24,36 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/agent-suggest-card-stack/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../agent-suggest-card-stack.md">Markdown</a></nav><h1>Agent Suggest Card Stack · 助手建议卡片组</h1><p>Vue 3 助手建议卡片组示例。浏览发布建议卡，查看全部成功和部分成功时进度条的不同表现。查看 Agent Suggest Card Stack 的 API 和 TypeScript 源码。</p><p><a href="../../../r/agent-suggest-card-stack.json" download>组件源码</a>
       · <a href="../../../r/agent-suggest-card-stack-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./agent-suggest-card-stack-demo.json</code></pre>
+      <p>在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。</p><pre class="jsx"><code>npm install -D @vitejs/plugin-vue-jsx</code></pre>
+        <pre class="jsx-config"><code>import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })</code></pre>
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AgentSuggestCardStackDemo from './cult-ui/examples/agent-suggest-card-stack.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AgentSuggestCardStackDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AgentSuggestCardStackDemo from '~~/src/cult-ui/examples/agent-suggest-card-stack.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AgentSuggestCardStackDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { AgentSuggestCardStack } from 'cult-ui-vue'
 const suggestions = [
   { id: '1', title: 'Review styles', progress: 78, status: 'success' as const },
@@ -49,6 +72,6 @@ const suggestions = [
     :suggestions=&quot;suggestions&quot;
     commit-button-text=&quot;Preview changes&quot;
   /&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

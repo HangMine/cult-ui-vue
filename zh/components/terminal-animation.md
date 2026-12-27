@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { TerminalAnimationRoot } from './cult-ui/items/terminal-animation'
 ```
 
+```vue
+<script setup lang="ts">
+import { TerminalAnimationRoot } from './cult-ui/items/terminal-animation'
+const tabs = [{
+  label: 'build',
+  command: 'pnpm build',
+  lines: [{ text: 'Build complete.', color: '#73edb9' }],
+}]
+</script>
+
+<template>
+  <TerminalAnimationRoot :tabs="tabs" always-dark />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { TerminalAnimationRoot } from '~~/src/cult-ui/items/terminal-animation'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { TerminalAnimationRoot } from 'cult-ui-vue/terminal-animation'
 import 'cult-ui-vue/styles/terminal-animation.css'
+```
+
+```vue
+<script setup lang="ts">
+import { TerminalAnimationRoot } from 'cult-ui-vue/terminal-animation'
+import 'cult-ui-vue/styles/terminal-animation.css'
+const tabs = [{
+  label: 'build',
+  command: 'pnpm build',
+  lines: [{ text: 'Build complete.', color: '#73edb9' }],
+}]
+</script>
+
+<template>
+  <TerminalAnimationRoot :tabs="tabs" always-dark />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +89,30 @@ npx shadcn-vue@2.9.0 add ./terminal-animation-demo.json
 ```
 
 `src/cult-ui/examples/terminal-animation.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import TerminalAnimationRootDemo from './cult-ui/examples/terminal-animation.vue'
+</script>
+
+<template>
+  <TerminalAnimationRootDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import TerminalAnimationRootDemo from '~~/src/cult-ui/examples/terminal-animation.vue'
+</script>
+
+<template>
+  <TerminalAnimationRootDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -136,22 +191,11 @@ npx shadcn-vue@2.9.0 add ./terminal-animation-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  TerminalAnimationRoot,
-  TerminalAnimationBackgroundGradient,
-  TerminalAnimationContainer,
-  TerminalAnimationWindow,
-  TerminalAnimationContent,
-  TerminalAnimationCommandBar,
-  TerminalAnimationOutput,
-  TerminalAnimationTrailingPrompt,
-  TerminalAnimationTabList,
-  TerminalAnimationTabTrigger,
-} from 'cult-ui-vue'
+import { TerminalAnimationRoot, TerminalAnimationBackgroundGradient, TerminalAnimationContainer, TerminalAnimationWindow, TerminalAnimationContent, TerminalAnimationCommandBar, TerminalAnimationOutput, TerminalAnimationTrailingPrompt, TerminalAnimationTabList, TerminalAnimationTabTrigger } from './cult-ui/items/terminal-animation'
 const tabs = [
   {
     label: 'create',

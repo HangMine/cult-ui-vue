@@ -22,6 +22,32 @@ Vite · `src/App.vue`
 import { ShadowCard } from './cult-ui/items/shadow-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { ShadowCard, ShadowCardBackdrop, ShadowCardGlow, ShadowCardPixelGradient, ShadowCardVerticalText, ShadowCardFooter, ShadowCardBevel } from './cult-ui/items/shadow-card'
+</script>
+<template>
+  <ShadowCard style="width: 224px; height: 288px">
+    <ShadowCardBackdrop><ShadowCardPixelGradient /></ShadowCardBackdrop>
+    <ShadowCardGlow />
+    <ShadowCardVerticalText>Gradient studies</ShadowCardVerticalText>
+    <div
+      style="
+        position: relative;
+        padding: 20px;
+        font-size: 62px;
+        letter-spacing: -0.09em;
+        font-weight: 600;
+        line-height: 1;
+      "
+    >
+      06
+    </div>
+    <ShadowCardFooter>DESIGN ARCHIVE · 24</ShadowCardFooter><ShadowCardBevel />
+  </ShadowCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +58,42 @@ import { ShadowCard } from '~~/src/cult-ui/items/shadow-card'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ShadowCard } from 'cult-ui-vue/shadow-card'
 import 'cult-ui-vue/styles/shadow-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/shadow-card.css'
+import { ShadowCard, ShadowCardBackdrop, ShadowCardGlow, ShadowCardPixelGradient, ShadowCardVerticalText, ShadowCardFooter, ShadowCardBevel } from 'cult-ui-vue/shadow-card'
+</script>
+<template>
+  <ShadowCard style="width: 224px; height: 288px">
+    <ShadowCardBackdrop><ShadowCardPixelGradient /></ShadowCardBackdrop>
+    <ShadowCardGlow />
+    <ShadowCardVerticalText>Gradient studies</ShadowCardVerticalText>
+    <div
+      style="
+        position: relative;
+        padding: 20px;
+        font-size: 62px;
+        letter-spacing: -0.09em;
+        font-weight: 600;
+        line-height: 1;
+      "
+    >
+      06
+    </div>
+    <ShadowCardFooter>DESIGN ARCHIVE · 24</ShadowCardFooter><ShadowCardBevel />
+  </ShadowCard>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +111,30 @@ npx shadcn-vue@2.9.0 add ./shadow-card-demo.json
 ```
 
 `src/cult-ui/examples/shadow-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ShadowCardDemo from './cult-ui/examples/shadow-card.vue'
+</script>
+
+<template>
+  <ShadowCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ShadowCardDemo from '~~/src/cult-ui/examples/shadow-card.vue'
+</script>
+
+<template>
+  <ShadowCardDemo />
+</template>
+```
 
 ## API
 
@@ -88,19 +165,11 @@ npx shadcn-vue@2.9.0 add ./shadow-card-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  ShadowCard,
-  ShadowCardBackdrop,
-  ShadowCardGlow,
-  ShadowCardPixelGradient,
-  ShadowCardVerticalText,
-  ShadowCardFooter,
-  ShadowCardBevel,
-} from 'cult-ui-vue'
+import { ShadowCard, ShadowCardBackdrop, ShadowCardGlow, ShadowCardPixelGradient, ShadowCardVerticalText, ShadowCardFooter, ShadowCardBevel } from './cult-ui/items/shadow-card'
 </script>
 <template>
   <ShadowCard style="width: 224px; height: 288px">

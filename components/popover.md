@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { PopoverRoot } from './cult-ui/items/popover'
 ```
 
+```vue
+<script setup lang="ts">
+import { PopoverRoot, PopoverTrigger, PopoverContent } from './cult-ui/items/popover'
+</script>
+
+<template>
+  <PopoverRoot>
+    <PopoverTrigger title="Details">Details</PopoverTrigger>
+    <PopoverContent>Synced just now</PopoverContent>
+  </PopoverRoot>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { PopoverRoot } from '~~/src/cult-ui/items/popover'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PopoverRoot } from 'cult-ui-vue/popover'
 import 'cult-ui-vue/styles/popover.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PopoverRoot, PopoverTrigger, PopoverContent } from 'cult-ui-vue/popover'
+import 'cult-ui-vue/styles/popover.css'
+</script>
+
+<template>
+  <PopoverRoot>
+    <PopoverTrigger title="Details">Details</PopoverTrigger>
+    <PopoverContent>Synced just now</PopoverContent>
+  </PopoverRoot>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./popover-demo.json
 ```
 
 `src/cult-ui/examples/popover.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PopoverRootDemo from './cult-ui/examples/popover.vue'
+</script>
+
+<template>
+  <PopoverRootDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PopoverRootDemo from '~~/src/cult-ui/examples/popover.vue'
+</script>
+
+<template>
+  <PopoverRootDemo />
+</template>
+```
 
 ## API
 
@@ -110,22 +161,11 @@ npx shadcn-vue@2.9.0 add ./popover-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  PopoverRoot,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverNoteForm,
-  PopoverTextarea,
-  PopoverHeader,
-  PopoverBody,
-  PopoverFooter,
-  PopoverCloseButton,
-  PopoverSubmitButton,
-} from 'cult-ui-vue'
+import { PopoverRoot, PopoverTrigger, PopoverContent, PopoverNoteForm, PopoverTextarea, PopoverHeader, PopoverBody, PopoverFooter, PopoverCloseButton, PopoverSubmitButton } from './cult-ui/items/popover'
 import { MessageSquare } from '@lucide/vue'
 import { ref } from 'vue'
 const note = ref('')

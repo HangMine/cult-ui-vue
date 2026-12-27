@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { PromptComposer } from './cult-ui/items/prompt-composer'
 ```
 
+```vue
+<script setup lang="ts">
+import { PromptComposer } from './cult-ui/items/prompt-composer'
+</script>
+
+<template>
+  <PromptComposer placeholder="Ask a question" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { PromptComposer } from '~~/src/cult-ui/items/prompt-composer'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PromptComposer } from 'cult-ui-vue/prompt-composer'
 import 'cult-ui-vue/styles/prompt-composer.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PromptComposer } from 'cult-ui-vue/prompt-composer'
+import 'cult-ui-vue/styles/prompt-composer.css'
+</script>
+
+<template>
+  <PromptComposer placeholder="Ask a question" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./prompt-composer-demo.json
 ```
 
 `src/cult-ui/examples/prompt-composer.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PromptComposerDemo from './cult-ui/examples/prompt-composer.vue'
+</script>
+
+<template>
+  <PromptComposerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PromptComposerDemo from '~~/src/cult-ui/examples/prompt-composer.vue'
+</script>
+
+<template>
+  <PromptComposerDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -117,11 +162,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { PromptComposer } from 'cult-ui-vue'
+import { PromptComposer } from './cult-ui/items/prompt-composer'
 import { ref, useTemplateRef, onBeforeUnmount } from 'vue'
 const message = ref(''),
   sent = ref(''),

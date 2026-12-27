@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/family-drawer/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../family-drawer.md">Markdown</a></nav><h1>Family Drawer · 多视图底部抽屉</h1><p>Vue 3 多视图底部抽屉示例。在底部抽屉中切换钱包视图，返回上一级时保留抽屉。查看 Family Drawer 的 API 和 TypeScript 源码。</p><p><a href="../../../r/family-drawer.json" download>组件源码</a>
       · <a href="../../../r/family-drawer-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./family-drawer-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import FamilyDrawerRootDemo from './cult-ui/examples/family-drawer.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FamilyDrawerRootDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import FamilyDrawerRootDemo from '~~/src/cult-ui/examples/family-drawer.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;FamilyDrawerRootDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import {
   FamilyDrawerRoot,
   FamilyDrawerTrigger,
@@ -91,6 +109,6 @@ const open = ref(false),
       &lt;/FamilyDrawerContent&gt;
     &lt;/FamilyDrawerPortal&gt;
   &lt;/FamilyDrawerRoot&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

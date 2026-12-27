@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/cosmic-button/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../cosmic-button.md">Markdown</a></nav><h1>Cosmic Button · 星际按钮</h1><p>Vue 3 星际按钮示例。点击星际主题按钮，在发射与入轨两种状态间切换。查看 Cosmic Button 的 API 和 TypeScript 源码。</p><p><a href="../../../r/cosmic-button.json" download>组件源码</a>
       · <a href="../../../r/cosmic-button-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./cosmic-button-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import CosmicButtonDemo from './cult-ui/examples/cosmic-button.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;CosmicButtonDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import CosmicButtonDemo from '~~/src/cult-ui/examples/cosmic-button.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;CosmicButtonDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { CosmicButton } from 'cult-ui-vue'
 import { Orbit } from '@lucide/vue'
 import { ref } from 'vue'
@@ -40,6 +58,6 @@ const active = ref(false)
   &lt;CosmicButton as=&quot;button&quot; @click=&quot;active = !active&quot;
     &gt;&lt;Orbit :size=&quot;17&quot; /&gt;{{ active ? 'In orbit' : 'Launch app' }}&lt;/CosmicButton
   &gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

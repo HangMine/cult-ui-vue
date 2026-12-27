@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { BrowserWindow } from './cult-ui/items/mock-browser-window'
 ```
 
+```vue
+<script setup lang="ts">
+import { BrowserWindow } from './cult-ui/items/mock-browser-window'
+</script>
+
+<template>
+  <BrowserWindow variant="safari" url="studio.example">
+    <div style="padding: 64px">Hello Vue</div>
+  </BrowserWindow>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { BrowserWindow } from '~~/src/cult-ui/items/mock-browser-window'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BrowserWindow } from 'cult-ui-vue/mock-browser-window'
 import 'cult-ui-vue/styles/mock-browser-window.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BrowserWindow } from 'cult-ui-vue/mock-browser-window'
+import 'cult-ui-vue/styles/mock-browser-window.css'
+</script>
+
+<template>
+  <BrowserWindow variant="safari" url="studio.example">
+    <div style="padding: 64px">Hello Vue</div>
+  </BrowserWindow>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +83,30 @@ npx shadcn-vue@2.9.0 add ./mock-browser-window-demo.json
 ```
 
 `src/cult-ui/examples/mock-browser-window.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BrowserWindowDemo from './cult-ui/examples/mock-browser-window.vue'
+</script>
+
+<template>
+  <BrowserWindowDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BrowserWindowDemo from '~~/src/cult-ui/examples/mock-browser-window.vue'
+</script>
+
+<template>
+  <BrowserWindowDemo />
+</template>
+```
 
 ## API
 
@@ -93,11 +142,11 @@ npx shadcn-vue@2.9.0 add ./mock-browser-window-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { BrowserWindow } from 'cult-ui-vue'
+import { BrowserWindow } from './cult-ui/items/mock-browser-window'
 import { ref } from 'vue'
 const pages = ['Explore', 'Journal', 'Studio'],
   active = ref(pages[0] ?? '')

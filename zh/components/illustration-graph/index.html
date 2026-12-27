@@ -24,17 +24,40 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/illustration-graph/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../illustration-graph.md">Markdown</a></nav><h1>Illustration Graph · 故障波形图</h1><p>Vue 3 故障波形图示例。在十二小时的示例错误率曲线上，查看异常时间段的高亮标记。查看 Illustration Graph 的 API 和 TypeScript 源码。</p><p><a href="../../../r/illustration-graph.json" download>组件源码</a>
       · <a href="../../../r/illustration-graph-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./illustration-graph-demo.json</code></pre>
+      <p>在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。</p><pre class="jsx"><code>npm install -D @vitejs/plugin-vue-jsx</code></pre>
+        <pre class="jsx-config"><code>import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })</code></pre>
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import IllustrationGraphDemo from './cult-ui/examples/illustration-graph.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;IllustrationGraphDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import IllustrationGraphDemo from '~~/src/cult-ui/examples/illustration-graph.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;IllustrationGraphDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { IllustrationGraph } from 'cult-ui-vue'
 &lt;/script&gt;
 &lt;template&gt;
   &lt;div class=&quot;cu-illustration-stage&quot;&gt;&lt;IllustrationGraph /&gt;&lt;/div&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

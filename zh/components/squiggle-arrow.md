@@ -22,6 +22,22 @@ Vite · `src/App.vue`
 import { SquigglyArrow } from './cult-ui/items/squiggle-arrow'
 ```
 
+```vue
+<script setup lang="ts">
+import { SquigglyArrow } from './cult-ui/items/squiggle-arrow'
+</script>
+<template>
+  <div style="display: grid; justify-items: center">
+    <SquigglyArrow variant="smooth" :height="65" /><SquigglyArrow
+      variant="bouncy"
+      :height="65"
+      direction="left"
+      style="color: #08a479"
+    /><SquigglyArrow variant="wavy" :height="65" />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +48,32 @@ import { SquigglyArrow } from '~~/src/cult-ui/items/squiggle-arrow'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { SquigglyArrow } from 'cult-ui-vue/squiggle-arrow'
 import 'cult-ui-vue/styles/squiggle-arrow.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/squiggle-arrow.css'
+import { SquigglyArrow } from 'cult-ui-vue/squiggle-arrow'
+</script>
+<template>
+  <div style="display: grid; justify-items: center">
+    <SquigglyArrow variant="smooth" :height="65" /><SquigglyArrow
+      variant="bouncy"
+      :height="65"
+      direction="left"
+      style="color: #08a479"
+    /><SquigglyArrow variant="wavy" :height="65" />
+  </div>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +91,30 @@ npx shadcn-vue@2.9.0 add ./squiggle-arrow-demo.json
 ```
 
 `src/cult-ui/examples/squiggle-arrow.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import SquigglyArrowDemo from './cult-ui/examples/squiggle-arrow.vue'
+</script>
+
+<template>
+  <SquigglyArrowDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import SquigglyArrowDemo from '~~/src/cult-ui/examples/squiggle-arrow.vue'
+</script>
+
+<template>
+  <SquigglyArrowDemo />
+</template>
+```
 
 ## API
 
@@ -79,11 +136,11 @@ npx shadcn-vue@2.9.0 add ./squiggle-arrow-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { SquigglyArrow } from 'cult-ui-vue'
+import { SquigglyArrow } from './cult-ui/items/squiggle-arrow'
 </script>
 <template>
   <div style="display: grid; justify-items: center">

@@ -22,6 +22,28 @@ Vite · `src/App.vue`
 import { ShaderLensBlur } from './cult-ui/items/shader-lens-blur'
 ```
 
+```vue
+<script setup lang="ts">
+import { ShaderLensBlur } from './cult-ui/items/shader-lens-blur'
+import { ref } from 'vue'
+const variation = ref(3)
+</script>
+<template>
+  <div style="display: grid; width: min(100%, 540px); justify-items: center; gap: 16px">
+    <ShaderLensBlur :config="{ variation, height: '305px' }" style="border-radius: 15px" />
+    <input
+      v-model.number="variation"
+      min="0"
+      max="3"
+      step="1"
+      type="range"
+      aria-label="Variation"
+      style="accent-color: currentColor"
+    />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +54,38 @@ import { ShaderLensBlur } from '~~/src/cult-ui/items/shader-lens-blur'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ShaderLensBlur } from 'cult-ui-vue/shader-lens-blur'
 import 'cult-ui-vue/styles/shader-lens-blur.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/shader-lens-blur.css'
+import { ShaderLensBlur } from 'cult-ui-vue/shader-lens-blur'
+import { ref } from 'vue'
+const variation = ref(3)
+</script>
+<template>
+  <div style="display: grid; width: min(100%, 540px); justify-items: center; gap: 16px">
+    <ShaderLensBlur :config="{ variation, height: '305px' }" style="border-radius: 15px" />
+    <input
+      v-model.number="variation"
+      min="0"
+      max="3"
+      step="1"
+      type="range"
+      aria-label="Variation"
+      style="accent-color: currentColor"
+    />
+  </div>
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +104,30 @@ npx shadcn-vue@2.9.0 add ./shader-lens-blur-demo.json
 
 `src/cult-ui/examples/shader-lens-blur.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ShaderLensBlurDemo from './cult-ui/examples/shader-lens-blur.vue'
+</script>
+
+<template>
+  <ShaderLensBlurDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ShaderLensBlurDemo from '~~/src/cult-ui/examples/shader-lens-blur.vue'
+</script>
+
+<template>
+  <ShaderLensBlurDemo />
+</template>
+```
+
 ## API
 
 ### `ShaderLensBlur`
@@ -68,11 +137,11 @@ npx shadcn-vue@2.9.0 add ./shader-lens-blur-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { ShaderLensBlur } from 'cult-ui-vue'
+import { ShaderLensBlur } from './cult-ui/items/shader-lens-blur'
 import { ref } from 'vue'
 const variation = ref(3)
 </script>

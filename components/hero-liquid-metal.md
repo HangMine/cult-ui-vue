@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,26 @@ Vite · `src/App.vue`
 import { HeroLiquidMetal } from './cult-ui/items/hero-liquid-metal'
 ```
 
+```vue
+<script setup lang="ts">
+import { HeroLiquidMetal } from './cult-ui/items/hero-liquid-metal'
+</script>
+<template>
+  <HeroLiquidMetal
+    title="Liquid identity."
+    subtitle="Real reflections."
+    description="A metallic light study for the web. Change the tint and the shape, or bring your own transparent logo."
+    color-tint="#63ae98"
+    :distortion="0.34"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/merging-bubbles', target: '_self' }"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +66,36 @@ import { HeroLiquidMetal } from '~~/src/cult-ui/items/hero-liquid-metal'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HeroLiquidMetal } from 'cult-ui-vue/hero-liquid-metal'
 import 'cult-ui-vue/styles/hero-liquid-metal.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/hero-liquid-metal.css'
+import { HeroLiquidMetal } from 'cult-ui-vue/hero-liquid-metal'
+</script>
+<template>
+  <HeroLiquidMetal
+    title="Liquid identity."
+    subtitle="Real reflections."
+    description="A metallic light study for the web. Change the tint and the shape, or bring your own transparent logo."
+    color-tint="#63ae98"
+    :distortion="0.34"
+    :tech-stack="[
+      { name: 'Vue', version: '3' },
+      { name: 'WebGL', version: '2' },
+    ]"
+    :cta-props="{ label: 'Explore effects', href: '#/merging-bubbles', target: '_self' }"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +114,29 @@ npx shadcn-vue@2.9.0 add ./hero-liquid-metal-demo.json
 
 `src/cult-ui/examples/hero-liquid-metal.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HeroLiquidMetalDemo from './cult-ui/examples/hero-liquid-metal.vue'
+</script>
+
+<template>
+  <HeroLiquidMetalDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HeroLiquidMetalDemo from '~~/src/cult-ui/examples/hero-liquid-metal.vue'
+</script>
+
+<template>
+  <HeroLiquidMetalDemo />
+</template>
+```
 
 ## API
 
@@ -273,11 +350,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HeroLiquidMetal } from 'cult-ui-vue'
+import { HeroLiquidMetal } from './cult-ui/items/hero-liquid-metal'
 </script>
 <template>
   <HeroLiquidMetal

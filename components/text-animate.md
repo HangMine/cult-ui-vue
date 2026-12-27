@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { TextAnimate } from './cult-ui/items/text-animate'
 ```
 
+```vue
+<script setup lang="ts">
+import { TextAnimate } from './cult-ui/items/text-animate'
+</script>
+
+<template>
+  <TextAnimate text="Hello, Vue." type="whipInUp" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { TextAnimate } from '~~/src/cult-ui/items/text-animate'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { TextAnimate } from 'cult-ui-vue/text-animate'
 import 'cult-ui-vue/styles/text-animate.css'
+```
+
+```vue
+<script setup lang="ts">
+import { TextAnimate } from 'cult-ui-vue/text-animate'
+import 'cult-ui-vue/styles/text-animate.css'
+</script>
+
+<template>
+  <TextAnimate text="Hello, Vue." type="whipInUp" />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./text-animate-demo.json
 
 `src/cult-ui/examples/text-animate.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import TextAnimateDemo from './cult-ui/examples/text-animate.vue'
+</script>
+
+<template>
+  <TextAnimateDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import TextAnimateDemo from '~~/src/cult-ui/examples/text-animate.vue'
+</script>
+
+<template>
+  <TextAnimateDemo />
+</template>
+```
+
 ## API
 
 ### `TextAnimate`
@@ -71,11 +116,11 @@ npx shadcn-vue@2.9.0 add ./text-animate-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { TextAnimate } from 'cult-ui-vue'
+import { TextAnimate } from './cult-ui/items/text-animate'
 import { ref } from 'vue'
 const effects = [
   'fadeIn',

@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { AppleWatchUltra } from './cult-ui/items/apple-watch-ultra'
 ```
 
+```vue
+<script setup lang="ts">
+import { AppleWatchUltra } from './cult-ui/items/apple-watch-ultra'
+</script>
+<template>
+  <AppleWatchUltra />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { AppleWatchUltra } from '~~/src/cult-ui/items/apple-watch-ultra'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AppleWatchUltra } from 'cult-ui-vue/apple-watch-ultra'
 import 'cult-ui-vue/styles/apple-watch-ultra.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/apple-watch-ultra.css'
+import { AppleWatchUltra } from 'cult-ui-vue/apple-watch-ultra'
+</script>
+<template>
+  <AppleWatchUltra />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +78,30 @@ npx shadcn-vue@2.9.0 add ./apple-watch-ultra-demo.json
 
 `src/cult-ui/examples/apple-watch-ultra.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AppleWatchUltraDemo from './cult-ui/examples/apple-watch-ultra.vue'
+</script>
+
+<template>
+  <AppleWatchUltraDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AppleWatchUltraDemo from '~~/src/cult-ui/examples/apple-watch-ultra.vue'
+</script>
+
+<template>
+  <AppleWatchUltraDemo />
+</template>
+```
+
 ## API
 
 ### `AppleWatchUltra`
@@ -72,11 +115,11 @@ npx shadcn-vue@2.9.0 add ./apple-watch-ultra-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AppleWatchUltra } from 'cult-ui-vue'
+import { AppleWatchUltra } from './cult-ui/items/apple-watch-ultra'
 </script>
 <template>
   <AppleWatchUltra />

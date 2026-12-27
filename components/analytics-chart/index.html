@@ -24,17 +24,35 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/analytics-chart/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../analytics-chart.md">Markdown</a></nav><h1>Analytics Chart for Vue 3</h1><p>Analytics Chart for Vue 3. Move along a gradient line chart to inspect individual values and follow the trend. View the API and source.</p><p><a href="../../r/analytics-chart.json" download>Component source</a>
       · <a href="../../r/analytics-chart-demo.json" download>Source with demo</a></p>
-      <h2>Vue example</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>Quick start</h2>
+      <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./analytics-chart-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnalyticsLineChartDemo from './cult-ui/examples/analytics-chart.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnalyticsLineChartDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnalyticsLineChartDemo from '~~/src/cult-ui/examples/analytics-chart.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnalyticsLineChartDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>Original example from the gallery repository</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { AnalyticsLineChart } from 'cult-ui-vue'
 &lt;/script&gt;
 &lt;template&gt;
   &lt;AnalyticsLineChart style=&quot;max-width: 600px&quot; /&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

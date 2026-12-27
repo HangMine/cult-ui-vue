@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { GradientAnimation } from './cult-ui/items/bg-animated-gradient'
 ```
 
+```vue
+<script setup lang="ts">
+import { GradientAnimation } from './cult-ui/items/bg-animated-gradient'
+</script>
+
+<template>
+  <div style="position: relative; width: min(100%, 480px); height: 240px; overflow: hidden">
+    <GradientAnimation :animation-duration="5" />
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { GradientAnimation } from '~~/src/cult-ui/items/bg-animated-gradient'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { GradientAnimation } from 'cult-ui-vue/bg-animated-gradient'
 import 'cult-ui-vue/styles/bg-animated-gradient.css'
+```
+
+```vue
+<script setup lang="ts">
+import { GradientAnimation } from 'cult-ui-vue/bg-animated-gradient'
+import 'cult-ui-vue/styles/bg-animated-gradient.css'
+</script>
+
+<template>
+  <div style="position: relative; width: min(100%, 480px); height: 240px; overflow: hidden">
+    <GradientAnimation :animation-duration="5" />
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +84,30 @@ npx shadcn-vue@2.9.0 add ./bg-animated-gradient-demo.json
 
 `src/cult-ui/examples/bg-animated-gradient.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import GradientAnimationDemo from './cult-ui/examples/bg-animated-gradient.vue'
+</script>
+
+<template>
+  <GradientAnimationDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import GradientAnimationDemo from '~~/src/cult-ui/examples/bg-animated-gradient.vue'
+</script>
+
+<template>
+  <GradientAnimationDemo />
+</template>
+```
+
 ## API
 
 ### `GradientAnimation`
@@ -68,11 +117,13 @@ npx shadcn-vue@2.9.0 add ./bg-animated-gradient-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { GradientAnimation } from 'cult-ui-vue'
+import './cult-ui/styles/fields.css'
+
+import { GradientAnimation } from './cult-ui/items/bg-animated-gradient'
 </script>
 <template>
   <div class="cu-fx-scene" style="background: #fff5da">

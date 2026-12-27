@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,23 @@ Vite · `src/App.vue`
 import { MergingBubbles } from './cult-ui/items/merging-bubbles'
 ```
 
+```vue
+<script setup lang="ts">
+import { MergingBubbles } from './cult-ui/items/merging-bubbles'
+</script>
+<template>
+  <MergingBubbles size="lg">
+    <template #start>
+      <svg viewBox="0 0 36 36" role="img" aria-label="Mint layers">
+        <path fill="#008361" d="M2 24 18 17 34 24 18 32Z" />
+        <path fill="#20bb8e" d="M2 18 18 11 34 18 18 26Z" />
+        <path fill="#64e6bb" d="M2 12 18 5 34 12 18 20Z" />
+      </svg>
+    </template>
+  </MergingBubbles>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +63,33 @@ import { MergingBubbles } from '~~/src/cult-ui/items/merging-bubbles'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MergingBubbles } from 'cult-ui-vue/merging-bubbles'
 import 'cult-ui-vue/styles/merging-bubbles.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/merging-bubbles.css'
+import { MergingBubbles } from 'cult-ui-vue/merging-bubbles'
+</script>
+<template>
+  <MergingBubbles size="lg">
+    <template #start>
+      <svg viewBox="0 0 36 36" role="img" aria-label="Mint layers">
+        <path fill="#008361" d="M2 24 18 17 34 24 18 32Z" />
+        <path fill="#20bb8e" d="M2 18 18 11 34 18 18 26Z" />
+        <path fill="#64e6bb" d="M2 12 18 5 34 12 18 20Z" />
+      </svg>
+    </template>
+  </MergingBubbles>
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +108,29 @@ npx shadcn-vue@2.9.0 add ./merging-bubbles-demo.json
 
 `src/cult-ui/examples/merging-bubbles.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MergingBubblesDemo from './cult-ui/examples/merging-bubbles.vue'
+</script>
+
+<template>
+  <MergingBubblesDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MergingBubblesDemo from '~~/src/cult-ui/examples/merging-bubbles.vue'
+</script>
+
+<template>
+  <MergingBubblesDemo />
+</template>
+```
 
 ## API
 
@@ -73,11 +144,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { MergingBubbles } from 'cult-ui-vue'
+import { MergingBubbles } from './cult-ui/items/merging-bubbles'
 </script>
 <template>
   <MergingBubbles size="lg">

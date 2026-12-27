@@ -22,6 +22,27 @@ Vite · `src/App.vue`
 import { FoldedCard } from './cult-ui/items/folded-card'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  FoldedCard,
+  FoldedCardFold,
+  FoldedCardPreview,
+  FoldedCardGrid,
+  FoldedCardFooter,
+  FoldedCardTitle,
+} from './cult-ui/items/folded-card'
+</script>
+
+<template>
+  <FoldedCard>
+    <FoldedCardFold />
+    <FoldedCardPreview><FoldedCardGrid :rows="5" :columns="7" /></FoldedCardPreview>
+    <FoldedCardFooter><FoldedCardTitle>Activity</FoldedCardTitle></FoldedCardFooter>
+  </FoldedCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +53,37 @@ import { FoldedCard } from '~~/src/cult-ui/items/folded-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FoldedCard } from 'cult-ui-vue/folded-card'
 import 'cult-ui-vue/styles/folded-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  FoldedCard,
+  FoldedCardFold,
+  FoldedCardPreview,
+  FoldedCardGrid,
+  FoldedCardFooter,
+  FoldedCardTitle,
+} from 'cult-ui-vue/folded-card'
+import 'cult-ui-vue/styles/folded-card.css'
+</script>
+
+<template>
+  <FoldedCard>
+    <FoldedCardFold />
+    <FoldedCardPreview><FoldedCardGrid :rows="5" :columns="7" /></FoldedCardPreview>
+    <FoldedCardFooter><FoldedCardTitle>Activity</FoldedCardTitle></FoldedCardFooter>
+  </FoldedCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +101,30 @@ npx shadcn-vue@2.9.0 add ./folded-card-demo.json
 ```
 
 `src/cult-ui/examples/folded-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FoldedCardDemo from './cult-ui/examples/folded-card.vue'
+</script>
+
+<template>
+  <FoldedCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FoldedCardDemo from '~~/src/cult-ui/examples/folded-card.vue'
+</script>
+
+<template>
+  <FoldedCardDemo />
+</template>
+```
 
 ## API
 
@@ -111,22 +178,11 @@ npx shadcn-vue@2.9.0 add ./folded-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  FoldedCard,
-  FoldedCardFold,
-  FoldedCardBorder,
-  FoldedCardPreview,
-  FoldedCardGrid,
-  FoldedCardFooter,
-  FoldedCardHeading,
-  FoldedCardTitle,
-  FoldedCardBadge,
-  FoldedCardDescription,
-} from 'cult-ui-vue'
+import { FoldedCard, FoldedCardFold, FoldedCardBorder, FoldedCardPreview, FoldedCardGrid, FoldedCardFooter, FoldedCardHeading, FoldedCardTitle, FoldedCardBadge, FoldedCardDescription } from './cult-ui/items/folded-card'
 import { CheckCheck } from '@lucide/vue'
 </script>
 <template>

@@ -22,6 +22,17 @@ Vite · `src/App.vue`
 import { PixelHeadingWord } from './cult-ui/items/pixel-heading-word'
 ```
 
+```vue
+<script setup lang="ts">
+import { PixelHeadingWord } from './cult-ui/items/pixel-heading-word'
+</script>
+<template>
+  <PixelHeadingWord as="h2" initial-font="square" hover-font="circle" show-label
+    >Hover me</PixelHeadingWord
+  >
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +43,27 @@ import { PixelHeadingWord } from '~~/src/cult-ui/items/pixel-heading-word'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PixelHeadingWord } from 'cult-ui-vue/pixel-heading-word'
 import 'cult-ui-vue/styles/pixel-heading-word.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/pixel-heading-word.css'
+import { PixelHeadingWord } from 'cult-ui-vue/pixel-heading-word'
+</script>
+<template>
+  <PixelHeadingWord as="h2" initial-font="square" hover-font="circle" show-label
+    >Hover me</PixelHeadingWord
+  >
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +81,30 @@ npx shadcn-vue@2.9.0 add ./pixel-heading-word-demo.json
 ```
 
 `src/cult-ui/examples/pixel-heading-word.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PixelHeadingWordDemo from './cult-ui/examples/pixel-heading-word.vue'
+</script>
+
+<template>
+  <PixelHeadingWordDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PixelHeadingWordDemo from '~~/src/cult-ui/examples/pixel-heading-word.vue'
+</script>
+
+<template>
+  <PixelHeadingWordDemo />
+</template>
+```
 
 ## API
 
@@ -83,11 +130,11 @@ npx shadcn-vue@2.9.0 add ./pixel-heading-word-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { PixelHeadingWord } from 'cult-ui-vue'
+import { PixelHeadingWord } from './cult-ui/items/pixel-heading-word'
 </script>
 <template>
   <PixelHeadingWord as="h2" initial-font="square" hover-font="circle" show-label

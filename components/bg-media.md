@@ -22,6 +22,27 @@ Vite · `src/App.vue`
 import { BackgroundMedia } from './cult-ui/items/bg-media'
 ```
 
+```vue
+<script setup lang="ts">
+import { BackgroundMedia } from './cult-ui/items/bg-media'
+import { ref, onBeforeUnmount } from 'vue'
+
+const src = ref('')
+function select(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  URL.revokeObjectURL(src.value)
+  src.value = URL.createObjectURL(file)
+}
+onBeforeUnmount(() => URL.revokeObjectURL(src.value))
+</script>
+
+<template>
+  <input type="file" accept="video/*" @change="select" />
+  <BackgroundMedia v-if="src" type="video" :src="src" loop />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +53,37 @@ import { BackgroundMedia } from '~~/src/cult-ui/items/bg-media'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { BackgroundMedia } from 'cult-ui-vue/bg-media'
 import 'cult-ui-vue/styles/bg-media.css'
+```
+
+```vue
+<script setup lang="ts">
+import { BackgroundMedia } from 'cult-ui-vue/bg-media'
+import 'cult-ui-vue/styles/bg-media.css'
+import { ref, onBeforeUnmount } from 'vue'
+
+const src = ref('')
+function select(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  URL.revokeObjectURL(src.value)
+  src.value = URL.createObjectURL(file)
+}
+onBeforeUnmount(() => URL.revokeObjectURL(src.value))
+</script>
+
+<template>
+  <input type="file" accept="video/*" @change="select" />
+  <BackgroundMedia v-if="src" type="video" :src="src" loop />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +101,30 @@ npx shadcn-vue@2.9.0 add ./bg-media-demo.json
 ```
 
 `src/cult-ui/examples/bg-media.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import BackgroundMediaDemo from './cult-ui/examples/bg-media.vue'
+</script>
+
+<template>
+  <BackgroundMediaDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import BackgroundMediaDemo from '~~/src/cult-ui/examples/bg-media.vue'
+</script>
+
+<template>
+  <BackgroundMediaDemo />
+</template>
+```
 
 The example uses local assets. Install the demo JSON to include them.
 
@@ -79,12 +146,12 @@ The example uses local assets. Install the demo JSON to include them.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { BackgroundMedia } from 'cult-ui-vue'
-import { twilight, twilightPoster } from '../src/demo/demo-media'
+import { BackgroundMedia } from './cult-ui/items/bg-media'
+import { twilight, twilightPoster } from './cult-ui/demo/demo-media'
 </script>
 <template>
   <BackgroundMedia

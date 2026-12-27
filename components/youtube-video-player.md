@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { YouTubePlayer } from './cult-ui/items/youtube-video-player'
 ```
 
+```vue
+<script setup lang="ts">
+import { YouTubePlayer } from './cult-ui/items/youtube-video-player'
+import { ref } from 'vue'
+
+const id = ref('')
+</script>
+
+<template>
+  <input v-model.trim="id" placeholder="YouTube video ID" />
+  <YouTubePlayer v-if="id" :video-id="id" title="Video" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { YouTubePlayer } from '~~/src/cult-ui/items/youtube-video-player'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { YouTubePlayer } from 'cult-ui-vue/youtube-video-player'
 import 'cult-ui-vue/styles/youtube-video-player.css'
+```
+
+```vue
+<script setup lang="ts">
+import { YouTubePlayer } from 'cult-ui-vue/youtube-video-player'
+import 'cult-ui-vue/styles/youtube-video-player.css'
+import { ref } from 'vue'
+
+const id = ref('')
+</script>
+
+<template>
+  <input v-model.trim="id" placeholder="YouTube video ID" />
+  <YouTubePlayer v-if="id" :video-id="id" title="Video" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./youtube-video-player-demo.json
 ```
 
 `src/cult-ui/examples/youtube-video-player.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import YouTubePlayerDemo from './cult-ui/examples/youtube-video-player.vue'
+</script>
+
+<template>
+  <YouTubePlayerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import YouTubePlayerDemo from '~~/src/cult-ui/examples/youtube-video-player.vue'
+</script>
+
+<template>
+  <YouTubePlayerDemo />
+</template>
+```
 
 The example uses local assets. Install the demo JSON to include them.
 
@@ -96,13 +149,16 @@ The example uses local assets. Install the demo JSON to include them.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { YouTubePlayer } from 'cult-ui-vue'
+import './cult-ui/styles/lens.css'
+import './cult-ui/styles/steps.css'
+
+import { YouTubePlayer } from './cult-ui/items/youtube-video-player'
 import { ref } from 'vue'
-import { twilight, twilightPoster } from '../src/demo/demo-media'
+import { twilight, twilightPoster } from './cult-ui/demo/demo-media'
 const id = ref(''),
   input = ref(''),
   invalid = ref(false)

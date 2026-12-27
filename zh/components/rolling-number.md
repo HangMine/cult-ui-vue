@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { RollingNumber } from './cult-ui/items/rolling-number'
 ```
 
+```vue
+<script setup lang="ts">
+import { RollingNumber } from './cult-ui/items/rolling-number'
+</script>
+
+<template>
+  <RollingNumber :value="1234" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { RollingNumber } from '~~/src/cult-ui/items/rolling-number'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { RollingNumber } from 'cult-ui-vue/rolling-number'
 import 'cult-ui-vue/styles/rolling-number.css'
+```
+
+```vue
+<script setup lang="ts">
+import { RollingNumber } from 'cult-ui-vue/rolling-number'
+import 'cult-ui-vue/styles/rolling-number.css'
+</script>
+
+<template>
+  <RollingNumber :value="1234" />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./rolling-number-demo.json
 
 `src/cult-ui/examples/rolling-number.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import RollingNumberDemo from './cult-ui/examples/rolling-number.vue'
+</script>
+
+<template>
+  <RollingNumberDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import RollingNumberDemo from '~~/src/cult-ui/examples/rolling-number.vue'
+</script>
+
+<template>
+  <RollingNumberDemo />
+</template>
+```
+
 ## API
 
 ### `RollingNumber`
@@ -74,11 +119,11 @@ npx shadcn-vue@2.9.0 add ./rolling-number-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { RollingNumber } from 'cult-ui-vue'
+import { RollingNumber } from './cult-ui/items/rolling-number'
 import { Plus, Minus } from '@lucide/vue'
 import { ref } from 'vue'
 const amount = ref(12480)

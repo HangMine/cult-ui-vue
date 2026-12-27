@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { HaloSearchInput } from './cult-ui/items/halo-search'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloSearchInput } from './cult-ui/items/halo-search'
+</script>
+
+<template>
+  <HaloSearchInput placeholder="Search projects" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { HaloSearchInput } from '~~/src/cult-ui/items/halo-search'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloSearchInput } from 'cult-ui-vue/halo-search'
 import 'cult-ui-vue/styles/halo-search.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloSearchInput } from 'cult-ui-vue/halo-search'
+import 'cult-ui-vue/styles/halo-search.css'
+</script>
+
+<template>
+  <HaloSearchInput placeholder="Search projects" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./halo-search-demo.json
 ```
 
 `src/cult-ui/examples/halo-search.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSearchInputDemo from './cult-ui/examples/halo-search.vue'
+</script>
+
+<template>
+  <HaloSearchInputDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSearchInputDemo from '~~/src/cult-ui/examples/halo-search.vue'
+</script>
+
+<template>
+  <HaloSearchInputDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -96,11 +141,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloSearchInput } from 'cult-ui-vue'
+import { HaloSearchInput } from './cult-ui/items/halo-search'
 import { ref, onBeforeUnmount } from 'vue'
 const query = ref(''),
   loading = ref(false),

@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { HaloBadge } from './cult-ui/items/halo-badge'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloBadge } from './cult-ui/items/halo-badge'
+</script>
+
+<template>
+  <HaloBadge live variant="success">Online</HaloBadge>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { HaloBadge } from '~~/src/cult-ui/items/halo-badge'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloBadge } from 'cult-ui-vue/halo-badge'
 import 'cult-ui-vue/styles/halo-badge.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloBadge } from 'cult-ui-vue/halo-badge'
+import 'cult-ui-vue/styles/halo-badge.css'
+</script>
+
+<template>
+  <HaloBadge live variant="success">Online</HaloBadge>
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./halo-badge-demo.json
 
 `src/cult-ui/examples/halo-badge.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloBadgeDemo from './cult-ui/examples/halo-badge.vue'
+</script>
+
+<template>
+  <HaloBadgeDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloBadgeDemo from '~~/src/cult-ui/examples/halo-badge.vue'
+</script>
+
+<template>
+  <HaloBadgeDemo />
+</template>
+```
+
 ## API
 
 ### `HaloBadge`
@@ -74,11 +119,11 @@ npx shadcn-vue@2.9.0 add ./halo-badge-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { HaloBadge } from 'cult-ui-vue'
+import { HaloBadge } from './cult-ui/items/halo-badge'
 import { ref } from 'vue'
 import { Minus, Plus } from '@lucide/vue'
 const count = ref(9)

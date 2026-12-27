@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { SortableList } from './cult-ui/items/sortable-list'
 ```
 
+```vue
+<script setup lang="ts">
+import { SortableList } from './cult-ui/items/sortable-list'
+import { ref } from 'vue'
+const seed = () => [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+</script>
+<template>
+  <div style="width: min(100%, 420px); display: grid; gap: 12px">
+    <SortableList v-model="items" />
+    <div class="cu-inline" style="justify-content: space-between">
+      <small style="opacity: 0.8"
+        >{{ items.filter((i) => i.checked).length }} of {{ items.length }} complete</small
+      >
+      <button class="cu-action cu-subtle" @click="items = seed()">Reset</button>
+    </div>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { SortableList } from '~~/src/cult-ui/items/sortable-list'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { SortableList } from 'cult-ui-vue/sortable-list'
 import 'cult-ui-vue/styles/sortable-list.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/sortable-list.css'
+import { SortableList } from 'cult-ui-vue/sortable-list'
+import { ref } from 'vue'
+const seed = () => [
+  { id: 1, text: 'Choose a palette', description: 'Design', checked: true },
+  { id: 2, text: 'Review motion', description: 'Prototype', checked: false },
+  { id: 3, text: 'Run accessibility checks', description: 'QA', checked: false },
+]
+const items = ref(seed())
+</script>
+<template>
+  <div style="width: min(100%, 420px); display: grid; gap: 12px">
+    <SortableList v-model="items" />
+    <div class="cu-inline" style="justify-content: space-between">
+      <small style="opacity: 0.8"
+        >{{ items.filter((i) => i.checked).length }} of {{ items.length }} complete</small
+      >
+      <button class="cu-action cu-subtle" @click="items = seed()">Reset</button>
+    </div>
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./sortable-list-demo.json
 ```
 
 `src/cult-ui/examples/sortable-list.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import SortableListDemo from './cult-ui/examples/sortable-list.vue'
+</script>
+
+<template>
+  <SortableListDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import SortableListDemo from '~~/src/cult-ui/examples/sortable-list.vue'
+</script>
+
+<template>
+  <SortableListDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -88,11 +161,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { SortableList } from 'cult-ui-vue'
+import { SortableList } from './cult-ui/items/sortable-list'
 import { ref } from 'vue'
 const seed = () => [
   { id: 1, text: 'Choose a palette', description: 'Design', checked: true },

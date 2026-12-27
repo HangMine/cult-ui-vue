@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { FloatingPanelRoot } from './cult-ui/items/floating-panel'
 ```
 
+```vue
+<script setup lang="ts">
+import { FloatingPanelRoot, FloatingPanelTrigger, FloatingPanelContent } from './cult-ui/items/floating-panel'
+</script>
+
+<template>
+  <FloatingPanelRoot>
+    <FloatingPanelTrigger title="New note">New note</FloatingPanelTrigger>
+    <FloatingPanelContent><textarea aria-label="Note" /></FloatingPanelContent>
+  </FloatingPanelRoot>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { FloatingPanelRoot } from '~~/src/cult-ui/items/floating-panel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FloatingPanelRoot } from 'cult-ui-vue/floating-panel'
 import 'cult-ui-vue/styles/floating-panel.css'
+```
+
+```vue
+<script setup lang="ts">
+import { FloatingPanelRoot, FloatingPanelTrigger, FloatingPanelContent } from 'cult-ui-vue/floating-panel'
+import 'cult-ui-vue/styles/floating-panel.css'
+</script>
+
+<template>
+  <FloatingPanelRoot>
+    <FloatingPanelTrigger title="New note">New note</FloatingPanelTrigger>
+    <FloatingPanelContent><textarea aria-label="Note" /></FloatingPanelContent>
+  </FloatingPanelRoot>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./floating-panel-demo.json
 ```
 
 `src/cult-ui/examples/floating-panel.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FloatingPanelRootDemo from './cult-ui/examples/floating-panel.vue'
+</script>
+
+<template>
+  <FloatingPanelRootDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FloatingPanelRootDemo from '~~/src/cult-ui/examples/floating-panel.vue'
+</script>
+
+<template>
+  <FloatingPanelRootDemo />
+</template>
+```
 
 ## API
 
@@ -113,22 +164,11 @@ npx shadcn-vue@2.9.0 add ./floating-panel-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  FloatingPanelRoot,
-  FloatingPanelTrigger,
-  FloatingPanelContent,
-  FloatingPanelForm,
-  FloatingPanelTextarea,
-  FloatingPanelHeader,
-  FloatingPanelBody,
-  FloatingPanelFooter,
-  FloatingPanelCloseButton,
-  FloatingPanelSubmitButton,
-} from 'cult-ui-vue'
+import { FloatingPanelRoot, FloatingPanelTrigger, FloatingPanelContent, FloatingPanelForm, FloatingPanelTextarea, FloatingPanelHeader, FloatingPanelBody, FloatingPanelFooter, FloatingPanelCloseButton, FloatingPanelSubmitButton } from './cult-ui/items/floating-panel'
 import { StickyNote } from '@lucide/vue'
 import { ref } from 'vue'
 const note = ref('')

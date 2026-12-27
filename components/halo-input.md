@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { HaloInput } from './cult-ui/items/halo-input'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloInput } from './cult-ui/items/halo-input'
+</script>
+
+<template>
+  <HaloInput aria-label="Email" placeholder="Your email" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { HaloInput } from '~~/src/cult-ui/items/halo-input'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloInput } from 'cult-ui-vue/halo-input'
 import 'cult-ui-vue/styles/halo-input.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloInput } from 'cult-ui-vue/halo-input'
+import 'cult-ui-vue/styles/halo-input.css'
+</script>
+
+<template>
+  <HaloInput aria-label="Email" placeholder="Your email" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./halo-input-demo.json
 ```
 
 `src/cult-ui/examples/halo-input.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloInputDemo from './cult-ui/examples/halo-input.vue'
+</script>
+
+<template>
+  <HaloInputDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloInputDemo from '~~/src/cult-ui/examples/halo-input.vue'
+</script>
+
+<template>
+  <HaloInputDemo />
+</template>
+```
 
 ## API
 
@@ -95,11 +140,11 @@ npx shadcn-vue@2.9.0 add ./halo-input-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloInput, HaloTextarea } from 'cult-ui-vue'
+import { HaloInput, HaloTextarea } from './cult-ui/items/halo-input'
 import { Mail } from '@lucide/vue'
 </script>
 <template>

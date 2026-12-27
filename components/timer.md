@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { Timer } from './cult-ui/items/timer'
 ```
 
+```vue
+<script setup lang="ts">
+import { Timer } from './cult-ui/items/timer'
+</script>
+
+<template>
+  <Timer size="lg" :loading="true" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { Timer } from '~~/src/cult-ui/items/timer'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Timer } from 'cult-ui-vue/timer'
 import 'cult-ui-vue/styles/timer.css'
+```
+
+```vue
+<script setup lang="ts">
+import { Timer } from 'cult-ui-vue/timer'
+import 'cult-ui-vue/styles/timer.css'
+</script>
+
+<template>
+  <Timer size="lg" :loading="true" />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./timer-demo.json
 ```
 
 `src/cult-ui/examples/timer.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import TimerDemo from './cult-ui/examples/timer.vue'
+</script>
+
+<template>
+  <TimerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import TimerDemo from '~~/src/cult-ui/examples/timer.vue'
+</script>
+
+<template>
+  <TimerDemo />
+</template>
+```
 
 ## API
 
@@ -91,11 +136,11 @@ npx shadcn-vue@2.9.0 add ./timer-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { Timer } from 'cult-ui-vue'
+import { Timer } from './cult-ui/items/timer'
 import { ref, useTemplateRef } from 'vue'
 import { RotateCcw } from '@lucide/vue'
 const running = ref(false),

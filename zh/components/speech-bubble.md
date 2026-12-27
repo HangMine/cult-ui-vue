@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { SpeechBubble } from './cult-ui/items/speech-bubble'
 ```
 
+```vue
+<script setup lang="ts">
+import { SpeechBubble } from './cult-ui/items/speech-bubble'
+</script>
+<template>
+  <SpeechBubble>Made with Vue</SpeechBubble>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { SpeechBubble } from '~~/src/cult-ui/items/speech-bubble'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { SpeechBubble } from 'cult-ui-vue/speech-bubble'
 import 'cult-ui-vue/styles/speech-bubble.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/speech-bubble.css'
+import { SpeechBubble } from 'cult-ui-vue/speech-bubble'
+</script>
+<template>
+  <SpeechBubble>Made with Vue</SpeechBubble>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +77,30 @@ npx shadcn-vue@2.9.0 add ./speech-bubble-demo.json
 ```
 
 `src/cult-ui/examples/speech-bubble.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import SpeechBubbleDemo from './cult-ui/examples/speech-bubble.vue'
+</script>
+
+<template>
+  <SpeechBubbleDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import SpeechBubbleDemo from '~~/src/cult-ui/examples/speech-bubble.vue'
+</script>
+
+<template>
+  <SpeechBubbleDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -84,11 +127,11 @@ npx shadcn-vue@2.9.0 add ./speech-bubble-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { SpeechBubble } from 'cult-ui-vue'
+import { SpeechBubble } from './cult-ui/items/speech-bubble'
 </script>
 <template>
   <SpeechBubble>Made with Vue</SpeechBubble>

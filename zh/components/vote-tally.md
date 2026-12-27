@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { VoteTally } from './cult-ui/items/vote-tally'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  VoteTally,
+  VoteTallyGroup,
+  VoteTallyItem,
+  VoteTallyTrigger,
+  VoteTallyCount,
+  VoteTallyTitle,
+} from './cult-ui/items/vote-tally'
+</script>
+
+<template>
+  <VoteTally>
+    <VoteTallyGroup>
+      <VoteTallyItem value="dark">
+        <VoteTallyTrigger>Vote <VoteTallyCount /></VoteTallyTrigger>
+        <VoteTallyTitle>Dark mode</VoteTallyTitle>
+      </VoteTallyItem>
+    </VoteTallyGroup>
+  </VoteTally>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { VoteTally } from '~~/src/cult-ui/items/vote-tally'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { VoteTally } from 'cult-ui-vue/vote-tally'
 import 'cult-ui-vue/styles/vote-tally.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  VoteTally,
+  VoteTallyGroup,
+  VoteTallyItem,
+  VoteTallyTrigger,
+  VoteTallyCount,
+  VoteTallyTitle,
+} from 'cult-ui-vue/vote-tally'
+import 'cult-ui-vue/styles/vote-tally.css'
+</script>
+
+<template>
+  <VoteTally>
+    <VoteTallyGroup>
+      <VoteTallyItem value="dark">
+        <VoteTallyTrigger>Vote <VoteTallyCount /></VoteTallyTrigger>
+        <VoteTallyTitle>Dark mode</VoteTallyTitle>
+      </VoteTallyItem>
+    </VoteTallyGroup>
+  </VoteTally>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./vote-tally-demo.json
 ```
 
 `src/cult-ui/examples/vote-tally.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import VoteTallyDemo from './cult-ui/examples/vote-tally.vue'
+</script>
+
+<template>
+  <VoteTallyDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import VoteTallyDemo from '~~/src/cult-ui/examples/vote-tally.vue'
+</script>
+
+<template>
+  <VoteTallyDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -124,19 +197,11 @@ npx shadcn-vue@2.9.0 add ./vote-tally-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  VoteTally,
-  VoteTallyGroup,
-  VoteTallyItem,
-  VoteTallyTrigger,
-  VoteTallyCount,
-  VoteTallyTitle,
-  VoteTallyDescription,
-} from 'cult-ui-vue'
+import { VoteTally, VoteTallyGroup, VoteTallyItem, VoteTallyTrigger, VoteTallyCount, VoteTallyTitle, VoteTallyDescription } from './cult-ui/items/vote-tally'
 import { ref } from 'vue'
 import { ChevronUp } from '@lucide/vue'
 const votes = ref<Record<string, number>>({ a: 34, b: 33, c: 17 })

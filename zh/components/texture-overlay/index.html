@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/texture-overlay/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../texture-overlay.md">Markdown</a></nav><h1>Texture Overlay · 纹理叠加层</h1><p>Vue 3 纹理叠加层示例。在同一背景上选择不同 CSS 纹理，对比图案的疏密和叠加效果。查看 Texture Overlay 的 API 和 TypeScript 源码。</p><p><a href="../../../r/texture-overlay.json" download>组件源码</a>
       · <a href="../../../r/texture-overlay-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./texture-overlay-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import TextureOverlayDemo from './cult-ui/examples/texture-overlay.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;TextureOverlayDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import TextureOverlayDemo from '~~/src/cult-ui/examples/texture-overlay.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;TextureOverlayDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { TextureOverlay } from 'cult-ui-vue'
 import { ref } from 'vue'
 const names = [
@@ -82,6 +100,6 @@ const type = ref&lt;(typeof names)[number]&gt;('dots')
   color: #0c3340;
   position: relative;
 }
-&lt;/style&gt;</code></pre></main></div>
+&lt;/style&gt;</code></pre></details></main></div>
   </body>
 </html>

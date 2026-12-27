@@ -1,0 +1,1 @@
+import{Q as e,qt as t}from"./index-BNXF5ORj.js";function n(n,r,i){let a=t(r);return e({get:()=>n()===void 0?a.value:n(),set:e=>{n()===void 0&&(a.value=e),i(e)}})}var r=(e,t,n)=>Math.min(n,Math.max(t,e));export{n,r as t};

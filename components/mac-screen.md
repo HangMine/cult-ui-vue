@@ -22,6 +22,21 @@ Vite · `src/App.vue`
 import { MacScreen } from './cult-ui/items/mac-screen'
 ```
 
+```vue
+<script setup lang="ts">
+import { MacScreen } from './cult-ui/items/mac-screen'
+const image = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' +
+  '<rect width="480" height="270" fill="#17483e"/>' +
+  '<circle cx="240" cy="135" r="100" fill="#95ffca"/></svg>'
+)
+</script>
+
+<template>
+  <MacScreen :gif-url="image" alt="Mint circle" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +47,31 @@ import { MacScreen } from '~~/src/cult-ui/items/mac-screen'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MacScreen } from 'cult-ui-vue/mac-screen'
 import 'cult-ui-vue/styles/mac-screen.css'
+```
+
+```vue
+<script setup lang="ts">
+import { MacScreen } from 'cult-ui-vue/mac-screen'
+import 'cult-ui-vue/styles/mac-screen.css'
+const image = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' +
+  '<rect width="480" height="270" fill="#17483e"/>' +
+  '<circle cx="240" cy="135" r="100" fill="#95ffca"/></svg>'
+)
+</script>
+
+<template>
+  <MacScreen :gif-url="image" alt="Mint circle" />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +90,30 @@ npx shadcn-vue@2.9.0 add ./mac-screen-demo.json
 
 `src/cult-ui/examples/mac-screen.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MacScreenDemo from './cult-ui/examples/mac-screen.vue'
+</script>
+
+<template>
+  <MacScreenDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MacScreenDemo from '~~/src/cult-ui/examples/mac-screen.vue'
+</script>
+
+<template>
+  <MacScreenDemo />
+</template>
+```
+
 ## API
 
 ### `MacScreen`
@@ -69,11 +124,11 @@ npx shadcn-vue@2.9.0 add ./mac-screen-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { MacScreen } from 'cult-ui-vue'
+import { MacScreen } from './cult-ui/items/mac-screen'
 
 // Draw one column per pixel so the illustration scales with the curved glass.
 function ridge(color: string, heights: number[]) {

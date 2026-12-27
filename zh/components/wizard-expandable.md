@@ -22,6 +22,22 @@ Vite · `src/App.vue`
 import { WizardExpandable } from './cult-ui/items/wizard-expandable'
 ```
 
+```vue
+<script setup lang="ts">
+import { WizardExpandable } from './cult-ui/items/wizard-expandable'
+</script>
+
+<template>
+  <WizardExpandable
+    :steps="[{ id: 'team', title: 'Team' }, { id: 'done', title: 'Review' }]"
+    :expanded="true"
+  >
+    <template #team>Choose your team</template>
+    <template #done>Ready to save</template>
+  </WizardExpandable>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +48,32 @@ import { WizardExpandable } from '~~/src/cult-ui/items/wizard-expandable'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { WizardExpandable } from 'cult-ui-vue/wizard-expandable'
 import 'cult-ui-vue/styles/wizard-expandable.css'
+```
+
+```vue
+<script setup lang="ts">
+import { WizardExpandable } from 'cult-ui-vue/wizard-expandable'
+import 'cult-ui-vue/styles/wizard-expandable.css'
+</script>
+
+<template>
+  <WizardExpandable
+    :steps="[{ id: 'team', title: 'Team' }, { id: 'done', title: 'Review' }]"
+    :expanded="true"
+  >
+    <template #team>Choose your team</template>
+    <template #done>Ready to save</template>
+  </WizardExpandable>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +91,30 @@ npx shadcn-vue@2.9.0 add ./wizard-expandable-demo.json
 ```
 
 `src/cult-ui/examples/wizard-expandable.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import WizardExpandableDemo from './cult-ui/examples/wizard-expandable.vue'
+</script>
+
+<template>
+  <WizardExpandableDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import WizardExpandableDemo from '~~/src/cult-ui/examples/wizard-expandable.vue'
+</script>
+
+<template>
+  <WizardExpandableDemo />
+</template>
+```
 
 ## API
 
@@ -86,11 +143,13 @@ npx shadcn-vue@2.9.0 add ./wizard-expandable-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { WizardExpandable } from 'cult-ui-vue'
+import './cult-ui/styles/lens.css'
+
+import { WizardExpandable } from './cult-ui/items/wizard-expandable'
 import { ref } from 'vue'
 import { Box, Check, LockKeyhole, ScanEye } from '@lucide/vue'
 const active = ref<string | null>('name'),

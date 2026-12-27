@@ -22,6 +22,19 @@ Vite · `src/App.vue`
 import { Dock } from './cult-ui/items/dock'
 ```
 
+```vue
+<script setup lang="ts">
+import { Dock, DockCard } from './cult-ui/items/dock'
+</script>
+
+<template>
+  <Dock>
+    <DockCard id="mail" aria-label="Mail">M</DockCard>
+    <DockCard id="docs" aria-label="Documents">D</DockCard>
+  </Dock>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +45,29 @@ import { Dock } from '~~/src/cult-ui/items/dock'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Dock } from 'cult-ui-vue/dock'
 import 'cult-ui-vue/styles/dock.css'
+```
+
+```vue
+<script setup lang="ts">
+import { Dock, DockCard } from 'cult-ui-vue/dock'
+import 'cult-ui-vue/styles/dock.css'
+</script>
+
+<template>
+  <Dock>
+    <DockCard id="mail" aria-label="Mail">M</DockCard>
+    <DockCard id="docs" aria-label="Documents">D</DockCard>
+  </Dock>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +85,30 @@ npx shadcn-vue@2.9.0 add ./dock-demo.json
 ```
 
 `src/cult-ui/examples/dock.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import DockDemo from './cult-ui/examples/dock.vue'
+</script>
+
+<template>
+  <DockDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import DockDemo from '~~/src/cult-ui/examples/dock.vue'
+</script>
+
+<template>
+  <DockDemo />
+</template>
+```
 
 ## API
 
@@ -83,11 +134,11 @@ npx shadcn-vue@2.9.0 add ./dock-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { Dock, DockCard, DockCardInner, DockDivider } from 'cult-ui-vue'
+import { Dock, DockCard, DockCardInner, DockDivider } from './cult-ui/items/dock'
 import { ref } from 'vue'
 import { Mail, Compass, Layers, CalendarDays, Folder } from '@lucide/vue'
 const selected = ref('')

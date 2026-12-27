@@ -8,6 +8,20 @@ Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导
 
 ## 安装与依赖
 
+在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 在已初始化 shadcn-vue 的项目中运行。组件入口自动引入样式。
 
 ```sh
@@ -22,6 +36,16 @@ Vite · `src/App.vue`
 import { CastleWallBandSvg } from './cult-ui/items/svg-bands'
 ```
 
+```vue
+<script setup lang="ts">
+import { CastleWallBandSvg } from './cult-ui/items/svg-bands'
+</script>
+
+<template>
+  <CastleWallBandSvg />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,26 @@ import { CastleWallBandSvg } from '~~/src/cult-ui/items/svg-bands'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CastleWallBandSvg } from 'cult-ui-vue/svg-bands'
 import 'cult-ui-vue/styles/svg-bands.css'
+```
+
+```vue
+<script setup lang="ts">
+import { CastleWallBandSvg } from 'cult-ui-vue/svg-bands'
+import 'cult-ui-vue/styles/svg-bands.css'
+</script>
+
+<template>
+  <CastleWallBandSvg />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,7 +94,29 @@ npx shadcn-vue@2.9.0 add ./svg-bands-demo.json
 
 `src/cult-ui/examples/svg-bands.vue`
 
-源码需要 Vue JSX 支持。
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CastleWallBandSvgDemo from './cult-ui/examples/svg-bands.vue'
+</script>
+
+<template>
+  <CastleWallBandSvgDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CastleWallBandSvgDemo from '~~/src/cult-ui/examples/svg-bands.vue'
+</script>
+
+<template>
+  <CastleWallBandSvgDemo />
+</template>
+```
 
 ## API
 
@@ -139,12 +196,12 @@ npx shadcn-vue@2.9.0 add ./svg-bands-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
 import { ref, computed, type Component } from 'vue'
-import * as shapes from 'cult-ui-vue/svg-bands'
+import * as shapes from './cult-ui/items/svg-bands'
 const all = Object.entries(shapes).filter(([key]) => key.endsWith('Svg') && !key.startsWith('Animated'))
 const selected = ref('CastleWallBandSvg'),
   play = ref(0)

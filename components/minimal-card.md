@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { MinimalCard } from './cult-ui/items/minimal-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { MinimalCard, MinimalCardContent, MinimalCardTitle } from './cult-ui/items/minimal-card'
+</script>
+
+<template>
+  <MinimalCard>
+    <MinimalCardContent><MinimalCardTitle>New project</MinimalCardTitle></MinimalCardContent>
+  </MinimalCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { MinimalCard } from '~~/src/cult-ui/items/minimal-card'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MinimalCard } from 'cult-ui-vue/minimal-card'
 import 'cult-ui-vue/styles/minimal-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { MinimalCard, MinimalCardContent, MinimalCardTitle } from 'cult-ui-vue/minimal-card'
+import 'cult-ui-vue/styles/minimal-card.css'
+</script>
+
+<template>
+  <MinimalCard>
+    <MinimalCardContent><MinimalCardTitle>New project</MinimalCardTitle></MinimalCardContent>
+  </MinimalCard>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +83,30 @@ npx shadcn-vue@2.9.0 add ./minimal-card-demo.json
 ```
 
 `src/cult-ui/examples/minimal-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MinimalCardDemo from './cult-ui/examples/minimal-card.vue'
+</script>
+
+<template>
+  <MinimalCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MinimalCardDemo from '~~/src/cult-ui/examples/minimal-card.vue'
+</script>
+
+<template>
+  <MinimalCardDemo />
+</template>
+```
 
 ## API
 
@@ -89,17 +138,11 @@ npx shadcn-vue@2.9.0 add ./minimal-card-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  MinimalCard,
-  MinimalCardImage,
-  MinimalCardContent,
-  MinimalCardTitle,
-  MinimalCardDescription,
-} from 'cult-ui-vue'
+import { MinimalCard, MinimalCardImage, MinimalCardContent, MinimalCardTitle, MinimalCardDescription } from './cult-ui/items/minimal-card'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

@@ -22,6 +22,30 @@ Vite · `src/App.vue`
 import { IPhone17ProMax } from './cult-ui/items/apple-iphone-17-pro'
 ```
 
+```vue
+<script setup lang="ts">
+import { IPhone17ProMax } from './cult-ui/items/apple-iphone-17-pro'
+import { ref } from 'vue'
+const sizes = ['default', 'compact', 'expanded', 'large', 'ultra'] as const,
+  colors = ['graphite', 'silver', 'gold', 'blue'] as const
+const size = ref<(typeof sizes)[number]>('default'),
+  frame = ref<(typeof colors)[number]>('gold')
+</script>
+<template>
+  <div style="display: grid; justify-items: center; gap: 20px; width: 100%">
+    <IPhone17ProMax :frame-color="frame" v-model:dynamic-island-size="size" />
+    <div class="cu-inline" style="justify-content: center">
+      <select class="cu-action cu-subtle" v-model="size" aria-label="Island size">
+        <option v-for="v in sizes" :key="v">{{ v }}</option>
+      </select>
+      <select class="cu-action cu-subtle" v-model="frame" aria-label="Frame color">
+        <option v-for="v in colors" :key="v">{{ v }}</option>
+      </select>
+    </div>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +56,40 @@ import { IPhone17ProMax } from '~~/src/cult-ui/items/apple-iphone-17-pro'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { IPhone17ProMax } from 'cult-ui-vue/apple-iphone-17-pro'
 import 'cult-ui-vue/styles/apple-iphone-17-pro.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/apple-iphone-17-pro.css'
+import { IPhone17ProMax } from 'cult-ui-vue/apple-iphone-17-pro'
+import { ref } from 'vue'
+const sizes = ['default', 'compact', 'expanded', 'large', 'ultra'] as const,
+  colors = ['graphite', 'silver', 'gold', 'blue'] as const
+const size = ref<(typeof sizes)[number]>('default'),
+  frame = ref<(typeof colors)[number]>('gold')
+</script>
+<template>
+  <div style="display: grid; justify-items: center; gap: 20px; width: 100%">
+    <IPhone17ProMax :frame-color="frame" v-model:dynamic-island-size="size" />
+    <div class="cu-inline" style="justify-content: center">
+      <select class="cu-action cu-subtle" v-model="size" aria-label="Island size">
+        <option v-for="v in sizes" :key="v">{{ v }}</option>
+      </select>
+      <select class="cu-action cu-subtle" v-model="frame" aria-label="Frame color">
+        <option v-for="v in colors" :key="v">{{ v }}</option>
+      </select>
+    </div>
+  </div>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +107,30 @@ npx shadcn-vue@2.9.0 add ./apple-iphone-17-pro-demo.json
 ```
 
 `src/cult-ui/examples/apple-iphone-17-pro.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import IPhone17ProMaxDemo from './cult-ui/examples/apple-iphone-17-pro.vue'
+</script>
+
+<template>
+  <IPhone17ProMaxDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import IPhone17ProMaxDemo from '~~/src/cult-ui/examples/apple-iphone-17-pro.vue'
+</script>
+
+<template>
+  <IPhone17ProMaxDemo />
+</template>
+```
 
 ## API
 
@@ -93,11 +166,11 @@ npx shadcn-vue@2.9.0 add ./apple-iphone-17-pro-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { IPhone17ProMax } from 'cult-ui-vue'
+import { IPhone17ProMax } from './cult-ui/items/apple-iphone-17-pro'
 import { ref } from 'vue'
 const sizes = ['default', 'compact', 'expanded', 'large', 'ultra'] as const,
   colors = ['graphite', 'silver', 'gold', 'blue'] as const

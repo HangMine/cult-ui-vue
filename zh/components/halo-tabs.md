@@ -22,6 +22,26 @@ Vite · `src/App.vue`
 import { HaloTabs } from './cult-ui/items/halo-tabs'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloTabs, HaloTabsContent, HaloTabsIndicator, HaloTabsList, HaloTabsTrigger } from './cult-ui/items/halo-tabs'
+const tabs = [
+  { id: 'profile', label: 'Profile', text: 'Manage your public information.' },
+  { id: 'security', label: 'Security', text: 'Control access to your account.' },
+  { id: 'billing', label: 'Billing', text: 'Review invoices and payments.' },
+]
+</script>
+<template>
+  <HaloTabs default-value="profile" style="min-width: 220px">
+    <HaloTabsList aria-label="Settings" variant="pill">
+      <HaloTabsIndicator variant="pill" />
+      <HaloTabsTrigger v-for="t in tabs" :key="t.id" :value="t.id">{{ t.label }}</HaloTabsTrigger>
+    </HaloTabsList>
+    <HaloTabsContent v-for="t in tabs" :key="t.id" :value="t.id">{{ t.text }}</HaloTabsContent>
+  </HaloTabs>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +52,36 @@ import { HaloTabs } from '~~/src/cult-ui/items/halo-tabs'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloTabs } from 'cult-ui-vue/halo-tabs'
 import 'cult-ui-vue/styles/halo-tabs.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/halo-tabs.css'
+import { HaloTabs, HaloTabsContent, HaloTabsIndicator, HaloTabsList, HaloTabsTrigger } from 'cult-ui-vue/halo-tabs'
+const tabs = [
+  { id: 'profile', label: 'Profile', text: 'Manage your public information.' },
+  { id: 'security', label: 'Security', text: 'Control access to your account.' },
+  { id: 'billing', label: 'Billing', text: 'Review invoices and payments.' },
+]
+</script>
+<template>
+  <HaloTabs default-value="profile" style="min-width: 220px">
+    <HaloTabsList aria-label="Settings" variant="pill">
+      <HaloTabsIndicator variant="pill" />
+      <HaloTabsTrigger v-for="t in tabs" :key="t.id" :value="t.id">{{ t.label }}</HaloTabsTrigger>
+    </HaloTabsList>
+    <HaloTabsContent v-for="t in tabs" :key="t.id" :value="t.id">{{ t.text }}</HaloTabsContent>
+  </HaloTabs>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +99,30 @@ npx shadcn-vue@2.9.0 add ./halo-tabs-demo.json
 ```
 
 `src/cult-ui/examples/halo-tabs.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloTabsDemo from './cult-ui/examples/halo-tabs.vue'
+</script>
+
+<template>
+  <HaloTabsDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloTabsDemo from '~~/src/cult-ui/examples/halo-tabs.vue'
+</script>
+
+<template>
+  <HaloTabsDemo />
+</template>
+```
 
 ## API
 
@@ -86,17 +151,11 @@ npx shadcn-vue@2.9.0 add ./halo-tabs-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  HaloTabs,
-  HaloTabsContent,
-  HaloTabsIndicator,
-  HaloTabsList,
-  HaloTabsTrigger,
-} from 'cult-ui-vue'
+import { HaloTabs, HaloTabsContent, HaloTabsIndicator, HaloTabsList, HaloTabsTrigger } from './cult-ui/items/halo-tabs'
 const tabs = [
   { id: 'profile', label: 'Profile', text: 'Manage your public information.' },
   { id: 'security', label: 'Security', text: 'Control access to your account.' },

@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { AnimatedContainer } from './cult-ui/items/type-animate'
 ```
 
+```vue
+<script setup lang="ts">
+import { AnimatedContainer } from './cult-ui/items/type-animate'
+</script>
+<template>
+  <AnimatedContainer
+    :delay="0.25"
+    :texts="['launch page for my app', 'new Vue dashboard', 'custom color palette']"
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { AnimatedContainer } from '~~/src/cult-ui/items/type-animate'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { AnimatedContainer } from 'cult-ui-vue/type-animate'
 import 'cult-ui-vue/styles/type-animate.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/type-animate.css'
+import { AnimatedContainer } from 'cult-ui-vue/type-animate'
+</script>
+<template>
+  <AnimatedContainer
+    :delay="0.25"
+    :texts="['launch page for my app', 'new Vue dashboard', 'custom color palette']"
+  />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +84,30 @@ npx shadcn-vue@2.9.0 add ./type-animate-demo.json
 
 `src/cult-ui/examples/type-animate.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import AnimatedContainerDemo from './cult-ui/examples/type-animate.vue'
+</script>
+
+<template>
+  <AnimatedContainerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import AnimatedContainerDemo from '~~/src/cult-ui/examples/type-animate.vue'
+</script>
+
+<template>
+  <AnimatedContainerDemo />
+</template>
+```
+
 ## API
 
 ### `AnimatedContainer`
@@ -69,11 +118,11 @@ npx shadcn-vue@2.9.0 add ./type-animate-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { AnimatedContainer } from 'cult-ui-vue'
+import { AnimatedContainer } from './cult-ui/items/type-animate'
 </script>
 <template>
   <AnimatedContainer

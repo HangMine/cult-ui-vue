@@ -22,6 +22,15 @@ Vite · `src/App.vue`
 import { ThreeDPhotoCarousel } from './cult-ui/items/three-d-carousel'
 ```
 
+```vue
+<script setup lang="ts">
+import { ThreeDPhotoCarousel } from './cult-ui/items/three-d-carousel'
+</script>
+<template>
+  <ThreeDPhotoCarousel />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +41,25 @@ import { ThreeDPhotoCarousel } from '~~/src/cult-ui/items/three-d-carousel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { ThreeDPhotoCarousel } from 'cult-ui-vue/three-d-carousel'
 import 'cult-ui-vue/styles/three-d-carousel.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/three-d-carousel.css'
+import { ThreeDPhotoCarousel } from 'cult-ui-vue/three-d-carousel'
+</script>
+<template>
+  <ThreeDPhotoCarousel />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +77,30 @@ npx shadcn-vue@2.9.0 add ./three-d-carousel-demo.json
 ```
 
 `src/cult-ui/examples/three-d-carousel.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ThreeDPhotoCarouselDemo from './cult-ui/examples/three-d-carousel.vue'
+</script>
+
+<template>
+  <ThreeDPhotoCarouselDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ThreeDPhotoCarouselDemo from '~~/src/cult-ui/examples/three-d-carousel.vue'
+</script>
+
+<template>
+  <ThreeDPhotoCarouselDemo />
+</template>
+```
 
 ## API
 
@@ -79,11 +122,11 @@ npx shadcn-vue@2.9.0 add ./three-d-carousel-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { ThreeDPhotoCarousel } from 'cult-ui-vue'
+import { ThreeDPhotoCarousel } from './cult-ui/items/three-d-carousel'
 </script>
 <template>
   <ThreeDPhotoCarousel />

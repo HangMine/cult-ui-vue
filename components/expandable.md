@@ -22,6 +22,26 @@ Vite · `src/App.vue`
 import { Expandable } from './cult-ui/items/expandable'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  Expandable,
+  ExpandableCard,
+  ExpandableTrigger,
+  ExpandableContent,
+} from './cult-ui/items/expandable'
+</script>
+
+<template>
+  <Expandable>
+    <ExpandableCard>
+      <ExpandableTrigger>Order details</ExpandableTrigger>
+      <ExpandableContent>Arriving on Friday</ExpandableContent>
+    </ExpandableCard>
+  </Expandable>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +52,36 @@ import { Expandable } from '~~/src/cult-ui/items/expandable'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Expandable } from 'cult-ui-vue/expandable'
 import 'cult-ui-vue/styles/expandable.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  Expandable,
+  ExpandableCard,
+  ExpandableTrigger,
+  ExpandableContent,
+} from 'cult-ui-vue/expandable'
+import 'cult-ui-vue/styles/expandable.css'
+</script>
+
+<template>
+  <Expandable>
+    <ExpandableCard>
+      <ExpandableTrigger>Order details</ExpandableTrigger>
+      <ExpandableContent>Arriving on Friday</ExpandableContent>
+    </ExpandableCard>
+  </Expandable>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +99,30 @@ npx shadcn-vue@2.9.0 add ./expandable-demo.json
 ```
 
 `src/cult-ui/examples/expandable.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableDemo from './cult-ui/examples/expandable.vue'
+</script>
+
+<template>
+  <ExpandableDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import ExpandableDemo from '~~/src/cult-ui/examples/expandable.vue'
+</script>
+
+<template>
+  <ExpandableDemo />
+</template>
+```
 
 ## API
 
@@ -113,18 +178,11 @@ npx shadcn-vue@2.9.0 add ./expandable-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  Expandable,
-  ExpandableCard,
-  ExpandableCardHeader,
-  ExpandableContent,
-  ExpandableCardFooter,
-  ExpandableTrigger,
-} from 'cult-ui-vue'
+import { Expandable, ExpandableCard, ExpandableCardHeader, ExpandableContent, ExpandableCardFooter, ExpandableTrigger } from './cult-ui/items/expandable'
 import { ref } from 'vue'
 import { ChevronDown, Box } from '@lucide/vue'
 const expanded = ref(false)

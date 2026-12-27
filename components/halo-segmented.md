@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { HaloSegmented } from './cult-ui/items/halo-segmented'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloSegmented } from './cult-ui/items/halo-segmented'
+import { ref } from 'vue'
+const period = ref('week')
+const periods = ['Day', 'Week', 'Month'].map((label) => ({ label, value: label.toLowerCase() }))
+</script>
+<template>
+  <HaloSegmented v-model="period" aria-label="Period" :items="periods" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { HaloSegmented } from '~~/src/cult-ui/items/halo-segmented'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloSegmented } from 'cult-ui-vue/halo-segmented'
 import 'cult-ui-vue/styles/halo-segmented.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/halo-segmented.css'
+import { HaloSegmented } from 'cult-ui-vue/halo-segmented'
+import { ref } from 'vue'
+const period = ref('week')
+const periods = ['Day', 'Week', 'Month'].map((label) => ({ label, value: label.toLowerCase() }))
+</script>
+<template>
+  <HaloSegmented v-model="period" aria-label="Period" :items="periods" />
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +84,30 @@ npx shadcn-vue@2.9.0 add ./halo-segmented-demo.json
 
 `src/cult-ui/examples/halo-segmented.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSegmentedDemo from './cult-ui/examples/halo-segmented.vue'
+</script>
+
+<template>
+  <HaloSegmentedDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloSegmentedDemo from '~~/src/cult-ui/examples/halo-segmented.vue'
+</script>
+
+<template>
+  <HaloSegmentedDemo />
+</template>
+```
+
 ## API
 
 ### `HaloSegmented`
@@ -75,11 +124,11 @@ npx shadcn-vue@2.9.0 add ./halo-segmented-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { HaloSegmented } from 'cult-ui-vue'
+import { HaloSegmented } from './cult-ui/items/halo-segmented'
 import { ref } from 'vue'
 const period = ref('week')
 const periods = ['Day', 'Week', 'Month'].map((label) => ({ label, value: label.toLowerCase() }))

@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { NeumorphButton } from './cult-ui/items/neumorph-button'
 ```
 
+```vue
+<script setup lang="ts">
+import { NeumorphButton } from './cult-ui/items/neumorph-button'
+</script>
+
+<template>
+  <NeumorphButton intent="primary">Continue</NeumorphButton>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { NeumorphButton } from '~~/src/cult-ui/items/neumorph-button'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { NeumorphButton } from 'cult-ui-vue/neumorph-button'
 import 'cult-ui-vue/styles/neumorph-button.css'
+```
+
+```vue
+<script setup lang="ts">
+import { NeumorphButton } from 'cult-ui-vue/neumorph-button'
+import 'cult-ui-vue/styles/neumorph-button.css'
+</script>
+
+<template>
+  <NeumorphButton intent="primary">Continue</NeumorphButton>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +80,30 @@ npx shadcn-vue@2.9.0 add ./neumorph-button-demo.json
 
 `src/cult-ui/examples/neumorph-button.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import NeumorphButtonDemo from './cult-ui/examples/neumorph-button.vue'
+</script>
+
+<template>
+  <NeumorphButtonDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import NeumorphButtonDemo from '~~/src/cult-ui/examples/neumorph-button.vue'
+</script>
+
+<template>
+  <NeumorphButtonDemo />
+</template>
+```
+
 ## API
 
 ### `NeumorphButton`
@@ -74,11 +119,11 @@ npx shadcn-vue@2.9.0 add ./neumorph-button-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { NeumorphButton } from 'cult-ui-vue'
+import { NeumorphButton } from './cult-ui/items/neumorph-button'
 import { ref, onBeforeUnmount } from 'vue'
 const loading = ref(false)
 let timer: ReturnType<typeof setTimeout>

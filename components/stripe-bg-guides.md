@@ -22,6 +22,29 @@ Vite · `src/App.vue`
 import { StripeBgGuides } from './cult-ui/items/stripe-bg-guides'
 ```
 
+```vue
+<script setup lang="ts">
+import { StripeBgGuides } from './cult-ui/items/stripe-bg-guides'
+</script>
+<template>
+  <div class="cu-fx-scene" style="background: #0a0b12">
+    <StripeBgGuides
+      contained
+      dark-mode
+      :column-count="8"
+      :randomize="false"
+      :solid-lines="[2, 4, 6]"
+      :animation-duration="3"
+      :animation-delay="-0.44"
+      glow-color="#91ffe6"
+      glow-size="125px"
+      :glow-opacity="0.95"
+    />
+    <strong style="color: #eefffa">Guides</strong>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +55,39 @@ import { StripeBgGuides } from '~~/src/cult-ui/items/stripe-bg-guides'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { StripeBgGuides } from 'cult-ui-vue/stripe-bg-guides'
 import 'cult-ui-vue/styles/stripe-bg-guides.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/stripe-bg-guides.css'
+import { StripeBgGuides } from 'cult-ui-vue/stripe-bg-guides'
+</script>
+<template>
+  <div class="cu-fx-scene" style="background: #0a0b12">
+    <StripeBgGuides
+      contained
+      dark-mode
+      :column-count="8"
+      :randomize="false"
+      :solid-lines="[2, 4, 6]"
+      :animation-duration="3"
+      :animation-delay="-0.44"
+      glow-color="#91ffe6"
+      glow-size="125px"
+      :glow-opacity="0.95"
+    />
+    <strong style="color: #eefffa">Guides</strong>
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +105,30 @@ npx shadcn-vue@2.9.0 add ./stripe-bg-guides-demo.json
 ```
 
 `src/cult-ui/examples/stripe-bg-guides.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import StripeBgGuidesDemo from './cult-ui/examples/stripe-bg-guides.vue'
+</script>
+
+<template>
+  <StripeBgGuidesDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import StripeBgGuidesDemo from '~~/src/cult-ui/examples/stripe-bg-guides.vue'
+</script>
+
+<template>
+  <StripeBgGuidesDemo />
+</template>
+```
 
 ## API
 
@@ -83,11 +154,11 @@ npx shadcn-vue@2.9.0 add ./stripe-bg-guides-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { StripeBgGuides } from 'cult-ui-vue'
+import { StripeBgGuides } from './cult-ui/items/stripe-bg-guides'
 </script>
 <template>
   <div class="cu-fx-scene" style="background: #0a0b12">

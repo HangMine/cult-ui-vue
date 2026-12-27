@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { MinimalCard } from './cult-ui/items/minimal-card'
 ```
 
+```vue
+<script setup lang="ts">
+import { MinimalCard, MinimalCardContent, MinimalCardTitle } from './cult-ui/items/minimal-card'
+</script>
+
+<template>
+  <MinimalCard>
+    <MinimalCardContent><MinimalCardTitle>New project</MinimalCardTitle></MinimalCardContent>
+  </MinimalCard>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { MinimalCard } from '~~/src/cult-ui/items/minimal-card'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MinimalCard } from 'cult-ui-vue/minimal-card'
 import 'cult-ui-vue/styles/minimal-card.css'
+```
+
+```vue
+<script setup lang="ts">
+import { MinimalCard, MinimalCardContent, MinimalCardTitle } from 'cult-ui-vue/minimal-card'
+import 'cult-ui-vue/styles/minimal-card.css'
+</script>
+
+<template>
+  <MinimalCard>
+    <MinimalCardContent><MinimalCardTitle>New project</MinimalCardTitle></MinimalCardContent>
+  </MinimalCard>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +83,30 @@ npx shadcn-vue@2.9.0 add ./minimal-card-demo.json
 ```
 
 `src/cult-ui/examples/minimal-card.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MinimalCardDemo from './cult-ui/examples/minimal-card.vue'
+</script>
+
+<template>
+  <MinimalCardDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MinimalCardDemo from '~~/src/cult-ui/examples/minimal-card.vue'
+</script>
+
+<template>
+  <MinimalCardDemo />
+</template>
+```
 
 ## API
 
@@ -89,17 +138,11 @@ npx shadcn-vue@2.9.0 add ./minimal-card-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import {
-  MinimalCard,
-  MinimalCardImage,
-  MinimalCardContent,
-  MinimalCardTitle,
-  MinimalCardDescription,
-} from 'cult-ui-vue'
+import { MinimalCard, MinimalCardImage, MinimalCardContent, MinimalCardTitle, MinimalCardDescription } from './cult-ui/items/minimal-card'
 const art =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(

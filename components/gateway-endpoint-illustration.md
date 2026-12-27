@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,15 @@ Vite · `src/App.vue`
 import { GatewayEndpoint } from './cult-ui/items/gateway-endpoint-illustration'
 ```
 
+```vue
+<script setup lang="ts">
+import { GatewayEndpoint } from './cult-ui/items/gateway-endpoint-illustration'
+</script>
+<template>
+  <div class="cu-gateway-stage"><GatewayEndpoint /></div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +55,25 @@ import { GatewayEndpoint } from '~~/src/cult-ui/items/gateway-endpoint-illustrat
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { GatewayEndpoint } from 'cult-ui-vue/gateway-endpoint-illustration'
 import 'cult-ui-vue/styles/gateway-endpoint-illustration.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/gateway-endpoint-illustration.css'
+import { GatewayEndpoint } from 'cult-ui-vue/gateway-endpoint-illustration'
+</script>
+<template>
+  <div class="cu-gateway-stage"><GatewayEndpoint /></div>
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +92,29 @@ npx shadcn-vue@2.9.0 add ./gateway-endpoint-illustration-demo.json
 
 `src/cult-ui/examples/gateway-endpoint-illustration.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import GatewayEndpointDemo from './cult-ui/examples/gateway-endpoint-illustration.vue'
+</script>
+
+<template>
+  <GatewayEndpointDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import GatewayEndpointDemo from '~~/src/cult-ui/examples/gateway-endpoint-illustration.vue'
+</script>
+
+<template>
+  <GatewayEndpointDemo />
+</template>
+```
 
 ## API
 
@@ -143,11 +198,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { GatewayEndpoint } from 'cult-ui-vue'
+import { GatewayEndpoint } from './cult-ui/items/gateway-endpoint-illustration'
 </script>
 <template>
   <div class="cu-gateway-stage"><GatewayEndpoint /></div>

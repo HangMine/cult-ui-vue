@@ -22,6 +22,25 @@ Vite · `src/App.vue`
 import { CanvasFractalGrid } from './cult-ui/items/canvas-fractal-grid'
 ```
 
+```vue
+<script setup lang="ts">
+import { CanvasFractalGrid } from './cult-ui/items/canvas-fractal-grid'
+</script>
+<template>
+  <div class="cu-fx-scene" style="background: #fff8f2">
+    <CanvasFractalGrid
+      enable-gradient
+      :dot-opacity="0.55"
+      dot-color="#ad374d"
+      glow-color="#5f41aa"
+      :dot-spacing="16"
+      :dot-size="3"
+      :wave-intensity="42"
+    /><strong style="color: #452852">Pulse</strong>
+  </div>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +51,35 @@ import { CanvasFractalGrid } from '~~/src/cult-ui/items/canvas-fractal-grid'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { CanvasFractalGrid } from 'cult-ui-vue/canvas-fractal-grid'
 import 'cult-ui-vue/styles/canvas-fractal-grid.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/canvas-fractal-grid.css'
+import { CanvasFractalGrid } from 'cult-ui-vue/canvas-fractal-grid'
+</script>
+<template>
+  <div class="cu-fx-scene" style="background: #fff8f2">
+    <CanvasFractalGrid
+      enable-gradient
+      :dot-opacity="0.55"
+      dot-color="#ad374d"
+      glow-color="#5f41aa"
+      :dot-spacing="16"
+      :dot-size="3"
+      :wave-intensity="42"
+    /><strong style="color: #452852">Pulse</strong>
+  </div>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +97,30 @@ npx shadcn-vue@2.9.0 add ./canvas-fractal-grid-demo.json
 ```
 
 `src/cult-ui/examples/canvas-fractal-grid.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import CanvasFractalGridDemo from './cult-ui/examples/canvas-fractal-grid.vue'
+</script>
+
+<template>
+  <CanvasFractalGridDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import CanvasFractalGridDemo from '~~/src/cult-ui/examples/canvas-fractal-grid.vue'
+</script>
+
+<template>
+  <CanvasFractalGridDemo />
+</template>
+```
 
 ## API
 
@@ -82,11 +145,11 @@ npx shadcn-vue@2.9.0 add ./canvas-fractal-grid-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { CanvasFractalGrid } from 'cult-ui-vue'
+import { CanvasFractalGrid } from './cult-ui/items/canvas-fractal-grid'
 </script>
 <template>
   <div class="cu-fx-scene" style="background: #fff8f2">

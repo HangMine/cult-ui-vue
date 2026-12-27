@@ -2,7 +2,7 @@
 
 > Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。 141 个交互示例。
 
-Vue ^3.5.22 · cult-ui-vue v0.2.0 · MIT
+Vue ^3.5.22 · cult-ui-vue v0.2.1 · MIT
 
 使用 shadcn-vue 按需安装，或下载源码 JSON、组件压缩包。当前版本未发布到 npm。
 

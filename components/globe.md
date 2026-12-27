@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { MarketingHeroGlobe } from './cult-ui/items/globe'
 ```
 
+```vue
+<script setup lang="ts">
+import { MarketingHeroGlobe } from './cult-ui/items/globe'
+</script>
+<template>
+  <MarketingHeroGlobe
+    title="Around the world."
+    heading-subtitle="One release."
+    subtitle="Drag or use the arrow keys to explore the network."
+    orbit-phrase="Vue 3 · Global network · "
+  />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { MarketingHeroGlobe } from '~~/src/cult-ui/items/globe'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { MarketingHeroGlobe } from 'cult-ui-vue/globe'
 import 'cult-ui-vue/styles/globe.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/globe.css'
+import { MarketingHeroGlobe } from 'cult-ui-vue/globe'
+</script>
+<template>
+  <MarketingHeroGlobe
+    title="Around the world."
+    heading-subtitle="One release."
+    subtitle="Drag or use the arrow keys to explore the network."
+    orbit-phrase="Vue 3 · Global network · "
+  />
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./globe-demo.json
 ```
 
 `src/cult-ui/examples/globe.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import MarketingHeroGlobeDemo from './cult-ui/examples/globe.vue'
+</script>
+
+<template>
+  <MarketingHeroGlobeDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import MarketingHeroGlobeDemo from '~~/src/cult-ui/examples/globe.vue'
+</script>
+
+<template>
+  <MarketingHeroGlobeDemo />
+</template>
+```
 
 ## API
 
@@ -80,11 +133,11 @@ npx shadcn-vue@2.9.0 add ./globe-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { MarketingHeroGlobe } from 'cult-ui-vue'
+import { MarketingHeroGlobe } from './cult-ui/items/globe'
 </script>
 <template>
   <MarketingHeroGlobe

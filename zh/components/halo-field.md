@@ -22,6 +22,20 @@ Vite · `src/App.vue`
 import { HaloField } from './cult-ui/items/halo-field'
 ```
 
+```vue
+<script setup lang="ts">
+import { HaloField, HaloFieldLabel, HaloFieldDescription } from './cult-ui/items/halo-field'
+</script>
+
+<template>
+  <HaloField>
+    <HaloFieldLabel for="team">Team</HaloFieldLabel>
+    <input id="team" placeholder="Workspace name" />
+    <HaloFieldDescription>Visible to your teammates.</HaloFieldDescription>
+  </HaloField>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +46,30 @@ import { HaloField } from '~~/src/cult-ui/items/halo-field'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { HaloField } from 'cult-ui-vue/halo-field'
 import 'cult-ui-vue/styles/halo-field.css'
+```
+
+```vue
+<script setup lang="ts">
+import { HaloField, HaloFieldLabel, HaloFieldDescription } from 'cult-ui-vue/halo-field'
+import 'cult-ui-vue/styles/halo-field.css'
+</script>
+
+<template>
+  <HaloField>
+    <HaloFieldLabel for="team">Team</HaloFieldLabel>
+    <input id="team" placeholder="Workspace name" />
+    <HaloFieldDescription>Visible to your teammates.</HaloFieldDescription>
+  </HaloField>
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +87,30 @@ npx shadcn-vue@2.9.0 add ./halo-field-demo.json
 ```
 
 `src/cult-ui/examples/halo-field.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import HaloFieldDemo from './cult-ui/examples/halo-field.vue'
+</script>
+
+<template>
+  <HaloFieldDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import HaloFieldDemo from '~~/src/cult-ui/examples/halo-field.vue'
+</script>
+
+<template>
+  <HaloFieldDemo />
+</template>
+```
 
 ## API
 
@@ -87,11 +140,12 @@ npx shadcn-vue@2.9.0 add ./halo-field-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { HaloField, HaloFieldLabel, HaloFieldDescription, HaloFieldError, HaloInput } from 'cult-ui-vue'
+import { HaloField, HaloFieldLabel, HaloFieldDescription, HaloFieldError } from './cult-ui/items/halo-field'
+import { HaloInput } from './cult-ui/items/halo-input'
 import { ref, useId, computed } from 'vue'
 const id = useId(),
   name = ref('')

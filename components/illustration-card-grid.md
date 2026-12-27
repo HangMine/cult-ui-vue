@@ -8,6 +8,20 @@ An independent Vue 3 port of Cult UI. Examples use TypeScript. The original proj
 
 ## Installation and dependencies
 
+For source installs in Vite, add jsx() to the plugins in vite.config.ts. Keep your existing settings.
+
+```sh
+npm install -D @vitejs/plugin-vue-jsx
+```
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })
+```
+
 Run in a project initialized with shadcn-vue. The entry includes its styles.
 
 ```sh
@@ -22,6 +36,15 @@ Vite · `src/App.vue`
 import { IllustrationCardGrid } from './cult-ui/items/illustration-card-grid'
 ```
 
+```vue
+<script setup lang="ts">
+import { IllustrationCardGrid } from './cult-ui/items/illustration-card-grid'
+</script>
+<template>
+  <IllustrationCardGrid />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +55,25 @@ import { IllustrationCardGrid } from '~~/src/cult-ui/items/illustration-card-gri
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { IllustrationCardGrid } from 'cult-ui-vue/illustration-card-grid'
 import 'cult-ui-vue/styles/illustration-card-grid.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/illustration-card-grid.css'
+import { IllustrationCardGrid } from 'cult-ui-vue/illustration-card-grid'
+</script>
+<template>
+  <IllustrationCardGrid />
+</template>
 ```
 
 ### Source with demo
@@ -59,7 +92,29 @@ npx shadcn-vue@2.9.0 add ./illustration-card-grid-demo.json
 
 `src/cult-ui/examples/illustration-card-grid.vue`
 
-Enable Vue JSX support for the source files.
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import IllustrationCardGridDemo from './cult-ui/examples/illustration-card-grid.vue'
+</script>
+
+<template>
+  <IllustrationCardGridDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import IllustrationCardGridDemo from '~~/src/cult-ui/examples/illustration-card-grid.vue'
+</script>
+
+<template>
+  <IllustrationCardGridDemo />
+</template>
+```
 
 ## API
 
@@ -77,11 +132,11 @@ Enable Vue JSX support for the source files.
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { IllustrationCardGrid } from 'cult-ui-vue'
+import { IllustrationCardGrid } from './cult-ui/items/illustration-card-grid'
 </script>
 <template>
   <IllustrationCardGrid />

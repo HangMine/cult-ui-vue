@@ -22,6 +22,17 @@ Vite · `src/App.vue`
 import { GradientButtonGroup } from './cult-ui/items/gradient-button-group'
 ```
 
+```vue
+<script setup lang="ts">
+import { GradientButtonGroup } from './cult-ui/items/gradient-button-group'
+import { ref } from 'vue'
+const active = ref('analytics')
+</script>
+<template>
+  <GradientButtonGroup v-model="active" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +43,27 @@ import { GradientButtonGroup } from '~~/src/cult-ui/items/gradient-button-group'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { GradientButtonGroup } from 'cult-ui-vue/gradient-button-group'
 import 'cult-ui-vue/styles/gradient-button-group.css'
+```
+
+```vue
+<script setup lang="ts">
+import 'cult-ui-vue/styles/gradient-button-group.css'
+import { GradientButtonGroup } from 'cult-ui-vue/gradient-button-group'
+import { ref } from 'vue'
+const active = ref('analytics')
+</script>
+<template>
+  <GradientButtonGroup v-model="active" />
+</template>
 ```
 
 ### 含示例的源码
@@ -59,6 +82,30 @@ npx shadcn-vue@2.9.0 add ./gradient-button-group-demo.json
 
 `src/cult-ui/examples/gradient-button-group.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import GradientButtonGroupDemo from './cult-ui/examples/gradient-button-group.vue'
+</script>
+
+<template>
+  <GradientButtonGroupDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import GradientButtonGroupDemo from '~~/src/cult-ui/examples/gradient-button-group.vue'
+</script>
+
+<template>
+  <GradientButtonGroupDemo />
+</template>
+```
+
 ## API
 
 ### `GradientButtonGroup`
@@ -75,11 +122,11 @@ npx shadcn-vue@2.9.0 add ./gradient-button-group-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { GradientButtonGroup } from 'cult-ui-vue'
+import { GradientButtonGroup } from './cult-ui/items/gradient-button-group'
 import { ref } from 'vue'
 const active = ref('analytics')
 </script>

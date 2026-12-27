@@ -24,13 +24,36 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/svg-shapes-animated/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../svg-shapes-animated.md">Markdown</a></nav><h1>SVG Shapes Animated · 动态 SVG 图形</h1><p>Vue 3 动态 SVG 图形示例。选择不同的 SVG 几何图形，重播动画查看各自的入场过程。查看 SVG Shapes Animated 的 API 和 TypeScript 源码。</p><p><a href="../../../r/svg-shapes-animated.json" download>组件源码</a>
       · <a href="../../../r/svg-shapes-animated-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./svg-shapes-animated-demo.json</code></pre>
+      <p>在 Vite 中安装这份源码时，请把 jsx() 加入 vite.config.ts 的 plugins，保留已有配置。</p><pre class="jsx"><code>npm install -D @vitejs/plugin-vue-jsx</code></pre>
+        <pre class="jsx-config"><code>import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import jsx from '@vitejs/plugin-vue-jsx'
+
+export default defineConfig({ plugins: [vue(), jsx()] })</code></pre>
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnimatedSeedOfLifeSvgDemo from './cult-ui/examples/svg-shapes-animated.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnimatedSeedOfLifeSvgDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnimatedSeedOfLifeSvgDemo from '~~/src/cult-ui/examples/svg-shapes-animated.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnimatedSeedOfLifeSvgDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { ref, computed, type Component } from 'vue'
 import * as shapes from 'cult-ui-vue/svg-shapes-animated'
 const all = Object.entries(shapes).filter(([key]) =&gt; key.endsWith('Svg') &amp;&amp; !key.startsWith('Animated'))
@@ -82,6 +105,6 @@ select {
   min-width: 0;
   max-width: min(100%, max(65%, 180px));
 }
-&lt;/style&gt;</code></pre></main></div>
+&lt;/style&gt;</code></pre></details></main></div>
   </body>
 </html>

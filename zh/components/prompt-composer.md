@@ -22,6 +22,16 @@ Vite · `src/App.vue`
 import { PromptComposer } from './cult-ui/items/prompt-composer'
 ```
 
+```vue
+<script setup lang="ts">
+import { PromptComposer } from './cult-ui/items/prompt-composer'
+</script>
+
+<template>
+  <PromptComposer placeholder="Ask a question" />
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +42,26 @@ import { PromptComposer } from '~~/src/cult-ui/items/prompt-composer'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PromptComposer } from 'cult-ui-vue/prompt-composer'
 import 'cult-ui-vue/styles/prompt-composer.css'
+```
+
+```vue
+<script setup lang="ts">
+import { PromptComposer } from 'cult-ui-vue/prompt-composer'
+import 'cult-ui-vue/styles/prompt-composer.css'
+</script>
+
+<template>
+  <PromptComposer placeholder="Ask a question" />
+</template>
 ```
 
 ### 含示例的源码
@@ -58,6 +79,30 @@ npx shadcn-vue@2.9.0 add ./prompt-composer-demo.json
 ```
 
 `src/cult-ui/examples/prompt-composer.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PromptComposerDemo from './cult-ui/examples/prompt-composer.vue'
+</script>
+
+<template>
+  <PromptComposerDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PromptComposerDemo from '~~/src/cult-ui/examples/prompt-composer.vue'
+</script>
+
+<template>
+  <PromptComposerDemo />
+</template>
+```
 
 这里只提供界面和本地交互。请在自己的应用里接入实际服务。
 
@@ -117,11 +162,11 @@ npx shadcn-vue@2.9.0 add ./prompt-composer-demo.json
 
 ## 示例代码
 
-下方示例使用组件包。通过 CLI 安装的示例已改为相对导入。
+安装含示例的源码后，可把下方完整示例放进 Vite 的 src/App.vue 自行修改。
 
 ```vue
 <script setup lang="ts">
-import { PromptComposer } from 'cult-ui-vue'
+import { PromptComposer } from './cult-ui/items/prompt-composer'
 import { ref, useTemplateRef, onBeforeUnmount } from 'vue'
 const message = ref(''),
   sent = ref(''),

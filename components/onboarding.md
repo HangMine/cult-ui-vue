@@ -22,6 +22,25 @@ Vite · `src/App.vue`
 import { Onboarding } from './cult-ui/items/onboarding'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  Onboarding,
+  OnboardingStep,
+  OnboardingHeader,
+  OnboardingNavigation,
+} from './cult-ui/items/onboarding'
+</script>
+
+<template>
+  <Onboarding :total-steps="2">
+    <OnboardingStep :step="1"><OnboardingHeader title="Welcome" /></OnboardingStep>
+    <OnboardingStep :step="2"><OnboardingHeader title="Ready" /></OnboardingStep>
+    <OnboardingNavigation complete-label="Finish" />
+  </Onboarding>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +51,35 @@ import { Onboarding } from '~~/src/cult-ui/items/onboarding'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { Onboarding } from 'cult-ui-vue/onboarding'
 import 'cult-ui-vue/styles/onboarding.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  Onboarding,
+  OnboardingStep,
+  OnboardingHeader,
+  OnboardingNavigation,
+} from 'cult-ui-vue/onboarding'
+import 'cult-ui-vue/styles/onboarding.css'
+</script>
+
+<template>
+  <Onboarding :total-steps="2">
+    <OnboardingStep :step="1"><OnboardingHeader title="Welcome" /></OnboardingStep>
+    <OnboardingStep :step="2"><OnboardingHeader title="Ready" /></OnboardingStep>
+    <OnboardingNavigation complete-label="Finish" />
+  </Onboarding>
+</template>
 ```
 
 ### Source with demo
@@ -58,6 +97,30 @@ npx shadcn-vue@2.9.0 add ./onboarding-demo.json
 ```
 
 `src/cult-ui/examples/onboarding.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import OnboardingDemo from './cult-ui/examples/onboarding.vue'
+</script>
+
+<template>
+  <OnboardingDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import OnboardingDemo from '~~/src/cult-ui/examples/onboarding.vue'
+</script>
+
+<template>
+  <OnboardingDemo />
+</template>
+```
 
 ## API
 
@@ -143,23 +206,11 @@ npx shadcn-vue@2.9.0 add ./onboarding-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  Onboarding,
-  OnboardingStep,
-  OnboardingStepIndicator,
-  OnboardingHeader,
-  OnboardingNavigation,
-  ChoiceGroup,
-  ChoiceGroupItem,
-  OnboardingFeatureCarousel,
-  OnboardingFeatureCarouselItem,
-  TipsList,
-  TipsListItem,
-} from 'cult-ui-vue'
+import { Onboarding, OnboardingStep, OnboardingStepIndicator, OnboardingHeader, OnboardingNavigation, ChoiceGroup, ChoiceGroupItem, OnboardingFeatureCarousel, OnboardingFeatureCarouselItem, TipsList, TipsListItem } from './cult-ui/items/onboarding'
 import { ref } from 'vue'
 import { LayoutTemplate, FolderPlus, Check } from '@lucide/vue'
 const cards = [

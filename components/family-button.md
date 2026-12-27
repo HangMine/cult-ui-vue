@@ -22,6 +22,18 @@ Vite · `src/App.vue`
 import { FamilyButton } from './cult-ui/items/family-button'
 ```
 
+```vue
+<script setup lang="ts">
+import { FamilyButton } from './cult-ui/items/family-button'
+</script>
+
+<template>
+  <FamilyButton v-slot="{ close }">
+    <button @click="close">Save changes</button>
+  </FamilyButton>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -32,15 +44,28 @@ import { FamilyButton } from '~~/src/cult-ui/items/family-button'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { FamilyButton } from 'cult-ui-vue/family-button'
 import 'cult-ui-vue/styles/family-button.css'
+```
+
+```vue
+<script setup lang="ts">
+import { FamilyButton } from 'cult-ui-vue/family-button'
+import 'cult-ui-vue/styles/family-button.css'
+</script>
+
+<template>
+  <FamilyButton v-slot="{ close }">
+    <button @click="close">Save changes</button>
+  </FamilyButton>
+</template>
 ```
 
 ### Source with demo
@@ -59,6 +84,30 @@ npx shadcn-vue@2.9.0 add ./family-button-demo.json
 
 `src/cult-ui/examples/family-button.vue`
 
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import FamilyButtonDemo from './cult-ui/examples/family-button.vue'
+</script>
+
+<template>
+  <FamilyButtonDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import FamilyButtonDemo from '~~/src/cult-ui/examples/family-button.vue'
+</script>
+
+<template>
+  <FamilyButtonDemo />
+</template>
+```
+
 ## API
 
 ### `FamilyButton`
@@ -72,11 +121,11 @@ npx shadcn-vue@2.9.0 add ./family-button-demo.json
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import { FamilyButton } from 'cult-ui-vue'
+import { FamilyButton } from './cult-ui/items/family-button'
 import { ref } from 'vue'
 import { Bookmark, Heart, Star } from '@lucide/vue'
 const actions = { Bookmark, Favorite: Heart, Star }

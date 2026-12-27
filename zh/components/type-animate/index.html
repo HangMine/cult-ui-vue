@@ -24,13 +24,31 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-DVa54a7u.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Cfqik7gi.css">
+    <script type="module" crossorigin src="../../../assets/index-BNXF5ORj.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-C_bZJrD9.css">
   </head>
   <body>
     <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/type-animate/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../type-animate.md">Markdown</a></nav><h1>Type Animate · 自动输入提示条</h1><p>Vue 3 自动输入提示条示例。在输入提示条中轮播项目创意，观察短语自动打出和替换的效果。查看 Type Animate 的 API 和 TypeScript 源码。</p><p><a href="../../../r/type-animate.json" download>组件源码</a>
       · <a href="../../../r/type-animate-demo.json" download>含示例的源码</a></p>
-      <h2>Vue 示例</h2><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
+      <h2>快速接入</h2>
+      <p>把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。</p>
+      <pre class="install"><code>npx shadcn-vue@2.9.0 add ./type-animate-demo.json</code></pre>
+      
+      <h3>Vite · src/App.vue</h3><pre class="vite"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnimatedContainerDemo from './cult-ui/examples/type-animate.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnimatedContainerDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import AnimatedContainerDemo from '~~/src/cult-ui/examples/type-animate.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AnimatedContainerDemo /&gt;
+&lt;/template&gt;</code></pre>
+      <details><summary>查看演示站仓库内的原始示例</summary><pre><code>&lt;script setup lang=&quot;ts&quot;&gt;
 import { AnimatedContainer } from 'cult-ui-vue'
 &lt;/script&gt;
 &lt;template&gt;
@@ -38,6 +56,6 @@ import { AnimatedContainer } from 'cult-ui-vue'
     :delay=&quot;0.25&quot;
     :texts=&quot;['launch page for my app', 'new Vue dashboard', 'custom color palette']&quot;
   /&gt;
-&lt;/template&gt;</code></pre></main></div>
+&lt;/template&gt;</code></pre></details></main></div>
   </body>
 </html>

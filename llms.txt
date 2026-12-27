@@ -2,7 +2,7 @@
 
 > An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React. 141 interactive examples.
 
-Vue ^3.5.22 · cult-ui-vue v0.2.0 · MIT
+Vue ^3.5.22 · cult-ui-vue v0.2.1 · MIT
 
 Install source with shadcn-vue or download a JSON file or package archive. This version is not published on npm.
 

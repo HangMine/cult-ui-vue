@@ -22,6 +22,32 @@ Vite · `src/App.vue`
 import { PromptLibrary } from './cult-ui/items/prompt-library'
 ```
 
+```vue
+<script setup lang="ts">
+import {
+  PromptLibrary,
+  PromptLibraryTrigger,
+  PromptLibraryContent,
+  PromptLibrarySearch,
+  PromptLibraryList,
+  PromptLibraryCreateTrigger,
+  PromptLibraryCreateDialog,
+} from './cult-ui/items/prompt-library'
+</script>
+
+<template>
+  <PromptLibrary>
+    <PromptLibraryTrigger />
+    <PromptLibraryContent>
+      <PromptLibrarySearch />
+      <PromptLibraryList />
+      <PromptLibraryCreateTrigger />
+    </PromptLibraryContent>
+    <PromptLibraryCreateDialog />
+  </PromptLibrary>
+</template>
+```
+
 Nuxt 4 · `app/app.vue`
 
 ```ts
@@ -48,15 +74,42 @@ import PromptLibraryShadcn from './cult-ui/shadcn/PromptLibraryShadcn.vue'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.0.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.0.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.0.tgz
+npm install ./cult-ui-vue-0.2.1.tgz
 ```
 
 ```ts
 import { PromptLibrary } from 'cult-ui-vue/prompt-library'
 import 'cult-ui-vue/styles/prompt-library.css'
+```
+
+```vue
+<script setup lang="ts">
+import {
+  PromptLibrary,
+  PromptLibraryTrigger,
+  PromptLibraryContent,
+  PromptLibrarySearch,
+  PromptLibraryList,
+  PromptLibraryCreateTrigger,
+  PromptLibraryCreateDialog,
+} from 'cult-ui-vue/prompt-library'
+import 'cult-ui-vue/styles/prompt-library.css'
+</script>
+
+<template>
+  <PromptLibrary>
+    <PromptLibraryTrigger />
+    <PromptLibraryContent>
+      <PromptLibrarySearch />
+      <PromptLibraryList />
+      <PromptLibraryCreateTrigger />
+    </PromptLibraryContent>
+    <PromptLibraryCreateDialog />
+  </PromptLibrary>
+</template>
 ```
 
 ### Source with demo
@@ -74,6 +127,30 @@ npx shadcn-vue@2.9.0 add ./prompt-library-demo.json
 ```
 
 `src/cult-ui/examples/prompt-library.vue`
+
+Vite · `src/App.vue`
+
+```vue
+<script setup lang="ts">
+import PromptLibraryDemo from './cult-ui/examples/prompt-library.vue'
+</script>
+
+<template>
+  <PromptLibraryDemo />
+</template>
+```
+
+Nuxt 4 · `app/app.vue`
+
+```vue
+<script setup lang="ts">
+import PromptLibraryDemo from '~~/src/cult-ui/examples/prompt-library.vue'
+</script>
+
+<template>
+  <PromptLibraryDemo />
+</template>
+```
 
 These demos provide UI and local interactions. Connect your own services in the host app.
 
@@ -184,20 +261,11 @@ These demos provide UI and local interactions. Connect your own services in the 
 
 ## Example
 
-This example uses package imports. The CLI demo uses relative imports instead.
+After installing the source with demo, paste this editable example into src/App.vue in Vite.
 
 ```vue
 <script setup lang="ts">
-import {
-  PromptLibrary,
-  PromptLibraryTrigger,
-  PromptLibraryContent,
-  PromptLibrarySearch,
-  PromptLibraryList,
-  PromptLibraryFooter,
-  PromptLibraryCreateTrigger,
-  PromptLibraryCreateDialog,
-} from 'cult-ui-vue'
+import { PromptLibrary, PromptLibraryTrigger, PromptLibraryContent, PromptLibrarySearch, PromptLibraryList, PromptLibraryFooter, PromptLibraryCreateTrigger, PromptLibraryCreateDialog } from './cult-ui/items/prompt-library'
 import { ref } from 'vue'
 const draft = ref('')
 const prompts = ref([
