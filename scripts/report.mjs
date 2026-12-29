@@ -25,6 +25,15 @@ const sha512 = createHash('sha512').update(readFileSync(packPath)).digest('base6
 assert.equal('sha512-' + sha512, pack.integrity)
 const unit = json('vitest')
 assert(unit.success && unit.numPassedTests === unit.numTotalTests && unit.numPassedTests >= count)
+const replay = json('growth-replay')
+const project = read('growth/project.json')
+assert.equal(replay.mode, 'synthetic')
+assert.deepEqual(replay.browsers, ['chromium', 'webkit', 'firefox'])
+assert.equal(replay.cases.length, 2)
+for (const rows of replay.cases) {
+  assert.deepEqual([...new Set(rows.map((r) => r.event))].sort(), Object.keys(project.events).sort())
+  assert(rows.every((r) => r.pg_campaign === project.campaign))
+}
 const browser = json('playwright')
 const stats = browser.stats
 assert(!stats.unexpected && !stats.flaky && !stats.skipped && stats.expected > 0)
@@ -169,6 +178,9 @@ const md = [
     scopes.length +
     ' 个作用域插槽在组件包和源码消费项目中核对字段。终端行和动态步骤另有实际渲染检查 |',
   '| Vitest | ' + unit.numPassedTests + ' 项通过 |',
+  '| 站点统计 | Chromium、Firefox 和移动端 WebKit 分别核对 ' +
+    Object.keys(project.events).length +
+    ' 类事件、访问授权与撤回。使用本地拦截和模拟响应，未验证云端入库 |',
   '| 中英文静态页 | ' +
     distribution.pages +
     ' 页。标题与描述无重复，核对了项目资源、示例代码和源码下载路径 |',

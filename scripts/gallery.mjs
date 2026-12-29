@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, statSy
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { writePages } from './pages.mjs'
+import { gallerySettings } from './growth.ts'
 
 const read = (path) => readFileSync(path, 'utf8').replaceAll('\r', '').trim()
 const sections = new Map()
@@ -13,9 +14,12 @@ function add(label, body) {
   if (!sections.has(body)) sections.set(body, [])
   sections.get(body).push(label)
 }
-const result = await build()
 const { homepage } = JSON.parse(read('package.json'))
-const pages = writePages({ homepage, template: read('site/index.html') + '\n' })
+const { verification, analytics } = gallerySettings(homepage, process.env)
+const result = await build({
+  define: { 'import.meta.env.CULT_ANALYTICS': JSON.stringify(analytics) },
+})
+const pages = writePages({ homepage, verification, template: read('site/index.html') + '\n' })
 console.log('Static gallery pages', pages.length)
 for (const chunk of result.output) {
   if (chunk.type !== 'chunk') continue

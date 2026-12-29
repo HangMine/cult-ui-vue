@@ -41,6 +41,7 @@ const emit = defineEmits<{
   'update:controlledHoverState': [value: boolean]
   'update:controlledDrawState': [value: PatternCell]
   draw: [row: number, column: number, state: PatternCell]
+  textRendered: []
 }>()
 const canvas = useTemplateRef('canvas')
 const hovering = ref(false)
@@ -94,7 +95,7 @@ function setDrawState(state: PatternCell) {
   emit('drawStateChange', state)
 }
 // Store a single tiled strip. Pointer edits are written in strip coordinates, so they scroll with the text.
-function reset() {
+function renderText() {
   const { data, start } = buildBoardPattern(
     props.text,
     rows.value,
@@ -106,13 +107,16 @@ function reset() {
   offset = start
   cursor.value = undefined
   rest = 0
-  paint()
+  return paint()
+}
+function reset() {
+  renderText()
 }
 function paint() {
   const el = canvas.value
-  if (!el || !columns || !cells.value.length) return
+  if (!el || !columns || !el.width || !el.height || !cells.value.length) return
   const ctx = el.getContext('2d')
-  if (!ctx) return
+  if (!ctx || ctx.isContextLost?.()) return
   const size = led.value,
     s = step.value,
     palette = colors.value
@@ -128,6 +132,7 @@ function paint() {
     ctx.lineWidth = 1
     ctx.strokeRect(x * s - 0.5, y * s - 0.5, size + 1, size + 1)
   }
+  return true
 }
 function resize() {
   const el = canvas.value
@@ -160,7 +165,11 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   cancelAnimationFrame(resizeFrame)
 })
-watch([() => props.text, () => props.font, rows], reset)
+watch([() => props.text, () => props.font, rows], ([text], [previous]) => {
+  // A content lifecycle signal, independent of animation frames, playback and drawing.
+  if (renderText() && text !== previous && cells.value.some((row) => row.includes(3)))
+    emit('textRendered')
+})
 watch([step, height], resize, { flush: 'post' })
 watch(colors, paint)
 useFrame(

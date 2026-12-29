@@ -1,6 +1,6 @@
 import metadata from '../package.json'
 import { aliases, english, items, type Entry } from './catalog'
-import { documentPath, pageCopy, pagePath, publicRoot } from './seo'
+import { documentPath, pageCopy, pagePath, pageSchema, publicRoot } from './seo'
 
 // Resolve once, before the first history change. Project sites can be mounted
 // under a subdirectory. Dev and the portable HTML have only one physical page.
@@ -76,7 +76,8 @@ export function followPage(event: MouseEvent, open: (id: string) => void) {
 export function updateHead(item?: Entry, section?: string) {
   const en = english.value
   document.documentElement.lang = en ? 'en' : 'zh-CN'
-  const { title, description } = pageCopy(item, en, items.length)
+  const copy = pageCopy(item, en, items.length)
+  const { title, description } = copy
   document.title = section ? section + ' · Cult UI Vue' : title
   const set = (selector: string, value: string) =>
     document.head.querySelector(selector)?.setAttribute('content', value)
@@ -93,6 +94,8 @@ export function updateHead(item?: Entry, section?: string) {
     if (index) index.href = siteRoot + documentPath(undefined, en)
   }
   if (!homepage) return
+  const schema = document.head.querySelector('script[type="application/ld+json"]')
+  if (schema) schema.textContent = pageSchema(homepage, item, en, copy)
   const url = (english: boolean) => homepage + pagePath(item?.id ?? '', english)
   set('meta[property="og:url"]', url(en))
   document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', url(en))

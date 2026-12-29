@@ -5,6 +5,7 @@ import { ArrowUpRight, Download, LoaderCircle, Zap } from '@lucide/vue'
 import { english, dark, t } from './catalog'
 import { downloadProject, offline } from './distribution'
 import { playground } from './playground'
+import { metrics } from './growth'
 import type { PreparedDemo } from './demo'
 
 const props = defineProps<{ demo?: PreparedDemo }>()
@@ -17,7 +18,7 @@ const label = computed(() =>
     ? t('下载 Vite 示例工程 ZIP', 'Download Vite project ZIP')
     : t('在线运行（StackBlitz）', 'Run in StackBlitz'),
 )
-async function run() {
+async function run(event: MouseEvent) {
   if (!props.demo || busy.value) return
   emit('error')
   try {
@@ -30,6 +31,7 @@ async function run() {
         openFile: 'src/App.vue',
         theme: dark.value ? 'dark' : 'light',
       })
+      if (event.isTrusted) metrics?.track('stackblitz_open', props.demo.item.id)
     } else {
       busy.value = true
       await downloadProject(project.files, props.demo.item.id + '-vite.zip')

@@ -1,6 +1,6 @@
 {
   "name": "cult-ui-vue",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "homepage": "https://hangmine.github.io/cult-ui-vue/",
   "repository": {
     "type": "git",
@@ -91,9 +91,10 @@
     "test:offline": "node tests/consumer/offline.mjs",
     "delivery": "node scripts/delivery.mjs",
     "report": "node scripts/report.mjs",
-    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:playground && pnpm test:playground:nuxt && pnpm test:cli && pnpm test:shadcn && pnpm test:shadcn:nuxt && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
+    "verify": "pnpm check && pnpm build:offline && pnpm test:distribution && pnpm test:growth && pnpm test:minimum && pnpm test:consumer && pnpm test:size && pnpm test:registry && pnpm test:playground && pnpm test:playground:nuxt && pnpm test:cli && pnpm test:shadcn && pnpm test:shadcn:nuxt && pnpm test:hydrate && pnpm test:e2e && pnpm test:a11y && pnpm test:offline && pnpm test:phone && pnpm report && pnpm delivery",
     "build:masks": "node scripts/hero-masks.mjs",
     "test:distribution": "node scripts/check-distribution.mjs",
+    "test:growth": "node tests/consumer/growth.mjs",
     "release:check": "node scripts/check-distribution.mjs --public"
   },
   "peerDependencies": {

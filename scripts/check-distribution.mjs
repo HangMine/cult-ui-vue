@@ -32,6 +32,9 @@ assert.equal(pack.version, pkg.version)
 const tgz = readFileSync('site/' + pack.filename)
 assert.equal('sha512-' + createHash('sha512').update(tgz).digest('base64'), pack.integrity)
 const offline = text('artifacts/cult-ui-vue.html')
+const galleryOnly =
+  /posthog|pg_campaign|pg_entry|pg_schema|lightboard_rendered|google-site-verification/i
+assert(!galleryOnly.test(offline), 'Online measurement code leaked into the offline gallery')
 assert(offline.includes(tgz.toString('base64')), 'Offline package is stale')
 for (const path of ['README.md', 'README.zh-CN.md']) {
   assert(text(path).includes(peer), path + ' needs the peer range ' + peer)
@@ -43,6 +46,7 @@ for (const item of manifest.items) {
   assert(!seen.has(name), 'Duplicate entry ' + name)
   seen.add(name)
   const entry = json('site/r/' + name + '.json')
+  assert(!galleryOnly.test(JSON.stringify(entry)), 'Analytics leaked into ' + name)
   assert.equal(entry.name, name)
   assert(entry.docs.startsWith('Vue ' + peer + '.'), 'Incorrect Vue range for ' + name)
   const demo = name.endsWith('-demo')
@@ -98,6 +102,7 @@ for (const asset of [
   )
 }
 assert(!libraryJs.includes('data:video/'), 'Unexpected embedded demo movie')
+assert(!galleryOnly.test(libraryJs), 'Online measurement code leaked into the library')
 writeFileSync('artifacts/distribution-report.json', JSON.stringify(report, null, 2) + '\n')
 console.log(
   'Validated',

@@ -12,6 +12,22 @@ test('a direct Chinese URL switches languages in place and survives history trav
   const input = page.getByRole('textbox', { name: 'Message' })
   await expect(input).toBeVisible()
   await expect(page).toHaveTitle('LightBoard · LED 点阵灯牌 · Cult UI Vue')
+  const schema = page.locator('head script[type="application/ld+json"]')
+  await expect(schema).toHaveCount(1)
+  const graph = () => schema.evaluate((el) => JSON.parse(el.textContent!))
+  const canonical = () => page.locator('link[rel="canonical"]').getAttribute('href')
+  expect(await graph()).toMatchObject({
+    '@type': 'WebPage',
+    inLanguage: 'zh-CN',
+    url: await canonical(),
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, item: expect.stringMatching(/\/zh\/$/) },
+        { position: 2, name: 'LightBoard', item: await canonical() },
+      ],
+    },
+  })
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /七段数字/)
   await expect(page.locator('footer a[download="credits.txt"]')).toHaveAttribute('href', '/credits.txt')
   await input.fill('12:34')
@@ -19,12 +35,16 @@ test('a direct Chinese URL switches languages in place and survives history trav
   await expect(page).toHaveURL(en)
   await expect(input).toHaveValue('12:34')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  expect(await graph()).toMatchObject({ inLanguage: 'en', url: await canonical() })
+  expect((await graph()).breadcrumb.itemListElement[0].item).not.toContain('/zh/')
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US')
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title())
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /seven-segment/)
   await page.locator('.lab-brand').click()
   await expect(page).toHaveURL(root + '/')
   await expect(page.locator('.lab-tile-link')).toHaveCount(items.length)
+  expect(await graph()).toMatchObject({ '@type': 'CollectionPage', url: await canonical() })
+  expect(await graph()).not.toHaveProperty('breadcrumb')
   await page.goBack()
   await expect(page).toHaveURL(en)
   await expect(input).toBeVisible()
@@ -61,6 +81,9 @@ test.describe('static pages', () => {
     await page.getByRole('link', { name: 'LightBoard', exact: true }).click()
     await expect(page).toHaveURL(root + '/zh/components/lightboard/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('LightBoard · LED 点阵灯牌')
+    await expect(page.locator('main p').filter({ hasText: '只显示固定时间' })).toContainText(
+      'font="7segment"',
+    )
     await expect(page.locator('pre.install code')).toContainText(' add ./lightboard-demo.json')
     await expect(page.locator('pre.vite code')).toContainText(
       "from './cult-ui/examples/lightboard.vue'",
@@ -79,6 +102,9 @@ test.describe('static pages', () => {
     await page.getByRole('link', { name: 'English' }).click()
     await expect(page).toHaveURL(root + '/components/lightboard/')
     await expect(page).toHaveTitle('LightBoard for Vue 3 · Cult UI Vue')
+    await expect(page.locator('main p').filter({ hasText: 'For a fixed time' })).toContainText(
+      'Include demo (lightboard-demo.json)',
+    )
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await page.getByRole('link', { name: 'Cult UI Vue' }).click()
     await expect(page).toHaveURL(root + '/')

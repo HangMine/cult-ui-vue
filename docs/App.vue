@@ -14,6 +14,7 @@ import {
   ref,
   watch,
   watchEffect,
+  watchPostEffect,
   onMounted,
   onBeforeUnmount,
   nextTick,
@@ -41,6 +42,7 @@ import {
   Terminal,
 } from '@lucide/vue'
 import Preview from './Preview.vue'
+import { metrics, notice, repositoryClick } from './growth'
 import GalleryNav from './GalleryNav.vue'
 import GitHubMark from './GitHubMark.vue'
 import SiteLogo from './SiteLogo.vue'
@@ -84,6 +86,36 @@ const route = ref(readRoute(true))
 const collapsed = ref(false)
 const listTop = useTemplateRef('listTop')
 const selection = computed(() => entryFor(route.value))
+const analyticsAllowed = ref(metrics?.active() ?? false)
+function syncConsent() {
+  analyticsAllowed.value = metrics?.active() ?? false
+  if (analyticsAllowed.value)
+    metrics?.signal.addEventListener(
+      'abort',
+      () => {
+        analyticsAllowed.value = false
+      },
+      { once: true },
+    )
+}
+// A scripted .click() produces a trusted change event. Cancel the activation
+// itself so it cannot opt a visitor in or leave the checkbox out of sync.
+function checkIntent(event: MouseEvent) {
+  if (!event.isTrusted) event.preventDefault()
+}
+function setAnalytics(event: Event) {
+  if (!(event.target instanceof HTMLInputElement)) return
+  if (event.isTrusted) metrics?.consent(event.target.checked)
+  syncConsent()
+  event.target.checked = analyticsAllowed.value
+}
+if (metrics) {
+  syncConsent()
+  watchPostEffect(() => {
+    metrics?.view(selection.value?.id ?? 'home', english.value ? 'en' : 'zh')
+    analyticsAllowed.value = metrics?.active() ?? false
+  })
+}
 const selectedGroup = computed(() =>
   route.value.startsWith('group/') ? route.value.slice(6) : (selection.value?.group ?? ''),
 )
@@ -236,6 +268,8 @@ watchEffect(() => {
         <a
           v-if="repository && !selection"
           :href="repository"
+          @click="repositoryClick($event, 'home')"
+          @auxclick.middle="repositoryClick($event, 'home')"
           target="_blank"
           rel="noreferrer"
           :title="t('Vue 项目仓库', 'Vue project repository')"
@@ -267,6 +301,8 @@ watchEffect(() => {
           class="lab-mobile lab-repository"
           :class="{ 'lab-detail-repository': selection }"
           :href="repository"
+          @click="repositoryClick($event, selection?.id ?? 'home')"
+          @auxclick.middle="repositoryClick($event, selection?.id ?? 'home')"
           target="_blank"
           rel="noreferrer"
           :title="t('Vue 项目仓库', 'Vue project repository')"
@@ -397,6 +433,16 @@ watchEffect(() => {
             <a v-bind="pageLink()">{{ t('去浏览', 'Browse library') }}</a>
           </div>
         </template>
+        <label v-if="notice" class="lab-measurement">
+          <input
+            type="checkbox"
+            autocomplete="off"
+            :checked="analyticsAllowed"
+            @click="checkIntent"
+            @change="setAnalytics"
+          />
+          <span>{{ t(notice.zh, notice.en) }}</span>
+        </label>
         <footer class="lab-footer">
           <a
             v-if="canDownload('credits.txt')"
@@ -406,7 +452,13 @@ watchEffect(() => {
             >Cult UI Vue · MIT · {{ t('开源声明', 'Credits') }}</a
           >
           <span v-else>Cult UI Vue · MIT</span>
-          <a v-if="repository" :href="repository" target="_blank" rel="noreferrer"
+          <a
+            v-if="repository"
+            :href="repository"
+            target="_blank"
+            rel="noreferrer"
+            @click="repositoryClick($event, selection?.id ?? 'home')"
+            @auxclick.middle="repositoryClick($event, selection?.id ?? 'home')"
             >{{ t('Vue 项目仓库', 'Vue repository') }} <ArrowUpRight :size="13"
           /></a>
           <a href="https://github.com/nolly-studio/cult-ui" target="_blank" rel="noreferrer"

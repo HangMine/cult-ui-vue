@@ -18,6 +18,7 @@ import {
 } from './usage'
 import CodeSnippet from './CodeSnippet.vue'
 import CopyLabel from './CopyLabel.vue'
+import { metrics } from './growth'
 
 const props = defineProps<{ item: Entry; demo?: PreparedDemo; failed: boolean }>()
 defineEmits<{ install: [] }>()
@@ -29,6 +30,14 @@ const source = computed(() => mode.value === 'source')
 const slug = computed(() => itemName(props.item.id, withDemo.value ? 'demo' : 'component'))
 const file = computed(() => (source.value ? 'r/' + slug.value + '.json' : archive))
 const failedDownload = ref(false)
+let commandRequest: AbortSignal | undefined
+function beginCopy(event: MouseEvent) {
+  commandRequest = event.isTrusted && metrics?.active() ? metrics.signal : undefined
+}
+function copied() {
+  if (commandRequest && !commandRequest.aborted) metrics?.track('install_copy', props.item.id)
+  commandRequest = undefined
+}
 const command = computed(() => {
   if (!source.value) return packageCommand(archive)
   return local ? sourceCommand(slug.value + '.json') : remoteCommand(slug.value, publicSite)
@@ -119,7 +128,7 @@ async function get(event: MouseEvent) {
       <p v-if="failedDownload" role="alert">
         {{ t('下载失败，请重试。', 'Download failed. Please retry.') }}
       </p>
-      <div class="quick-command">
+      <div class="quick-command" @click.capture="beginCopy">
         <span aria-hidden="true">$</span>
         <code
           ><span class="tool"
@@ -128,7 +137,11 @@ async function get(event: MouseEvent) {
           ><span v-if="commandParts.host" class="host">{{ commandParts.host }}</span
           ><span class="file">{{ commandParts.file }}</span></code
         >
-        <CopyButton :value="command" :tooltip="t('复制安装命令', 'Copy install command')" />
+        <CopyButton
+          :value="command"
+          :tooltip="t('复制安装命令', 'Copy install command')"
+          @copied="copied()"
+        />
       </div>
       <div class="lab-detail-row">
         <p v-if="source" class="quick-note">

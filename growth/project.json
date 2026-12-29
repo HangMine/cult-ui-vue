@@ -1,0 +1,41 @@
+{
+  "product": "Cult UI Vue",
+  "base_url": "https://hangmine.github.io/cult-ui-vue/",
+  "campaign": "cult_ui_vue_v021",
+  "placements": [
+    {
+      "channel": "Reddit r/vuejs",
+      "label": "Reddit · 英文首帖 · LightBoard",
+      "source": "reddit",
+      "medium": "organic_social",
+      "content": "lightboard",
+      "target": "https://hangmine.github.io/cult-ui-vue/components/lightboard/"
+    },
+    {
+      "channel": "科技爱好者周刊投稿页",
+      "label": "GitHub · 周刊投稿 Issue · 中文灯牌",
+      "source": "github",
+      "medium": "referral",
+      "content": "weekly_issue_lightboard_zh",
+      "target": "https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/"
+    }
+  ],
+  "events": {
+    "page_view": "page_view",
+    "demo_interact": "feature_use",
+    "lightboard_rendered": "task_complete",
+    "source_view": "feature_use",
+    "install_copy": "copy",
+    "github_click": "cta_click",
+    "stackblitz_open": "cta_click"
+  },
+  "activation": {
+    "label": "真人在 LightBoard 详情手动输入非空自定义内容，最后一次绘制成功且灯牌在前台可见满一秒，排除默认值、预设、自测与自动播放",
+    "any_of": ["lightboard_rendered"]
+  },
+  "goal": {
+    "label": "在演示站主动点击本项目 GitHub 仓库链接，仅为出站意向",
+    "any_of": ["github_click"]
+  },
+  "paid_event": null
+}

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { prepareDemo } from '../docs/demo.ts'
 import { demoSnippet, starter } from '../docs/starters.ts'
 import { groupEntries, groups } from '../docs/groups.ts'
-import { publicRoot, pagePath } from '../docs/seo.ts'
+import { installChoice, publicRoot, pagePath } from '../docs/seo.ts'
 import {
   entryFile,
   importSnippet,
@@ -155,8 +155,8 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       '> ' + about + ' ' + entries.length + t(' 个交互示例。', ' interactive examples.'),
       vue + ' · ' + pkg.name + ' v' + version + ' · MIT',
       t(
-        '使用 shadcn-vue 按需安装，或下载源码 JSON、组件压缩包。当前版本未发布到 npm。',
-        'Install source with shadcn-vue or download a JSON file or package archive. This version is not published on npm.',
+        '在组件页分别打开「示例代码」和「组件源码」，再用 shadcn-vue 安装。选择「包含交互示例」可同时获取示例。也可以下载组件压缩包。当前版本未发布到 npm。',
+        'Use Example and Source to inspect the Vue code before installing with shadcn-vue. Choose Include demo to get the example too. A package archive is also available. This version is not published on npm.',
       ),
       '## ' + t('相关资源', 'Resources'),
       '- ' +
@@ -191,6 +191,7 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       const lines = [
         '# ' + title + ' · Cult UI Vue',
         summary,
+        installChoice(id, en),
         about,
         link(t('在线示例', 'Live example'), base + pagePath(id, en)) +
           ' · ' +

@@ -103,10 +103,10 @@ To try it over a trusted LAN, run `phone.cmd` on Windows or `node phone/preview.
 
 ## Use the compiled package
 
-Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) into your project root, or copy it from a local build in `site/`. Then run
+Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) into your project root, or copy it from a local build in `site/`. Then run
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```vue

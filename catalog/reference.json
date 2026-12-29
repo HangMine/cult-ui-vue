@@ -23310,6 +23310,10 @@
         [
           "draw",
           "(row: number, column: number, state: PatternCell) => any"
+        ],
+        [
+          "textRendered",
+          "() => any"
         ]
       ],
       "slots": []

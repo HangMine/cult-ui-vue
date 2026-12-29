@@ -78,7 +78,25 @@ export function checkPages(homepage) {
       assert.equal(head.includes('rel="canonical"'), Boolean(root), file)
       assert.equal(head.includes('hreflang='), Boolean(root), file)
       assert.equal(head.includes('property="og:image"'), Boolean(root), file)
+      const graphs = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      assert.equal(graphs.length, root ? 1 : 0, 'Check structured metadata in ' + file)
       if (root) {
+        const graph = JSON.parse(graphs[0][1])
+        assert.equal(graph['@context'], 'https://schema.org', file)
+        assert.equal(graph['@type'], item ? 'WebPage' : 'CollectionPage', file)
+        assert.equal(graph.url, root + path, file)
+        assert.equal(graph.inLanguage, lang, file)
+        if (item) {
+          assert.equal(graph.breadcrumb['@type'], 'BreadcrumbList', file)
+          assert.deepEqual(
+            graph.breadcrumb.itemListElement,
+            [
+              { '@type': 'ListItem', position: 1, name: 'Cult UI Vue', item: root + prefix },
+              { '@type': 'ListItem', position: 2, name: item.title, item: root + path },
+            ],
+            file,
+          )
+        } else assert.equal(graph.breadcrumb, undefined, file)
         assert(head.includes(`rel="canonical" href="${root + path}"`), file)
         assert(head.includes(`property="og:url" content="${root + path}"`), file)
         assert(head.includes(`property="og:image" content="${root}social.png"`), file)
@@ -101,6 +119,13 @@ export function checkPages(homepage) {
       const markdown = read(local(mdLink))
       assert(markdown.startsWith('# ' + item.title + ' · Cult UI Vue\n'), file)
       assert(markdown.includes(prefix ? item.descriptionZh : item.description), file)
+      for (const doc of [html, markdown]) {
+        assert(doc.includes(prefix ? '包含交互示例' : 'Include demo'), file)
+        if (item.id === 'lightboard') {
+          assert(doc.includes('7segment') && doc.includes('08:45'), file)
+          assert(doc.includes(prefix ? '实时时钟' : 'live clock'), file)
+        }
+      }
       assert(html.includes(' add ./' + item.id + '-demo.json'), file)
       for (const framework of ['vite', 'nuxt']) {
         const snippet = demoSnippet(item, framework, !prefix)

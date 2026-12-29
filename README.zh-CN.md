@@ -103,10 +103,10 @@ pnpm preview
 
 ## 使用预编译组件包
 
-已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
+已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 按需导入一个按钮和对应样式即可使用。

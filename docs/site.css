@@ -1932,3 +1932,17 @@ a.lab-doc-url:hover {
     transform: none;
   }
 }
+.lab-measurement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--lab-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  cursor: pointer;
+}
+.lab-measurement input {
+  margin: 0.25rem 0 0;
+  accent-color: var(--lab-accent);
+}

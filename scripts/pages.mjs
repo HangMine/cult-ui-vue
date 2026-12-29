@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { strict as assert } from 'node:assert'
 import { demoSnippet } from '../docs/starters.ts'
 import { jsxConfig, jsxInstall, jsxNote, sourceCommand } from '../docs/usage.ts'
-import { pageCopy, pagePath, publicRoot } from '../docs/seo.ts'
+import { installChoice, pageCopy, pagePath, pageSchema, publicRoot } from '../docs/seo.ts'
 
 const text = (path) => readFileSync(path, 'utf8')
 const escape = (value) =>
@@ -14,7 +14,8 @@ const escape = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 
-function head(copy, root, id, en) {
+function head(copy, root, item, en, verification) {
+  const id = item?.id ?? ''
   const title = escape(copy.title)
   const summary = escape(copy.description)
   const tags = [
@@ -30,9 +31,12 @@ function head(copy, root, id, en) {
     `<meta name="twitter:card" content="${root ? 'summary_large_image' : 'summary'}">`,
   ]
   if (root) {
+    if (!id && en && verification)
+      tags.push(`<meta name="google-site-verification" content="${escape(verification)}">`)
     const url = (english) => escape(root + pagePath(id, english))
     tags.push(
       `<link rel="canonical" href="${url(en)}">`,
+      `<script type="application/ld+json">${pageSchema(root, item, en, copy)}</script>`,
       `<link rel="alternate" hreflang="en" href="${url(true)}">`,
       `<link rel="alternate" hreflang="zh-CN" href="${url(false)}">`,
       `<link rel="alternate" hreflang="x-default" href="${url(true)}">`,
@@ -59,7 +63,8 @@ function content(entries, item, en, base, copy) {
         <pre class="jsx-config"><code>${escape(jsxConfig)}</code></pre>`
       : ''
     const source = escape(text('examples/' + item.id + '.vue').trimEnd())
-    body += `<p><a href="${base}r/${item.id}.json" download>${en ? 'Component source' : '组件源码'}</a>
+    body += `<p>${escape(installChoice(item.id, en))}</p>
+      <p><a href="${base}r/${item.id}.json" download>${en ? 'Component source' : '组件源码'}</a>
       · <a href="${base}r/${item.id}-demo.json" download>${en ? 'Source with demo' : '含示例的源码'}</a></p>
       <h2>${en ? 'Quick start' : '快速接入'}</h2>
       <p>${en ? 'Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.' : '把含示例的源码 JSON 下载到已初始化 shadcn-vue 的项目根目录，执行下方命令。'}</p>
@@ -82,7 +87,7 @@ function content(entries, item, en, base, copy) {
   return `<main class="lab-readable">${body}</main>`
 }
 
-export function writePages({ outDir = 'site', homepage, template }) {
+export function writePages({ outDir = 'site', homepage, template, verification }) {
   const root = publicRoot(homepage)
   const entries = JSON.parse(text('catalog/library.json'))
   const pages = []
@@ -99,7 +104,7 @@ export function writePages({ outDir = 'site', homepage, template }) {
         .replace('<html lang="en">', `<html lang="${en ? 'en' : 'zh-CN'}" data-gallery-root="${base}">`)
         .replace(/(href|src)="\.\/assets\//g, `$1="${base}assets/`)
         .replace(/<meta\s+name="description"[^>]*>\s*/, '')
-        .replace(/<title>[^<]+<\/title>/, () => head(copy, root, id, en))
+        .replace(/<title>[^<]+<\/title>/, () => head(copy, root, item, en, verification))
         .replace(
           '<div id="app"></div>',
           () => `<div id="app">${content(entries, item, en, base, copy)}</div>`,

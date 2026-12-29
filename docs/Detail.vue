@@ -43,6 +43,7 @@ import {
 import Preview from './Preview.vue'
 import AgentDocument from './AgentDocument.vue'
 import { pageLink } from './navigation'
+import { metrics } from './growth'
 
 const Reference = defineAsyncComponent(() => import('./Reference.vue'))
 const props = defineProps<{ item: Entry }>()
@@ -109,6 +110,23 @@ void loadDemo()
 watch(panel, (v) => {
   if (v === 'source' && !source.value) void loadSource()
 })
+let requested: AbortSignal | undefined
+function choosePane(next: typeof panel.value, event: MouseEvent) {
+  requested = event.isTrusted && next !== 'preview' && metrics?.active() ? metrics.signal : undefined
+  panel.value = next
+}
+if (metrics) {
+  watch(
+    [panel, () => !!raw.value],
+    ([tab, ready]) => {
+      if (requested && !requested.aborted && tab !== 'preview' && ready) {
+        metrics?.track('source_view', props.item.id)
+        requested = undefined
+      }
+    },
+    { flush: 'post' },
+  )
+}
 async function useDemo() {
   withDemo.value = true
   await nextTick()
@@ -159,7 +177,7 @@ async function media() {
             v-for="p in panes"
             :key="p.key"
             :aria-pressed="panel === p.key"
-            @click="panel = p.key"
+            @click="choosePane(p.key, $event)"
           >
             <component :is="p.icon" :size="15" />{{ p.label }}
           </button>

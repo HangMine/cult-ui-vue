@@ -5,6 +5,7 @@ import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
 const props = defineProps<{ compact?: boolean; language?: 'zh' | 'en' }>()
+const emit = defineEmits<{ textRendered: [] }>()
 const narrow = useMediaQuery('(max-width: 670px)')
 const width = ref(0)
 // Use the same initial markup for SSR and hydration, then adapt to the measured board.
@@ -84,6 +85,7 @@ function selectPreset(message: string) {
           :update-interval="82"
           :paused="cover || paused || drawing"
           @update:paused="paused = $event"
+          @text-rendered="emit('textRendered')"
           :disable-drawing="!drawing"
           :colors="{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }"
         />

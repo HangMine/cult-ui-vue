@@ -54,6 +54,8 @@ for (const f of [
   'README.zh-CN.md',
   'PORTING.md',
   'CONTRIBUTING.md',
+  'growth/project.json',
+  'growth/README.md',
   'LICENSE',
   'NOTICE.md',
   '.gitattributes',

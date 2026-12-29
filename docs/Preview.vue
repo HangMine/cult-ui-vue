@@ -10,6 +10,8 @@ import {
   type Component,
 } from 'vue'
 import { english, t, type Entry } from './catalog'
+import { metrics } from './growth'
+import { observePreview } from './growth/preview'
 const demos = import.meta.glob<{ default: Component }>('../examples/*.vue')
 const props = defineProps<{ item: Entry; compact?: boolean; immediate?: boolean }>()
 const box = useTemplateRef('box')
@@ -20,6 +22,10 @@ const width = ref(300)
 let intersection: IntersectionObserver | undefined
 let resize: ResizeObserver | undefined
 let frameId = 0
+let interactions: ReturnType<typeof observePreview>
+function rendered() {
+  interactions?.rendered()
+}
 const demo = computed(() =>
   defineAsyncComponent({
     loader: async () => {
@@ -113,7 +119,10 @@ onMounted(() => {
     )
     intersection.observe(box.value)
   } else active.value = true
-  if (!props.compact) return
+  if (!props.compact) {
+    if (metrics) interactions = observePreview(box.value, props.item.id)
+    return
+  }
   const measure = () => {
     width.value = box.value?.clientWidth || 300
     natural.value = frame.value?.offsetHeight || 1
@@ -127,6 +136,7 @@ onMounted(() => {
   if (frame.value) resize.observe(frame.value)
 })
 onBeforeUnmount(() => {
+  interactions?.dispose()
   if (frameId) cancelAnimationFrame(frameId)
   resize?.disconnect()
   intersection?.disconnect()
@@ -140,7 +150,11 @@ onBeforeUnmount(() => {
         <component
           :is="demo"
           :key="item.id"
-          v-bind="item.id === 'lightboard' ? { compact, language: english ? 'en' : 'zh' } : {}"
+          v-bind="
+            item.id === 'lightboard'
+              ? { compact, language: english ? 'en' : 'zh', onTextRendered: rendered }
+              : {}
+          "
         />
         <template #fallback
           ><span class="lab-loading">{{ t('正在加载', 'Loading') }}</span></template

@@ -68,6 +68,8 @@ Edit shared page titles and the home page summary in `docs/seo.ts`. Update both 
 
 ### Public metadata
 
+Optional documentation-site measurement is disabled by default. See `growth/README.md` in the source repository for the event contract, consent controls, build settings and offline browser checks. Run `pnpm test:growth` after a fresh build when changing any of these paths.
+
 The [public gallery](https://hangmine.github.io/cult-ui-vue/) is served from the root of the `gh-pages` branch. The `main` branch contains the source. The header and footer link to the Vue repository. The upstream credit stays in the footer. Forks should set `homepage`, `repository.url` and `bugs.url` in `package.json` to their own HTTPS URLs before deployment. With those fields removed, the registry defaults to `http://localhost:4173/` and the mobile GitHub button opens a local download dialog.
 
 Include any project subdirectory in `homepage`. A build with this URL emits canonical links, language alternates, absolute share URLs and `sitemap.xml`. It emits `robots.txt` only at the host root. Builds without a homepage omit URL-dependent entries.
