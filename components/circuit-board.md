@@ -2,6 +2,8 @@
 
 Follow pulses along circuit traces into a central chip framed by technology cards.
 
+Install circuit-board.json to use the component in your own layout. Choose Include demo (circuit-board-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/circuit-board/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/circuit-board.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/circuit-board-demo.json)
@@ -55,10 +57,10 @@ import { CircuitBoard } from '~~/src/cult-ui/items/circuit-board'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

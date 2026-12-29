@@ -2,6 +2,8 @@
 
 Rotate the compass on a watch face and inspect the heading, altitude and temperature.
 
+Install apple-watch-ultra.json to use the component in your own layout. Choose Include demo (apple-watch-ultra-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/apple-watch-ultra/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/apple-watch-ultra.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/apple-watch-ultra-demo.json)
@@ -41,10 +43,10 @@ import { AppleWatchUltra } from '~~/src/cult-ui/items/apple-watch-ultra'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

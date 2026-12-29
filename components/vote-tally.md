@@ -2,6 +2,8 @@
 
 Compare vote counts in a ranked list and upvote an item beside its description.
 
+Install vote-tally.json to use the component in your own layout. Choose Include demo (vote-tally-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/vote-tally/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/vote-tally.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/vote-tally-demo.json)
@@ -56,10 +58,10 @@ import { VoteTally } from '~~/src/cult-ui/items/vote-tally'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

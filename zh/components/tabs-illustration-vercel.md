@@ -2,6 +2,8 @@
 
 按生成能力切换演示，暂停动画查看不同阶段的画面。
 
+只需要组件时安装 tabs-illustration-vercel.json。想在项目里运行画廊里的 Vue 示例，请选择「包含交互示例」（tabs-illustration-vercel-demo.json），一起安装示例和所需依赖。
+
 Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
 
 [在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/tabs-illustration-vercel/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/tabs-illustration-vercel.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/tabs-illustration-vercel-demo.json)
@@ -55,10 +57,10 @@ import { GenerateAnything } from '~~/src/cult-ui/items/tabs-illustration-vercel'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

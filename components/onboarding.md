@@ -2,6 +2,8 @@
 
 Step through a three-part introduction with a feature carousel and a required choice.
 
+Install onboarding.json to use the component in your own layout. Choose Include demo (onboarding-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/onboarding/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/onboarding.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/onboarding-demo.json)
@@ -51,10 +53,10 @@ import { Onboarding } from '~~/src/cult-ui/items/onboarding'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

@@ -2,6 +2,8 @@
 
 Try an expandable setup wizard that checks the current entry before moving forward.
 
+Install wizard-expandable.json to use the component in your own layout. Choose Include demo (wizard-expandable-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/wizard-expandable/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/wizard-expandable.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/wizard-expandable-demo.json)
@@ -48,10 +50,10 @@ import { WizardExpandable } from '~~/src/cult-ui/items/wizard-expandable'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

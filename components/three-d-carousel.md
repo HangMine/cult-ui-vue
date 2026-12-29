@@ -2,6 +2,8 @@
 
 Rotate a 3D photo carousel with the arrow keys to bring each image to the front.
 
+Install three-d-carousel.json to use the component in your own layout. Choose Include demo (three-d-carousel-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/three-d-carousel/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/three-d-carousel.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/three-d-carousel-demo.json)
@@ -41,10 +43,10 @@ import { ThreeDPhotoCarousel } from '~~/src/cult-ui/items/three-d-carousel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

@@ -2,6 +2,8 @@
 
 展开悬浮便签编辑器，通过同一个按钮再次编辑已保存的内容。
 
+只需要组件时安装 floating-panel.json。想在项目里运行画廊里的 Vue 示例，请选择「包含交互示例」（floating-panel-demo.json），一起安装示例和所需依赖。
+
 Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
 
 [在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/floating-panel/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/floating-panel.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/floating-panel-demo.json)
@@ -45,10 +47,10 @@ import { FloatingPanelRoot } from '~~/src/cult-ui/items/floating-panel'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

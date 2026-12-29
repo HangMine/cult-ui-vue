@@ -6,16 +6,17 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
     <title>LightBoard for Vue 3 · Cult UI Vue</title>
-    <meta name="description" content="LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.">
+    <meta name="description" content="Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.">
     <link rel="alternate" type="text/markdown" href="../lightboard.md">
     <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="LightBoard for Vue 3 · Cult UI Vue">
-    <meta property="og:description" content="LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.">
+    <meta property="og:description" content="Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hangmine.github.io/cult-ui-vue/components/lightboard/","name":"LightBoard for Vue 3 · Cult UI Vue","description":"Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cult UI Vue","item":"https://hangmine.github.io/cult-ui-vue/"},{"@type":"ListItem","position":2,"name":"LightBoard","item":"https://hangmine.github.io/cult-ui-vue/components/lightboard/"}]}}</script>
     <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
     <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/">
     <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
@@ -24,11 +25,12 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-BNXF5ORj.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-C_bZJrD9.css">
+    <script type="module" crossorigin src="../../assets/index-CUZ6ZT8g.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-Br2Y4ZCk.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard for Vue 3</h1><p>LightBoard for Vue 3. Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits. View the API and source.</p><p><a href="../../r/lightboard.json" download>Component source</a>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard for Vue 3</h1><p>Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.</p><p>For a fixed time, install lightboard.json and pass text=&quot;08:45&quot; and font=&quot;7segment&quot;. Update text in your app for a live clock. For the input, pencil and playback controls, choose Include demo (lightboard-demo.json). The example selects the font. LightBoard draws the LED grid.</p>
+      <p><a href="../../r/lightboard.json" download>Component source</a>
       · <a href="../../r/lightboard-demo.json" download>Source with demo</a></p>
       <h2>Quick start</h2>
       <p>Download the source with demo to a project initialized with shadcn-vue. Run this command in the project root.</p>
@@ -55,6 +57,7 @@ import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
 const props = defineProps&lt;{ compact?: boolean; language?: 'zh' | 'en' }&gt;()
+const emit = defineEmits&lt;{ textRendered: [] }&gt;()
 const narrow = useMediaQuery('(max-width: 670px)')
 const width = ref(0)
 // Use the same initial markup for SSR and hydration, then adapt to the measured board.
@@ -134,6 +137,7 @@ function selectPreset(message: string) {
           :update-interval=&quot;82&quot;
           :paused=&quot;cover || paused || drawing&quot;
           @update:paused=&quot;paused = $event&quot;
+          @text-rendered=&quot;emit('textRendered')&quot;
           :disable-drawing=&quot;!drawing&quot;
           :colors=&quot;{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }&quot;
         /&gt;

@@ -2,6 +2,8 @@
 
 Apply an SVG distortion filter over a sunset landscape to create a rippled glass surface.
 
+Install distorted-glass.json to use the component in your own layout. Choose Include demo (distorted-glass-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/distorted-glass/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/distorted-glass.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/distorted-glass-demo.json)
@@ -49,10 +51,10 @@ import { DistortedGlass } from '~~/src/cult-ui/items/distorted-glass'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

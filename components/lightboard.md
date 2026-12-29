@@ -2,6 +2,8 @@
 
 Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.
 
+For a fixed time, install lightboard.json and pass text="08:45" and font="7segment". Update text in your app for a live clock. For the input, pencil and playback controls, choose Include demo (lightboard-demo.json). The example selects the font. LightBoard draws the LED grid.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/lightboard/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/lightboard.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/lightboard-demo.json)
@@ -46,10 +48,10 @@ import { LightBoard } from '~~/src/cult-ui/items/lightboard'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts
@@ -132,6 +134,7 @@ import LightBoardDemo from '~~/src/cult-ui/examples/lightboard.vue'
 - `@update:controlledHoverState (value: boolean) => void`
 - `@update:controlledDrawState (value: PatternCell) => void`
 - `@draw (row: number, column: number, state: PatternCell) => void`
+- `@textRendered () => void`
 
 ## Example
 
@@ -145,6 +148,7 @@ import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
 const props = defineProps<{ compact?: boolean; language?: 'zh' | 'en' }>()
+const emit = defineEmits<{ textRendered: [] }>()
 const narrow = useMediaQuery('(max-width: 670px)')
 const width = ref(0)
 // Use the same initial markup for SSR and hydration, then adapt to the measured board.
@@ -224,6 +228,7 @@ function selectPreset(message: string) {
           :update-interval="82"
           :paused="cover || paused || drawing"
           @update:paused="paused = $event"
+          @text-rendered="emit('textRendered')"
           :disable-drawing="!drawing"
           :colors="{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }"
         />
@@ -471,6 +476,7 @@ const emit = defineEmits<{
   'update:controlledHoverState': [value: boolean]
   'update:controlledDrawState': [value: PatternCell]
   draw: [row: number, column: number, state: PatternCell]
+  textRendered: []
 }>()
 const canvas = useTemplateRef('canvas')
 const hovering = ref(false)
@@ -524,7 +530,7 @@ function setDrawState(state: PatternCell) {
   emit('drawStateChange', state)
 }
 // Store a single tiled strip. Pointer edits are written in strip coordinates, so they scroll with the text.
-function reset() {
+function renderText() {
   const { data, start } = buildBoardPattern(
     props.text,
     rows.value,
@@ -536,13 +542,16 @@ function reset() {
   offset = start
   cursor.value = undefined
   rest = 0
-  paint()
+  return paint()
+}
+function reset() {
+  renderText()
 }
 function paint() {
   const el = canvas.value
-  if (!el || !columns || !cells.value.length) return
+  if (!el || !columns || !el.width || !el.height || !cells.value.length) return
   const ctx = el.getContext('2d')
-  if (!ctx) return
+  if (!ctx || ctx.isContextLost?.()) return
   const size = led.value,
     s = step.value,
     palette = colors.value
@@ -558,6 +567,7 @@ function paint() {
     ctx.lineWidth = 1
     ctx.strokeRect(x * s - 0.5, y * s - 0.5, size + 1, size + 1)
   }
+  return true
 }
 function resize() {
   const el = canvas.value
@@ -590,7 +600,11 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   cancelAnimationFrame(resizeFrame)
 })
-watch([() => props.text, () => props.font, rows], reset)
+watch([() => props.text, () => props.font, rows], ([text], [previous]) => {
+  // A content lifecycle signal, independent of animation frames, playback and drawing.
+  if (renderText() && text !== previous && cells.value.some((row) => row.includes(3)))
+    emit('textRendered')
+})
 watch([step, height], resize, { flush: 'post' })
 watch(colors, paint)
 useFrame(

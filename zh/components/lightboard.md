@@ -2,6 +2,8 @@
 
 输入中文，在灯牌上画画，或输入 12:34 切换到七段数字。
 
+只显示固定时间时，安装 lightboard.json，传入 text="08:45" 和 font="7segment"。要做实时时钟，请在应用中更新 text。需要输入框、画笔和播放按钮时，选择「包含交互示例」（lightboard-demo.json）。示例负责自动选字体，LightBoard 负责绘制点阵。
+
 Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
 
 [在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/lightboard.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/lightboard-demo.json)
@@ -46,10 +48,10 @@ import { LightBoard } from '~~/src/cult-ui/items/lightboard'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts
@@ -132,6 +134,7 @@ import LightBoardDemo from '~~/src/cult-ui/examples/lightboard.vue'
 - `@update:controlledHoverState (value: boolean) => void`
 - `@update:controlledDrawState (value: PatternCell) => void`
 - `@draw (row: number, column: number, state: PatternCell) => void`
+- `@textRendered () => void`
 
 ## 示例代码
 
@@ -145,6 +148,7 @@ import { useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { Play, Pause, Pencil, RotateCcw } from '@lucide/vue'
 
 const props = defineProps<{ compact?: boolean; language?: 'zh' | 'en' }>()
+const emit = defineEmits<{ textRendered: [] }>()
 const narrow = useMediaQuery('(max-width: 670px)')
 const width = ref(0)
 // Use the same initial markup for SSR and hydration, then adapt to the measured board.
@@ -224,6 +228,7 @@ function selectPreset(message: string) {
           :update-interval="82"
           :paused="cover || paused || drawing"
           @update:paused="paused = $event"
+          @text-rendered="emit('textRendered')"
           :disable-drawing="!drawing"
           :colors="{ textBright: '#48ffaf', drawLine: '#ffe37c', background: '#142b26' }"
         />
@@ -471,6 +476,7 @@ const emit = defineEmits<{
   'update:controlledHoverState': [value: boolean]
   'update:controlledDrawState': [value: PatternCell]
   draw: [row: number, column: number, state: PatternCell]
+  textRendered: []
 }>()
 const canvas = useTemplateRef('canvas')
 const hovering = ref(false)
@@ -524,7 +530,7 @@ function setDrawState(state: PatternCell) {
   emit('drawStateChange', state)
 }
 // Store a single tiled strip. Pointer edits are written in strip coordinates, so they scroll with the text.
-function reset() {
+function renderText() {
   const { data, start } = buildBoardPattern(
     props.text,
     rows.value,
@@ -536,13 +542,16 @@ function reset() {
   offset = start
   cursor.value = undefined
   rest = 0
-  paint()
+  return paint()
+}
+function reset() {
+  renderText()
 }
 function paint() {
   const el = canvas.value
-  if (!el || !columns || !cells.value.length) return
+  if (!el || !columns || !el.width || !el.height || !cells.value.length) return
   const ctx = el.getContext('2d')
-  if (!ctx) return
+  if (!ctx || ctx.isContextLost?.()) return
   const size = led.value,
     s = step.value,
     palette = colors.value
@@ -558,6 +567,7 @@ function paint() {
     ctx.lineWidth = 1
     ctx.strokeRect(x * s - 0.5, y * s - 0.5, size + 1, size + 1)
   }
+  return true
 }
 function resize() {
   const el = canvas.value
@@ -590,7 +600,11 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   cancelAnimationFrame(resizeFrame)
 })
-watch([() => props.text, () => props.font, rows], reset)
+watch([() => props.text, () => props.font, rows], ([text], [previous]) => {
+  // A content lifecycle signal, independent of animation frames, playback and drawing.
+  if (renderText() && text !== previous && cells.value.some((row) => row.includes(3)))
+    emit('textRendered')
+})
 watch([step, height], resize, { flush: 'post' })
 watch(colors, paint)
 useFrame(

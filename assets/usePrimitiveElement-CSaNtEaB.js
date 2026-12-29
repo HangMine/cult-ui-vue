@@ -1,0 +1,1 @@
+import{a as e}from"./useAgentRegistration-DP4MBSUR.js";import{Q as t,qt as n}from"./index-CUZ6ZT8g.js";function r(){let r=n();return{primitiveElement:r,currentElement:t(()=>e(r.value))}}export{r as t};

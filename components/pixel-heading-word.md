@@ -2,6 +2,8 @@
 
 Hover over a headline to switch the entire word from square pixels to circular dots.
 
+Install pixel-heading-word.json to use the component in your own layout. Choose Include demo (pixel-heading-word-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/pixel-heading-word/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/pixel-heading-word.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/pixel-heading-word-demo.json)
@@ -43,10 +45,10 @@ import { PixelHeadingWord } from '~~/src/cult-ui/items/pixel-heading-word'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

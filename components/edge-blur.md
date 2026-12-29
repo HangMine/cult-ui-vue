@@ -2,6 +2,8 @@
 
 Soften the top and bottom of a landscape with stacked blur layers and gradient masks.
 
+Install edge-blur.json to use the component in your own layout. Choose Include demo (edge-blur-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/edge-blur/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/edge-blur.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/edge-blur-demo.json)
@@ -46,10 +48,10 @@ import { EdgeBlur } from '~~/src/cult-ui/items/edge-blur'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

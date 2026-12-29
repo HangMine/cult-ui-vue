@@ -2,6 +2,8 @@
 
 把工作区名称、输入框和帮助文字关联起来，查看校验未通过时的提示。
 
+只需要组件时安装 halo-field.json。想在项目里运行画廊里的 Vue 示例，请选择「包含交互示例」（halo-field-demo.json），一起安装示例和所需依赖。
+
 Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
 
 [在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/halo-field/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/halo-field.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/halo-field-demo.json)
@@ -46,10 +48,10 @@ import { HaloField } from '~~/src/cult-ui/items/halo-field'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

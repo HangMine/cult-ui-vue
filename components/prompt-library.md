@@ -2,6 +2,8 @@
 
 Search saved prompts, create a template and insert it into the current draft.
 
+Install prompt-library.json to use the component in your own layout. Choose Include demo (prompt-library-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/prompt-library/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/prompt-library.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/prompt-library-demo.json)
@@ -74,10 +76,10 @@ import PromptLibraryShadcn from './cult-ui/shadcn/PromptLibraryShadcn.vue'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

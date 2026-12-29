@@ -2,6 +2,8 @@
 
 Submit a search, watch the loading indicator and clear the field to start over.
 
+Install halo-search.json to use the component in your own layout. Choose Include demo (halo-search-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/halo-search/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/halo-search.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/halo-search-demo.json)
@@ -42,10 +44,10 @@ import { HaloSearchInput } from '~~/src/cult-ui/items/halo-search'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

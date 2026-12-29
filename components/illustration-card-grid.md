@@ -2,6 +2,8 @@
 
 Combine gateway diagrams and feature cards to explain model access, routing and failover.
 
+Install illustration-card-grid.json to use the component in your own layout. Choose Include demo (illustration-card-grid-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/illustration-card-grid/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/illustration-card-grid.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/illustration-card-grid-demo.json)
@@ -55,10 +57,10 @@ import { IllustrationCardGrid } from '~~/src/cult-ui/items/illustration-card-gri
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

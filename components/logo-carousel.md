@@ -2,6 +2,8 @@
 
 Rotate logos independently in four columns while keeping the grid in place.
 
+Install logo-carousel.json to use the component in your own layout. Choose Include demo (logo-carousel-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/logo-carousel/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/logo-carousel.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/logo-carousel-demo.json)
@@ -55,10 +57,10 @@ import { LogoCarousel } from '~~/src/cult-ui/items/logo-carousel'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

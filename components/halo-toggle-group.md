@@ -2,6 +2,8 @@
 
 Pick a text alignment with an icon group that keeps one option selected at a time.
 
+Install halo-toggle-group.json to use the component in your own layout. Choose Include demo (halo-toggle-group-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/halo-toggle-group/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/halo-toggle-group.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/halo-toggle-group-demo.json)
@@ -46,10 +48,10 @@ import { HaloToggleGroup } from '~~/src/cult-ui/items/halo-toggle-group'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

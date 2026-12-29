@@ -2,6 +2,8 @@
 
 拖动三维地球仪，或用方向键旋转，查看网络地图上的城市标记。
 
+只需要组件时安装 globe.json。想在项目里运行画廊里的 Vue 示例，请选择「包含交互示例」（globe-demo.json），一起安装示例和所需依赖。
+
 Cult UI 的独立 Vue 3 移植版。示例使用 TypeScript，组件可按需导入。原项目使用 React。
 
 [在线示例](https://hangmine.github.io/cult-ui-vue/zh/components/globe/) · [源码 JSON](https://hangmine.github.io/cult-ui-vue/r/globe.json) · [含示例的 JSON](https://hangmine.github.io/cult-ui-vue/r/globe-demo.json)
@@ -46,10 +48,10 @@ import { MarketingHeroGlobe } from '~~/src/cult-ui/items/globe'
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts

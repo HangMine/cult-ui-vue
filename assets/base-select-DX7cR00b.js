@@ -1,0 +1,1 @@
+import{et as e,st as i,tn as n,wt as r}from"./index-CUZ6ZT8g.js";import{t}from"./base-select-f3z4QroB.js";var a=i({__name:`base-select`,setup(i){return(i,a)=>(r(),e(n(t),{"default-value":`light`,label:`Theme`,items:[{label:`Light`,value:`light`},{label:`Dark`,value:`dark`},{label:`System`,value:`system`}]}))}});export{a as default};

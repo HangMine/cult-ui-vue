@@ -2,6 +2,8 @@
 
 Compare an email field with a pill-shaped search box and a built-in clear button.
 
+Install border-beam-input.json to use the component in your own layout. Choose Include demo (border-beam-input-demo.json) to get the Vue example and its dependencies too.
+
 An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/border-beam-input/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/border-beam-input.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/border-beam-input-demo.json)
@@ -42,10 +44,10 @@ import { BorderBeamInput } from '~~/src/cult-ui/items/border-beam-input'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.1.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.1.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.1.tgz
+npm install ./cult-ui-vue-0.2.2.tgz
 ```
 
 ```ts
