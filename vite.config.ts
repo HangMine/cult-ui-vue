@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { existsSync, readdirSync } from 'node:fs'
 import vue from '@vitejs/plugin-vue'
 import jsx from '@vitejs/plugin-vue-jsx'
+import { noticeKit } from './docs/usage.ts'
 
 export default defineConfig({
   base: './',
@@ -37,7 +38,7 @@ export default defineConfig({
               : []
           const files = [
             ...list('site').filter(
-              (name) => ['credits.txt', 'llms.txt'].includes(name) || name.endsWith('.tgz'),
+              (name) => ['credits.txt', 'llms.txt', noticeKit].includes(name) || name.endsWith('.tgz'),
             ),
             ...list('site/r')
               .filter((name) => name.endsWith('.json'))

@@ -50,6 +50,10 @@ Keep example-only imports in `src/demo/`. An example uses a relative import like
 
 The project reads `peerDependencies.vue` from `package.json` for the gallery installer, registry and consumer tests. The support floor is tested with both the installed tarball and selected CLI items. Keep the range in both READMEs current. Run `pnpm test:distribution` after the offline build to compare the package, documentation and registry.
 
+### Verify attribution after installation
+
+Run `pnpm build:registry` and `pnpm test:cli` after changing the registry format or its notices. The test compares text written by shadcn-vue against the original files and checks the offline repair kit with a modified component. A successful CLI exit or a nonempty manifest alone cannot detect a notice reduced to a newline. Keep the empty statement in the text wrapper until those installation checks pass without it.
+
 ### Test the shadcn-vue registry
 
 After `pnpm build`, run `pnpm test:shadcn` for Vite and `pnpm test:shadcn:nuxt` for Nuxt 4. Both tests use new projects in `artifacts/`, a local HTTP registry, the published shadcn-vue CLI and its stdio MCP server. They fetch npm packages and upstream UI controls. They do not edit your editor settings.

@@ -4,6 +4,7 @@ import { deflateSync } from 'node:zlib'
 import { build } from 'vite'
 import assert from 'node:assert/strict'
 import { documentPath } from '../docs/seo.ts'
+import { noticeKit } from '../docs/usage.ts'
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const registry = read('site/r/registry.json')
@@ -76,6 +77,7 @@ assert(end > 0)
 html =
   html.slice(0, end) +
   embedded('archive', archive) +
+  embedded('notices', readFileSync('site/' + noticeKit)) +
   embedded('registry', sources) +
   embedded('documents', documents) +
   embedded('credits', readFileSync('site/credits.txt')) +

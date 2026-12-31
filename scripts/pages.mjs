@@ -3,8 +3,26 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { strict as assert } from 'node:assert'
 import { demoSnippet } from '../docs/starters.ts'
-import { jsxConfig, jsxInstall, jsxNote, sourceCommand } from '../docs/usage.ts'
-import { installChoice, pageCopy, pagePath, pageSchema, publicRoot } from '../docs/seo.ts'
+import {
+  jsxConfig,
+  jsxInstall,
+  jsxNote,
+  noticeCheck,
+  noticeHelp,
+  noticeKit,
+  sourceCommand,
+} from '../docs/usage.ts'
+import {
+  galleryHeading,
+  installChoice,
+  lightboardHeading,
+  lightboardLink,
+  lightboardQuestions,
+  pageCopy,
+  pagePath,
+  pageSchema,
+  publicRoot,
+} from '../docs/seo.ts'
 
 const text = (path) => readFileSync(path, 'utf8')
 const escape = (value) =>
@@ -55,7 +73,12 @@ function content(entries, item, en, base, copy) {
   const link = (id = '', english = en) => base + pagePath(id, english)
   const other = `<a href="${link(item?.id, !en)}" lang="${en ? 'zh-CN' : 'en'}">${en ? '简体中文' : 'English'}</a>`
   const nav = `<nav><a href="${link()}">Cult UI Vue</a> · ${other} · <a href="${link()}llms.txt">llms.txt</a>${item ? ' · <a href="../' + item.id + '.md">Markdown</a>' : ''}</nav>`
-  const title = item ? item.title + (en ? ' for Vue 3' : ' · ' + item.zh) : 'Cult UI Vue'
+  const board = item?.id === 'lightboard'
+  const title = board
+    ? lightboardHeading(en)
+    : item
+      ? item.title + (en ? ' for Vue 3' : ' · ' + item.zh)
+      : galleryHeading(en).join('')
   let body = `${nav}<h1>${escape(title)}</h1><p>${escape(copy.description)}</p>`
   if (item) {
     const jsx = item.jsx
@@ -63,7 +86,12 @@ function content(entries, item, en, base, copy) {
         <pre class="jsx-config"><code>${escape(jsxConfig)}</code></pre>`
       : ''
     const source = escape(text('examples/' + item.id + '.vue').trimEnd())
-    body += `<p>${escape(installChoice(item.id, en))}</p>
+    const intro = board
+      ? lightboardQuestions(en)
+          .map(({ question, answer }) => `<h2>${escape(question)}</h2><p>${escape(answer)}</p>`)
+          .join('\n')
+      : `<p>${escape(installChoice(item.id, en))}</p>`
+    body += `${intro}
       <p><a href="${base}r/${item.id}.json" download>${en ? 'Component source' : '组件源码'}</a>
       · <a href="${base}r/${item.id}-demo.json" download>${en ? 'Source with demo' : '含示例的源码'}</a></p>
       <h2>${en ? 'Quick start' : '快速接入'}</h2>
@@ -72,14 +100,17 @@ function content(entries, item, en, base, copy) {
       ${jsx}
       <h3>Vite · src/App.vue</h3><pre class="vite"><code>${escape(demoSnippet(item, 'vite', en))}</code></pre>
       <h3>Nuxt 4 · app/app.vue</h3><pre class="nuxt"><code>${escape(demoSnippet(item, 'nuxt', en))}</code></pre>
-      <details><summary>${en ? 'Original example from the gallery repository' : '查看演示站仓库内的原始示例'}</summary><pre><code>${source}</code></pre></details>`
+      <details><summary>${en ? 'Original example from the gallery repository' : '查看演示站仓库内的原始示例'}</summary><pre><code>${source}</code></pre></details>
+      <details><summary>${en ? 'Empty license files after an earlier install?' : '旧版安装后许可证为空？'}</summary>
+      <p><a href="${base}${noticeKit}">${en ? 'Download the notice repair kit' : '下载说明文件补齐包'} (ZIP)</a> ${escape(noticeHelp(en))}</p>
+      <pre class="notice-check"><code>${escape(noticeCheck)}</code></pre></details>`
   } else {
     body +=
       '<ul>' +
       entries
         .map(
           (entry) =>
-            `<li><a href="${link(entry.id)}">${escape(entry.title)}</a> · ${escape(en ? entry.group : entry.zh)}</li>`,
+            `<li><a href="${link(entry.id)}">${escape(entry.title)}${entry.id === 'lightboard' ? ' · ' + escape(lightboardLink(en)) : ''}</a> · ${escape(en ? entry.group : entry.zh)}</li>`,
         )
         .join('\n') +
       '</ul>'

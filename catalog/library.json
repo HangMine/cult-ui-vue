@@ -2506,8 +2506,8 @@
     "zh": "LED 点阵灯牌",
     "group": "Typography",
     "slug": "lightboard",
-    "description": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
-    "descriptionZh": "输入中文，在灯牌上画画，或输入 12:34 切换到七段数字。",
+    "description": "Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.",
+    "descriptionZh": "输入你附近的站名，再试试 08:45。示例会自动切换到七段数字。",
     "parts": [],
     "extra": false
   },

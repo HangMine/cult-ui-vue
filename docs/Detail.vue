@@ -32,6 +32,7 @@ import QuickStart from './QuickStart.vue'
 import RunExample from './RunExample.vue'
 import {
   items,
+  english,
   original,
   groupName,
   t,
@@ -43,6 +44,7 @@ import {
 import Preview from './Preview.vue'
 import AgentDocument from './AgentDocument.vue'
 import { pageLink } from './navigation'
+import { lightboardHeading, lightboardQuestions } from './seo'
 import { metrics } from './growth'
 
 const Reference = defineAsyncComponent(() => import('./Reference.vue'))
@@ -153,7 +155,10 @@ async function media() {
       <span>{{ item.title }}</span>
     </div>
     <div class="lab-detail-head">
-      <h1>{{ item.title }}<b>.</b></h1>
+      <h1 v-if="item.id === 'lightboard'" class="lab-board-heading">
+        {{ lightboardHeading(english) }}<b aria-hidden="true">.</b>
+      </h1>
+      <h1 v-else>{{ item.title }}<b>.</b></h1>
       <div class="lab-actions">
         <AgentDocument :id="item.id" compact />
         <button
@@ -307,6 +312,13 @@ async function media() {
       v-model:with-demo="withDemo"
       @install="$emit('install', !usingSource ? 'package' : withDemo ? 'demo' : 'component')"
     />
+    <section v-if="item.id === 'lightboard'" class="lab-board-answers" aria-labelledby="board-help">
+      <h2 id="board-help">{{ t('灯牌常见问题', 'LightBoard questions') }}</h2>
+      <details v-for="entry in lightboardQuestions(english)" :key="entry.question">
+        <summary>{{ entry.question }}</summary>
+        <p>{{ entry.answer }}</p>
+      </details>
+    </section>
     <Reference :item="item" />
     <div v-if="item.parts.length" class="lab-meta">
       <b>{{ t('组合接口', 'Parts') }}</b><code v-for="name in item.parts" :key="name">{{ name }}</code>

@@ -13,7 +13,7 @@ pnpm test:distribution
 pnpm test:growth
 ```
 
-The checks cover default-off distribution, the static URL-prefix verification tag, both campaign placements, consent by mouse, keyboard or touch, visibility, IME composition, an unavailable canvas, copy failure, route changes and outbound targets. A script calling `.click()` on a checkbox or its label must not grant consent. A cached page must discard a visit when its saved state is missing or has changed. These tests cannot confirm cloud permissions, CORS, remote ingestion, geographic availability or real traffic.
+The checks cover default-off distribution, the static URL-prefix verification tag, all three campaign placements, consent by mouse, keyboard or touch, visibility, IME composition, an unavailable canvas, copy failure, route changes and outbound targets. A script calling `.click()` on a checkbox or its label must not grant consent. A cached page must discard a visit when its saved state is missing or has changed. These tests cannot confirm cloud permissions, CORS, remote ingestion, geographic availability or real traffic.
 
 ## Build boundaries
 
@@ -47,6 +47,7 @@ The activation metric is specific to LightBoard. Other pages support exploration
 ## Scope and privacy
 
 - On the approved first-party site only, an enabled build shows an optional bilingual checkbox above the footer. It starts unchecked. No events are sent before consent or replayed from that period. Unchecking stops new events and clears the tab's visit state. An inactive visit expires after 30 minutes. An opt-in sample can differ substantially from overall traffic.
+- Reddit uses the English LightBoard page. The weekly submission issue and the Juejin article share the Chinese page, with distinct source and content values. A mapping only reserves a placement. Publish tagged links only after the deployed gallery recognizes them. Never reuse the submission issue tag for an editorial link.
 - The first approved target and complete UTM combination are matched before route normalization. The client keeps an approved placement code in memory, drops unrecognized values, and never fills an unknown source from internal navigation. Known placements must be maintained in the mapping. A version change starts a new campaign only when the campaign code changes.
 - A random visit ID, sequence, time and action markers live in session storage after consent. If storage is unavailable, state remains in memory. Actions are deduplicated per component and visit, with a separate marker for the first goal after activation. PostHog queries aggregate by visit before reporting. Entry dates are grouped in UTC+8.
 - The adapter uses [PostHog Capture v1](https://posthog.com/docs/api/capture-v1) directly with person processing disabled. It sends approved event names, page IDs, locale, placement codes and technical visit fields. There is no general autocapture, session replay, clipboard payload, input text, full URL, referrer or user account. The browser still exposes network metadata to the service. DNT, GPC, browser automation and iframes disable the client.

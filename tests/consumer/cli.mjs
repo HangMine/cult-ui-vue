@@ -5,6 +5,8 @@ import { install } from './install.mjs'
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { consumerOptions } from './registry-server.mjs'
+import { cliVersion } from '../../docs/usage.ts'
+import { checkInstalledNotices, checkRecovery } from './notices.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
@@ -17,6 +19,9 @@ const names = [
   'halo-select',
   'feature-carousel',
   'dither-image',
+  'globe',
+  'pixel-heading-word',
+  'lightboard',
 ]
 mkdirSync('artifacts', { recursive: true })
 const cwd = mkdtempSync(resolve('artifacts/cli-test-'))
@@ -32,7 +37,7 @@ save('package.json', {
   private: true,
   type: 'module',
   dependencies: { vue: metadata.peerDependencies.vue.slice(1) },
-  devDependencies: { 'shadcn-vue': '2.9.0' },
+  devDependencies: { 'shadcn-vue': cliVersion },
 })
 install(opts)
 const cli = resolve(cwd, 'node_modules/shadcn-vue/dist/index.js')
@@ -40,16 +45,9 @@ for (const group of [names.slice(0, 2), names.slice(2)]) {
   run(cli, 'add', ...group.map((name) => '../../site/r/' + name + '-demo.json'), '--yes', '--overwrite')
 }
 const modules = names.map((name) => 'src/cult-ui/examples/' + name + '.vue')
-for (const file of [
-  ...modules,
-  'src/cult-ui/LICENSE.txt',
-  'src/cult-ui/NOTICE.txt',
-  'src/cult-ui/licenses/metal-fx.txt',
-  'src/cult-ui/licenses/border-beam.txt',
-  'src/cult-ui/licenses/paper-shaders-notice.txt',
-]) {
-  assert(existsSync(resolve(cwd, file)), file)
-}
+for (const file of modules) assert(existsSync(resolve(cwd, file)), file)
+const notices = checkInstalledNotices(cwd, true)
+checkRecovery(cwd)
 save('tsconfig.json', {
   compilerOptions: {
     target: 'ES2022',
@@ -126,8 +124,11 @@ try {
     assert.match(await image.getAttribute('src'), /^data:image\//)
   }
   assert.deepEqual(errors, [])
-  console.log('shadcn-vue 2.9.0 installed, typechecked, built and mounted', names.join(', '))
-  writeFileSync('artifacts/cli-report.json', JSON.stringify({ cli: '2.9.0', names, errors }, null, 2))
+  console.log('shadcn-vue', cliVersion, 'installed, typechecked, built and mounted', names.join(', '))
+  writeFileSync(
+    'artifacts/cli-report.json',
+    JSON.stringify({ cli: cliVersion, names, notices, errors }, null, 2),
+  )
 } finally {
   await browser.close()
   server.httpServer.closeAllConnections()

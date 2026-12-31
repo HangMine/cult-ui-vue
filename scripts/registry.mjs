@@ -5,11 +5,13 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { zipSync } from 'fflate'
+import { noticeSources, noticeText } from './restore-notices.mjs'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { writeAgentDocs } from './agent-docs.mjs'
 import { blockFiles, integrations } from '../registry/integrations.ts'
-import { entryFile, itemName } from '../docs/usage.ts'
+import { entryFile, itemName, noticeCheck, noticeHelp, noticeKit } from '../docs/usage.ts'
 const read = (p) => readFileSync(p, 'utf8').replaceAll('\r', '')
 const json = (p) => JSON.parse(read(p))
 const pkg = json('package.json')
@@ -33,13 +35,11 @@ function asFile(target, content) {
 }
 // Until a public site is configured, identify this project's local Vite preview.
 const homepage = pkg.homepage || 'http://localhost:4173/'
-// The CLI also runs its import transformer on registry:file text documents.
-// Comments preserve attribution verbatim and keep that parser from treating it as code.
-const license = (name, source) => asFile(name, '/*\n' + read(source).trimEnd() + '\n*/\n')
+const license = (name) => asFile(name, noticeText(name))
 const manifest = [],
   examples = [],
   blocks = []
-const baseLicenses = [license('LICENSE.txt', 'LICENSE')]
+const baseLicenses = [license('LICENSE.txt')]
 // Split imports from the full library into the subpaths actually used by a demo.
 // Parse only JavaScript declarations. Displayed code samples must remain unchanged.
 const owners = new Map(entries.flatMap((e) => [e.component, ...e.parts].map((n) => [n, e.id])))
@@ -203,20 +203,16 @@ function declaration(name, entry, demo = false) {
     )
   })
   const licenses = [...baseLicenses]
-  if (styleList.includes('pixel.css'))
-    licenses.push(license('licenses/geist-pixel.txt', 'src/fonts/LICENSE.txt'))
-  if (styleList.includes('dither-matrix.css'))
-    licenses.push(license('licenses/dither-plugin.txt', 'licenses/dither-plugin.txt'))
-  if (files.includes('shared/metal/runtime.ts'))
-    licenses.push(license('licenses/metal-fx.txt', 'licenses/metal-fx.txt'))
-  if (files.includes('shared/beam/styles.ts'))
-    licenses.push(license('licenses/border-beam.txt', 'licenses/border-beam.txt'))
-  if (files.includes('shared/land.ts')) licenses.push(license('licenses/cobe.txt', 'licenses/cobe.txt'))
+  if (styleList.includes('pixel.css')) licenses.push(license('licenses/geist-pixel.txt'))
+  if (styleList.includes('dither-matrix.css')) licenses.push(license('licenses/dither-plugin.txt'))
+  if (files.includes('shared/metal/runtime.ts')) licenses.push(license('licenses/metal-fx.txt'))
+  if (files.includes('shared/beam/styles.ts')) licenses.push(license('licenses/border-beam.txt'))
+  if (files.includes('shared/land.ts')) licenses.push(license('licenses/cobe.txt'))
   if (deps.includes('@paper-design/shaders')) {
     for (const name of ['paper-shaders', 'paper-shaders-notice'])
-      licenses.push(license('licenses/' + name + '.txt', 'licenses/' + name + '.txt'))
+      licenses.push(license('licenses/' + name + '.txt'))
   }
-  licenses.push(license('NOTICE.txt', 'NOTICE.md'))
+  licenses.push(license('NOTICE.txt'))
   const tsx = files.some((f) => f.endsWith('.tsx'))
   const slug = itemName(name, demo ? 'demo' : 'component')
   const result = {
@@ -269,6 +265,30 @@ save('registry', {
 })
 assert.equal(blocks.length, Object.keys(integrations).length)
 writeAgentDocs({ entries, examples, blocks, pkg })
+// Preserve the source layout so the same offline repair command works in both downloads.
+const kit = ['scripts/restore-notices.mjs', ...Object.values(noticeSources)]
+const instructions = [
+  'Cult UI Vue ' + pkg.version,
+  '',
+  noticeHelp(true),
+  '',
+  noticeHelp(false),
+  '',
+  noticeCheck,
+  '',
+]
+writeFileSync(
+  'site/' + noticeKit,
+  zipSync(
+    {
+      'README.txt': Buffer.from(instructions.join('\n')),
+      ...Object.fromEntries(kit.map((path) => [path, readFileSync(path)])),
+    },
+    {
+      mtime: new Date(2020, 0, 1),
+    },
+  ),
+)
 mkdirSync('artifacts', { recursive: true })
 writeFileSync('artifacts/registry-report.json', JSON.stringify(report, null, 2) + '\n')
 console.log(

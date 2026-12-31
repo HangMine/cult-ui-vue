@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { isImeKey } from '../src/shared/keyboard'
+import { galleryHeading, lightboardLink } from './seo'
 import {
   entryFor,
   followPage,
@@ -128,6 +129,7 @@ const list = computed(() =>
       : sorted.value,
 )
 const results = computed(() => sorted.value.filter((i) => matches(i, query.value.trim())))
+const heading = computed(() => galleryHeading(english.value))
 const navTitle = computed(() =>
   selection.value
     ? selection.value.title
@@ -357,9 +359,9 @@ watchEffect(() => {
               <div class="lab-kicker">
                 <i />{{ t('独立 Vue 3 移植 · TypeScript', 'Independent Vue 3 port · TypeScript') }}
               </div>
-              <h1 v-if="!selectedGroup && !saved">
-                {{ t('组件', 'Component') }}<span>{{ t('画廊', ' gallery') }}</span
-                ><b>.</b>
+              <h1 v-if="!selectedGroup && !saved" class="lab-gallery-heading">
+                {{ heading[0] }}<span>{{ heading[1] }}</span
+                ><b aria-hidden="true">.</b>
               </h1>
               <h1 v-else>{{ navTitle }}<b>.</b></h1>
               <p v-if="saved">{{ t('收藏保存在这台设备上。', 'Bookmarks stay on this device.') }}</p>
@@ -404,7 +406,10 @@ watchEffect(() => {
                 <div class="lab-tile-info">
                   <div>
                     <h2>{{ item.title }}</h2>
-                    <span>{{ english ? groupName(item.group) : item.zh }}</span>
+                    <span v-if="item.id === 'lightboard'" class="lab-try-board">{{
+                      lightboardLink(english)
+                    }}</span>
+                    <span v-else>{{ english ? groupName(item.group) : item.zh }}</span>
                   </div>
                   <ChevronRight :size="16" />
                 </div>

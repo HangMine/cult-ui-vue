@@ -82,10 +82,15 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       for (const issue of issues) report.errors.push([id, issue])
       report.pages++
     }
-    async function get(label, path, role = 'link') {
+    async function get(
+      label,
+      path,
+      role = 'link',
+      scope = current === 'home' ? page : page.getByRole('dialog'),
+    ) {
       const [download] = await Promise.all([
         page.waitForEvent('download'),
-        (current === 'home' ? page : page.getByRole('dialog')).getByRole(role, { name: label }).click(),
+        scope.getByRole(role, { name: label }).click(),
       ])
       const local = await download.path()
       assert.equal(download.suggestedFilename(), path.split('/').at(-1))
@@ -100,6 +105,9 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       if (item.id !== 'hero-heatmap') await open(item.id)
     }
     await open('hero-heatmap')
+    const quick = page.locator('.quick')
+    await quick.getByText('Empty license files after an earlier install?', { exact: true }).click()
+    await get(/Download the notice repair kit/, 'cult-ui-vue-notices.zip', 'link', quick)
     const item = catalog.find((item) => item.id === 'hero-heatmap')
     const files = playground(
       prepareDemo(item, JSON.parse(readFileSync('site/r/hero-heatmap-demo.json', 'utf8'))),

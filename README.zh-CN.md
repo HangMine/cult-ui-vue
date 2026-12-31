@@ -22,11 +22,21 @@ import { LightBoard } from './cult-ui/items/lightboard'
 </script>
 
 <template>
-  <LightBoard text="12:34" font="7segment" />
+  <LightBoard text="08:45" font="7segment" />
 </template>
 ```
 
 如果使用 Nuxt 4 默认目录，请在 `app/app.vue` 中从 `~~/src/cult-ui/items/lightboard` 导入。CLI 会把源码放在项目根目录下的 `src/cult-ui`。想同时获取可编辑的示例，把命令中的文件名换成 `lightboard-demo.json` 即可。
+
+### 补齐旧版安装留下的空白声明
+
+如果之前用 shadcn-vue 安装后，`src/cult-ui` 下的 `LICENSE.txt`、`NOTICE.txt` 或第三方声明是空的，请[下载补齐包](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip)并解压。在解压后的目录或本仓库根目录中，用 Node 24.18 执行检查。将引号内的路径替换成应用的项目根目录。
+
+```sh
+node scripts/restore-notices.mjs "/path/to/your/project"
+```
+
+核对清单后，在同一条命令末尾加上 `--apply` 即可离线补齐。工具只写入已识别的空声明文件，跳过缺失文件、链接、已有正文和所有组件代码。若曾修改组件，请避免用 `--overwrite` 覆盖整个安装目录。
 
 ### 配置 @cult-ui-vue 命名空间
 
@@ -56,7 +66,9 @@ npx shadcn-vue@2.9.0 add @cult-ui-vue/prompt-library-shadcn
 
 ## 先试试 LightBoard
 
-在手机上点「中文」「英文」或「数字」就能切换灯牌预设。也可以输入 `你好 Vue`，再输入 `12:34` 切换到七段数字，或点铅笔直接在灯牌上画画。想看布局动画可以打开[灵动岛](https://hangmine.github.io/cult-ui-vue/zh/components/dynamic-island/)，想试键盘操作可以打开[光晕选择器](https://hangmine.github.io/cult-ui-vue/zh/components/halo-select/)。
+试着输入你附近的站名，再输入 `08:45`。示例会自动切换到七段数字。自己接入时，请指定 `font="7segment"`，需要实时时钟时还要持续更新 `text`。手机上也能切换预设，或点铅笔直接在灯牌上画画。
+
+想看布局动画可以打开[灵动岛](https://hangmine.github.io/cult-ui-vue/zh/components/dynamic-island/)，想试键盘操作可以打开[光晕选择器](https://hangmine.github.io/cult-ui-vue/zh/components/halo-select/)。
 
 ### 本地启动
 
@@ -103,10 +115,10 @@ pnpm preview
 
 ## 使用预编译组件包
 
-已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
+已有项目需使用 Vue **`^3.5.22`**，即 3.5.22 或更高的 3.x 版本。预编译组件包通过压缩包分发，尚未发布到 npm。将 [cult-ui-vue-0.2.3.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.3.tgz) 下载到项目根目录，也可以从本地构建的 `site/` 目录复制，接着运行
 
 ```sh
-npm install ./cult-ui-vue-0.2.2.tgz
+npm install ./cult-ui-vue-0.2.3.tgz
 ```
 
 按需导入一个按钮和对应样式即可使用。

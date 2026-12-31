@@ -4,8 +4,21 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { prepareDemo } from '../docs/demo.ts'
 import { demoSnippet } from '../docs/starters.ts'
-import { publicRoot } from '../docs/seo.ts'
-import { jsxConfig, jsxInstall, registryConfig, remoteCommand, sourceImport } from '../docs/usage.ts'
+import {
+  galleryHeading,
+  lightboardHeading,
+  lightboardLink,
+  lightboardQuestions,
+  publicRoot,
+} from '../docs/seo.ts'
+import {
+  jsxConfig,
+  jsxInstall,
+  noticeKit,
+  registryConfig,
+  remoteCommand,
+  sourceImport,
+} from '../docs/usage.ts'
 import { integrations } from '../registry/integrations.ts'
 import { clients, mcpConfig } from '../docs/mcp.ts'
 
@@ -25,6 +38,10 @@ export function checkPages(homepage) {
     const prefix = lang === 'en' ? '' : 'zh/'
     const home = read('site/' + prefix + 'index.html')
     const index = read('site/' + prefix + 'llms.txt')
+    const en = lang === 'en'
+    assert(home.includes('<h1>' + galleryHeading(en).join('') + '</h1>'))
+    assert(home.includes('LightBoard · ' + lightboardLink(en) + '</a>'))
+    assert(index.includes('font="7segment"') && index.includes(noticeKit))
     if (root) {
       assert(index.includes(root + prefix + 'mcp.md'))
       const guide = read('site/' + prefix + 'mcp.md')
@@ -117,11 +134,17 @@ export function checkPages(homepage) {
       const example = read('examples/' + item.id + '.vue').trimEnd()
       assert.equal(decoded, example, file)
       const markdown = read(local(mdLink))
+      assert(markdown.includes(noticeKit) && markdown.includes('scripts/restore-notices.mjs'), file)
+      const repair = html.match(/<a href="([^"]+\.zip)">/)?.[1]
+      assert(repair && local(repair) === resolve('site', noticeKit), 'Missing notice kit in ' + file)
       assert(markdown.startsWith('# ' + item.title + ' · Cult UI Vue\n'), file)
       assert(markdown.includes(prefix ? item.descriptionZh : item.description), file)
       for (const doc of [html, markdown]) {
         assert(doc.includes(prefix ? '包含交互示例' : 'Include demo'), file)
         if (item.id === 'lightboard') {
+          assert(html.includes('<h1>' + lightboardHeading(en) + '</h1>'), file)
+          for (const { question } of lightboardQuestions(en)) assert(doc.includes(question), file)
+          assert(doc.includes('components.json') && doc.includes(en ? 'hardware' : '硬件'), file)
           assert(doc.includes('7segment') && doc.includes('08:45'), file)
           assert(doc.includes(prefix ? '实时时钟' : 'live clock'), file)
         }

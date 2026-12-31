@@ -3,6 +3,33 @@ import metadata from '../../package.json' with { type: 'json' }
 
 test.use({ viewport: { width: 390, height: 844 } })
 
+test('the English heading clears the gallery mark and narrow screens keep room for input', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 671, height: 812 })
+  await page.goto(process.env.CULT_TEST_URL!)
+  await page.locator('.lab-gallery-heading').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const gap = await page.locator('.lab-title-row').evaluate((row) => {
+    const title = document.createRange()
+    title.selectNodeContents(row.querySelector('h1')!)
+    return (
+      row.querySelector('.lab-dot-art svg')!.getBoundingClientRect().left -
+      title.getBoundingClientRect().right
+    )
+  })
+  expect(gap).toBeGreaterThan(8)
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.locator('.lab-tile-link').first().click()
+  const input = page.getByRole('textbox', { name: 'Message' })
+  await input.fill('East Gate')
+  await expect(page.locator('canvas.cu-lightboard')).toHaveAccessibleName('East Gate')
+  await expect
+    .poll(() => input.evaluate((el) => el.scrollWidth - el.clientWidth))
+    .toBeLessThanOrEqual(1)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('mobile header keeps installation, search and repository within reach on short screens', async ({
   page,
 }) => {
@@ -74,19 +101,21 @@ test('mobile presets select glyphs, exit drawing and preserve edited text across
 }) => {
   await page.goto(process.env.CULT_TEST_URL! + '/zh/components/lightboard/')
   const board = page.locator('.cu-lightboard')
-  const input = page.getByRole('textbox', { name: 'Message' })
+  const input = page.locator('.cu-board-field input')
+  await expect(input).toHaveAccessibleName('灯牌文字')
+  await expect(input).toHaveAttribute('placeholder', '站名或 08:45')
   const presets = page.locator('.cu-board-presets')
   await expect(input).toHaveValue('HELLO VUE')
   await expect(page.locator('.cu-board-heart')).toBeVisible()
-  await page.getByRole('button', { name: 'Play', exact: true }).click()
-  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await page.getByRole('button', { name: '播放', exact: true }).click()
+  await page.getByRole('button', { name: '暂停', exact: true }).click()
   await expect(page.locator('.cu-board-heart')).toHaveCount(0)
   await presets.getByRole('button', { name: '中文' }).click()
   await expect(input).toHaveValue('你好 VUE')
   await expect(presets.getByRole('button', { name: '中文' })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Draw', exact: true }).click()
+  await page.getByRole('button', { name: '绘画', exact: true }).click()
   await presets.getByRole('button', { name: '数字' }).click()
-  await expect(input).toHaveValue('12:34')
+  await expect(input).toHaveValue('08:45')
   await expect(board).toHaveAttribute('data-font', '7segment')
   await expect(board).toHaveCSS('touch-action', 'auto')
   await presets.getByRole('button', { name: '英文' }).click()
@@ -95,6 +124,7 @@ test('mobile presets select glyphs, exit drawing and preserve edited text across
   await input.fill('my own text')
   await expect(presets.locator('[aria-pressed=true]')).toHaveCount(0)
   await changeGallerySetting(page, '切换至英文')
+  await expect(input).toHaveAccessibleName('Message')
   await expect(input).toHaveValue('my own text')
   await presets.getByRole('button', { name: 'Chinese' }).click()
   await expect(board).toHaveAccessibleName('你好 VUE')

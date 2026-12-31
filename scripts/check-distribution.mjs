@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { checkPages } from './check-pages.mjs'
 import { integrations } from '../registry/integrations.ts'
+import { noticeKit } from '../docs/usage.ts'
 
 const text = (path) => readFileSync(path, 'utf8')
 const json = (path) => JSON.parse(text(path))
@@ -36,6 +37,10 @@ const galleryOnly =
   /posthog|pg_campaign|pg_entry|pg_schema|lightboard_rendered|google-site-verification/i
 assert(!galleryOnly.test(offline), 'Online measurement code leaked into the offline gallery')
 assert(offline.includes(tgz.toString('base64')), 'Offline package is stale')
+assert(
+  offline.includes(readFileSync('site/' + noticeKit).toString('base64')),
+  'Offline notice kit is stale',
+)
 for (const path of ['README.md', 'README.zh-CN.md']) {
   assert(text(path).includes(peer), path + ' needs the peer range ' + peer)
   assert(text(path).includes(pack.filename), path + ' needs the current archive name')

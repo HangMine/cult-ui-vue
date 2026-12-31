@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { prepareDemo } from '../docs/demo.ts'
 import { demoSnippet, starter } from '../docs/starters.ts'
 import { groupEntries, groups } from '../docs/groups.ts'
-import { installChoice, publicRoot, pagePath } from '../docs/seo.ts'
+import { installChoice, lightboardQuestions, publicRoot, pagePath } from '../docs/seo.ts'
 import {
   entryFile,
   importSnippet,
@@ -12,6 +12,9 @@ import {
   jsxConfig,
   jsxInstall,
   jsxNote,
+  noticeCheck,
+  noticeHelp,
+  noticeKit,
   packageCommand,
   registryConfig,
   remoteCommand,
@@ -106,7 +109,7 @@ function mcpGuide(t, root, en, blocks) {
     ),
     fence(
       'vue',
-      '<script setup lang="ts">\nimport { LightBoard } from \'./cult-ui/items/lightboard\'\n</script>\n\n<template>\n  <LightBoard text="12:34" font="7segment" />\n</template>',
+      '<script setup lang="ts">\nimport { LightBoard } from \'./cult-ui/items/lightboard\'\n</script>\n\n<template>\n  <LightBoard text="08:45" font="7segment" />\n</template>',
     ),
     t(
       '默认的 Nuxt 4 项目从 app/app.vue 引用根目录下的源码。使用下面的导入语句。',
@@ -155,12 +158,21 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       '> ' + about + ' ' + entries.length + t(' 个交互示例。', ' interactive examples.'),
       vue + ' · ' + pkg.name + ' v' + version + ' · MIT',
       t(
+        '先试 LightBoard。输入站名，再试 08:45。示例会自动切换字体，单独使用组件时要指定 `font="7segment"`。使用 @cult-ui-vue 命名空间前请先配置注册表。',
+        'Start with LightBoard. Enter a station name, then 08:45. The demo selects the font automatically. Pass `font="7segment"` to the standalone component. Configure the registry before using @cult-ui-vue.',
+      ),
+      t(
         '在组件页分别打开「示例代码」和「组件源码」，再用 shadcn-vue 安装。选择「包含交互示例」可同时获取示例。也可以下载组件压缩包。当前版本未发布到 npm。',
         'Use Example and Source to inspect the Vue code before installing with shadcn-vue. Choose Include demo to get the example too. A package archive is also available. This version is not published on npm.',
       ),
       '## ' + t('相关资源', 'Resources'),
       '- ' +
         link(t('源码注册表', 'Source registry'), (root || (en ? './' : '../')) + 'r/registry.json'),
+      '- ' +
+        link(
+          t('旧版空白声明补齐包', 'Repair empty notices from older installs'),
+          (root || (en ? './' : '../')) + noticeKit,
+        ),
       '- ' +
         link(
           t('英文索引', 'Chinese index'),
@@ -191,8 +203,13 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
       const lines = [
         '# ' + title + ' · Cult UI Vue',
         summary,
-        installChoice(id, en),
-        about,
+        ...(id === 'lightboard'
+          ? lightboardQuestions(en).flatMap(({ question, answer }, i) => [
+              '## ' + question,
+              answer,
+              ...(i === 0 ? [fence('vue', '<LightBoard text="08:45" font="7segment" />')] : []),
+            ])
+          : [installChoice(id, en), about]),
         link(t('在线示例', 'Live example'), base + pagePath(id, en)) +
           ' · ' +
           link(t('源码 JSON', 'Source JSON'), base + 'r/' + id + '.json') +
@@ -268,6 +285,13 @@ export function writeAgentDocs({ entries, examples, blocks, pkg, outDir = 'site'
             'These demos provide UI and local interactions. Connect your own services in the host app.',
           ),
         )
+      lines.push(
+        '### ' + t('旧版安装后许可证为空？', 'Empty license files after an earlier install?'),
+        link(t('下载补齐包', 'Download the repair kit'), base + noticeKit) +
+          ' (ZIP) · ' +
+          noticeHelp(en),
+        fence('sh', noticeCheck),
+      )
       if (api) lines.push('## API', api)
       lines.push(
         '## ' + t('示例代码', 'Example'),

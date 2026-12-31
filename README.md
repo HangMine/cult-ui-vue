@@ -22,11 +22,21 @@ import { LightBoard } from './cult-ui/items/lightboard'
 </script>
 
 <template>
-  <LightBoard text="12:34" font="7segment" />
+  <LightBoard text="08:45" font="7segment" />
 </template>
 ```
 
 In the default Nuxt 4 layout, import from `~~/src/cult-ui/items/lightboard` inside `app/app.vue`. The CLI writes to `src/cult-ui` at the project root. To include an editable example, install `lightboard-demo.json` instead.
+
+### Recover empty license files
+
+If an older shadcn-vue install left blank `LICENSE.txt`, `NOTICE.txt` or third-party notices under `src/cult-ui`, [download the repair kit](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip) and extract it. From the extracted folder or this repository, use Node 24.18 to check your app. Replace the quoted path with its project root.
+
+```sh
+node scripts/restore-notices.mjs "/path/to/your/project"
+```
+
+Review the listed files, then append `--apply` to the same command. The tool works offline and fills only known, empty notices. It skips missing files, links, files with existing text and all component code. Avoid a blanket reinstall with `--overwrite` if you edited the components.
 
 ### Use the @cult-ui-vue namespace
 
@@ -56,7 +66,9 @@ Import `PromptLibraryShadcn.vue` from `src/cult-ui/shadcn/`. Bind `v-model:promp
 
 ## Try LightBoard
 
-On a phone, tap **Chinese**, **English** or **Digits** to try a preset. You can also type `你好 Vue`, enter `12:34` for seven-segment digits or use the pencil to draw on the LED grid. Try [Dynamic Island](https://hangmine.github.io/cult-ui-vue/components/dynamic-island/) for animated layouts or [Halo Select](https://hangmine.github.io/cult-ui-vue/components/halo-select/) for keyboard interactions.
+Type your local station name, then enter `08:45`. The demo switches to seven-segment digits. In your own app, set `font="7segment"` and update `text` for a live clock. On a phone, try the presets or draw on the grid with the pencil.
+
+Try [Dynamic Island](https://hangmine.github.io/cult-ui-vue/components/dynamic-island/) for animated layouts or [Halo Select](https://hangmine.github.io/cult-ui-vue/components/halo-select/) for keyboard interactions.
 
 ### Run the gallery locally
 
@@ -103,10 +115,10 @@ To try it over a trusted LAN, run `phone.cmd` on Windows or `node phone/preview.
 
 ## Use the compiled package
 
-Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) into your project root, or copy it from a local build in `site/`. Then run
+Use Vue **`^3.5.22`** (3.5.22 through 3.x). The compiled package is available as a tarball and has not been published to npm. [Download cult-ui-vue-0.2.3.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.3.tgz) into your project root, or copy it from a local build in `site/`. Then run
 
 ```sh
-npm install ./cult-ui-vue-0.2.2.tgz
+npm install ./cult-ui-vue-0.2.3.tgz
 ```
 
 ```vue

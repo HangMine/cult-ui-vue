@@ -9,6 +9,7 @@ import { build } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import jsx from '@vitejs/plugin-vue-jsx'
 import { contracts } from './type-contracts.mjs'
+import { checkNotice } from './notices.mjs'
 import { blockFiles } from '../../registry/integrations.ts'
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
@@ -48,6 +49,8 @@ for (const entry of registry.items) {
   const blockPaths = block ? blockFiles(item.name.slice(0, -7)).map((f) => prefix + 'shadcn/' + f) : []
   assert.equal(item.files.length, entry.files.length)
   const paths = new Set(item.files.map((f) => f.target))
+  for (const name of ['LICENSE.txt', 'NOTICE.txt'])
+    assert(paths.has(prefix + name), item.name + ' missing ' + name)
   assert.deepEqual(
     [...paths].filter((f) => f.startsWith(prefix + 'shadcn/')),
     blockPaths,
@@ -55,6 +58,7 @@ for (const entry of registry.items) {
   const external = new Set()
   for (const file of item.files) {
     const { target, content } = file
+    if (target.endsWith('.txt')) checkNotice(target.slice(prefix.length), content)
     assert(
       target.startsWith(prefix) &&
         !target.includes('\\') &&

@@ -17,7 +17,7 @@ const presets = computed(
     [
       { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
       { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+      { label: chinese.value ? '数字' : 'Digits', text: '08:45' },
     ] as const,
 )
 const greeting = 'HELLO VUE'
@@ -57,7 +57,11 @@ const pitch = computed(() => {
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
-  return Math.min(8, width.value / 47)
+  // The default font uses a three-space word break. Fit short station names
+  // while the preview is paused, but keep the dots readable for long messages.
+  const words = text.value.trim().split(/\s+/)
+  const columns = words.join('').length * 5 + (words.length - 1) * 15
+  return Math.min(8, width.value / Math.max(47, Math.min(columns, 80)))
 })
 function selectPreset(message: string) {
   drawing.value = false
@@ -109,24 +113,36 @@ function selectPreset(message: string) {
         </svg>
       </div>
       <div v-if="!cover" class="cu-board-tools">
-        <input v-model="text" maxlength="60" aria-label="Message" />
+        <label class="cu-board-field">
+          <span>{{ chinese ? '灯牌文字' : 'Message' }}</span>
+          <input
+            v-model="text"
+            maxlength="60"
+            :placeholder="chinese ? '站名或 08:45' : 'Station name'"
+          />
+        </label>
         <button
           type="button"
           @click="drawing = !drawing"
           :aria-pressed="drawing"
-          aria-label="Draw"
-          title="Draw"
+          :aria-label="chinese ? '绘画' : 'Draw'"
+          :title="chinese ? '绘画' : 'Draw'"
         >
           <Pencil :size="16" />
         </button>
-        <button type="button" v-if="drawing" @click="board?.reset()" aria-label="Reset">
+        <button
+          type="button"
+          v-if="drawing"
+          @click="board?.reset()"
+          :aria-label="chinese ? '重置' : 'Reset'"
+        >
           <RotateCcw :size="16" />
         </button>
         <button
           type="button"
           v-else
           @click="board?.togglePlayback()"
-          :aria-label="holding ? 'Play' : 'Pause'"
+          :aria-label="holding ? (chinese ? '播放' : 'Play') : chinese ? '暂停' : 'Pause'"
         >
           <Play v-if="holding" :size="16" /><Pause v-else :size="16" />
         </button>
@@ -156,6 +172,7 @@ function selectPreset(message: string) {
 }
 .cu-board-demo {
   box-sizing: border-box;
+  container-type: inline-size;
   width: 100%;
   padding: 17px;
   background: linear-gradient(145deg, #191f20, #090d0d);
@@ -190,6 +207,7 @@ function selectPreset(message: string) {
   margin-right: 8px;
 }
 .cu-board-demo :is(button, input) {
+  box-sizing: border-box;
   border-radius: 9px;
   background: #ffffff0d;
   box-shadow: inset 0 0 0 1px #fff1;
@@ -197,13 +215,35 @@ function selectPreset(message: string) {
   height: 33px;
   border: 0;
 }
+.cu-board-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: #c7dad4;
+  font:
+    500 12px system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
 .cu-board-demo input {
   flex: 1;
+  width: 0;
   min-width: 0;
   padding: 0 10px;
   font:
     13px var(--font-mono, ui-monospace),
     monospace;
+}
+.cu-board-demo input::placeholder {
+  color: #a5b7b0;
+  opacity: 1;
+}
+.cu-board-demo :is(button, input):focus-visible {
+  outline: 2px solid #48ffaf;
+  outline-offset: 2px;
 }
 .cu-board-demo button {
   display: grid;
@@ -214,6 +254,18 @@ function selectPreset(message: string) {
 .cu-board-demo button:is(:hover, [aria-pressed='true']) {
   color: #8cffc6;
   background: #224134;
+}
+@container (max-width: 262px) {
+  .cu-board-tools {
+    align-items: end;
+  }
+  .cu-board-field {
+    display: grid;
+    gap: 5px;
+  }
+  .cu-board-field input {
+    width: 100%;
+  }
 }
 .cu-board-presets {
   display: flex;

@@ -15,6 +15,12 @@ import jsx from '@vitejs/plugin-vue-jsx'
 export default defineConfig({ plugins: [vue(), jsx()] })`
 
 export const cliVersion = '2.9.0'
+export const noticeKit = 'cult-ui-vue-notices.zip'
+export const noticeCheck = 'node scripts/restore-notices.mjs "/path/to/your/project"'
+export const noticeHelp = (en: boolean) =>
+  en
+    ? 'If an earlier install left empty .txt files in src/cult-ui, extract the ZIP and open its folder. Replace the path below with your project root. Run with Node 24.18 to preview, then append --apply to fill only the listed empty notices. Existing text and code stay intact.'
+    : '如果旧版安装后 src/cult-ui 中的说明文件为空，请解压并进入补齐包目录，把下面的路径换成你的项目根目录。使用 Node 24.18 先检查，核对清单后在命令末尾加 --apply。只补齐列出的空文件，保留已有正文和代码。'
 export const cli = 'shadcn-vue@' + cliVersion
 export const namespace = '@cult-ui-vue'
 const add = 'npx ' + cli + ' add '

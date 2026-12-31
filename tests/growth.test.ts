@@ -117,6 +117,7 @@ describe('optional gallery measurements', () => {
   it('requires the full exact campaign and landing page', () => {
     expect(entryFor(profile, tags[0])).toBe('reddit/organic_social/lightboard')
     expect(entryFor(profile, tags[1])).toBe('github/referral/weekly_issue_lightboard_zh')
+    expect(entryFor(profile, tags[2])).toBe('juejin/referral/lightboard_vue3_zh')
     for (const bad of [
       root,
       tags[0] + '&utm_source=reddit',
@@ -124,6 +125,11 @@ describe('optional gallery measurements', () => {
       tags[0].replace('reddit', 'Reddit'),
       tags[0].replace('utm_medium', 'utm_x'),
       tags[1].replace('/zh/', '/'),
+      tags[2].replace('/zh/', '/'),
+      tags[2].replace('juejin', 'github'),
+      tags[2].replace('lightboard_vue3_zh', 'weekly_issue_lightboard_zh'),
+      tags[2].replace('referral', 'organic_social'),
+      tags[2] + '&utm_source=juejin',
       tags[0].replace('/cult-ui-vue/', '/other/'),
       tags[0].replace('lightboard/', 'halo-select/'),
       tags[0] + '#/halo-select',

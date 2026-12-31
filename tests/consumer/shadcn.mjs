@@ -13,6 +13,7 @@ import { checkMcp } from './mcp.mjs'
 import { install } from './install.mjs'
 import { withRegistry, consumerOptions, runCli } from './registry-server.mjs'
 import { checkControls } from './shadcn/browser.mjs'
+import { checkInstalledNotices } from './notices.mjs'
 
 const read = (f) => readFileSync(f, 'utf8')
 const pkg = JSON.parse(read('package.json'))
@@ -151,6 +152,7 @@ const mcp = await withRegistry(
     // The item returned by the server and the executable are independently checked.
     assert.equal(mcp.example, namespace + '/lightboard')
     await runCli(opts, 'add', nuxt ? root + 'r/lightboard.json' : mcp.example, '--yes')
+    checkInstalledNotices(cwd)
     await runCli(opts, 'add', nuxt ? namespace + '/halo-select' : root + 'r/halo-select.json', '--yes')
     await runCli(opts, 'add', ...blocks.map((id) => namespace + '/' + id), '--yes')
     return mcp

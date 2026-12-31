@@ -98,7 +98,7 @@ try {
   }
 
   const lightboard = await search('LED 点阵灯牌', 'lightboard')
-  const field = lightboard.getByRole('textbox', { name: 'Message' })
+  const field = lightboard.getByRole('textbox', { name: '灯牌文字' })
   const canvas = lightboard.locator('canvas.cu-lightboard')
   await field.fill('你好 VUE 3')
   await field.blur()
@@ -115,12 +115,12 @@ try {
       return { ink, drawn }
     })
   assert((await pixels()).ink > 40)
-  await lightboard.getByRole('button', { name: 'Draw' }).tap()
+  await lightboard.getByRole('button', { name: '绘画' }).tap()
   await canvas.tap({ position: { x: 12, y: 16 } })
   assert((await pixels()).drawn > 0, 'Touch did not paint the canvas')
-  await lightboard.getByRole('button', { name: 'Reset' }).tap()
+  await lightboard.getByRole('button', { name: '重置' }).tap()
   assert.equal((await pixels()).drawn, 0)
-  await lightboard.getByRole('button', { name: 'Draw' }).tap()
+  await lightboard.getByRole('button', { name: '绘画' }).tap()
   await page.setViewportSize({ width: 844, height: 390 })
   await canvas.scrollIntoViewIfNeeded()
   assert.equal(await field.inputValue(), '你好 VUE 3')

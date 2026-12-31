@@ -29,8 +29,10 @@ const replay = json('growth-replay')
 const project = read('growth/project.json')
 assert.equal(replay.mode, 'synthetic')
 assert.deepEqual(replay.browsers, ['chromium', 'webkit', 'firefox'])
-assert.equal(replay.cases.length, 2)
-for (const rows of replay.cases) {
+assert.equal(replay.cases.length, project.placements.length)
+for (const [i, rows] of replay.cases.entries()) {
+  const { source, medium, content } = project.placements[i]
+  assert(rows.every((r) => r.pg_entry === [source, medium, content].join('/')))
   assert.deepEqual([...new Set(rows.map((r) => r.event))].sort(), Object.keys(project.events).sort())
   assert(rows.every((r) => r.pg_campaign === project.campaign))
 }
@@ -99,6 +101,7 @@ const registry = json('registry-consumer')
 assert.equal(registry.modules, read('site/r/registry.json').items.length)
 const cli = json('cli-report')
 assert.deepEqual(cli.errors, [])
+assert.equal(cli.notices, 9)
 const shadcn = json('shadcn-report')
 const nuxtHost = json('shadcn-nuxt')
 assert(shadcn.vite && nuxtHost.nuxt)
@@ -115,7 +118,8 @@ assert.equal(offline.integrity, pack.integrity)
 assert.deepEqual(offline.reports.map((report) => report.name).sort(), ['chromium', 'firefox', 'webkit'])
 for (const report of offline.reports) {
   assert.deepEqual(report.errors, [])
-  assert.equal(report.downloads.length, read('package.json').homepage ? 7 : 6)
+  assert.equal(report.downloads.length, read('package.json').homepage ? 8 : 7)
+  assert(report.downloads.includes('cult-ui-vue-notices.zip'))
   assert(report.projectFiles > 0)
   assert.equal(report.pages, count)
 }
@@ -231,7 +235,9 @@ const md = [
     cli.cli +
     ' 分两批安装 ' +
     cli.names.length +
-    ' 个示例，通过类型检查、打包和浏览器交互 |',
+    ' 个示例，通过类型检查、打包和浏览器交互。已核对安装及定向补齐后的 ' +
+    cli.notices +
+    ' 份声明正文 |',
   '| shadcn-vue | Vite ' +
     shadcn.vite +
     '、Nuxt ' +

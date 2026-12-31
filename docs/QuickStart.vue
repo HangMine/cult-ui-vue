@@ -12,6 +12,9 @@ import {
   jsxConfig,
   jsxInstall,
   jsxNote,
+  noticeCheck,
+  noticeHelp,
+  noticeKit,
   packageCommand,
   remoteCommand,
   sourceCommand,
@@ -60,10 +63,10 @@ const example = computed(() =>
 )
 const highlighted = computed(() => highlightCode(example.value, appFile(framework.value)))
 
-async function get(event: MouseEvent) {
+async function get(event: MouseEvent, filename = file.value) {
   failedDownload.value = false
   try {
-    await download(event, file.value)
+    await download(event, filename)
   } catch {
     failedDownload.value = true
   }
@@ -174,7 +177,7 @@ async function get(event: MouseEvent) {
           {{ t('更多安装方式', 'More options') }} <ChevronDown :size="14" />
         </button>
       </div>
-      <details v-if="source && demo?.tsx && framework === 'vite'" class="quick-jsx">
+      <details v-if="source && demo?.tsx && framework === 'vite'" class="quick-help quick-jsx">
         <summary>
           {{
             t('此示例使用 TSX，请启用 Vue JSX 支持', 'This example uses TSX. Enable Vue JSX support')
@@ -183,6 +186,19 @@ async function get(event: MouseEvent) {
         <CodeSnippet :value="jsxInstall" :label="t('复制依赖命令', 'Copy JSX install command')" />
         <p>{{ jsxNote(english) }}</p>
         <CodeSnippet :value="jsxConfig" :label="t('复制 Vite 配置', 'Copy Vite config')" />
+      </details>
+      <details v-if="source && canDownload(noticeKit)" class="quick-help quick-repair">
+        <summary>
+          {{ t('旧版安装后许可证为空？', 'Empty license files after an earlier install?') }}
+        </summary>
+        <p class="quick-note">
+          <a :href="distributionUrl(noticeKit)" :download="noticeKit" @click="get($event, noticeKit)">
+            {{ t('下载说明文件补齐包', 'Download the notice repair kit') }} (ZIP)
+            <Download :size="14" />
+          </a>
+          {{ noticeHelp(english) }}
+        </p>
+        <CodeSnippet :value="noticeCheck" :label="t('复制检查命令', 'Copy inspection command')" />
       </details>
     </div>
     <div class="quick-step">
@@ -452,7 +468,7 @@ async function get(event: MouseEvent) {
   white-space: nowrap;
 }
 .quick-note,
-.quick-jsx {
+.quick-help {
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--lab-muted);
@@ -468,15 +484,15 @@ async function get(event: MouseEvent) {
 .download {
   margin: 6px 0;
 }
-.quick-jsx {
+.quick-help {
   margin-top: 7px;
 }
-.quick-jsx summary {
+.quick-help summary {
   cursor: pointer;
   color: var(--lab-accent);
 }
-.quick-jsx > p,
-.quick-jsx > .snippet {
+.quick-help > p,
+.quick-help > .snippet {
   margin-top: 9px;
 }
 @media (max-width: 670px) {

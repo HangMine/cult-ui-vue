@@ -2,6 +2,7 @@ import metadata from '../package.json'
 import { shallowRef } from 'vue'
 import { siteRoot } from './navigation'
 import { publicRoot } from './seo'
+import { noticeKit } from './usage'
 import type { DemoItem } from './demo'
 
 export const version = metadata.version
@@ -118,6 +119,10 @@ export async function download(event: MouseEvent, file: string) {
   event.preventDefault()
   if (file === 'credits.txt') {
     deliver(new Blob([bytes('credits')], { type: 'text/plain;charset=utf-8' }), file)
+    return
+  }
+  if (file === noticeKit) {
+    deliver(new Blob([bytes('notices')], { type: 'application/zip' }), file)
     return
   }
   if (file === archive) {

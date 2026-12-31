@@ -18,6 +18,14 @@
       "medium": "referral",
       "content": "weekly_issue_lightboard_zh",
       "target": "https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/"
+    },
+    {
+      "channel": "掘金技术文章",
+      "label": "掘金 · Vue 3 灯牌字体切换 · 中文示例",
+      "source": "juejin",
+      "medium": "referral",
+      "content": "lightboard_vue3_zh",
+      "target": "https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/"
     }
   ],
   "events": {

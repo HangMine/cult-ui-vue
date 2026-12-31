@@ -528,8 +528,8 @@
     "zh": "对比默认、主要和次要三种标签样式，查看柔和阴影形成的浮雕感。"
   },
   "lightboard": {
-    "en": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
-    "zh": "输入中文，在灯牌上画画，或输入 12:34 切换到七段数字。"
+    "en": "Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.",
+    "zh": "输入你附近的站名，再试试 08:45。示例会自动切换到七段数字。"
   },
   "squiggle-arrow": {
     "en": "Compare three hand-drawn arrow styles and see how to reverse the direction of a curve.",

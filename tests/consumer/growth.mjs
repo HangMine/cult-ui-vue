@@ -77,19 +77,19 @@ const allowedProperties = [
 ].sort()
 const capture = 'https://eu.i.posthog.com/i/v1/analytics/events'
 
-async function run(engine, mobile) {
+async function run(engine, mobile, placement) {
   const browser = await engine.launch()
-  const label = engine.name()
+  const label = engine.name() + ' · ' + placement.source
+  const target = new URL(placement.target)
+  const chinese = target.pathname.includes('/zh/')
   const context = await browser.newContext({
-    locale: mobile ? 'zh-CN' : 'en-US',
+    locale: chinese ? 'zh-CN' : 'en-US',
     viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 920 },
     isMobile: mobile,
     hasTouch: mobile,
     serviceWorkers: 'block',
     reducedMotion: 'no-preference',
   })
-  const placement = project.placements[mobile ? 1 : 0]
-  const target = new URL(placement.target)
   const events = [],
     errors = [],
     blocked = []
@@ -134,7 +134,13 @@ async function run(engine, mobile) {
           assert.equal(event.options.process_person_profile, false)
           assert.equal(event.properties.$geoip_disable, true)
           assert.equal(event.properties.utm_source, placement.source)
+          assert.equal(event.properties.utm_medium, placement.medium)
+          assert.equal(event.properties.utm_campaign, project.campaign)
           assert.equal(event.properties.utm_content, placement.content)
+          assert.equal(
+            event.properties.pg_entry,
+            [placement.source, placement.medium, placement.content].join('/'),
+          )
           assert.equal(event.properties.pg_campaign, project.campaign)
           assert(!/PRIVATE|utm_source=|https:|shadcn-vue|private-body|HELLO VUE/i.test(req.postData()))
           events.push(event)
@@ -191,7 +197,8 @@ async function run(engine, mobile) {
     page.on('pageerror', (error) => errors.push(error.message))
     page.setDefaultTimeout(8000)
     await page.goto(target.href)
-    const input = page.locator('.lab-detail input[aria-label="Message"]')
+    const input = page.locator('.lab-detail .cu-board-field input')
+    await expect(input).toHaveAccessibleName(chinese ? '灯牌文字' : 'Message')
     const canvas = page.locator('.lab-detail canvas.cu-lightboard')
     const consent = page.locator('.lab-measurement input')
     const panes = page.locator('.lab-panes button')
@@ -304,7 +311,7 @@ async function run(engine, mobile) {
     await waitFor('github_click')
     assert.deepEqual([...names()].sort(), Object.keys(project.events).sort())
     if (!mobile) {
-      await page.getByRole('button', { name: 'Switch to Chinese' }).click()
+      await page.getByRole('button', { name: chinese ? '切换至英文' : 'Switch to Chinese' }).click()
       await expect.poll(() => events.length).toBe(8)
       await page.locator('.lab-crumb a').first().click()
       await expect.poll(() => events.length).toBe(9)
@@ -322,7 +329,7 @@ async function run(engine, mobile) {
         events.slice(7).map((e) => e.properties.pg_page),
         ['lightboard', 'home', 'lightboard', 'lightboard'],
       )
-      assert(events.slice(7).every((e) => e.properties.pg_lang === 'zh'))
+      assert(events.slice(7).every((e) => e.properties.pg_lang === (chinese ? 'en' : 'zh')))
     }
     assert.equal(new Set(events.map((e) => e.distinct_id)).size, 1)
     assert.deepEqual(
@@ -361,10 +368,13 @@ async function run(engine, mobile) {
     await browser.close()
   }
 }
-const cases = [await run(chromium, false), await run(webkit, true)]
 // Keep one replay per placement for downstream session and SQL parity checks.
-// Verify keyboard opt-in and the desktop funnel separately in Firefox.
-await run(firefox, false)
+const [reddit, weekly, juejin] = project.placements
+const cases = [
+  await run(chromium, false, reddit),
+  await run(webkit, true, weekly),
+  await run(firefox, false, juejin),
+]
 writeFileSync(
   'artifacts/growth-replay.json',
   JSON.stringify({ mode: 'synthetic', browsers: ['chromium', 'webkit', 'firefox'], cases }, null, 2) +
