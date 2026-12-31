@@ -93,7 +93,7 @@ import { LightBoard } from './cult-ui/items/lightboard'
 </script>
 
 <template>
-  <LightBoard text="12:34" font="7segment" />
+  <LightBoard text="08:45" font="7segment" />
 </template>
 ```
 

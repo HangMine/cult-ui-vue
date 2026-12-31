@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="../../../assets/mark-0pBfsUNW.svg" />
-    <title>LightBoard · LED 点阵灯牌 · Cult UI Vue</title>
-    <meta name="description" content="在 Vue 3 灯牌上显示中文、手绘笔迹和七段数字。在线试用后查看 TypeScript 源码，用 shadcn-vue 安装基础组件或带控制栏的示例。附 Nuxt 4 导入路径。">
+    <title>Vue 3 点阵灯牌 LightBoard · 中文滚动与七段数字 | Cult UI Vue</title>
+    <meta name="description" content="在 LightBoard 输入中文站名，再试 08:45，看点阵切成七段数字。查看 Vue 3 示例、TypeScript 源码和 Nuxt 4 导入方式。">
     <link rel="alternate" type="text/markdown" href="../lightboard.md">
     <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="LightBoard · LED 点阵灯牌 · Cult UI Vue">
-    <meta property="og:description" content="在 Vue 3 灯牌上显示中文、手绘笔迹和七段数字。在线试用后查看 TypeScript 源码，用 shadcn-vue 安装基础组件或带控制栏的示例。附 Nuxt 4 导入路径。">
+    <meta property="og:title" content="Vue 3 点阵灯牌 LightBoard · 中文滚动与七段数字 | Cult UI Vue">
+    <meta property="og:description" content="在 LightBoard 输入中文站名，再试 08:45，看点阵切成七段数字。查看 Vue 3 示例、TypeScript 源码和 Nuxt 4 导入方式。">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/","name":"LightBoard · LED 点阵灯牌 · Cult UI Vue","description":"在 Vue 3 灯牌上显示中文、手绘笔迹和七段数字。在线试用后查看 TypeScript 源码，用 shadcn-vue 安装基础组件或带控制栏的示例。附 Nuxt 4 导入路径。","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cult UI Vue","item":"https://hangmine.github.io/cult-ui-vue/zh/"},{"@type":"ListItem","position":2,"name":"LightBoard","item":"https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/"}]}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/","name":"Vue 3 点阵灯牌 LightBoard · 中文滚动与七段数字 | Cult UI Vue","description":"在 LightBoard 输入中文站名，再试 08:45，看点阵切成七段数字。查看 Vue 3 示例、TypeScript 源码和 Nuxt 4 导入方式。","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cult UI Vue","item":"https://hangmine.github.io/cult-ui-vue/zh/"},{"@type":"ListItem","position":2,"name":"LightBoard","item":"https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/"}]}}</script>
     <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
     <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/">
     <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
@@ -25,11 +25,13 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../../assets/index-CUZ6ZT8g.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/index-Br2Y4ZCk.css">
+    <script type="module" crossorigin src="../../../assets/index-DjopfiJw.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/index-uVX0SpBb.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/lightboard/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard · LED 点阵灯牌</h1><p>在 Vue 3 灯牌上显示中文、手绘笔迹和七段数字。在线试用后查看 TypeScript 源码，用 shadcn-vue 安装基础组件或带控制栏的示例。附 Nuxt 4 导入路径。</p><p>只显示固定时间时，安装 lightboard.json，传入 text=&quot;08:45&quot; 和 font=&quot;7segment&quot;。要做实时时钟，请在应用中更新 text。需要输入框、画笔和播放按钮时，选择「包含交互示例」（lightboard-demo.json）。示例负责自动选字体，LightBoard 负责绘制点阵。</p>
+    <div id="app"><main class="lab-readable"><nav><a href="../../../zh/">Cult UI Vue</a> · <a href="../../../components/lightboard/" lang="en">English</a> · <a href="../../../zh/llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>用 Vue 3 做一块能改字的 LED 灯牌</h1><p>在 LightBoard 输入中文站名，再试 08:45，看点阵切成七段数字。查看 Vue 3 示例、TypeScript 源码和 Nuxt 4 导入方式。</p><h2>为什么我的 08:45 没有显示成七段数字？</h2><p>只显示固定时间时，安装 lightboard.json，传入 text=&quot;08:45&quot; 和 font=&quot;7segment&quot;。要做实时时钟，请在应用中更新 text。自动选字体的逻辑在「示例代码」里的 digital。选择「包含交互示例」（lightboard-demo.json）可一起安装这段逻辑、输入框、画笔和播放按钮。</p>
+<h2>能给实体 LED 屏下发节目吗？</h2><p>LightBoard 在网页的 Canvas 上绘制点阵，没有向硬件下发节目的接口。如果只需滚动一行普通公告，可以先用 CSS 动画。</p>
+<h2>这是官方移植吗？能直接用 @cult-ui-vue 安装吗？</h2><p>Cult UI Vue 是 Cult UI 的独立 Vue 3 移植。使用 @cult-ui-vue 命名空间前，请先在 components.json 配置注册表。按 URL 安装可以跳过这一步。</p>
       <p><a href="../../../r/lightboard.json" download>组件源码</a>
       · <a href="../../../r/lightboard-demo.json" download>含示例的源码</a></p>
       <h2>快速接入</h2>
@@ -69,7 +71,7 @@ const presets = computed(
     [
       { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
       { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+      { label: chinese.value ? '数字' : 'Digits', text: '08:45' },
     ] as const,
 )
 const greeting = 'HELLO VUE'
@@ -109,7 +111,11 @@ const pitch = computed(() =&gt; {
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
-  return Math.min(8, width.value / 47)
+  // The default font uses a three-space word break. Fit short station names
+  // while the preview is paused, but keep the dots readable for long messages.
+  const words = text.value.trim().split(/\s+/)
+  const columns = words.join('').length * 5 + (words.length - 1) * 15
+  return Math.min(8, width.value / Math.max(47, Math.min(columns, 80)))
 })
 function selectPreset(message: string) {
   drawing.value = false
@@ -161,24 +167,36 @@ function selectPreset(message: string) {
         &lt;/svg&gt;
       &lt;/div&gt;
       &lt;div v-if=&quot;!cover&quot; class=&quot;cu-board-tools&quot;&gt;
-        &lt;input v-model=&quot;text&quot; maxlength=&quot;60&quot; aria-label=&quot;Message&quot; /&gt;
+        &lt;label class=&quot;cu-board-field&quot;&gt;
+          &lt;span&gt;{{ chinese ? '灯牌文字' : 'Message' }}&lt;/span&gt;
+          &lt;input
+            v-model=&quot;text&quot;
+            maxlength=&quot;60&quot;
+            :placeholder=&quot;chinese ? '站名或 08:45' : 'Station name'&quot;
+          /&gt;
+        &lt;/label&gt;
         &lt;button
           type=&quot;button&quot;
           @click=&quot;drawing = !drawing&quot;
           :aria-pressed=&quot;drawing&quot;
-          aria-label=&quot;Draw&quot;
-          title=&quot;Draw&quot;
+          :aria-label=&quot;chinese ? '绘画' : 'Draw'&quot;
+          :title=&quot;chinese ? '绘画' : 'Draw'&quot;
         &gt;
           &lt;Pencil :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
-        &lt;button type=&quot;button&quot; v-if=&quot;drawing&quot; @click=&quot;board?.reset()&quot; aria-label=&quot;Reset&quot;&gt;
+        &lt;button
+          type=&quot;button&quot;
+          v-if=&quot;drawing&quot;
+          @click=&quot;board?.reset()&quot;
+          :aria-label=&quot;chinese ? '重置' : 'Reset'&quot;
+        &gt;
           &lt;RotateCcw :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
         &lt;button
           type=&quot;button&quot;
           v-else
           @click=&quot;board?.togglePlayback()&quot;
-          :aria-label=&quot;holding ? 'Play' : 'Pause'&quot;
+          :aria-label=&quot;holding ? (chinese ? '播放' : 'Play') : chinese ? '暂停' : 'Pause'&quot;
         &gt;
           &lt;Play v-if=&quot;holding&quot; :size=&quot;16&quot; /&gt;&lt;Pause v-else :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
@@ -208,6 +226,7 @@ function selectPreset(message: string) {
 }
 .cu-board-demo {
   box-sizing: border-box;
+  container-type: inline-size;
   width: 100%;
   padding: 17px;
   background: linear-gradient(145deg, #191f20, #090d0d);
@@ -242,6 +261,7 @@ function selectPreset(message: string) {
   margin-right: 8px;
 }
 .cu-board-demo :is(button, input) {
+  box-sizing: border-box;
   border-radius: 9px;
   background: #ffffff0d;
   box-shadow: inset 0 0 0 1px #fff1;
@@ -249,13 +269,35 @@ function selectPreset(message: string) {
   height: 33px;
   border: 0;
 }
+.cu-board-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: #c7dad4;
+  font:
+    500 12px system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
 .cu-board-demo input {
   flex: 1;
+  width: 0;
   min-width: 0;
   padding: 0 10px;
   font:
     13px var(--font-mono, ui-monospace),
     monospace;
+}
+.cu-board-demo input::placeholder {
+  color: #a5b7b0;
+  opacity: 1;
+}
+.cu-board-demo :is(button, input):focus-visible {
+  outline: 2px solid #48ffaf;
+  outline-offset: 2px;
 }
 .cu-board-demo button {
   display: grid;
@@ -266,6 +308,18 @@ function selectPreset(message: string) {
 .cu-board-demo button:is(:hover, [aria-pressed='true']) {
   color: #8cffc6;
   background: #224134;
+}
+@container (max-width: 262px) {
+  .cu-board-tools {
+    align-items: end;
+  }
+  .cu-board-field {
+    display: grid;
+    gap: 5px;
+  }
+  .cu-board-field input {
+    width: 100%;
+  }
 }
 .cu-board-presets {
   display: flex;
@@ -334,6 +388,9 @@ function selectPreset(message: string) {
     margin: 25px 0 21px;
   }
 }
-&lt;/style&gt;</code></pre></details></main></div>
+&lt;/style&gt;</code></pre></details>
+      <details><summary>旧版安装后许可证为空？</summary>
+      <p><a href="../../../cult-ui-vue-notices.zip">下载说明文件补齐包 (ZIP)</a> 如果旧版安装后 src/cult-ui 中的说明文件为空，请解压并进入补齐包目录，把下面的路径换成你的项目根目录。使用 Node 24.18 先检查，核对清单后在命令末尾加 --apply。只补齐列出的空文件，保留已有正文和代码。</p>
+      <pre class="notice-check"><code>node scripts/restore-notices.mjs &quot;/path/to/your/project&quot;</code></pre></details></main></div>
   </body>
 </html>

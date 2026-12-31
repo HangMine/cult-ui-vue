@@ -1,0 +1,1 @@
+import{at as e,nt as a,st as n,tn as r,wt as i}from"./index-DjopfiJw.js";import{t}from"./gateway-endpoint-illustration-DlxrKjjD.js";var o={class:`cu-gateway-stage`},s=n({__name:`gateway-endpoint-illustration`,setup(n){return(n,s)=>(i(),a(`div`,o,[e(r(t))]))}});export{s as default};

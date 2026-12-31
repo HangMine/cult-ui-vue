@@ -44,10 +44,10 @@ import { OrganicButton } from '~~/src/cult-ui/items/organic-button'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.3.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.3.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.2.tgz
+npm install ./cult-ui-vue-0.2.3.tgz
 ```
 
 ```ts
@@ -104,6 +104,14 @@ import OrganicButtonDemo from '~~/src/cult-ui/examples/organic-button.vue'
 <template>
   <OrganicButtonDemo />
 </template>
+```
+
+### Empty license files after an earlier install?
+
+[Download the repair kit](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip) (ZIP) · If an earlier install left empty .txt files in src/cult-ui, extract the ZIP and open its folder. Replace the path below with your project root. Run with Node 24.18 to preview, then append --apply to fill only the listed empty notices. Existing text and code stay intact.
+
+```sh
+node scripts/restore-notices.mjs "/path/to/your/project"
 ```
 
 ## API

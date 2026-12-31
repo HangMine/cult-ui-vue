@@ -2,12 +2,15 @@
 
 > An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React. 141 interactive examples.
 
-Vue ^3.5.22 · cult-ui-vue v0.2.2 · MIT
+Vue ^3.5.22 · cult-ui-vue v0.2.3 · MIT
+
+Start with LightBoard. Enter a station name, then 08:45. The demo selects the font automatically. Pass `font="7segment"` to the standalone component. Configure the registry before using @cult-ui-vue.
 
 Use Example and Source to inspect the Vue code before installing with shadcn-vue. Choose Include demo to get the example too. A package archive is also available. This version is not published on npm.
 
 ## Resources
 - [Source registry](https://hangmine.github.io/cult-ui-vue/r/registry.json)
+- [Repair empty notices from older installs](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip)
 - [Chinese index](https://hangmine.github.io/cult-ui-vue/zh/llms.txt)
 - [shadcn-vue MCP · Cursor, Claude Code, Codex](https://hangmine.github.io/cult-ui-vue/mcp.md)
 
@@ -174,6 +177,6 @@ Use Example and Source to inspect the Vue code before installing with shadcn-vue
 - [Text Gif](https://hangmine.github.io/cult-ui-vue/components/text-gif.md): Fill large letters with a moving SVG gradient and clip the animation to the text.
 - [Gradient Heading](https://hangmine.github.io/cult-ui-vue/components/gradient-heading.md): Compare two bold headline gradients at the same size and weight.
 - [Neumorph Eyebrow](https://hangmine.github.io/cult-ui-vue/components/neumorph-eyebrow.md): Compare soft, raised labels in default, primary and secondary styles.
-- [LightBoard](https://hangmine.github.io/cult-ui-vue/components/lightboard.md): Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.
+- [LightBoard](https://hangmine.github.io/cult-ui-vue/components/lightboard.md): Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.
 - [Squiggle Arrow](https://hangmine.github.io/cult-ui-vue/components/squiggle-arrow.md): Compare three hand-drawn arrow styles and see how to reverse the direction of a curve.
 - [Type Animate](https://hangmine.github.io/cult-ui-vue/components/type-animate.md): Cycle through short project ideas inside an animated typing prompt.

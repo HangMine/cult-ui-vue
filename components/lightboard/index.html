@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="../../assets/mark-0pBfsUNW.svg" />
-    <title>LightBoard for Vue 3 · Cult UI Vue</title>
-    <meta name="description" content="Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.">
+    <title>Vue 3 LED matrix with text and seven-segment digits | Cult UI Vue</title>
+    <meta name="description" content="Type a station name, then try 08:45. See how a Vue 3 demo switches to seven-segment digits, inspect its TypeScript source and find the Nuxt 4 import.">
     <link rel="alternate" type="text/markdown" href="../lightboard.md">
     <link rel="describedby" type="text/plain" href="../../llms.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cult UI Vue">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="LightBoard for Vue 3 · Cult UI Vue">
-    <meta property="og:description" content="Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.">
+    <meta property="og:title" content="Vue 3 LED matrix with text and seven-segment digits | Cult UI Vue">
+    <meta property="og:description" content="Type a station name, then try 08:45. See how a Vue 3 demo switches to seven-segment digits, inspect its TypeScript source and find the Nuxt 4 import.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hangmine.github.io/cult-ui-vue/components/lightboard/","name":"LightBoard for Vue 3 · Cult UI Vue","description":"Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cult UI Vue","item":"https://hangmine.github.io/cult-ui-vue/"},{"@type":"ListItem","position":2,"name":"LightBoard","item":"https://hangmine.github.io/cult-ui-vue/components/lightboard/"}]}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hangmine.github.io/cult-ui-vue/components/lightboard/","name":"Vue 3 LED matrix with text and seven-segment digits | Cult UI Vue","description":"Type a station name, then try 08:45. See how a Vue 3 demo switches to seven-segment digits, inspect its TypeScript source and find the Nuxt 4 import.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cult UI Vue","item":"https://hangmine.github.io/cult-ui-vue/"},{"@type":"ListItem","position":2,"name":"LightBoard","item":"https://hangmine.github.io/cult-ui-vue/components/lightboard/"}]}}</script>
     <link rel="alternate" hreflang="en" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
     <link rel="alternate" hreflang="zh-CN" href="https://hangmine.github.io/cult-ui-vue/zh/components/lightboard/">
     <link rel="alternate" hreflang="x-default" href="https://hangmine.github.io/cult-ui-vue/components/lightboard/">
@@ -25,11 +25,13 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Cult UI Vue · LightBoard">
-    <script type="module" crossorigin src="../../assets/index-CUZ6ZT8g.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/index-Br2Y4ZCk.css">
+    <script type="module" crossorigin src="../../assets/index-DjopfiJw.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-uVX0SpBb.css">
   </head>
   <body>
-    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>LightBoard for Vue 3</h1><p>Try a Vue 3 LED matrix with Chinese text, drawing and seven-segment digits. Inspect the source, then install the display or the full demo for Vite or Nuxt 4.</p><p>For a fixed time, install lightboard.json and pass text=&quot;08:45&quot; and font=&quot;7segment&quot;. Update text in your app for a live clock. For the input, pencil and playback controls, choose Include demo (lightboard-demo.json). The example selects the font. LightBoard draws the LED grid.</p>
+    <div id="app"><main class="lab-readable"><nav><a href="../../">Cult UI Vue</a> · <a href="../../zh/components/lightboard/" lang="zh-CN">简体中文</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../lightboard.md">Markdown</a></nav><h1>Build a Vue 3 LED sign with LightBoard</h1><p>Type a station name, then try 08:45. See how a Vue 3 demo switches to seven-segment digits, inspect its TypeScript source and find the Nuxt 4 import.</p><h2>Why does 08:45 look different in my app?</h2><p>For a fixed time, install lightboard.json and pass text=&quot;08:45&quot; and font=&quot;7segment&quot;. Update text in your app for a live clock. The demo selects the font in its digital computed property. Choose Include demo (lightboard-demo.json) to get that logic, the input, pencil and playback controls.</p>
+<h2>Can LightBoard drive a physical LED sign?</h2><p>LightBoard draws an LED matrix on a web canvas. It has no hardware interface. For a plain scrolling announcement, a CSS animation may be enough.</p>
+<h2>Is this an official port? Can I use @cult-ui-vue directly?</h2><p>Cult UI Vue is an independent Vue 3 port of Cult UI. Configure the @cult-ui-vue registry in components.json before using the namespace, or install by URL without that step.</p>
       <p><a href="../../r/lightboard.json" download>Component source</a>
       · <a href="../../r/lightboard-demo.json" download>Source with demo</a></p>
       <h2>Quick start</h2>
@@ -69,7 +71,7 @@ const presets = computed(
     [
       { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
       { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+      { label: chinese.value ? '数字' : 'Digits', text: '08:45' },
     ] as const,
 )
 const greeting = 'HELLO VUE'
@@ -109,7 +111,11 @@ const pitch = computed(() =&gt; {
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
-  return Math.min(8, width.value / 47)
+  // The default font uses a three-space word break. Fit short station names
+  // while the preview is paused, but keep the dots readable for long messages.
+  const words = text.value.trim().split(/\s+/)
+  const columns = words.join('').length * 5 + (words.length - 1) * 15
+  return Math.min(8, width.value / Math.max(47, Math.min(columns, 80)))
 })
 function selectPreset(message: string) {
   drawing.value = false
@@ -161,24 +167,36 @@ function selectPreset(message: string) {
         &lt;/svg&gt;
       &lt;/div&gt;
       &lt;div v-if=&quot;!cover&quot; class=&quot;cu-board-tools&quot;&gt;
-        &lt;input v-model=&quot;text&quot; maxlength=&quot;60&quot; aria-label=&quot;Message&quot; /&gt;
+        &lt;label class=&quot;cu-board-field&quot;&gt;
+          &lt;span&gt;{{ chinese ? '灯牌文字' : 'Message' }}&lt;/span&gt;
+          &lt;input
+            v-model=&quot;text&quot;
+            maxlength=&quot;60&quot;
+            :placeholder=&quot;chinese ? '站名或 08:45' : 'Station name'&quot;
+          /&gt;
+        &lt;/label&gt;
         &lt;button
           type=&quot;button&quot;
           @click=&quot;drawing = !drawing&quot;
           :aria-pressed=&quot;drawing&quot;
-          aria-label=&quot;Draw&quot;
-          title=&quot;Draw&quot;
+          :aria-label=&quot;chinese ? '绘画' : 'Draw'&quot;
+          :title=&quot;chinese ? '绘画' : 'Draw'&quot;
         &gt;
           &lt;Pencil :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
-        &lt;button type=&quot;button&quot; v-if=&quot;drawing&quot; @click=&quot;board?.reset()&quot; aria-label=&quot;Reset&quot;&gt;
+        &lt;button
+          type=&quot;button&quot;
+          v-if=&quot;drawing&quot;
+          @click=&quot;board?.reset()&quot;
+          :aria-label=&quot;chinese ? '重置' : 'Reset'&quot;
+        &gt;
           &lt;RotateCcw :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
         &lt;button
           type=&quot;button&quot;
           v-else
           @click=&quot;board?.togglePlayback()&quot;
-          :aria-label=&quot;holding ? 'Play' : 'Pause'&quot;
+          :aria-label=&quot;holding ? (chinese ? '播放' : 'Play') : chinese ? '暂停' : 'Pause'&quot;
         &gt;
           &lt;Play v-if=&quot;holding&quot; :size=&quot;16&quot; /&gt;&lt;Pause v-else :size=&quot;16&quot; /&gt;
         &lt;/button&gt;
@@ -208,6 +226,7 @@ function selectPreset(message: string) {
 }
 .cu-board-demo {
   box-sizing: border-box;
+  container-type: inline-size;
   width: 100%;
   padding: 17px;
   background: linear-gradient(145deg, #191f20, #090d0d);
@@ -242,6 +261,7 @@ function selectPreset(message: string) {
   margin-right: 8px;
 }
 .cu-board-demo :is(button, input) {
+  box-sizing: border-box;
   border-radius: 9px;
   background: #ffffff0d;
   box-shadow: inset 0 0 0 1px #fff1;
@@ -249,13 +269,35 @@ function selectPreset(message: string) {
   height: 33px;
   border: 0;
 }
+.cu-board-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: #c7dad4;
+  font:
+    500 12px system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
 .cu-board-demo input {
   flex: 1;
+  width: 0;
   min-width: 0;
   padding: 0 10px;
   font:
     13px var(--font-mono, ui-monospace),
     monospace;
+}
+.cu-board-demo input::placeholder {
+  color: #a5b7b0;
+  opacity: 1;
+}
+.cu-board-demo :is(button, input):focus-visible {
+  outline: 2px solid #48ffaf;
+  outline-offset: 2px;
 }
 .cu-board-demo button {
   display: grid;
@@ -266,6 +308,18 @@ function selectPreset(message: string) {
 .cu-board-demo button:is(:hover, [aria-pressed='true']) {
   color: #8cffc6;
   background: #224134;
+}
+@container (max-width: 262px) {
+  .cu-board-tools {
+    align-items: end;
+  }
+  .cu-board-field {
+    display: grid;
+    gap: 5px;
+  }
+  .cu-board-field input {
+    width: 100%;
+  }
 }
 .cu-board-presets {
   display: flex;
@@ -334,6 +388,9 @@ function selectPreset(message: string) {
     margin: 25px 0 21px;
   }
 }
-&lt;/style&gt;</code></pre></details></main></div>
+&lt;/style&gt;</code></pre></details>
+      <details><summary>Empty license files after an earlier install?</summary>
+      <p><a href="../../cult-ui-vue-notices.zip">Download the notice repair kit (ZIP)</a> If an earlier install left empty .txt files in src/cult-ui, extract the ZIP and open its folder. Replace the path below with your project root. Run with Node 24.18 to preview, then append --apply to fill only the listed empty notices. Existing text and code stay intact.</p>
+      <pre class="notice-check"><code>node scripts/restore-notices.mjs &quot;/path/to/your/project&quot;</code></pre></details></main></div>
   </body>
 </html>

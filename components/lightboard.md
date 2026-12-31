@@ -1,10 +1,22 @@
 # LightBoard · Cult UI Vue
 
-Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.
+Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.
 
-For a fixed time, install lightboard.json and pass text="08:45" and font="7segment". Update text in your app for a live clock. For the input, pencil and playback controls, choose Include demo (lightboard-demo.json). The example selects the font. LightBoard draws the LED grid.
+## Why does 08:45 look different in my app?
 
-An independent Vue 3 port of Cult UI. Examples use TypeScript. The original project uses React.
+For a fixed time, install lightboard.json and pass text="08:45" and font="7segment". Update text in your app for a live clock. The demo selects the font in its digital computed property. Choose Include demo (lightboard-demo.json) to get that logic, the input, pencil and playback controls.
+
+```vue
+<LightBoard text="08:45" font="7segment" />
+```
+
+## Can LightBoard drive a physical LED sign?
+
+LightBoard draws an LED matrix on a web canvas. It has no hardware interface. For a plain scrolling announcement, a CSS animation may be enough.
+
+## Is this an official port? Can I use @cult-ui-vue directly?
+
+Cult UI Vue is an independent Vue 3 port of Cult UI. Configure the @cult-ui-vue registry in components.json before using the namespace, or install by URL without that step.
 
 [Live example](https://hangmine.github.io/cult-ui-vue/components/lightboard/) · [Source JSON](https://hangmine.github.io/cult-ui-vue/r/lightboard.json) · [Source with example](https://hangmine.github.io/cult-ui-vue/r/lightboard-demo.json)
 
@@ -48,10 +60,10 @@ import { LightBoard } from '~~/src/cult-ui/items/lightboard'
 
 ### Package archive
 
-Save [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) in the project root and run the following command.
+Save [cult-ui-vue-0.2.3.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.3.tgz) in the project root and run the following command.
 
 ```sh
-npm install ./cult-ui-vue-0.2.2.tgz
+npm install ./cult-ui-vue-0.2.3.tgz
 ```
 
 ```ts
@@ -114,6 +126,14 @@ import LightBoardDemo from '~~/src/cult-ui/examples/lightboard.vue'
 </template>
 ```
 
+### Empty license files after an earlier install?
+
+[Download the repair kit](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip) (ZIP) · If an earlier install left empty .txt files in src/cult-ui, extract the ZIP and open its folder. Replace the path below with your project root. Run with Node 24.18 to preview, then append --apply to fill only the listed empty notices. Existing text and code stay intact.
+
+```sh
+node scripts/restore-notices.mjs "/path/to/your/project"
+```
+
 ## API
 
 ### `LightBoard`
@@ -160,7 +180,7 @@ const presets = computed(
     [
       { label: chinese.value ? '中文' : 'Chinese', text: '你好 VUE' },
       { label: chinese.value ? '英文' : 'English', text: 'CULT UI' },
-      { label: chinese.value ? '数字' : 'Digits', text: '12:34' },
+      { label: chinese.value ? '数字' : 'Digits', text: '08:45' },
     ] as const,
 )
 const greeting = 'HELLO VUE'
@@ -200,7 +220,11 @@ const pitch = computed(() => {
   if (detailed.value) return Math.min(4.5, width.value / 109)
   if (digital.value)
     return Math.max(5.5, Math.min(12, width.value / Math.max(26, 4 * text.value.length)))
-  return Math.min(8, width.value / 47)
+  // The default font uses a three-space word break. Fit short station names
+  // while the preview is paused, but keep the dots readable for long messages.
+  const words = text.value.trim().split(/\s+/)
+  const columns = words.join('').length * 5 + (words.length - 1) * 15
+  return Math.min(8, width.value / Math.max(47, Math.min(columns, 80)))
 })
 function selectPreset(message: string) {
   drawing.value = false
@@ -252,24 +276,36 @@ function selectPreset(message: string) {
         </svg>
       </div>
       <div v-if="!cover" class="cu-board-tools">
-        <input v-model="text" maxlength="60" aria-label="Message" />
+        <label class="cu-board-field">
+          <span>{{ chinese ? '灯牌文字' : 'Message' }}</span>
+          <input
+            v-model="text"
+            maxlength="60"
+            :placeholder="chinese ? '站名或 08:45' : 'Station name'"
+          />
+        </label>
         <button
           type="button"
           @click="drawing = !drawing"
           :aria-pressed="drawing"
-          aria-label="Draw"
-          title="Draw"
+          :aria-label="chinese ? '绘画' : 'Draw'"
+          :title="chinese ? '绘画' : 'Draw'"
         >
           <Pencil :size="16" />
         </button>
-        <button type="button" v-if="drawing" @click="board?.reset()" aria-label="Reset">
+        <button
+          type="button"
+          v-if="drawing"
+          @click="board?.reset()"
+          :aria-label="chinese ? '重置' : 'Reset'"
+        >
           <RotateCcw :size="16" />
         </button>
         <button
           type="button"
           v-else
           @click="board?.togglePlayback()"
-          :aria-label="holding ? 'Play' : 'Pause'"
+          :aria-label="holding ? (chinese ? '播放' : 'Play') : chinese ? '暂停' : 'Pause'"
         >
           <Play v-if="holding" :size="16" /><Pause v-else :size="16" />
         </button>
@@ -299,6 +335,7 @@ function selectPreset(message: string) {
 }
 .cu-board-demo {
   box-sizing: border-box;
+  container-type: inline-size;
   width: 100%;
   padding: 17px;
   background: linear-gradient(145deg, #191f20, #090d0d);
@@ -333,6 +370,7 @@ function selectPreset(message: string) {
   margin-right: 8px;
 }
 .cu-board-demo :is(button, input) {
+  box-sizing: border-box;
   border-radius: 9px;
   background: #ffffff0d;
   box-shadow: inset 0 0 0 1px #fff1;
@@ -340,13 +378,35 @@ function selectPreset(message: string) {
   height: 33px;
   border: 0;
 }
+.cu-board-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: #c7dad4;
+  font:
+    500 12px system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
 .cu-board-demo input {
   flex: 1;
+  width: 0;
   min-width: 0;
   padding: 0 10px;
   font:
     13px var(--font-mono, ui-monospace),
     monospace;
+}
+.cu-board-demo input::placeholder {
+  color: #a5b7b0;
+  opacity: 1;
+}
+.cu-board-demo :is(button, input):focus-visible {
+  outline: 2px solid #48ffaf;
+  outline-offset: 2px;
 }
 .cu-board-demo button {
   display: grid;
@@ -357,6 +417,18 @@ function selectPreset(message: string) {
 .cu-board-demo button:is(:hover, [aria-pressed='true']) {
   color: #8cffc6;
   background: #224134;
+}
+@container (max-width: 262px) {
+  .cu-board-tools {
+    align-items: end;
+  }
+  .cu-board-field {
+    display: grid;
+    gap: 5px;
+  }
+  .cu-board-field input {
+    width: 100%;
+  }
 }
 .cu-board-presets {
   display: flex;

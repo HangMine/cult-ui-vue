@@ -67,10 +67,10 @@ import { HeroStaticRadialGradient } from '~~/src/cult-ui/items/hero-static-radia
 
 ### 组件包
 
-把 [cult-ui-vue-0.2.2.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.2.tgz) 下载到工程根目录后执行以下命令。
+把 [cult-ui-vue-0.2.3.tgz](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-0.2.3.tgz) 下载到工程根目录后执行以下命令。
 
 ```sh
-npm install ./cult-ui-vue-0.2.2.tgz
+npm install ./cult-ui-vue-0.2.3.tgz
 ```
 
 ```ts
@@ -136,6 +136,14 @@ import HeroStaticRadialGradientDemo from '~~/src/cult-ui/examples/hero-static-ra
 <template>
   <HeroStaticRadialGradientDemo />
 </template>
+```
+
+### 旧版安装后许可证为空？
+
+[下载补齐包](https://hangmine.github.io/cult-ui-vue/cult-ui-vue-notices.zip) (ZIP) · 如果旧版安装后 src/cult-ui 中的说明文件为空，请解压并进入补齐包目录，把下面的路径换成你的项目根目录。使用 Node 24.18 先检查，核对清单后在命令末尾加 --apply。只补齐列出的空文件，保留已有正文和代码。
+
+```sh
+node scripts/restore-notices.mjs "/path/to/your/project"
 ```
 
 ## API

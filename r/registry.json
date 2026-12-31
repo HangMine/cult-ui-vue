@@ -9561,7 +9561,7 @@
       "name": "lightboard",
       "title": "LightBoard",
       "type": "registry:item",
-      "description": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
+      "description": "Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.",
       "dependencies": [],
       "files": [
         {
@@ -22577,7 +22577,7 @@
       "name": "lightboard-demo",
       "title": "LightBoard example",
       "type": "registry:item",
-      "description": "Type Chinese text, draw on the LED matrix or enter 12:34 to switch to seven-segment digits.",
+      "description": "Type your local station name, then try 08:45. The demo switches to seven-segment digits automatically.",
       "dependencies": [
         "@lucide/vue@^1.96.0",
         "@vueuse/core@^15.1.0"
